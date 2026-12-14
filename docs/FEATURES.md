@@ -882,7 +882,7 @@ ores, all gone from the game, are left out too (and out of the creative tabs), w
 time it starts, unless a book is already there: 431 quests in 18 chapters, each about one thing (the Hearth, Steel,
 Electricity, Oil and Air, Acids, the Moon and so on), from the first fire to the moon, each mechanic in the chapter
 where it first matters (the Bellows and supports in the Hearth, the goggles and pipes with the first press, friction
-heat with aluminium). Each quest names a goal, an item in hand or a block seen working,
+heat with aluminium), and each chapter one connected chain, every quest in it reached from another in it. Each quest names a goal, an item in hand or a block seen working,
 and explains why it matters and the rule behind it in a line or two, pointing to Ponder for the rest; many tie in the
 real thing behind them, when it happened and what surprised people at the time. It never gives a layout or a recipe,
 so how each step is built is yours

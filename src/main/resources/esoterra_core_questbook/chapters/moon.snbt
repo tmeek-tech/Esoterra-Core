@@ -264,30 +264,6 @@
 		}
 		{
 			dependencies: [
-				"18CA0D2DD68D0D5E"
-				"281D3C0BF60C95A1"
-			]
-			description: [
-				"Split from salt water in a vat, hydrogen liquefies in the Expansion Valve as oxygen does, but only with liquid nitrogen piped in to chill it first. The valve uses the nitrogen up as it goes."
-				""
-				"Kilo for kilo it pushes 38% harder than kerosene, but takes nearly three times the room, and at -253 °C it boils off while it waits. Upper stages, fuelled just before launch, suit it best: the Saturn V's burned it."
-			]
-			id: "0DFADFACAA94180D"
-			rewards: [ ]
-			subtitle: "Light, bulky, leaky"
-			tasks: [
-				{
-					id: "7885AB6F7B8EA758"
-					item: "esoterra_core:liquid_hydrogen_bucket"
-					type: "item"
-				}
-			]
-			title: "Liquid Hydrogen"
-			x: 0.0d
-			y: -1.75d
-		}
-		{
-			dependencies: [
 				"2A4BD427D5333ADB"
 			]
 			description: [

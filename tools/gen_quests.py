@@ -708,45 +708,47 @@ c.q('bakelite', 5, 0, 'Bakelite', 'The first synthetic plastic', [
 	"most early batches went into insulators.",
 ], [item('esoterra_core:bakelite')], deps=['phenol', 'formaldehyde'], **MILESTONE)
 
-# (0.138.0) the Steel Column, from a chapter of its own, under the still it scales up: it splits the same tar and
-# spirit nonstop, and its condenser catches mercury, arsenic and potassium as the coil condenser catches iodine
-c.q('sections', 1, 3, 'Column Sections', 'Split nonstop', [
+# (0.138.0) the Steel Column, from a chapter of its own: it splits the same tar and spirit as the still, nonstop, and its
+# condenser catches mercury, arsenic and potassium as the coil condenser catches iodine. Since 0.141.0 it sits over the
+# coal tar, which joins it at Hot Cuts (hot creosote is coal tar's creosote drawn off a column), so the chapter is one
+# chain rather than two blocks side by side
+c.q('sections', -2, -3, 'Column Sections', 'Split nonstop', [
 	"Steel Column Sections join like Create's tanks, up to three across and sixteen high, each layer a section. Heat "
 	"under the column boils the feed in its bottom section, and each cut condenses in its own section above, in "
 	"boiling order, as in the columns every oil refinery runs on.",
 	"@Ponder: the column section.",
 ], [item('esoterra_core:steel_column_section')], deps=['steel:steel'], was='steel_column')
-c.q('condenser', 2, 3, 'The Steel Condenser', 'Without one, nothing moves', [
+c.q('condenser', -1, -3, 'The Steel Condenser', 'Without one, nothing moves', [
 	"A Steel Condenser beside the bottom section takes the vapour from the top one. No condenser, no column. Water, "
 	"cold water or coolant through its jacket sets how much it condenses, each better than the last.",
 ], [item('esoterra_core:steel_condenser')], deps=['sections'], was='steel_column')
-c.q('draw', 3, 3, 'Draw Every Cut', 'A cut nobody draws holds everything up', [
+c.q('draw', 0, -3, 'Draw Every Cut', 'A cut nobody draws holds everything up', [
 	"A pipe on a section's side draws that section's cut. Leave one undrawn and it fills its section and stalls the "
 	"whole column.",
 	"Each mixture needs a section for every cut, with empty sections between close ones. Goggles say how much taller "
 	"to build.",
 ], [check()], deps=['condenser'], icon='esoterra_core:steel_fluid_pipe', was='steel_column')
-c.q('reflux', 4, 2, 'Reflux', 'Trade pace for height', [
+c.q('reflux', 0, -2, 'Reflux', 'Trade pace for height', [
 	"Pipe some of the top cut back into the top section and it stands in for the empty sections close cuts need, at "
 	"the cost of pace.",
 	"@Ponder: the column section.",
 ], [check()], deps=['draw'], icon='create:mechanical_pump', optional=True, was='steel_column')
-c.q('hot_cuts', 4, 4, 'Hot Cuts', 'Some cuts leave hot', [
-	"Cuts leave as hot as their section: carbolic oil, creosote and vinegar come out too hot for PVC, and pitch is "
-	"always warm. A Steel Condenser away from a column cools hot cuts inline.",
+c.q('hot_cuts', 1, -3, 'Hot Cuts', 'Some cuts leave hot', [
+	"Cuts leave as hot as their section: coal tar's carbolic oil and creosote, and wood spirit's vinegar, come out too "
+	"hot for PVC, and pitch is always warm. A Steel Condenser away from a column cools hot cuts inline.",
 	"Whatever escapes over the top hangs low as solvent vapour and flashes into flame at anything {Warm} or hotter. "
 	"Mind your furnaces.",
 	"@Ponder: the steel condenser.",
-], [item('esoterra_core:hot_creosote_bucket')], deps=['draw'], optional=True, was='steel_column')
+], [item('esoterra_core:hot_creosote_bucket')], deps=['draw', 'tar'], was='steel_column')
 # (0.121.0) mercury and arsenic, roasted out of their ores in a Furnace and caught by a Steel Condenser cooling inline,
 # as Hot Cuts teaches it
-c.q('mercury', 5, 4, 'Mercury', 'Roasted out of cinnabar', [
+c.q('mercury', 0, -4, 'Mercury', 'Roasted out of cinnabar', [
 	"Vermilion cinnabar crusts the rock with the sulfur round deep lava. Roast it {Hot} and it burns away, its mercury "
 	"going off as vapour into the Furnace's tank: pipe that through a Steel Condenser, as you would a hot cut, and it "
 	"runs out as mercury.",
 	"Vapour that escapes the chimney sinks as a poison cloud. It's seven times heavier than air.",
 ], [item('esoterra_core:mercury_bucket')], deps=['hot_cuts'], was='steel_column')
-c.q('arsenic', 5, 5, 'Arsenic', 'Fumes that settle', [
+c.q('arsenic', 1, -4, 'Arsenic', 'Fumes that settle', [
 	"Arsenopyrite turns up in gold quartz. Roast it {Hot} into hematite and its arsenic fumes off into the Furnace's "
 	"tank.",
 	"Piped through a Steel Condenser, the fumes settle on its tubes as white arsenic, for an empty hand or a funnel to "
@@ -755,7 +757,7 @@ c.q('arsenic', 5, 5, 'Arsenic', 'Fumes that settle', [
 	"Fumes that escape poison anyone breathing them, and kill the plants under them.",
 ], [item('esoterra_core:arsenic')], deps=['hot_cuts'], was='steel_column')
 # (0.122.0) potassium, boiled out of sylvite by molten sodium in a Steel Furnace and caught by a Steel Condenser
-c.q('potassium', 5, 3, 'Potassium', 'Boiled out by sodium', [
+c.q('potassium', 2, -4, 'Potassium', 'Boiled out by sodium', [
 	"Rock salt holds red sylvite now and then, and crushing it turns up more. Lay sylvite in a Steel Furnace at "
 	"{Searing} and pump in molten sodium: the sodium takes its chlorine as molten salt, and potassium boils off into "
 	"the Furnace's tank. Pipe that vapour through a Steel Condenser and it runs out as molten potassium, which is how "
@@ -795,7 +797,7 @@ c.q('spark_plug', 4, 0, 'The Spark Plug', 'Light a fire from a circuit', [
 	"alight. A switch or relay in its circuit decides when.",
 	"@Ponder: the Spark Plug.",
 ], [item('esoterra_core:spark_plug')], deps=['transformer'], optional=True)
-c.q('electric_heat', 1, -1, 'Electric Heat', 'Heat with no fire', [
+c.q('electric_heat', 0, -1, 'Electric Heat', 'Heat with no fire', [
 	"Power Grid's heating coil and basin heater count by their real temperature: 200 °C is {Warm} and 400 {Hot}. Under "
 	"a Furnace they heat it with no fuel at all.",
 	"Their iron wire scales away in air past {Hot}, so they stop there. Wound with nichrome a heater reaches {Searing}, "
@@ -813,39 +815,53 @@ c.q('vacuum', 0, 1, 'Vacuum Sealing', 'The Pressurizer, run backwards', [
 	"Deeper vacuums need more speed: bulbs seal from 128 RPM, tubes from 256, and the cathode ray tube needs 512.",
 	"@Ponder: the Pressurizer.",
 ], [item('powergrid:light_bulb')], deps=['power_grid', 'steel:pressurizer'])
-# the batteries (0.94.0 moved them here from Sulfur and Dyes)
-c.q('lead_acid', 3, -1, 'Lead-Acid Battery', 'Twice a Battery, and it gasses', [
+# the batteries (0.94.0 moved them here from Sulfur and Dyes); since 0.141.0 they hang off the generator that charges
+# them
+c.q('lead_acid', 1, -1, 'Lead-Acid Battery', 'Twice a Battery, and it gasses', [
 	"Lead plates pasted with litharge in sulfuric acid hold twice what Power Grid's Battery does, at any heat. It's "
 	"the first rechargeable battery, from 1859, and still the one that starts cars. It comes empty.",
 	"Charged past full, it gasses acid fog that stings and rusts whatever's near. A Threshold Switch on it can stop "
 	"the generator through a clutch.",
 	"@Goggles show its charge, and when it's gassing.",
-], [item('esoterra_core:lead_acid_battery')], deps=['acids:sulfuric', 'hearth:tin_lead'], optional=True)
-c.q('sodium_sulfur', 4, -1, 'Sodium-Sulfur Battery', 'Four Batteries in one, kept hot', [
+], [item('esoterra_core:lead_acid_battery')], deps=['generator', 'acids:sulfuric', 'hearth:tin_lead'], optional=True)
+c.q('sodium_sulfur', 2, -1, 'Sodium-Sulfur Battery', 'Four Batteries in one, kept hot', [
 	"Molten sodium in a beta-alumina tube, molten sulfur round it, sealed in steel. It holds four times what Power "
 	"Grid's Battery does and comes full, but works only with {Warm} heat or hotter under every block of its bottom, "
 	"like the real ones, which run at about 300 °C. Ford first built them in the 1960s, for electric cars; later ones "
 	"backed up whole power grids.",
 	"@Ponder: the Sodium-Sulfur Battery.",
 ], [item('esoterra_core:sodium_sulfur_battery')],
-	deps=['acids:sulfur', 'electrolysis:sodium', 'aluminium:alumina', 'steel:blazing'], optional=True)
+	deps=['generator', 'acids:sulfur', 'electrolysis:sodium', 'aluminium:alumina', 'steel:blazing'], optional=True)
 # (0.125.0) the element goal's stage 4 put to use (gen_refinery_uses): vanadium's flow battery, whose electrolyte
 # wants a vat for the sulfur dioxide
-c.q('flow_battery', 5, -1, 'Vanadium Flow Battery', 'The charge is in the tanks', [
+c.q('flow_battery', 3, -1, 'Vanadium Flow Battery', 'The charge is in the tanks', [
 	"Stir vanadium oxide into sulfuric acid in a vat, with a little sulfur dioxide, for Vanadium Electrolyte. Set a "
 	"Flow Cell between two tanks of it and the electrolyte is the charge: 120 Wh a bucket on each side, so the bigger "
-	"the tanks, the more it stores. More cells on the same tanks give more power at once.",
+	"the tanks, the more it stores. More cells on the same tanks give more power at once. It comes empty.",
 	"Vanadium can give up two, three, four or five electrons and wears a different colour for each, so one metal does "
 	"for both sides: the sight glasses go from green and blue to violet and yellow as it charges. Flow batteries like "
 	"this were worked out in Australia in the 1980s.",
 	"@Ponder: the Flow Cell. Goggles show its charge.",
-], [item('esoterra_core:flow_cell')], deps=['steel:vanadium_oxide', 'acids:sulfuric', 'glass_lab:vat'], optional=True)
+], [item('esoterra_core:flow_cell')], deps=['generator', 'steel:vanadium_oxide', 'acids:sulfuric', 'glass_lab:vat'],
+	optional=True)
+# (0.141.0) the Arc Furnace, from Titanium by way of Aluminium and Titanium: a Power Grid multiblock with a transformer
+# core on its gantry, so it hangs off Stepping Volts, and the silicon it smelts hangs off it, chaining the chips to the
+# circuits
+c.q('arc', 3, 1, 'The Arc Furnace', 'An arc over a cooled hearth', [
+	"One of the two chemists behind aluminium's process built the first successful arc furnace for steel, in 1900, and "
+	"arcs now make over a quarter of the world's steel and most of America's. This one is a Power Grid multiblock, "
+	"built a block at a time, with a transformer core on its gantry and three Carbon Electrodes hanging from it.",
+	"It melts nothing until enough power runs through it, and run dry it overheats fast, so pipe water into its "
+	"jacket.",
+	"@Ponder: the Arc Furnace.",
+], [look_tag('#esoterra_core:arc_furnace', 'Build an Arc Furnace', 'esoterra_core:arc_furnace')],
+	deps=['transformer', 'electrolysis:electrolyser'], was='titanium')
 # silicon (0.98.0 moved it here from Titanium: it's what Power Grid's chips are made on)
 c.q('crude_silicon', 2, 2, 'Crude Silicon', 'Quartz, robbed of its oxygen', [
 	"A press binds quartz and coke with pitch into a briquette, and in the Arc Furnace the coke takes the quartz's "
 	"oxygen. What's left is silicon, 98% pure, which is far too dirty for a chip.",
-], [item('esoterra_core:crude_silicon')], deps=['aluminium:arc'])
-c.q('polysilicon', 3, 2, 'Polysilicon', 'As pure as anything gets', [
+], [item('esoterra_core:crude_silicon')], deps=['arc'])
+c.q('polysilicon', 2, 3, 'Polysilicon', 'As pure as anything gets', [
 	"Crude silicon in a {Hot} Steel Furnace turns hydrogen chloride into crude trichlorosilane, a liquid that boils "
 	"just under blood heat. Distil the iron out of it.",
 	"Run it with hydrogen through a {Blazing} Steel Furnace and pure silicon settles in the tray, giving the hydrogen "
@@ -855,7 +871,7 @@ c.q('polysilicon', 3, 2, 'Polysilicon', 'As pure as anything gets', [
 # 0.116.0 (Taran, 2026-12-10: "a more realistic recipe chain for silicon wafers", P and N doping and shiny rainbow
 # etched wafers): the crystal is pulled, not cast, its dopant deciding P or N, and chips are etched in loops of light
 # and acid. The dopants and the etch's two chemicals each feed the step that takes them, no more
-c.q('crystal_puller', 4, 2, 'The Crystal Puller', 'One crystal, every atom in line', [
+c.q('crystal_puller', 3, 3, 'The Crystal Puller', 'One crystal, every atom in line', [
 	"A chip wants its silicon as one single crystal. A Crystal Puller melts polysilicon in a quartz crucible over "
 	"{Blazing} heat, under argon so the melt doesn't burn, and draws the crystal up out of it on a slowly turning "
 	"seed. That trick was found in 1916, by a chemist who dipped his pen in molten tin instead of his inkwell.",
@@ -863,17 +879,17 @@ c.q('crystal_puller', 4, 2, 'The Crystal Puller', 'One crystal, every atom in li
 	"@Ponder: the Crystal Puller. Goggles show how far along the crystal is.",
 ], [item('esoterra_core:crystal_puller')], deps=['polysilicon', 'steel:blazing', 'oil_and_air:argon'],
 	**MILESTONE)
-c.q('boron', 4, 3, 'Boron', 'For P-type silicon', [
+c.q('boron', 5, 3, 'Boron', 'For P-type silicon', [
 	"Rock salt from dried-up desert seas holds borax, as the salt flats of Death Valley did when twenty-mule teams "
 	"hauled it out in the 1880s. Mining rock salt turns some up now and then, and crushing it more often.",
 	"Hot sulfuric acid turns borax into boric acid, which fires {Hot} into boron oxide.",
 ], [item('esoterra_core:boron_oxide')], deps=['acids:sulfuric'])
-c.q('phosphorus', 5, 3, 'Red Phosphorus', 'For N-type silicon', [
+c.q('phosphorus', 4, 2, 'Red Phosphorus', 'For N-type silicon', [
 	"Bone meal is mostly calcium phosphate, where phosphorus came from once chemists stopped boiling it out of urine "
 	"in the 1770s. Pressed with quartz and coke, it gives its phosphorus up in the Arc Furnace, as phosphate rock "
 	"still does in real electric furnaces.",
-], [item('esoterra_core:red_phosphorus')], deps=['aluminium:arc'])
-c.q('wafers', 5, 2, 'Silicon Wafers', 'P-type and N-type', [
+], [item('esoterra_core:red_phosphorus')], deps=['arc'])
+c.q('wafers', 4, 3, 'Silicon Wafers', 'P-type and N-type', [
 	"A crystal grown with boron oxide is P-type, with red phosphorus N-type: a boron atom in a few million leaves the "
 	"silicon an electron short, a phosphorus atom one over. Where P meets N, current flows only one way, and every "
 	"diode, transistor and solar cell is built on that.",
@@ -882,18 +898,18 @@ c.q('wafers', 5, 2, 'Silicon Wafers', 'P-type and N-type', [
 	"straight across.",
 ], [item('esoterra_core:p_type_wafer'), item('esoterra_core:n_type_wafer')],
 	deps=['crystal_puller', 'boron', 'phosphorus', 'aluminium:alumina', 'glass_lab:caustic'])
-c.q('hydrofluoric', 5, 1, 'Hydrofluoric Acid', 'The acid that eats glass', [
+c.q('hydrofluoric', 6, 4, 'Hydrofluoric Acid', 'The acid that eats glass', [
 	"Lead and zinc veins hold fluorite: mining galena or sphalerite turns some up now and then, and crushing their "
 	"ores more often. Hot sulfuric acid turns it into hydrofluoric acid, which glassmakers have frosted glass with "
 	"since the 1670s.",
 	"It etches through glass just as happily: keep it out of windowed pipes and lab glass.",
 ], [item('esoterra_core:hydrofluoric_acid_bucket')], deps=['acids:sulfuric', 'hearth:tin_lead'])
-c.q('photoresist', 6, 1, 'Photoresist', 'Undone by light', [
+c.q('photoresist', 5, 5, 'Photoresist', 'Undone by light', [
 	"Naphthol stirred into phenol and formaldehyde gives photoresist: Bakelite's resin, with something from the "
 	"naphthol that light breaks down. Wherever light falls on it, caustic soda washes it off. It was made for "
 	"printing plates first.",
 ], [item('esoterra_core:photoresist_bucket')], deps=['glass_lab:phenol', 'glass_lab:formaldehyde', 'acids:sulfuric'])
-c.q('etched', 6, 2, 'Etched Wafers', 'Circuits drawn in light', [
+c.q('etched', 5, 4, 'Etched Wafers', 'Circuits drawn in light', [
 	"Fired {Searing}, a polished wafer grows a skin of oxide thin enough to look blue. Then three loops on one line: "
 	"coat it in photoresist, light it through a photomask, wash the lit resist off and etch the oxide under it with "
 	"hydrofluoric acid. The photomask is never used up.",
@@ -901,7 +917,7 @@ c.q('etched', 6, 2, 'Etched Wafers', 'Circuits drawn in light', [
 	"Power Grid's chips and static induction transistors are cut from it.",
 ], [item('esoterra_core:etched_wafer')], deps=['wafers', 'hydrofluoric', 'photoresist'], **MILESTONE)
 # 0.119.0 (Taran, 2026-12-10: "make components crafted with dies cut from wafers instead of using the whole wafer")
-c.q('dies', 6, 3, 'Dies', 'Cut along the streets', [
+c.q('dies', 4, 4, 'Dies', 'Cut along the streets', [
 	"A saw cuts a polished or etched wafer into square dies along the bare streets between them, as real dicing saws "
 	"do with a diamond blade thinner than a hair. The curved bits round the rim are too small to use.",
 	"Diodes, transistors and chips are built on dies, but a solar cell takes whole wafers: in a real panel, each cell "
@@ -909,14 +925,14 @@ c.q('dies', 6, 3, 'Dies', 'Cut along the streets', [
 ], [item('esoterra_core:p_type_die'), item('esoterra_core:n_type_die')], deps=['wafers'])
 # (0.125.0) germanium, the element goal's stage 4, as the first transistors were made (gen_refinery_uses): pulled in
 # the same Crystal Puller, under the hydrogen salt water gives, then dotted, fired and canned
-c.q('germanium_crystals', 3, 3, 'Germanium Crystals', 'Pulled at Hot', [
+c.q('germanium_crystals', 3, 4, 'Germanium Crystals', 'Pulled at Hot', [
 	"The first transistors were germanium. A Crystal Puller pulls it at only {Hot}, as germanium melts at 938 °C, out "
 	"of a carbon crucible under hydrogen: antimony in the melt makes it N-type, gallium P-type. Molten germanium leaves "
 	"carbon alone, so the crucible goes back in for the next pull four times in five.",
 	"A saw cuts a crystal straight into dies.",
 ], [item('esoterra_core:n_type_germanium_boule'), item('esoterra_core:p_type_germanium_boule')],
 	deps=['crystal_puller', 'acids:germanium', 'aluminium:gallium', 'hearth:antimony', 'electrolysis:chlorine'])
-c.q('germanium_transistors', 3, 4, 'Germanium Transistors', 'The 1950s, in a can', [
+c.q('germanium_transistors', 3, 5, 'Germanium Transistors', 'The 1950s, in a can', [
 	"Dot an N-type die with indium and fire it {Hot}: each bead dissolves a little germanium and freezes back out of it "
 	"P-type, leaving P, N, P. Lead with a little antimony in it does the same on a P-type die, for N, P, N. Can the "
 	"junction on copper legs and it's a transistor, the everyday kind of the 1950s.",
@@ -1077,7 +1093,8 @@ c.q('al_casing', 6, 0, 'Aluminium Casing', 'Aluminium supports at last', [
 	"chain drives and machines: steel's speed with no drag, if you mind the heat.",
 ], [item('esoterra_core:aluminium_casing')], deps=['light_soft', 'steel:polyethylene'], **MILESTONE)
 # friction heat and cooling (0.102.0, from Turning, Heat and Cooling): the heat after the casing, the water cooler
-# beside the heat sink it's built on, radiators off the sheet, and coolant at the end of the row
+# beside the heat sink it's built on, and radiators off the sheet. Coolant went to Oil and Air in 0.141.0, between the
+# cracked naphtha its ethylene comes from and the Liquefier that needs it
 c.q('friction', 7, 0, 'Friction Heat', 'Aluminium warms as it turns', [
 	"Aluminium supports warm up as they turn: at 256 RPM one settles near 600 °C, and at 512 it melts about a minute "
 	"after a cold start. Only the support heats, so an aluminium shaft in a steel bracket stays cool.",
@@ -1097,51 +1114,36 @@ c.q('radiator', 6, -1, 'Radiators', 'Chill it and send it round', [
 	"Close the loop: warm water out of the cooler, cold water back in.",
 	"@Ponder: the radiator.",
 ], [item('esoterra_core:radiator')], deps=['light_soft'])
-c.q('coolant', 7, 1, 'Coolant', 'Three times water', [
-	"Chlorine and ethylene stirred in a vat over ferric chloride give ethylene dichloride, and that mixed with caustic "
-	"soda over heat gives ethylene glycol. Glycol with water is coolant, as in a car's radiator. In a water cooler it "
-	"takes heat three times as fast as water.",
-	"It never wears out, so build the loop once: in the 1920s drivers bought glycol as permanent antifreeze, because "
-	"unlike the alcohol before it, it didn't boil away.",
-], [item('esoterra_core:coolant_bucket')], deps=['steel:polyethylene', 'electrolysis:chlorine'])
 
 # (0.138.0) titanium, from a chapter of its own, along a row under aluminium's: the two late metals, and titanium's
-# cooling picks up where aluminium's ends. The Arc Furnace sits under the sponge it melts
-c.q('black_sand', 0, 3, 'Black Sand', 'Crushed ilmenite', [
+# cooling picks up where aluminium's ends, so since 0.141.0 its supports hang off the water cooler they need, under it.
+# The Arc Furnace that melts the sponge went to Electricity in 0.141.0, where it hangs off the transformer
+c.q('black_sand', 1, 3, 'Black Sand', 'Crushed ilmenite', [
 	"Titanium has to be dug for, and deep. Ilmenite lies in stacked black seams low in the Basalt Galleries, from y "
 	"-689 down, and nothing gives a seam away, so search the halls' walls and mind the lava's tide. (No Galleries? "
 	"Then it's the deepslate, y -60 to -16.)",
 	"Crushing wheels, built on Mechanical Crafters, grind it into black sand. Unlikely as it looks, that's where "
 	"titanium starts: it was first found in 1791, in black sand from a Cornish valley.",
 ], [item('esoterra_core:black_sand')], deps=['hearth:brass'], was='titanium')
-c.q('rutile', 1, 3, 'Rutile', 'What the magnet leaves', [
+c.q('rutile', 2, 3, 'Rutile', 'What the magnet leaves', [
 	"Power Grid's electromagnet, with a generator behind it, pulls the iron out of black sand as nuggets. What's left "
 	"is rutile, titanium's ore.",
 ], [item('esoterra_core:rutile')], deps=['black_sand', 'electricity:generator'], was='titanium')
-c.q('briquette', 2, 3, 'Rutile Briquettes', 'Rutile and carbon, pressed', [
+c.q('briquette', 3, 3, 'Rutile Briquettes', 'Rutile and carbon, pressed', [
 	"A press binds rutile and coke into briquettes. When chlorine meets them, the coke's carbon steals the rutile's "
 	"oxygen.",
 ], [item('esoterra_core:rutile_briquette')], deps=['rutile', 'glass_lab:tar_cuts'], was='titanium')
-c.q('sponge', 3, 3, 'Titanium Sponge', 'Chlorine, then sodium', [
+c.q('sponge', 4, 3, 'Titanium Sponge', 'Chlorine, then sodium', [
 	"Chlorine run over a briquette in a {Blazing} Steel Furnace comes off as titanium tetrachloride, a gas that fumes "
 	"into white smoke and acid mist if it gets loose. Stir it in a vat with molten sodium for titanium sponge and "
 	"salt, and the salt goes round again. That's how the first pure titanium was made, in 1910, nearly 120 years after "
 	"the metal was found.",
 ], [item('esoterra_core:titanium_sponge')], deps=['briquette', 'electrolysis:sodium', 'steel:blazing'], was='titanium')
-c.q('arc', 3, 4, 'The Arc Furnace', 'An arc over a cooled hearth', [
-	"One of the two chemists behind aluminium's process built the first successful arc furnace for steel, in 1900, and "
-	"arcs now make over a quarter of the world's steel and most of America's. This one is a Power Grid multiblock, "
-	"built a block at a time, with a transformer core on its gantry and three Carbon Electrodes hanging from it.",
-	"It melts nothing until enough power runs through it, and run dry it overheats fast, so pipe water into its "
-	"jacket.",
-	"@Ponder: the Arc Furnace.",
-], [look_tag('#esoterra_core:arc_furnace', 'Build an Arc Furnace', 'esoterra_core:arc_furnace')],
-	deps=['electricity:transformer', 'electrolysis:electrolyser'], was='titanium')
-c.q('titanium', 4, 3, 'Titanium', 'Sponge, melted down', [
+c.q('titanium', 5, 3, 'Titanium', 'Sponge, melted down', [
 	"The arc melts titanium sponge into ingots, as it does in real titanium works. Park a depot, belt or chest under "
 	"its spout to catch the pour.",
-], [item('esoterra_core:titanium_ingot')], deps=['sponge', 'arc'], **MILESTONE, was='titanium')
-c.q('ti_parts', 5, 3, 'Rock-solid', '2,048 RPM, if you can cool it', [
+], [item('esoterra_core:titanium_ingot')], deps=['sponge', 'electricity:arc'], **MILESTONE, was='titanium')
+c.q('ti_parts', 6, 3, 'Rock-solid', '2,048 RPM, if you can cool it', [
 	"Titanium supports spin to 2,048 RPM, four times steel, with no drag, any load and no weathering. Its casing takes "
 	"a bushing, like aluminium's.",
 	"The catch: they need twice aluminium's cooling at the same speed, and past 1,000 °C they burn, flaring white and "
@@ -1149,15 +1151,16 @@ c.q('ti_parts', 5, 3, 'Rock-solid', '2,048 RPM, if you can cool it', [
 	"for the top speeds.",
 	"Heat leaves temper colours, gold, purple and blue, that stay until acid strips them.",
 	"@Ponder: titanium casing.",
-], [item('esoterra_core:titanium_casing')], deps=['titanium', 'steel:polyethylene'], was='titanium')
-c.q('ti_pressurizer', 5, 4, 'The Titanium Pressurizer', 'Four times the pace', [
+], [item('esoterra_core:titanium_casing')], deps=['titanium', 'water_cooler', 'steel:polyethylene'], was='titanium')
+c.q('ti_pressurizer', 6, 4, 'The Titanium Pressurizer', 'Four times the pace', [
 	"In titanium the Pressurizer spins to 2,048 RPM, so its jobs run up to four times as fast. It heats and burns like "
 	"any titanium machine, though, so past about 128 RPM it wants a water cooler.",
 ], [item('esoterra_core:titanium_pressurizer')], deps=['ti_parts'], optional=True, was='titanium')
 
 # ---------------------------------------------------------------- 8. Oil and Air
 # sulfur went to Acids in 0.98.0. Since 0.138.0 crude oil and liquid air share a chapter, the two mixtures split by
-# boiling point: the crude oil on the left, the air on the right
+# boiling point, and since 0.141.0 they're one line: crude oil splits into cuts, cracked naphtha gives the ethylene for
+# coolant (moved here from Aluminium), and coolant is what lets the Liquefier's Steel Condenser chill squeezed air
 c = Chapter('oil_and_air', 'Oil and Air', 'Crude oil and liquid air, split by boiling point',
 	'esoterra_core:crude_oil_bucket')
 c.q('pocket', 0, 0, 'Oil Pockets', 'Found only by digging', [
@@ -1176,19 +1179,26 @@ c.q('cuts', 1, 0, 'Six Cuts', 'Crude, split', [
 	"leaves by the still's vent or the condenser's gas outlet.",
 	"Kerosene, diesel and heavy oil come out of a column hot, and bitumen is always warm.",
 ], [item('esoterra_core:diesel_bucket')], deps=['pocket', 'glass_lab:still'], was='crude_oil')
-c.q('engine', 2, 0, 'The Diesel Engine', 'Crank it to start', [
+c.q('engine', 1, 1, 'The Diesel Engine', 'Crank it to start', [
 	"The diesel engine is one block built round a steel flywheel. Crank it briskly for two seconds and it catches, no "
 	"spark needed: like a real diesel, it squeezes its air into about a twentieth of the space, which heats it enough "
 	"to light the fuel.",
 	"It runs on diesel or, weaker, kerosene. Run it dry or overload it and it stalls: back to the crank.",
 	"@Ponder: the diesel engine.",
 ], [item('esoterra_core:diesel_engine')], deps=['cuts', 'steel:steel'], **MILESTONE, was='crude_oil')
-c.q('cracking', 1, -1, 'Cracking Naphtha', 'More ethylene', [
+c.q('cracking', 2, 0, 'Cracking Naphtha', 'More ethylene', [
 	"Naphtha and pressurised steam crack in a Steel Furnace at {Searing} into ethylene and fuel gas, and fuel gas "
 	"burns {Blazing}. A little butadiene comes off too, for synthetic rubber.",
 	"@Ponder: naphtha.",
 ], [check()], deps=['cuts', 'steel:steam', 'steel:flow'], icon='esoterra_core:naphtha_bucket',
-	optional=True, was='crude_oil')
+	was='crude_oil')
+c.q('coolant', 3, 0, 'Coolant', 'Three times water', [
+	"Chlorine and ethylene stirred in a vat over ferric chloride give ethylene dichloride, and that mixed with caustic "
+	"soda over heat gives ethylene glycol. Glycol with water is coolant, as in a car's radiator. In a water cooler it "
+	"takes heat three times as fast as water.",
+	"It never wears out, so build the loop once: in the 1920s drivers bought glycol as permanent antifreeze, because "
+	"unlike the alcohol before it, it didn't boil away.",
+], [item('esoterra_core:coolant_bucket')], deps=['cracking', 'electrolysis:chlorine'], was='aluminium')
 c.q('reforming', 2, -1, 'Reforming Naphtha', 'Gasoline over alumina', [
 	"Lay alumina in a Steel Furnace's chamber and naphtha reforms at {Hot} into gasoline, giving off hydrogen. No "
 	"steam needed. A hot tube does it too, a little at a time.",
@@ -1204,26 +1214,26 @@ c.q('wax', 2, 1, 'Paraffin Wax', 'Heavy oil, settled', [
 	"break, and it makes candles.",
 	"It seals so well because it hardly reacts with anything: paraffin is Latin for 'little affinity'.",
 ], [item('esoterra_core:paraffin_wax')], deps=['cuts'], optional=True, was='crude_oil')
-c.q('pet_coke', 1, 1, 'Petroleum Coke', 'Coke from the bottom of the barrel', [
+c.q('pet_coke', 1, -1, 'Petroleum Coke', 'Coke from the bottom of the barrel', [
 	"Boil bitumen down in a basin over {Searing} heat for petroleum coke, which stands in for Coal Coke everywhere.",
 ], [item('esoterra_core:petroleum_coke')], deps=['cuts'], optional=True, was='crude_oil')
 
 # (0.138.0) liquid air, from a chapter of its own, right of the crude oil
-c.q('valve', 5, 0, 'The Liquefier', 'Squeeze, chill, let go', [
+c.q('valve', 4, 0, 'The Liquefier', 'Squeeze, chill, let go', [
 	"An Encased Fan blowing into a Pressurizer's vessel feeds it air, and from 256 RPM the Pressurizer squeezes it "
 	"hot. A Steel Condenser on coolant chills it, as water leaves it too warm, and an aluminium Expansion Valve lets "
 	"it go, a fifth of it turning liquid. The rest comes out cold, ready for another lap: that's how air was first "
 	"liquefied nonstop, in 1895, at about three litres an hour.",
 	"@Ponder: the Expansion Valve.",
 ], [item('esoterra_core:expansion_valve')],
-	deps=['glass_lab:condenser', 'aluminium:coolant', 'steel:pressurizer', 'aluminium:light_soft'], was='liquid_air')
-c.q('liquid', 6, 0, 'Liquid Air', 'Cold enough to crack steel', [
+	deps=['coolant', 'glass_lab:condenser', 'steel:pressurizer', 'aluminium:light_soft'], was='liquid_air')
+c.q('liquid', 5, 0, 'Liquid Air', 'Cold enough to crack steel', [
 	"Liquid air is cryogenic. Steel and iron pipes, pumps and tanks frost white, then crack and burst, and PVC fares "
 	"no better. Copper, brass and aluminium take it: cold that makes steel brittle leaves them tough, which is why "
 	"real liquid oxygen tanks are often aluminium. Tooltips say what cracks.",
 	"Spilt, it boils off in seconds, freezing the water beside it.",
 ], [item('esoterra_core:liquid_air_bucket')], deps=['valve'], was='liquid_air')
-c.q('air_column', 7, 0, 'The Air Column', "Boiled by the world's warmth", [
+c.q('air_column', 6, 0, 'The Air Column', "Boiled by the world's warmth", [
 	"Aluminium Column Sections join like steel ones, but need no heat and no condenser: to liquid air, the world is a "
 	"furnace. Nitrogen comes off the top, oxygen the bottom and argon from a section between.",
 	"Argon and oxygen boil only 3 °C apart, so the column needs extra sections between them, or liquid nitrogen piped "
@@ -1231,25 +1241,25 @@ c.q('air_column', 7, 0, 'The Air Column', "Boiled by the world's warmth", [
 	"@Ponder: the aluminium column section.",
 ], [look('esoterra_core:aluminium_column_section[frost=2]', 'Look at an air column grown icicles',
 	'esoterra_core:aluminium_column_section')], deps=['liquid'], **MILESTONE, was='liquid_air')
-c.q('oxygen', 8, -1, 'Oxygen', 'A hotter fire', [
+c.q('oxygen', 6, 1, 'Oxygen', 'A hotter fire', [
 	"Pipe oxygen into a lit Steel Furnace beside its fuel and the fire burns twice as hot, its ceiling a level higher. "
 	"Let loose, oxygen makes fire spread.",
 ], [check()], deps=['air_column'], icon='minecraft:fire_charge', was='liquid_air')
-c.q('ammonia', 8, 0, 'Ammonia and Urea', 'Nitrogen, fixed', [
+c.q('ammonia', 7, -1, 'Ammonia and Urea', 'Nitrogen, fixed', [
 	"Press iron nuggets with alumina into iron catalyst pellets. Drop one in a Pressurizer's vessel and nitrogen and "
 	"hydrogen squeeze into ammonia over {Hot} heat. The hydrogen comes off salt water split in a vat.",
 	"Made this way since 1913, ammonia's fertiliser feeds about half the world. Before that, farms relied on seabird "
 	"droppings dug on islands off Peru, then saltpetre mined in Chile. Squeeze ammonia with carbon dioxide for urea, "
 	"bone meal by the bucket.",
 ], [item('esoterra_core:urea')], deps=['air_column', 'electrolysis:chlorine'], was='liquid_air')
-c.q('argon', 7, -1, 'Argon', 'A bonus and a glow', [
+c.q('argon', 7, 0, 'Argon', 'A bonus and a glow', [
 	"Pipe argon into an Arc Furnace's sides and it blankets the melt: each sponge gives half an ingot more. Its name "
 	"is Greek for 'lazy': it reacts with almost nothing, which is why it keeps the air off the hot metal, and why "
 	"nearly 1% of the air went unnoticed until 1894.",
 	"Or have a Spout fill a glass tube with it for an argon tube, which glows violet with enough volts across it.",
 	"@Ponder: the argon tube.",
 ], [item('esoterra_core:argon_tube')], deps=['air_column'], optional=True, was='liquid_air')
-c.q('neon', 6, -1, 'Neon', 'A trace at the very top', [
+c.q('neon', 5, -1, 'Neon', 'A trace at the very top', [
 	"Liquid air holds a little neon, a mB for every 55 buckets split: about its real share of air. It gathers at the "
 	"very top of the air column, and only a pipe on the top face of its top section draws it off.",
 	"A mB fills one of Power Grid's neon bulbs or regulator tubes. Neon lights began with leftovers too: a French firm "
@@ -1257,7 +1267,7 @@ c.q('neon', 6, -1, 'Neon', 'A trace at the very top', [
 ], [item('powergrid:neon_bulb')], deps=['air_column', 'electricity:vacuum'], optional=True, was='liquid_air')
 # (0.123.0) krypton and xenon, the element goal's third stage (gen_halogens): the trace at the bottom, under the
 # liquid as neon's is over it
-c.q('krypton', 6, 1, 'Krypton and Xenon', 'A trace at the very bottom', [
+c.q('krypton', 5, 1, 'Krypton and Xenon', 'A trace at the very bottom', [
 	"Liquid air holds a little krypton and xenon, which boil well above its oxygen and gather at the very bottom of the "
 	"air column as crude krypton, as real air plants find them in the liquid oxygen pooled at the bottom of theirs: a "
 	"mB for every 81.5 buckets split, ten times their share of the air. Only a pipe on the bottom face of its bottom "
@@ -1265,10 +1275,19 @@ c.q('krypton', 6, 1, 'Krypton and Xenon', 'A trace at the very bottom', [
 	"A second air column splits it, krypton over the top and xenon off the bottom, thirteen to one. Seal each into "
 	"ampoules to keep.",
 ], [item('esoterra_core:krypton_ampoule')], deps=['air_column'], was='liquid_air')
-c.q('nitrogen', 7, 1, 'Liquid Nitrogen', 'The coldest coolant', [
+c.q('nitrogen', 6, -1, 'Liquid Nitrogen', 'The coldest coolant', [
 	"In a water cooler, liquid nitrogen cools six times as fast as water and boils off as nitrogen. A Steel "
 	"Condenser's jacket and radiators won't take it.",
 ], [item('esoterra_core:liquid_nitrogen_bucket')], deps=['air_column'], optional=True, was='liquid_air')
+# (0.141.0) liquid hydrogen, from the Moon, over the liquid nitrogen that chills it: nothing in the Moon chapter needs
+# it, and the Liquefier it's made in is here
+c.q('hydrogen', 6, -2, 'Liquid Hydrogen', 'Light, bulky, leaky', [
+	"Split from salt water in a vat, hydrogen liquefies in the Expansion Valve as air does, but only with liquid "
+	"nitrogen piped in to chill it first. The valve uses the nitrogen up as it goes.",
+	"Kilo for kilo it pushes 38% harder than kerosene, but takes nearly three times the room, and at -253 °C it boils "
+	"off while it waits. Upper stages, fuelled just before launch, suit it best: the Saturn V's burned it.",
+], [item('esoterra_core:liquid_hydrogen_bucket')], deps=['nitrogen', 'electrolysis:chlorine'], optional=True,
+	was='moon')
 
 # ---------------------------------------------------------------- 9. Acids
 # 0.98.0: the acids and what goes into them, from the Steel Furnace, Crude Oil and Liquid Air chapters
@@ -1478,15 +1497,15 @@ c.q('fluorine', 2, 1, 'Fluorine', 'Split in nickel', [
 ], [item('esoterra_core:fluorine_cylinder')],
 	deps=['nickel', 'glass_lab:potassium', 'electricity:hydrofluoric', 'electrolysis:electrolyser',
 		'electricity:vacuum'])
-c.q('manganese', 0, 2, 'Manganese', 'Off the deep sea floor', [
+c.q('manganese', -1, 1, 'Manganese', 'Off the deep sea floor', [
 	"Manganese nodules lie loose on the floors of deep oceans. Leach them in sulfuric acid in a heated basin, and soda "
 	"ash brings the manganese down out of the liquor. Fired {Hot}, that leaves the oxide, and thermite does the rest.",
 ], [item('esoterra_core:manganese_button')], deps=['steel:thermite', 'acids:sulfuric', 'glass_lab:caustic'])
-c.q('cobalt', 1, 2, 'Cobalt', 'What the leaching leaves', [
+c.q('cobalt', -1, 0, 'Cobalt', 'What the leaching leaves', [
 	"One nodule in four leaves a cobalt residue behind, and so does one crude nickel in four in the Mond process's vat. "
 	"Leach it in sulfuric acid as the nodules were and bring it down with soda ash, fire that {Hot}, and hydrogen in a "
 	"{Hot} Steel Furnace leaves cobalt powder.",
-], [item('esoterra_core:cobalt_powder')], deps=['manganese', 'steel:flow', 'electrolysis:chlorine'])
+], [item('esoterra_core:cobalt_powder')], deps=['mond', 'manganese'], any_dep=True)
 
 # ---------------------------------------------------------------- 11. The Pegmatites
 # (0.128.0) the element goal's seventh stage (gen_pegmatites; card 69's pick, a chapter of its own after The Hard
@@ -1643,7 +1662,7 @@ c.q('zirconium', 1, 1, 'Zirconium', "Rutile's road", [
 	"found.",
 ], [item('esoterra_core:zirconium_ingot')],
 	deps=['grains', 'steel:blazing', 'electrolysis:magnesium', 'glass_lab:vat', 'glass_lab:tar_cuts',
-		'aluminium:arc'])
+		'electricity:arc'])
 c.q('hafnium', 2, 1, 'Hafnium', "Zirconium's twin", [
 	"Zirconium tetrachloride in water makes a liquor whose few parts of hafnium a bank of five takes out. Boil "
 	"hafnium's liquor dry to hafnia, and it goes zirconium's way to the metal.",
@@ -1832,7 +1851,7 @@ c.q('graphite', 0, 0, 'Graphite', 'Baked, then arced', [
 	"Petroleum coke kneaded hot with pitch makes green carbon blanks. Bake them {Hot} and the Arc Furnace turns them to "
 	"graphite: coke this pure, since a trace of boron would swallow the neutrons a pile runs on.",
 	"Graphite slows neutrons without catching them, and a slow neutron is the kind uranium catches best.",
-], [item('esoterra_core:graphite_block')], deps=['oil_and_air:pet_coke', 'glass_lab:tar_cuts', 'hearth:hot', 'aluminium:arc'])
+], [item('esoterra_core:graphite_block')], deps=['oil_and_air:pet_coke', 'glass_lab:tar_cuts', 'hearth:hot', 'electricity:arc'])
 c.q('channel', 1, 0, 'Fuel Channels', 'Bored and lined', [
 	"A block of graphite lined with an aluminium tube is a fuel channel. Channels laid end to end make a line, and each "
 	"wants graphite on all four sides to slow its neutrons. Hanford's first pile ran 2,004 tubes like these from its "
@@ -2062,7 +2081,7 @@ c.q('nbti', 1, 3, 'Niobium-Titanium', 'Wire with no resistance', [
 	"all, so a magnet wound of it, like those in most MRI scanners, takes no power to run as long as it's kept that "
 	"cold.",
 ], [item('esoterra_core:niobium_titanium_wire')],
-	deps=['rare_earths:niobium_tantalum', 'aluminium:titanium', 'aluminium:arc', 'electricity:coils'])
+	deps=['rare_earths:niobium_tantalum', 'aluminium:titanium', 'electricity:arc', 'electricity:coils'])
 c.q('sc_coil', 2, 3, 'Superconducting Coils', 'Wire in a cryostat', [
 	"Niobium-titanium wire sealed under vacuum in a cryostat of steel and aluminium is a superconducting coil. It bends "
 	"beams too stiff for copper, calcium's to zinc's, and draws no power at all while liquid helium keeps it cold.",
@@ -2074,7 +2093,7 @@ c.q('liquid_helium', 2, 4, 'Liquid Helium', 'The coldest liquid', [
 	"It was first liquefied in 1908, in Leiden, and three years later the same lab found mercury cooled in it "
 	"carrying current with no resistance at all.",
 ], [item('esoterra_core:liquid_helium_bucket')],
-	deps=['radioactivity:leaching', 'moon:hydrogen', 'oil_and_air:valve', 'steel:pressurizer'])
+	deps=['radioactivity:leaching', 'oil_and_air:hydrogen', 'oil_and_air:valve', 'steel:pressurizer'])
 c.q('sc_cyclotron', 4, 3, 'Superconducting Cyclotron', 'Stiff beams bent', [
 	"Wind the magnet with superconducting coils instead and the same cyclotron bends beams of calcium, chromium, iron, "
 	"nickel and zinc, while its coils draw nothing. Pipe liquid helium in to keep them cold: it boils away slowly, and "
@@ -2157,12 +2176,6 @@ c.q('stages', 1, -2, 'Staging', 'Leave the empties behind', [
 	"What it sheds, the rest no longer lifts, so a tall rocket carries more cargo, not just more fuel.",
 	"@Ponder: the Rocket Decoupler.",
 ], [item('esoterra_core:rocket_decoupler')], deps=['engine'])
-c.q('hydrogen', 0, -1, 'Liquid Hydrogen', 'Light, bulky, leaky', [
-	"Split from salt water in a vat, hydrogen liquefies in the Expansion Valve as oxygen does, but only with liquid "
-	"nitrogen piped in to chill it first. The valve uses the nitrogen up as it goes.",
-	"Kilo for kilo it pushes 38% harder than kerosene, but takes nearly three times the room, and at -253 °C it boils "
-	"off while it waits. Upper stages, fuelled just before launch, suit it best: the Saturn V's burned it.",
-], [item('esoterra_core:liquid_hydrogen_bucket')], deps=['oil_and_air:nitrogen', 'electrolysis:chlorine'])
 c.q('landing', 3, 1, 'Soft Landing', 'Under 3 m/s', [
 	"Near the ground, whoever boarded first flies it down: W and S work the throttle, with height, sink rate and fuel "
 	"on screen. With nobody aboard, it lands itself.",

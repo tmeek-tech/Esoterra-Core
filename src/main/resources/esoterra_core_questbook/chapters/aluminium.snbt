@@ -318,30 +318,6 @@
 		}
 		{
 			dependencies: [
-				"50BDB9AB61AE564C"
-				"281D3C0BF60C95A1"
-			]
-			description: [
-				"Chlorine and ethylene stirred in a vat over ferric chloride give ethylene dichloride, and that mixed with caustic soda over heat gives ethylene glycol. Glycol with water is coolant, as in a car's radiator. In a water cooler it takes heat three times as fast as water."
-				""
-				"It never wears out, so build the loop once: in the 1920s drivers bought glycol as permanent antifreeze, because unlike the alcohol before it, it didn't boil away."
-			]
-			id: "5F1ED7F342E5F393"
-			rewards: [ ]
-			subtitle: "Three times water"
-			tasks: [
-				{
-					id: "09E761547EDE5A93"
-					item: "esoterra_core:coolant_bucket"
-					type: "item"
-				}
-			]
-			title: "Coolant"
-			x: 12.25d
-			y: 1.75d
-		}
-		{
-			dependencies: [
 				"2468E92E3AA7A9B7"
 			]
 			description: [
@@ -360,7 +336,7 @@
 				}
 			]
 			title: "Black Sand"
-			x: 0.0d
+			x: 1.75d
 			y: 5.25d
 		}
 		{
@@ -382,7 +358,7 @@
 				}
 			]
 			title: "Rutile"
-			x: 1.75d
+			x: 3.5d
 			y: 5.25d
 		}
 		{
@@ -404,7 +380,7 @@
 				}
 			]
 			title: "Rutile Briquettes"
-			x: 3.5d
+			x: 5.25d
 			y: 5.25d
 		}
 		{
@@ -427,38 +403,8 @@
 				}
 			]
 			title: "Titanium Sponge"
-			x: 5.25d
+			x: 7.0d
 			y: 5.25d
-		}
-		{
-			dependencies: [
-				"4B4A1C9CC8E643DD"
-				"19C6B7DF3104EC98"
-			]
-			description: [
-				"One of the two chemists behind aluminium's process built the first successful arc furnace for steel, in 1900, and arcs now make over a quarter of the world's steel and most of America's. This one is a Power Grid multiblock, built a block at a time, with a transformer core on its gantry and three Carbon Electrodes hanging from it."
-				""
-				"It melts nothing until enough power runs through it, and run dry it overheats fast, so pipe water into its jacket."
-				""
-				"&7Ponder: the Arc Furnace.&r"
-			]
-			id: "488876A9C1DE16B0"
-			rewards: [ ]
-			subtitle: "An arc over a cooled hearth"
-			tasks: [
-				{
-					icon: "esoterra_core:arc_furnace"
-					id: "2EE4A59255E1351A"
-					observe_type: 1
-					timer: 10L
-					title: "Build an Arc Furnace"
-					to_observe: "#esoterra_core:arc_furnace"
-					type: "observation"
-				}
-			]
-			title: "The Arc Furnace"
-			x: 5.25d
-			y: 7.0d
 		}
 		{
 			dependencies: [
@@ -481,12 +427,13 @@
 				}
 			]
 			title: "Titanium"
-			x: 7.0d
+			x: 8.75d
 			y: 5.25d
 		}
 		{
 			dependencies: [
 				"26629077D11A6817"
+				"04714A39A248C2D3"
 				"50BDB9AB61AE564C"
 			]
 			description: [
@@ -509,7 +456,7 @@
 				}
 			]
 			title: "Rock-solid"
-			x: 8.75d
+			x: 10.5d
 			y: 5.25d
 		}
 		{
@@ -531,7 +478,7 @@
 				}
 			]
 			title: "The Titanium Pressurizer"
-			x: 8.75d
+			x: 10.5d
 			y: 7.0d
 		}
 	]

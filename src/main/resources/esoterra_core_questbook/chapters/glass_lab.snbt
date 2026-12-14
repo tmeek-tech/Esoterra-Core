@@ -405,8 +405,8 @@
 				}
 			]
 			title: "Column Sections"
-			x: 1.75d
-			y: 5.25d
+			x: -3.5d
+			y: -5.25d
 		}
 		{
 			dependencies: [
@@ -426,8 +426,8 @@
 				}
 			]
 			title: "The Steel Condenser"
-			x: 3.5d
-			y: 5.25d
+			x: -1.75d
+			y: -5.25d
 		}
 		{
 			dependencies: [
@@ -450,8 +450,8 @@
 				}
 			]
 			title: "Draw Every Cut"
-			x: 5.25d
-			y: 5.25d
+			x: 0.0d
+			y: -5.25d
 		}
 		{
 			dependencies: [
@@ -475,22 +475,22 @@
 				}
 			]
 			title: "Reflux"
-			x: 7.0d
-			y: 3.5d
+			x: 0.0d
+			y: -3.5d
 		}
 		{
 			dependencies: [
 				"7B195200D9D3485B"
+				"670861ACF270D86D"
 			]
 			description: [
-				"Cuts leave as hot as their section: carbolic oil, creosote and vinegar come out too hot for PVC, and pitch is always warm. A Steel Condenser away from a column cools hot cuts inline."
+				"Cuts leave as hot as their section: coal tar's carbolic oil and creosote, and wood spirit's vinegar, come out too hot for PVC, and pitch is always warm. A Steel Condenser away from a column cools hot cuts inline."
 				""
 				"Whatever escapes over the top hangs low as solvent vapour and flashes into flame at anything &eWarm&r or hotter. Mind your furnaces."
 				""
 				"&7Ponder: the steel condenser.&r"
 			]
 			id: "05AB9648C2B564F3"
-			optional: true
 			rewards: [ ]
 			subtitle: "Some cuts leave hot"
 			tasks: [
@@ -501,8 +501,8 @@
 				}
 			]
 			title: "Hot Cuts"
-			x: 7.0d
-			y: 7.0d
+			x: 1.75d
+			y: -5.25d
 		}
 		{
 			dependencies: [
@@ -524,8 +524,8 @@
 				}
 			]
 			title: "Mercury"
-			x: 8.75d
-			y: 7.0d
+			x: 0.0d
+			y: -7.0d
 		}
 		{
 			dependencies: [
@@ -549,8 +549,8 @@
 				}
 			]
 			title: "Arsenic"
-			x: 8.75d
-			y: 8.75d
+			x: 1.75d
+			y: -7.0d
 		}
 		{
 			dependencies: [
@@ -574,8 +574,8 @@
 				}
 			]
 			title: "Potassium"
-			x: 8.75d
-			y: 5.25d
+			x: 3.5d
+			y: -7.0d
 		}
 	]
 	subtitle: [
