@@ -158,6 +158,8 @@ in iron, steel, aluminium, titanium and brass).
 `tools/hand_drawn.py` turns grids into images, holds the rules a drawing keeps (its docstring lists them) and checks
 the first three on every texture it writes: no random shades or flecks, at most 16 colours on a 16 x 16 face, and at
 most a quarter of its pixels standing alone. `gen_assets.py` imports the drawing files and calls `hand_drawn.save()`.
+What to draw, and how it should look beside Create's and vanilla's (the theme, the machine faces, items as specimens,
+heat, wear, colour and the numbers to measure a texture against), is in `docs/VISUAL_STYLE.md`.
 
 - A palette starts from the vanilla or Create texture nearest the material:
   `python3 tools/hand_drawn.py vanilla block/furnace_side create:block/andesite_casing` prints one as a grid with its
