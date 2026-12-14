@@ -88,7 +88,7 @@ public final class Beamline {
 		if (state.is(ModAccelerator.TARGET_STATION.get()))
 			return side == state.getValue(FormedPartBlock.FACING).getOpposite();
 		if (state.is(ModAccelerator.CYCLOTRON_PART.get()))
-			return CyclotronLayout.part(state) == CyclotronLayout.MAGNET.part(2, 1, 0)
+			return CyclotronLayout.part(state) == CyclotronLayout.PORT
 				&& side == CyclotronLayout.facing(state);
 		return false;
 	}

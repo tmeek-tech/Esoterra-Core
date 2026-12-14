@@ -52,8 +52,8 @@ public final class CyclotronEffects {
 		if (be.cold() && r.nextInt(4) == 0) {
 			int side = r.nextInt(4);
 			double along = r.nextBoolean()
-				? CyclotronLayout.RING_SIDE_FROM + r.nextDouble() * (32 - CyclotronLayout.RING_SIDE_FROM)
-				: 48 + r.nextDouble() * (CyclotronLayout.RING_SIDE_TO - 48);
+				? CyclotronLayout.RING_SIDE_FROM + r.nextDouble() * (CyclotronLayout.PORTS_FROM - CyclotronLayout.RING_SIDE_FROM)
+				: CyclotronLayout.PORTS_TO + r.nextDouble() * (CyclotronLayout.RING_SIDE_TO - CyclotronLayout.PORTS_TO);
 			double y = r.nextBoolean()
 				? CyclotronLayout.LOW_RING_FROM + r.nextDouble() * (CyclotronLayout.LOW_RING_TO - CyclotronLayout.LOW_RING_FROM)
 				: CyclotronLayout.HIGH_RING_FROM + r.nextDouble() * (CyclotronLayout.HIGH_RING_TO - CyclotronLayout.HIGH_RING_FROM);

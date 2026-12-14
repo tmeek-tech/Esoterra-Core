@@ -1,0 +1,65 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {
+    "yoke": "esoterra_core:block/cyclotron/yoke",
+    "yoke_top": "esoterra_core:block/cyclotron/yoke_top",
+    "yoke_tier": "esoterra_core:block/cyclotron/yoke_tier",
+    "yoke_rim": "esoterra_core:block/cyclotron/yoke_rim",
+    "yoke_under": "esoterra_core:block/cyclotron/yoke_under",
+    "coil": "esoterra_core:block/cyclotron/coil",
+    "coil_top": "esoterra_core:block/cyclotron/coil_top",
+    "chamber": "esoterra_core:block/cyclotron/chamber",
+    "particle": "esoterra_core:block/cyclotron/yoke"
+  },
+  "elements": [
+    {
+      "from": [
+        16,
+        8,
+        8.0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "east": {
+          "texture": "#yoke",
+          "uv": [
+            7.0,
+            1.0,
+            8.0,
+            2.0
+          ],
+          "cullface": "east"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        8,
+        0
+      ],
+      "to": [
+        16,
+        8,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#yoke_under",
+          "uv": [
+            13.7143,
+            4.5714,
+            16.0,
+            2.2857
+          ]
+        }
+      }
+    }
+  ]
+}

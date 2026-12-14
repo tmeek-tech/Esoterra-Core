@@ -1,0 +1,151 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {
+    "yoke": "esoterra_core:block/cyclotron/yoke",
+    "yoke_top": "esoterra_core:block/cyclotron/yoke_top",
+    "yoke_tier": "esoterra_core:block/cyclotron/yoke_tier",
+    "yoke_rim": "esoterra_core:block/cyclotron/yoke_rim",
+    "yoke_under": "esoterra_core:block/cyclotron/yoke_under",
+    "coil": "esoterra_core:block/cyclotron/coil",
+    "coil_top": "esoterra_core:block/cyclotron/coil_top",
+    "chamber": "esoterra_core:block/cyclotron/chamber",
+    "particle": "esoterra_core:block/cyclotron/yoke"
+  },
+  "elements": [
+    {
+      "from": [
+        2.0,
+        3,
+        2
+      ],
+      "to": [
+        16,
+        13,
+        2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#chamber",
+          "uv": [
+            8.1818,
+            0.0,
+            12.0,
+            2.5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        3,
+        0
+      ],
+      "to": [
+        16,
+        3,
+        16
+      ],
+      "faces": {
+        "up": {
+          "texture": "#coil_top",
+          "uv": [
+            4.5714,
+            2.2857,
+            6.8571,
+            4.5714
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        13,
+        0
+      ],
+      "to": [
+        16,
+        13,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#coil_top",
+          "uv": [
+            4.5714,
+            4.5714,
+            6.8571,
+            2.2857
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        4,
+        1
+      ],
+      "to": [
+        12,
+        12,
+        2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#chamber",
+          "uv": [
+            8.0,
+            5.0,
+            10.0,
+            7.0
+          ]
+        },
+        "up": {
+          "texture": "#chamber",
+          "uv": [
+            10.0,
+            5.0,
+            12.0,
+            5.25
+          ]
+        },
+        "down": {
+          "texture": "#chamber",
+          "uv": [
+            10.0,
+            5.0,
+            12.0,
+            5.25
+          ]
+        },
+        "west": {
+          "texture": "#chamber",
+          "uv": [
+            10.0,
+            5.0,
+            12.0,
+            5.25
+          ]
+        },
+        "east": {
+          "texture": "#chamber",
+          "uv": [
+            10.0,
+            5.0,
+            12.0,
+            5.25
+          ]
+        }
+      },
+      "forge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      },
+      "shade": false
+    }
+  ]
+}

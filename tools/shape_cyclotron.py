@@ -225,39 +225,45 @@ def ring(parts, c, a, b, y0, y1, tex, flat_region, cut_region, top=None, bottom=
 
 # ================================================================================================ the magnet
 
-C = 40
+# The magnet (0.138.0, Taran: "A bigger, open magnet"): seven blocks across and four tall, the middle of it 56 pixels
+# from each side. Its outlines are eight-sided round (C, C), each cut at its corners along x + z = s at the north-west.
+SIZE, HEIGHT = 7, 4
+C = 56
 
 
 def cut_b(nw_sum):
-    """The b of an outline round (40, 40) whose north-west corner is cut along x + z = nw_sum."""
+    """The b of an outline round (C, C) whose north-west corner is cut along x + z = nw_sum."""
     return (2 * C - nw_sum) / SQ2
 
 
-# the yoke's plates: their straight sides 40 out, their corners cut 16 from each end (x + z = 16 at the north-west)
-PLATE = (40, cut_b(16))
-LOW_PLATE, HIGH_PLATE, RIM = (0, 10), (38, 48), 46
-# the upper plate's raised middle over the poles: the middle three blocks, its corners cut along those blocks' corner
-# blocks' diagonals (x + z = 48), two pixels above the rim round it
-BOSS = (24, cut_b(48))
-# the return posts on the cut corners: a pixel in from the plates' cut, 6 deep, 18 along it
-POST_IN, POST_DEPTH, POST_LENGTH = 1, 6, 18
-# the coils' rings round the poles, below and above the dee chamber, and the chamber's rim between them
-COIL = (34, cut_b(26))
-LOW_COIL, HIGH_COIL = (10, 20), (28, 38)
-CHAMBER = (28, cut_b(32))
-GAP = (20, 28)
-# the chamber's ports: an 8-pixel tube through the gap between the coils to a 12-pixel flange 2 thick at the magnet's
-# edge: the beam's out of the front, an RF cavity's stem into each side, a pump's two at the back (their middles)
+# the yoke's plates, a block deep with their corners cut 24 from each end; over the upper one a tier and the pole's cap
+PLATE = (56, cut_b(24))
+TIER = (42, cut_b(50))
+BOSS = (26, cut_b(72))
+LOW_PLATE, HIGH_PLATE, TIER_Y, BOSS_Y = (0, 8), (40, 48), (48, 56), (56, 64)
+# the return posts on the plates' cut corners: a pixel in from the cut, 8 deep and 28 along it
+POST_IN, POST_DEPTH, POST_LENGTH = 1, 8, 28
+# the coils' rings round the poles, below and above the dee chamber, six pixels in from the plates' edge so they show
+# whole between them; and the chamber's rim between the rings, six in from theirs, in a gap opened wide to show it
+COIL = (50, cut_b(40))
+LOW_COIL, HIGH_COIL = (8, 17), (31, 40)
+CHAMBER = (44, cut_b(48))
+GAP = (17, 31)
+# the chamber's ports: an 8-pixel tube from its rim to a 12-pixel flange 2 thick at the plates' edge: the beam's out of
+# the front, an RF cavity's stem into each side, a pump's two at the back (their middles)
 PORT_TUBE, PORT_FLANGE, FLANGE_THICK = 4, 6, 2
-BEAM_PORT_X, SIDE_PORT_Z, PUMP_PORT_X = 40, 40, (24, 56)
+BEAM_PORT_X, SIDE_PORT_Z, PUMP_PORT_X = 56, 56, (40, 72)
 PORT_Y = 24
-# the viewports either side of the beam port, on the chamber's front: a 6-pixel boss a pixel proud
-VIEWPORTS_X = (25, 55)
-VIEWPORT_HALF = 3
-# the heart's terminals, on the back of the rim in the middle block (CyclotronBlock.TERMINALS)
-TERMINALS_X, TERMINALS_Y = ((35, 39), (41, 45)), (40, 44)
+# the viewports either side of the beam port, on the chamber's front: an 8-pixel bolted ring round 6 pixels of glass
+VIEWPORTS_X = (42, 70)
+VIEWPORT_HALF = 4
+# the heart's terminals, on the back of the upper plate in the middle block (CyclotronBlock.TERMINALS)
+TERMINALS_X, TERMINALS_Y = ((51, 55), (57, 61)), (40, 44)
 # the lifting lugs on the rim's cut corners
-LUG_IN, LUG_LENGTH, LUG_THICK, LUG_TALL = 5, 8, 2, 5
+LUG_IN, LUG_LENGTH, LUG_THICK, LUG_TALL = 5, 10, 2, 6
+# the beam-on lamps on the tier's four cut corners, lit while the beam runs: a steel foot, a red lens in a cage
+LAMPS = ((28, 28), (84, 28), (28, 84), (84, 84))
+LAMP_FOOT, LAMP_LENS = (4, 3), (3, 5)       # half width, height
 
 CORNERS = {'north_west': (-1, -1, 45, 'north'), 'north_east': (1, -1, -45, 'north'),
            'south_west': (-1, 1, -45, 'south'), 'south_east': (1, 1, 45, 'south')}
@@ -269,21 +275,30 @@ def on_cut(sx, sz, nw_sum, inward):
     return C + sx * (m - inward / SQ2), C + sz * (m - inward / SQ2)
 
 
-def magnet(superconducting=False):
+def magnet_glows():
+    """The parts of the magnet with something lit while its beam runs, as (x, y, z) blocks (CyclotronLayout.glows):
+    the viewports' and the lamps'."""
+    out = [(math.floor(vx / 16), math.floor(PORT_Y / 16), math.floor((C - CHAMBER[0] - 1) / 16)) for vx in VIEWPORTS_X]
+    out += [(math.floor(lx / 16), math.floor(TIER_Y[1] / 16), math.floor(lz / 16)) for lx, lz in LAMPS]
+    return out
+
+
+def magnet(superconducting=False, lit=False):
     """The cyclotron's magnet, its parts' elements (CyclotronLayout): the coils' textures are #coil and #coil_top, which
-    the superconducting magnet's models set to its cryostat's."""
-    p = Parts(5, 3)
+    the superconducting magnet's models set to its cryostat's. Lit, the lamps' lenses and the viewports' rings glow."""
+    p = Parts(SIZE, HEIGHT)
     outside = {s: s for s in ('north', 'south', 'west', 'east')}
-    # ---- the plates' sides, the raised middle's step, the coils' rings and the chamber's rim
+    # ---- the plates' sides, the tier's and the cap's, the coils' rings and the chamber's rim
     ring(p, C, *PLATE, *LOW_PLATE, 'yoke', 'plate', 'plate_cut', cull=outside)
-    ring(p, C, *PLATE, HIGH_PLATE[0], RIM, 'yoke', 'rim', 'rim_cut', cull=outside)
-    ring(p, C, *BOSS, RIM, HIGH_PLATE[1], 'yoke', 'step', 'step_cut')
+    ring(p, C, *PLATE, *HIGH_PLATE, 'yoke', 'rim', 'rim_cut', cull=outside)
+    ring(p, C, *TIER, *TIER_Y, 'yoke', 'tier', 'tier_cut')
+    ring(p, C, *BOSS, *BOSS_Y, 'yoke', 'boss', 'boss_cut')
     for y0, y1 in (LOW_COIL, HIGH_COIL):
         ring(p, C, *COIL, y0, y1, 'coil', 'flat', 'cut')
     ring(p, C, *CHAMBER, *GAP, 'chamber', 'flat', 'cut')
     # ---- the tops and bottoms, a block at a time (their pictures are of the whole magnet, cut to its outlines)
-    for cx in range(5):
-        for cz in range(5):
+    for cx in range(SIZE):
+        for cz in range(SIZE):
             x0, z0 = cx * 16, cz * 16
             cell = AC.cell_region(cx, cz)
             flipped = (cell[0], cell[3], cell[2], cell[1])      # a face seen from below runs the other way
@@ -291,25 +306,41 @@ def magnet(superconducting=False):
             p.box(*at(0), {'down': face('yoke_under', flipped, cull='down')})
             p.box(*at(LOW_PLATE[1]), {'up': face('yoke_under', cell)})
             p.box(*at(HIGH_PLATE[0]), {'down': face('yoke_under', flipped)})
-            p.box(*at(RIM), {'up': face('yoke_rim', cell)})
-            if 1 <= cx <= 3 and 1 <= cz <= 3:
-                p.box(*at(HIGH_PLATE[1]), {'up': face('yoke_top', cell, cull='up')})
+            p.box(*at(HIGH_PLATE[1]), {'up': face('yoke_rim', cell)})
+            if 1 <= cx <= 5 and 1 <= cz <= 5:
+                p.box(*at(TIER_Y[1]), {'up': face('yoke_tier', cell)})
+            if 1 <= cx <= 5 and 1 <= cz <= 5 and (cx, cz) not in ((1, 1), (5, 1), (1, 5), (5, 5)):
+                p.box(*at(BOSS_Y[1]), {'up': face('yoke_top', cell, cull='up' if 2 <= cx <= 4 and 2 <= cz <= 4
+                                                                    else None)})
             p.box(*at(LOW_COIL[1]), {'up': face('coil_top', cell)})
             p.box(*at(HIGH_COIL[0]), {'down': face('coil_top', flipped)})
     # ---- the return posts on the cut corners, and a lifting lug on the rim over each
     for name, (sx, sz, angle, out) in CORNERS.items():
-        centre = on_cut(sx, sz, 16, POST_IN + POST_DEPTH / 2)
+        centre = on_cut(sx, sz, 24, POST_IN + POST_DEPTH / 2)
         back = 'south' if out == 'north' else 'north'
         p.turned(centre, POST_LENGTH, POST_DEPTH, LOW_PLATE[1], HIGH_PLATE[0], angle, {
             out: face('yoke', 'post'), 'east': face('yoke', 'post_end'), 'west': face('yoke', 'post_end')})
-        lug = on_cut(sx, sz, 16, LUG_IN)
-        p.turned(lug, LUG_LENGTH, LUG_THICK, RIM, RIM + LUG_TALL, angle, {
+        lug = on_cut(sx, sz, 24, LUG_IN)
+        p.turned(lug, LUG_LENGTH, LUG_THICK, HIGH_PLATE[1], HIGH_PLATE[1] + LUG_TALL, angle, {
             out: face('yoke', 'lug'), back: face('yoke', 'lug'), 'east': face('yoke', 'lug_edge'),
             'west': face('yoke', 'lug_edge'), 'up': face('yoke', 'lug_top')})
-    # ---- the ports: a tube from the chamber's rim through the gap, and a flange at the magnet's edge
+    # ---- the beam-on lamps on the tier
+    fh, fy = LAMP_FOOT
+    lh, ly = LAMP_LENS
+    y = TIER_Y[1]
+    for lx, lz in LAMPS:
+        p.box((lx - fh, y, lz - fh), (lx + fh, y + fy, lz + fh), {
+            s: face('chamber', 'lamp_foot') for s in ('north', 'south', 'west', 'east')} | {
+            'up': face('chamber', 'lamp_foot_top')})
+        lens = 'lamp_lens_lit' if lit else 'lamp_lens'
+        p.box((lx - lh, y + fy, lz - lh), (lx + lh, y + fy + ly, lz + lh), {
+            s: face('chamber', lens) for s in ('north', 'south', 'west', 'east')} | {
+            'up': face('chamber', 'lamp_cap')}, light=lit)
+    # ---- the ports: a tube from the chamber's rim to a flange at the plates' edge
     t, f, th = PORT_TUBE, PORT_FLANGE, FLANGE_THICK
     y = PORT_Y
     a = CHAMBER[0]
+    W = 2 * C
     tube = lambda: face('chamber', 'tube')
     flange = lambda cull=None: face('chamber', 'flange', cull=cull)
     edge = lambda: face('chamber', 'flange_edge')
@@ -319,44 +350,48 @@ def magnet(superconducting=False):
     p.box((x - t, y - t, th), (x + t, y + t, C - a), {'up': face('chamber', 'tube_top'), 'down': tube(),
                                                        'west': tube(), 'east': tube()})
     p.box((x - f, y - f, 0), (x + f, y + f, th), {'north': flange('north'), 'up': edge(), 'down': edge(),
-                                                  'west': side(), 'east': side()})
+                                                  'west': side(), 'east': side(), 'south': side()})
     # RF stems into the sides
     z = SIDE_PORT_Z
-    for x0, x1, fx0, fx1, outer in ((th, C - a, 0, th, 'west'), (C + a, 80 - th, 80 - th, 80, 'east')):
+    for x0, x1, fx0, fx1, outer, inner in ((th, C - a, 0, th, 'west', 'east'), (C + a, W - th, W - th, W, 'east', 'west')):
         p.box((x0, y - t, z - t), (x1, y + t, z + t), {'up': face('chamber', 'tube_top'), 'down': tube(),
                                                        'north': tube(), 'south': tube()})
         p.box((fx0, y - f, z - f), (fx1, y + f, z + f), {outer: flange(outer), 'up': edge(), 'down': edge(),
-                                                          'north': side(), 'south': side()})
+                                                          'north': side(), 'south': side(), inner: side()})
     # pumps' at the back
     for x in PUMP_PORT_X:
-        p.box((x - t, y - t, C + a), (x + t, y + t, 80 - th), {'up': face('chamber', 'tube_top'), 'down': tube(),
-                                                                'west': tube(), 'east': tube()})
-        p.box((x - f, y - f, 80 - th), (x + f, y + f, 80), {'south': flange('south'), 'up': edge(), 'down': edge(),
-                                                            'west': side(), 'east': side()})
-    # ---- the viewports
+        p.box((x - t, y - t, C + a), (x + t, y + t, W - th), {'up': face('chamber', 'tube_top'), 'down': tube(),
+                                                               'west': tube(), 'east': tube()})
+        p.box((x - f, y - f, W - th), (x + f, y + f, W), {'south': flange('south'), 'up': edge(), 'down': edge(),
+                                                          'west': side(), 'east': side(), 'north': side()})
+    # ---- the viewports: a bolted ring a pixel proud of the chamber's front, round its glass (the renderer draws the
+    # beam's glow over the glass); lit, the ring takes the glow's light
     for vx in VIEWPORTS_X:
         v = VIEWPORT_HALF
         z = C - a
+        ring_face = 'viewport_lit' if lit else 'viewport'
         p.box((vx - v, y - v, z - 1), (vx + v, y + v, z), {
-            'north': face('chamber', 'viewport'), 'up': face('chamber', 'viewport_edge'),
+            'north': face('chamber', ring_face), 'up': face('chamber', 'viewport_edge'),
             'down': face('chamber', 'viewport_edge'), 'west': face('chamber', 'viewport_edge'),
-            'east': face('chamber', 'viewport_edge')})
-    # ---- the heart's terminals: porcelain bushings under brass studs, on the rim's back
+            'east': face('chamber', 'viewport_edge')}, light=lit)
+    # ---- the heart's terminals: porcelain bushings under brass studs, on the upper plate's back
     (ty0, ty1) = TERMINALS_Y
+    heart = (3, 2, 6)
     for tx0, tx1 in TERMINALS_X:
-        p.box((tx0, ty0, 80), (tx1, ty1, 81.5), {
+        p.box((tx0, ty0, W), (tx1, ty1, W + 1.5), {
             'south': face('chamber', 'bushing'), 'up': face('chamber', 'bushing_side'),
             'down': face('chamber', 'bushing_side'), 'west': face('chamber', 'bushing_side'),
-            'east': face('chamber', 'bushing_side')}, cell=(2, 2, 4))
-        p.box((tx0 + 1, ty0 + 1, 81.5), (tx1 - 1, ty1 - 1, 82.5), {
+            'east': face('chamber', 'bushing_side')}, cell=heart)
+        p.box((tx0 + 1, ty0 + 1, W + 1.5), (tx1 - 1, ty1 - 1, W + 2.5), {
             'south': face('chamber', 'stud'), 'up': face('chamber', 'stud'), 'down': face('chamber', 'stud'),
-            'west': face('chamber', 'stud'), 'east': face('chamber', 'stud')}, cell=(2, 2, 4))
+            'west': face('chamber', 'stud'), 'east': face('chamber', 'stud')}, cell=heart)
     return p
 
 
 if __name__ == '__main__':
     m = magnet()
     print(sum(len(v) for v in m.parts.values()), 'elements')
+    print('glows', magnet_glows())
 
 
 # ================================================================================================ the RF cavities

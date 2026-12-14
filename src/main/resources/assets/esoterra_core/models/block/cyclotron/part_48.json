@@ -5,6 +5,7 @@
   "textures": {
     "yoke": "esoterra_core:block/cyclotron/yoke",
     "yoke_top": "esoterra_core:block/cyclotron/yoke_top",
+    "yoke_tier": "esoterra_core:block/cyclotron/yoke_tier",
     "yoke_rim": "esoterra_core:block/cyclotron/yoke_rim",
     "yoke_under": "esoterra_core:block/cyclotron/yoke_under",
     "coil": "esoterra_core:block/cyclotron/coil",
@@ -15,91 +16,82 @@
   "elements": [
     {
       "from": [
+        -12.9706,
         0,
-        0,
-        10
+        4.0
       ],
       "to": [
-        12.0,
-        4,
-        10
+        20.9706,
+        8,
+        4.0
       ],
       "faces": {
         "south": {
-          "texture": "#coil",
+          "texture": "#yoke",
           "uv": [
-            7.0,
+            8.0,
             0.0,
-            10.0,
+            12.2426,
             1.0
           ]
         }
-      }
+      },
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          4.0,
+          4.0,
+          4.0
+        ]
+      },
+      "forge_data": {
+        "color": "FFB3B3B3"
+      },
+      "shade": false
     },
     {
       "from": [
         0,
-        12,
-        10
-      ],
-      "to": [
-        12.0,
-        16,
-        10
-      ],
-      "faces": {
-        "south": {
-          "texture": "#coil",
-          "uv": [
-            7.0,
-            1.5,
-            10.0,
-            2.5
-          ]
-        }
-      }
-    },
-    {
-      "from": [
         0,
-        4,
-        4
-      ],
-      "to": [
-        12.0,
-        12,
-        4
-      ],
-      "faces": {
-        "south": {
-          "texture": "#chamber",
-          "uv": [
-            7.0,
-            0.0,
-            10.0,
-            2.0
-          ]
-        }
-      }
-    },
-    {
-      "from": [
-        0,
-        4,
         0
       ],
       "to": [
         16,
-        4,
+        0,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#yoke_under",
+          "uv": [
+            13.7143,
+            16.0,
+            16.0,
+            13.7143
+          ],
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        8,
+        0
+      ],
+      "to": [
+        16,
+        8,
         16
       ],
       "faces": {
         "up": {
-          "texture": "#coil_top",
+          "texture": "#yoke_under",
           "uv": [
-            9.6,
-            12.8,
-            12.8,
+            13.7143,
+            13.7143,
+            16.0,
             16.0
           ]
         }
@@ -107,136 +99,57 @@
     },
     {
       "from": [
-        0,
-        12,
-        0
+        -13.5355,
+        8,
+        -3.5355
       ],
       "to": [
+        14.4645,
         16,
-        12,
-        16
-      ],
-      "faces": {
-        "down": {
-          "texture": "#coil_top",
-          "uv": [
-            9.6,
-            16.0,
-            12.8,
-            12.8
-          ]
-        }
-      }
-    },
-    {
-      "from": [
-        4,
-        4,
-        4
-      ],
-      "to": [
-        12,
-        12,
-        14
-      ],
-      "faces": {
-        "up": {
-          "texture": "#chamber",
-          "uv": [
-            2.5,
-            4.0,
-            4.5,
-            6.5
-          ]
-        },
-        "down": {
-          "texture": "#chamber",
-          "uv": [
-            0.0,
-            4.0,
-            2.5,
-            6.0
-          ]
-        },
-        "west": {
-          "texture": "#chamber",
-          "uv": [
-            0.0,
-            4.0,
-            2.5,
-            6.0
-          ]
-        },
-        "east": {
-          "texture": "#chamber",
-          "uv": [
-            0.0,
-            4.0,
-            2.5,
-            6.0
-          ]
-        }
-      }
-    },
-    {
-      "from": [
-        2,
-        2,
-        14
-      ],
-      "to": [
-        14,
-        14,
-        16
+        4.4645
       ],
       "faces": {
         "south": {
-          "texture": "#chamber",
+          "texture": "#yoke",
           "uv": [
-            10.0,
             0.0,
-            13.0,
-            3.0
-          ],
-          "cullface": "south"
-        },
-        "up": {
-          "texture": "#chamber",
-          "uv": [
-            13.0,
-            0.0,
-            16.0,
-            0.5
-          ]
-        },
-        "down": {
-          "texture": "#chamber",
-          "uv": [
-            13.0,
-            0.0,
-            16.0,
-            0.5
-          ]
-        },
-        "west": {
-          "texture": "#chamber",
-          "uv": [
-            13.0,
-            0.5,
-            13.5,
-            3.5
+            7.0,
+            3.5,
+            8.0
           ]
         },
         "east": {
-          "texture": "#chamber",
+          "texture": "#yoke",
           "uv": [
-            13.0,
-            0.5,
-            13.5,
-            3.5
+            3.5,
+            7.0,
+            4.5,
+            8.0
+          ]
+        },
+        "west": {
+          "texture": "#yoke",
+          "uv": [
+            3.5,
+            7.0,
+            4.5,
+            8.0
           ]
         }
-      }
+      },
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          0.4645,
+          12.0,
+          0.4645
+        ]
+      },
+      "forge_data": {
+        "color": "FFB3B3B3"
+      },
+      "shade": false
     }
   ]
 }
