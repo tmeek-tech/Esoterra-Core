@@ -13865,3 +13865,24 @@ firebox the whole stack in hand went in as fuel at the first click, leaving noth
 
 Known gap, left: a stick rubbed on an oven with no fuel still shows the small flames that come late in a rub.
 
+
+## 189. A quest's item opens its recipe in JEI (0.149.0)
+
+From the thread "Open JEI recipes from quest clicks". Taran (2026-12-15): "When I click on a quest in FTB quests it takes
+me to this screen. Can you make it so it takes you to the recipe in JEI instead?" (the screen: "Valid items for
+Crucible", Back and Submit). Built on dev 5e95699f (0.148.0).
+
+FTB Quests 2001.4.22 has no JEI code of its own: it calls JEI through a `RecipeModHelper`, which FTB XMod Compat sets.
+Without that mod the helper does nothing, so every item task opened the "Valid items" screen, whose items did nothing
+when clicked either. With a helper, a task with one valid item that consumes nothing (all of ours) goes straight to it.
+
+- **The helper** (`compat/jei/QuestRecipes`, installed from `RemixJeiPlugin.onRuntimeAvailable` when FTB Quests is
+  loaded and has none yet): clicking an item task opens JEI on what makes the item, or on its uses if nothing does. A
+  task taking several items still opens the picker, where each now opens its recipes. Escape goes back to the quest.
+  FTB Quests' own tooltip now says "Click to view recipe(s)". With FTB XMod Compat installed, that mod's helper is used.
+- **JEI's tag pages hidden**: JEI's Block Tags, Item Tags and Fluid Tags pages sort before every other tab and list each
+  block as made by `#minecraft:mineable/pickaxe` and the like, so the click (and R on any block) opened on Block Tags.
+  They are hidden at runtime (`IRecipeManager.hideRecipeCategory`); the tag contents still show in tooltips.
+- **Build**: FTB Quests and FTB Library are compile-only now (never in the jar); FTB Quests stays optional.
+- **Checked** in a dev client joined to a dev server with `-Pquests`: the Crucible quest's task opens JEI's Furnace page
+  firing the unfired crucible Hot; Escape returns to the quest.

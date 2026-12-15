@@ -412,6 +412,15 @@ public class RemixJeiPlugin implements IModPlugin {
 
 	@Override
 	public void onRuntimeAvailable(IJeiRuntime runtime) {
+		// JEI's tag pages (Block Tags, Item Tags, Fluid Tags) list every block as made by its mineable tag, and sort
+		// first, so a block's recipes opened on them rather than on what makes it: they are hidden (0.149.0). A tag's
+		// members still show in the tooltip of anything that takes it
+		for (String kind : List.of("block", "item", "fluid"))
+			runtime.getRecipeManager().getRecipeType(new ResourceLocation("minecraft", "tag_recipes/" + kind))
+				.ifPresent(runtime.getRecipeManager()::hideRecipeCategory);
+		// clicking an item task in the quest book opens its recipes here (0.149.0)
+		if (net.minecraftforge.fml.ModList.get().isLoaded("ftbquests"))
+			QuestRecipes.install(runtime);
 		// the items multiblocks are shown as are in no creative tab, which is where JEI's list comes from (0.70.0)
 		runtime.getIngredientManager().addIngredientsAtRuntime(VanillaTypes.ITEM_STACK,
 			ModAssembly.blueprints().stream().map(Blueprint::icon).toList());
