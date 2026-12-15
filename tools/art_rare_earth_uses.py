@@ -19,17 +19,18 @@ from hand_drawn import rows_of, texture
 
 # ================================================================================================ the field magnets
 
-# A slab of four magnet tiles, two by two, seen face on: each tile's top and left edges a step lit (h) with a glint
-# in its corner (H), its body (p) with a soft streak (q) from its upper right to lower left, its right and bottom edges
-# shaded (m), the far corner darkest (d), so the seams between them read as grooves. The model shows pixels 1 to 14
+# A slab of four magnet tiles, two by two, seen face on, each tile a bevelled block with a dark groove (g) along its
+# right and foot where it meets the next: its top and left edges a step lit (h) with a glint in its corner (H), its body
+# (p) with a soft streak (q) from its upper right to lower left, its right and bottom edges shaded (m), the far corner
+# darkest (d). The model shows pixels 1 to 14, two tiles of seven
 _TILE = [
-    'hhhhhhm',
-    'hHppqpm',
-    'hppqppm',
-    'hpqpppm',
-    'hqppppm',
-    'hppppqm',
-    'mmmmmmd',
+    'Hhhhhmg',
+    'hpppqmg',
+    'hppqpmg',
+    'hpqppmg',
+    'hqpppmg',
+    'mmmmmdg',
+    'ggggggg',
 ]
 
 
@@ -39,7 +40,7 @@ def _tiles():
         row = []
         for x in range(16):
             if x in (0, 15) or y in (0, 15):
-                row.append('m')
+                row.append('g')
             else:
                 row.append(_TILE[(y - 1) % 7][(x - 1) % 7])
         rows.append(''.join(row))
@@ -47,82 +48,109 @@ def _tiles():
 
 
 MAGNET_FACE = _tiles()
-# Its edges, as deep as the slab: the plating or coating running round it, a streak here and there
-MAGNET_SIDE = rows_of('''
-    pppppqpppppppppp
-    ppppqppppppppqpp
-    pppqpppppppqpppp
-    ppppppppppqppppp
-    pppppppppppppppp
-    ppppppqppppppppp
-    pppppqpppppppppp
-    ppppqppppppppppq
-    pppppppppppppqpp
-    pppppppppppqpppp
-    ppppppppppqppppp
-    qppppppppppppppp
-    pppppppqpppppppp
-    ppppppqppppppppp
-    pppppqpppppppppp
-    pppppppppppppppp
-''')
+
+
+def _sides():
+    """
+    The slab's edges, as deep as it, each a different quarter of this texture (gen_rare_earth_uses.magnet_model): its
+    top rows 0-7 (row 0 at the face), its bottom rows 8-15 (row 15 at the face), its west side columns 0-7 (column 0 at
+    the face) and its east side columns 8-15 (column 15 at the face). So one drawing serves all four: the edge at the
+    face a lit chamfer (h), the edge against the yoke a dark line (g) with a shaded lip (m), and the seam between the
+    tiles (column 7 on the top and bottom, row 7 on the sides) on that same dark line; the plating's body (p) with a
+    soft streak (q) here and there, a glint (H) at the corner nearest the light.
+    """
+    streaks = {(4, 2), (3, 3), (2, 4), (12, 3), (11, 4), (10, 5), (5, 10), (4, 11), (3, 12), (13, 11), (12, 12),
+               (11, 13)}
+    rows = []
+    for y in range(16):
+        row = ''
+        for x in range(16):
+            if x == 7 or y == 7:
+                row += 'g'
+            elif x == 8 or y == 8:
+                row += 'm'
+            elif (x, y) == (1, 1):
+                row += 'H'
+            elif y in (0, 15) or x in (0, 15):
+                row += 'h'
+            else:
+                row += 'q' if (x, y) in streaks else 'p'
+        rows.append(row)
+    return rows
+
+
+MAGNET_SIDE = _sides()
 MAGNET_COLOURS = {
     # nickel-plated: a bright silver
-    'neodymium': {'H': '#EEF0F2', 'h': '#D8DBDF', 'p': '#C4C8CD', 'q': '#D2D5D9', 'm': '#A8ACB2', 'd': '#94989F'},
+    'neodymium': {'H': '#F4F6F8', 'h': '#DCDFE3', 'q': '#D0D3D8', 'p': '#C2C6CB', 'm': '#A6AAB0', 'd': '#94989F',
+                  'g': '#7A7E86'},
     # the grey-black epoxy hot-running motor magnets are coated in
-    'neodymium_dysprosium': {'H': '#80848A', 'h': '#6C7076', 'p': '#5C6066', 'q': '#666A70', 'm': '#4E5258',
-                             'd': '#474A50'},
+    'neodymium_dysprosium': {'H': '#8C9096', 'h': '#74787E', 'q': '#696D73', 'p': '#5E6268', 'm': '#4F5359',
+                             'd': '#474A50', 'g': '#3A3D42'},
     # ground bare: a darker silver with a faint bronze
-    'samarium_cobalt': {'H': '#CCC6BC', 'h': '#B2ACA2', 'p': '#9C968C', 'q': '#A8A298', 'm': '#86807A',
-                        'd': '#78726C'},
+    'samarium_cobalt': {'H': '#D4CEC4', 'h': '#B8B2A8', 'q': '#ABA59B', 'p': '#9E988E', 'm': '#86807A',
+                        'd': '#78726C', 'g': '#645F5A'},
 }
 for _kind, _palette in MAGNET_COLOURS.items():
     texture(f'block/{_kind}_field_magnet', lambda p=_palette: H.draw(MAGNET_FACE, p))
-    texture(f'block/{_kind}_field_magnet_side', lambda p=_palette: H.draw(MAGNET_SIDE, p))
+    texture(f'block/{_kind}_field_magnet_side', lambda p=_palette: H.draw(MAGNET_SIDE, p), wrap=False)
 
-# The yoke's sides: laminations, each plate lit along its top (q) over its body (p), a seam (e) under it
-YOKE_SIDE = rows_of('''
-    qqqqqqqqqqqqqqqq
-    pppppppppppppppp
-    pppppppppvpppppp
-    eeeeeeeeeeeeeeee
-    qqqqqqqqqqqqqqqq
-    ppppvppppppppppp
-    pppppppppppppppp
-    eeeeeeeeeeeeeeee
-    qqqqqqqqqqqqqqqq
-    pppppppppppppvpp
-    pppppppppppppppp
-    eeeeeeeeeeeeeeee
-    qqqqqqqqqqqqqqqq
-    pppppppppppppppp
-    ppvppppppppppppp
-    eeeeeeeeeeeeeeee
-''')
-# Its back: the stack's end plate, its frame lit on the top and left (R, r) and shaded on the right and bottom (s),
-# bolted at the corners, each bolt a domed head (v lit, w its shade) casting its shadow down and right (e)
-YOKE_BACK = rows_of('''
-    RRRRRRRRRRRRRRRr
-    RrrrrrrrrrrrrrrS
-    Rrpppppppppppprs
-    Rrpvwppppppvwprs
-    Rrpwepppppwweprs
-    Rrppeppppppeeprs
-    Rrppppppppppqprs
-    Rrpppppppppqpprs
-    Rrppppppppqppprs
-    Rrpppppppqpppprs
-    Rrppppppppppppr.
-    Rrpvwppppppvwprs
-    Rrpwepppppwweprs
-    Rrppeppppppeeprs
-    RrsssssssssssssS
-    rSSSSSSSSSSSSSSS
-''')
-YOKE_STEEL = {'R': '#8C8C90', 'r': '#78787C', 'p': '#5C5C61', 'q': '#626267', 'e': '#4E4E53', 'v': '#7C7C81',
-              'w': '#56565B', 's': '#525257', 'S': '#4C4C51'}
+
+def _yoke_side():
+    """The yoke's sides: four laminations of four rows, each plate lit along its top (q) over its body (p), shaded
+    under it (o), and the seam (e) to the next; two weld beads (B, lit, with their shade b) run up across the stack
+    where it is welded together, at columns 3 and 12 (the model's east side shows columns 0-7, its west 8-15)."""
+    lam = 'qpoe'
+    rows = []
+    for y in range(16):
+        row = ''
+        for x in range(16):
+            if x in (3, 12):
+                row += 'B'
+            elif x in (4, 13):
+                row += 'b'
+            else:
+                row += lam[y % 4]
+        rows.append(row)
+    return rows
+
+
+YOKE_SIDE = _yoke_side()
+
+
+def _yoke_back():
+    """
+    Its back: the stack's end plate in Create's depth, a frame lit along its top and left (R, then r) and shaded on its
+    right and foot (s, then S), its body (p) bolted at the corners by domed heads (W glint, v, w shade) casting their
+    shadows (e) down and right; in its middle a sunken panel, its top and left in the frame's shadow (e), its foot and
+    right lit (r), round the stack's through bolt, a domed head as big.
+    """
+    rows = [['p'] * 16 for _ in range(16)]
+    for i in range(16):
+        rows[0][i] = rows[i][0] = 'R'
+        rows[15][i] = rows[i][15] = 'S'
+    for i in range(1, 15):
+        rows[1][i] = rows[i][1] = 'r'
+        rows[14][i] = rows[i][14] = 's'
+    rows[0][15] = rows[15][0] = 'r'
+    rows[1][14] = rows[14][1] = 's'
+    for y in range(5, 11):
+        for x in range(5, 11):
+            rows[y][x] = 'e' if x == 5 or y == 5 else 'r' if x == 10 or y == 10 else 'o'
+    for bx, by in ((2, 2), (12, 2), (2, 12), (12, 12), (7, 7)):
+        rows[by][bx], rows[by][bx + 1], rows[by + 1][bx], rows[by + 1][bx + 1] = 'W', 'v', 'v', 'w'
+        for x, y in ((bx + 2, by + 1), (bx + 1, by + 2), (bx + 2, by + 2)):
+            if rows[y][x] in 'po':
+                rows[y][x] = 'e'
+    return [''.join(r) for r in rows]
+
+
+YOKE_BACK = _yoke_back()
+YOKE_STEEL = {'R': '#8E8E92', 'r': '#7A7A7F', 'q': '#727277', 'p': '#626267', 'o': '#57575C', 'e': '#48484D',
+              'w': '#505055', 'v': '#6E6E72', 'W': '#B4B2B0', 's': '#545459', 'S': '#4A4A4F', 'B': '#86827C',
+              'b': '#4E4C4C'}
 texture('block/field_magnet_yoke', lambda: H.draw(YOKE_SIDE, YOKE_STEEL))
-texture('block/field_magnet_back', lambda: H.draw(H.swap(YOKE_BACK, {'.': 's'}), YOKE_STEEL), wrap=False)
+texture('block/field_magnet_back', lambda: H.draw(YOKE_BACK, YOKE_STEEL), wrap=False)
 
 # ================================================================================================ the cable
 
@@ -300,28 +328,31 @@ texture('block/cable_termination_bushing_top', lambda: H.draw(BUSHING_TOP, {
 # ================================================================================================ the gas lamp
 
 # brass, as Create's: lit (H, h), body (p), shade (m, d)
-BRASS = {'H': '#F6D98A', 'h': '#E9BF62', 'p': '#D3A04A', 'q': '#DDAE56', 'm': '#B07E36', 'd': '#8E6230'}
-# The lamp's metal, on its posts, brim, roof, floor and burner: polished brass (p), soft streaks of light across it
-# (q, h a brighter one) and a little shade (m), so any small part of it reads as metal
+BRASS = {'L': '#F6D87C', 'l': '#E8C060', 'b': '#D9A94C', 'm': '#C08E3C', 'd': '#9C6B26', 'x': '#6C481C'}
+# The lamp's metal, polished brass, laid out where the model's boxes take it (gen_rare_earth_uses.lamp_body maps each
+# box where it lies, standing): each part's side lit along its top and shaded under it, its top lit along its back and
+# left and shaded along its front and right. Rows 0-2 the vent's and the roof's sides, 3-4 the brim's, 14-15 the
+# floor's; the posts columns 4 and 11, rows 5-13; the roof's top columns and rows 5-10 round the vent's bore, which on
+# the floor is the burner's jet; the brim's and floor's tops columns and rows 3-12. Hanging, all of it a row higher
 LAMP_BRASS = rows_of('''
-    pppppqhppppppppp
-    ppppqhpppppppqpp
-    pppqppppppppqppp
-    ppppppppppmppppp
-    pppppppppmpppppp
-    ppppppqppppppppp
-    pppppqhpppppppqh
-    ppppqhppppppppqp
-    pppqpppppppppppp
-    pppppppppppmpppp
-    ppppppppppmppppp
-    qppppppppppppppp
-    pppppppqhppppppp
-    ppppppqhpppppppp
-    pppppqpppppppppp
-    pppppppppppppmpp
+    bbbbbbblmbbbbbbb
+    bbbbbLLLLLLbbbbb
+    bbbbbmmmmmmbbbbb
+    bbbLLLLLLLLLLbbb
+    bbbLmmmmmmmmdbbb
+    bbbLlLLLLLLldbbb
+    bbbLlLllllmldbbb
+    bbbLlLlxxlmldbbb
+    bbbLlLlxxlmldbbb
+    bbbLlLllllmldbbb
+    bbbLlmmmmmmldbbb
+    bbbLlbbbbbbldbbb
+    bbbdldddlldldbbb
+    bbbbmbbmmbbmbbbb
+    bbbLLLLLLLLLLbbb
+    bbbddddddddddbbb
 ''')
-texture('block/gas_lamp_brass', lambda: H.draw(LAMP_BRASS, BRASS))
+texture('block/gas_lamp_brass', lambda: H.draw(LAMP_BRASS, BRASS), wrap=False)
 # The glass: clear, but for two streaks of light across each pane (cutout, so the rest is see-through); the panes
 # show pixels 4 to 10 across and 2 to 10 down
 LAMP_GLASS = rows_of('''

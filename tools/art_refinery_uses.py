@@ -27,21 +27,23 @@ OPTIONS = {}
 # ================================================================================================ the Flow Cell
 
 # its stack's front: six plates, each a lit column (b) and a plain one (c), lit along the top (a) and shaded along the
-# foot (d e); over each half a sight glass's flange (s lit, S shaded) round the glass, which the window part covers
-# (g, never seen). From the front the negative half is on the left (columns 2-7) and the positive on the right (8-13)
+# foot (d e); over each half a sight glass's steel flange, a pixel wide round the glass the window part covers (g, never
+# seen): lit along its top and left (L), a bolt's glint at its upper left corner (W), its top right and lower left
+# corners half lit (s) and its foot and right side shaded (S), with its shadow on the plates under it (d e). From the
+# front the negative half is on the left (columns 2-7) and the positive on the right (8-13); the model shows rows 3-14
 STACK_FRONT = rows_of('''
     bcbcbcbcbcbcbcbc
     bcbcbcbcbcbcbcbc
     bcbcbcbcbcbcbcbc
     abababababababab
     bcbcbcbcbcbcbcbc
-    bcsssssSsssssSbc
-    bcsggggSsggggSbc
-    bcsggggSsggggSbc
-    bcsggggSsggggSbc
-    bcsggggSsggggSbc
-    bcSSSSSSSSSSSSbc
-    bcbcbcbcbcbcbcbc
+    bcWLLLLsWLLLLsbc
+    bcLggggSLggggSbc
+    bcLggggSLggggSbc
+    bcLggggSLggggSbc
+    bcLggggSLggggSbc
+    bcsSSSSSsSSSSSbc
+    bcbedededededebc
     bcbcbcbcbcbcbcbc
     bcbcbcbcbcbcbcbc
     dededededededede
@@ -67,46 +69,51 @@ STACK_TOP = rows_of('''
     dededededededede
 ''')
 STACK = {'a': '#B3B7BB', 'b': '#A1A5A9', 'c': '#8F9397', 'd': '#83878B', 'e': '#75797D', 's': '#8A939C',
-         'S': '#646C75', 'g': '#4F565E'}
+         'S': '#5E666F', 'g': '#4F565E', 'L': '#AEB6BE', 'W': '#D2D8DE'}
 texture('block/flow_cell_stack', lambda: H.draw(STACK_FRONT, STACK), wrap=False)
 texture('block/flow_cell_stack_top', lambda: H.draw(STACK_TOP, STACK), wrap=False)
 
-# an end plate of painted steel: its top row a tie rod's length (r); columns 0-1 the plate's front edge and top (l, m),
-# and columns 2-15 its outer face, 14 square, lit along its top and left (l) and shaded along its foot and right (d),
-# with a tie rod's nut at each corner (n lit, N) where the rods come through; the last row is spare
+# An end plate of painted steel. Its top row is a tie rod's length (r); columns 0-1 the plate's front edge and top (L
+# lit, m); columns 2-15, rows 1-14 its outer face, 14 square, in Create's depth: lit along its top and left (L) and
+# shaded along its foot and right (d, k), a frame (l) with a domed nut at each corner where a tie rod comes through (W
+# glint, n lit, N shade, m its shadow down and right), round a sunken panel (k) whose top and left lie in the frame's
+# shadow (e) and whose foot and right catch the light (m); in its middle the electrolyte's port, a flange (L lit, l, d
+# shaded) round its bore (x), casting its shadow (e) down and right. Its last row is spare
 PLATE = rows_of('''
     rrrrrrrrrrrrrrrr
-    lmlnNllllllllnNm
-    lmlNNmmmmmmmmNNd
-    lmlmmmmmmmmmmmmd
-    lmlmmmmmmmmmmmmd
-    lmlmmmmmmmmmmmmd
-    lmlmmmmmmmmmmmmd
-    lmlmmmmmmmmmmmmd
-    lmlmmmmmmmmmmmmd
-    lmlmmmmmmmmmmmmd
-    lmlmmmmmmmmmmmmd
-    lmlmmmmmmmmmmmmd
-    lmlmmmmmmmmmmmmd
-    lmlnNmmmmmmmmnNd
-    lmlNNddddddddNNd
+    LmLLLLLLLLLLLLLk
+    LmLWnmlllllllWnd
+    LmLnNmlllllllnNd
+    LmLlmeeeeeeeelmd
+    LmLllekkkkkkmlld
+    LmLllekLLLlkmlld
+    LmLllekLxxdemlld
+    LmLllekLxxdemlld
+    LmLllekldddemlld
+    LmLllekkeeeemlld
+    LmLllmmmmmmmmlld
+    LmLWnmlllllllWnd
+    LmLnNmlllllllnNd
+    Lmkddddddddddddd
     mmmmmmmmmmmmmmmm
 ''')
-PLATE_COLOURS = {'r': '#9BA3AB', 'l': '#7E8892', 'm': '#68727C', 'd': '#58616A', 'n': '#A3ACB5', 'N': '#4E565F'}
+PLATE_COLOURS = {'r': '#9BA3AB', 'W': '#CDD3D9', 'L': '#98A1AA', 'n': '#8C96A0', 'l': '#7A848E', 'm': '#69737D',
+                 'k': '#5D6670', 'N': '#545D67', 'd': '#4F5861', 'e': '#454D56', 'x': '#373E46'}
 texture('block/flow_cell_plate', lambda: H.draw(PLATE, PLATE_COLOURS), wrap=False)
 
-# the terminals: a collar 2 pixels square, red (rows 0-1, side then top) and blue (rows 4-5), and the copper stud on it
-# (rows 8-9, side then top), each lit to the left
+# the terminals: a collar 2 pixels square, red (rows 0-1, its side then its top) and blue (rows 4-5): its side lit along
+# its upper row and shaded below, its top lit to the upper left and shaded to the lower right; and the copper stud on
+# it (rows 8-9, side then top)
 TERMINALS = rows_of('''
-    RrrR............
-    rrrr............
+    RRRr............
+    qqrq............
     ................
     ................
-    BbbB............
-    bbbb............
+    BBBb............
+    ppbp............
     ................
     ................
-    Kk..............
+    kK..............
     kK..............
     ................
     ................
@@ -115,8 +122,8 @@ TERMINALS = rows_of('''
     ................
     ................
 ''')
-TERMINAL_COLOURS = {'R': '#D85A4E', 'r': '#B4463D', 'B': '#5487D6', 'b': '#3F6BB4', 'K': '#E0A06E',
-                    'k': '#BC7C50'}
+TERMINAL_COLOURS = {'R': '#E06A5C', 'r': '#C04E42', 'q': '#943A32', 'B': '#6A9AE0', 'b': '#4A78C4',
+                    'p': '#35589A', 'K': '#F2B88E', 'k': '#C47E52'}
 texture('block/flow_cell_terminals', lambda: H.draw(TERMINALS, TERMINAL_COLOURS), wrap=False, lone=0.5)
 
 # the sight glasses: the negative half's (columns 3-6) and the positive half's (9-12), rows 6-9, each a pane of the

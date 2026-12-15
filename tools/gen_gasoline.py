@@ -16,11 +16,10 @@ pumping in and out of each cylinder's sleeve, and the cam pulleys turning at hal
 V6 is this one, smaller (gen_car_model.py).
 """
 import math
-import random
-
-from PIL import Image
 
 import gen_decor as D
+import hand_drawn as H
+from hand_drawn import rows_of
 
 G = None  # gen_assets, set by run()
 
@@ -65,126 +64,105 @@ def run(gen):
 
 # ------------------------------------------------------------------------------------------------ textures
 
-def mottled(seed, pal, base, speckle=0.12):
-    rng = random.Random(seed)
-    img = Image.new('RGBA', (16, 16))
-    px = img.load()
-    for y in range(16):
-        for x in range(16):
-            px[x, y] = D.shade(pal, base + (rng.random() < speckle) - (rng.random() < speckle * 0.8))
-    return img
+def hexes(pal, **picks):
+    """A palette for hand_drawn.draw: each letter the colour at its index in pal (a list darkest first)."""
+    return {k: '#%02X%02X%02X' % pal[i] for k, i in picks.items()}
 
 
-def framed(img, pal, base):
-    """Lit along its top and left edges, shaded along its bottom and right, as Create shades a part's face."""
-    px = img.load()
-    for x in range(16):
-        px[x, 0] = D.shade(pal, base + 2)
-        px[x, 15] = D.shade(pal, base - 2)
-    for y in range(16):
-        px[0, y] = D.shade(pal, base + 1)
-        px[15, y] = D.shade(pal, base - 2)
-    return img
+# A cast surface, calm as Create's: a few low ripples from the casting, each lit along its top (b) with its shadow
+# under its far end (d), on a plain body (c). It wraps, as the model maps every face onto it where it lies. The block,
+# the sleeves, the copper and the brass are this one drawing in their own metals (hand_drawn's rule 8)
+CAST = rows_of('''
+    cccccccccccccccc
+    ccbbbbcccccccccc
+    cccccdddcccccccc
+    cccccccccccccccc
+    cccccccccccbbbbc
+    ccccccccccccccdd
+    dccccccccccccccc
+    cccccccccccccccc
+    cccccbbbbccccccc
+    ccccccccdddccccc
+    cccccccccccccccc
+    cccccccccccccccc
+    cbbbcccccccbbbcc
+    ccccdddccccccddd
+    cccccccccccccccc
+    cccccccccccccccc
+''')
 
 
-def block(seed):
-    """The crankcase, banks and intake: cast andesite alloy as Create's, a faint mottle, lit along its top and left."""
-    return framed(mottled(seed, ANDESITE, 3, speckle=0.1), ANDESITE, 3)
+def block():
+    """The crankcase, banks and intake: cast andesite alloy as Create's casing, framed (lit along its top and left,
+    shaded along its right and foot) round the cast drawing, so each box that reaches the block's edge shows its rim."""
+    rows = ['L' + 'l' * 14 + 'b'] + ['l' + r[1:15] + 'd' for r in CAST[1:15]] + ['b' + 'd' * 14 + 'k']
+    return H.draw(rows, hexes(ANDESITE, L=6, l=5, b=4, c=3, d=2, k=1))
 
 
-def sleeve(seed):
+def sleeve():
     """A cylinder's sleeve: andesite a shade lighter than the block, its rim machined bright along the top two rows,
-    where its walls take it."""
-    img = mottled(seed, ANDESITE, 5, speckle=0.08)
-    px = img.load()
-    for x in range(16):
-        px[x, 0] = D.shade(ANDESITE, 7)
-        px[x, 1] = D.shade(ANDESITE, 6)
-    return img
+    where its walls take it (small() maps each face from the texture's top left)."""
+    rows = ['W' * 16, 'l' * 16] + [r.replace('l', 'b') for r in CAST[2:]]
+    return H.draw(rows, dict(hexes(ANDESITE, l=7, b=6, c=4, d=2), W='#BCC0B8'))
 
 
-def piston(seed):
-    """A piston: polished brass, a bright crown, and a dark ring groove a row down its side (its sides take the top
-    rows)."""
-    img = mottled(seed, BRASS, 4, speckle=0.08)
-    px = img.load()
-    for x in range(16):
-        px[x, 0] = D.shade(BRASS, 6)
-        px[x, 1] = D.shade(BRASS, 2)
-    for y in range(6, 10):
-        for x in range(6, 10):
-            px[x, y] = D.shade(BRASS, 5 if (x, y) != (6, 6) else 6)
-    return img
+def piston():
+    """A piston: polished brass, a bright crown edge over a dark ring groove and a lit land (its sides take the top
+    three rows), its crown seen from above (columns and rows 6 to 9) lit to its upper left with a glint."""
+    rows = [list('L' * 16), list('d' * 16), list('l' * 16)] + [list('b' * 16) for _ in range(13)]
+    for y, row in enumerate(('WLLl', 'Lllb', 'Llbm', 'lbmm')):
+        for x, ch in enumerate(row):
+            rows[6 + y][6 + x] = ch
+    return H.draw([''.join(r) for r in rows], hexes(BRASS, W=6, L=5, l=4, b=3, m=2, d=1))
 
 
-def copper(seed):
-    """Copper pipe, as Create's: a warm mottle, lit along its top and shaded under."""
-    img = mottled(seed, COPPER, 3, speckle=0.12)
-    px = img.load()
-    for x in range(16):
-        px[x, 0] = D.shade(COPPER, 5)
-        px[x, 15] = D.shade(COPPER, 1)
-    return img
+def copper():
+    """Copper pipe, as Create's: the cast drawing in copper, lit along its top row and shaded along its last."""
+    rows = ['l' * 16] + CAST[1:15] + ['k' * 16]
+    return H.draw(rows, hexes(COPPER, l=6, b=5, c=3, d=1, k=0))
 
 
-def belt(seed):
-    """The belt's rubber, ribbed across every third pixel as a toothed belt is."""
-    img = mottled(seed, RUBBER, 2, speckle=0.08)
-    px = img.load()
+def belt():
+    """The belt's rubber, toothed across every fourth pixel: a tooth's face lit (l), the rubber (b), the tooth's
+    shadow (d)."""
+    return H.draw(['lbbd' * 4] * 16, hexes(RUBBER, l=3, b=1, d=0))
+
+
+def flywheel():
+    """The flywheel's brass, its rim's machined tread bright along the texture's top two rows, as the diesel's, with
+    the tread's edge shading the face under it, then the face cast smooth."""
+    rows = ['W' * 16, 'L' * 16, 'm' * 16] + CAST[3:]
+    return H.draw(rows, hexes(BRASS, W=6, L=5, l=5, b=4, c=3, m=1, d=1))
+
+
+def brass():
+    """Create's brass, polished: the cast drawing lit along its top and shaded along its foot."""
+    rows = ['L' * 16] + CAST[1:15] + ['m' * 16]
+    return H.draw(rows, hexes(BRASS, L=6, l=6, b=5, c=3, d=1, m=1))
+
+
+def filler():
+    """The filler neck's brass seen from above: its collar's rim (columns and rows 6 to 9, which its top shows) lit to
+    the upper left and shaded to the lower right, round the bore a pipe from above feeds."""
+    rows = [list(r) for r in ['L' * 16] + CAST[1:15] + ['m' * 16]]
+    for y, row in enumerate(('WLLl', 'Lxxm', 'Lxxm', 'lmmm')):
+        for x, ch in enumerate(row):
+            rows[6 + y][6 + x] = ch
+    return H.draw([''.join(r) for r in rows], dict(hexes(BRASS, W=6, L=6, l=6, b=5, c=3, d=1, m=1), x='#6E4824'))
+
+
+def muffler():
+    """The muffler: dark steel, lit along its near end (column 0) and sooted toward its tailpipe's (columns 13-15),
+    its two halves seamed across (row 7 the seam, row 8 its lit lip), its sides (rows 12-14) lit along their top and
+    shaded under."""
+    rows = []
     for y in range(16):
-        for x in range(0, 16, 3):
-            px[x, y] = D.shade(RUBBER, 4)
-    return img
-
-
-def flywheel(seed):
-    """The flywheel's brass, its rim's machined tread bright along the texture's top two rows, as the diesel's."""
-    img = mottled(seed, BRASS, 3, speckle=0.1)
-    px = img.load()
-    for x in range(16):
-        for y in (0, 1):
-            px[x, y] = D.shade(BRASS, 6 - y)
-    return img
-
-
-def brass(seed):
-    """Create's brass, polished: a faint grain, lit along its top."""
-    img = mottled(seed, BRASS, 4, speckle=0.1)
-    px = img.load()
-    for x in range(16):
-        px[x, 0] = D.shade(BRASS, 6)
-        px[x, 15] = D.shade(BRASS, 2)
-    return img
-
-
-def filler(seed):
-    """The filler neck's brass seen from above, with the bore a pipe from above feeds in its middle."""
-    img = brass(seed)
-    px = img.load()
-    for y in range(16):
+        row = ''
         for x in range(16):
-            r = math.hypot(x - 7.5, y - 7.5)
-            if r < 1.2:
-                px[x, y] = D.shade(BRASS, 0)
-            elif r < 2.2:
-                px[x, y] = D.shade(BRASS, 6 if x + y < 15 else 2)
-    return img
-
-
-def muffler(seed):
-    """The muffler: dark steel, sooty toward its tailpipe's end, its two halves seamed."""
-    rng = random.Random(seed)
-    img = Image.new('RGBA', (16, 16))
-    px = img.load()
-    for y in range(16):
-        for x in range(16):
-            i = 4 + (rng.random() < 0.15) - (rng.random() < 0.15) - (x > 12)
-            px[x, y] = D.shade(STEEL, i)
-        px[0, y] = D.shade(STEEL, 6)
-    for x in range(16):
-        px[x, 7] = D.shade(STEEL, 3)
-        px[x, 8] = D.shade(STEEL, 6)
-    return img
+            row += ('d' if y == 7 else 'l' if y == 8 else 'l' if x == 0 else 'k' if x >= 14 else 'd' if x == 13
+                    else 'm' if y == 12 else 'd' if y == 14 else 'b')
+        rows.append(row)
+    return H.draw(rows, hexes(STEEL, l=6, m=5, b=4, d=3, k=2))
 
 
 TEXTURES = {'block': block, 'sleeve': sleeve, 'piston': piston, 'copper': copper, 'belt': belt,
@@ -198,7 +176,7 @@ def textures():
 
 def texture(name):
     """One of the engine's textures as it is drawn, here and for the off-roader's V6 (gen_car_model.py)."""
-    return TEXTURES[name](5701 + list(TEXTURES).index(name))
+    return H.check(f'block/gasoline_engine_{name}', TEXTURES[name]())
 
 
 # ------------------------------------------------------------------------------------------------ the engine
