@@ -7,7 +7,8 @@ briquettes pressed for the Steel Furnace and the Arc Furnace, titanium sponge, a
 as the real thing looks in the hand: coke grey and pored, petroleum coke black with its needles in streaks, the bloom
 glowing through the cracks in its scale, slag as green-black glass, bauxite red with its pisoliths, rutile as red
 prisms, the briquettes a pillow and an ovoid of coke flecked with their sand, the sponge a heap of sintered granules,
-crude silicon dull rusty lumps and polysilicon a lump of rod with one mirror face.
+crude silicon dull rusty lumps and polysilicon a lump of rod with one mirror face. Titanium sponge has since gone to
+gen_chem_items, drawn in granules as the other metals' sponges are.
 
 Each is sixteen rows of letters, one per pixel ('.' empty), and its palette, 'O' its outline; light comes from the top
 left. Each outline pixel takes the colour beside it, darkened as the car items' and ore items' are
@@ -117,26 +118,6 @@ ART = {
         '................',
     ), {'O': '#3A140C', '1': '#561F14', '2': '#6C2A1A', '3': '#843420', '4': '#9C4026', '5': '#B24E2E', '6': '#C66238',
         '7': '#D87C4C', 'N': '#B45440', 'n': '#5E2216', 'P': '#E4B88C', 'p': '#BE8C60'}),
-    # titanium sponge as sodium leaves it: grey metal granules sintered into a heap
-    'titanium_sponge': ((
-        '................',
-        '....OO..OOO.....',
-        '...O86OO765O....',
-        '..O7654O6642O...',
-        '..O654215421O...',
-        '..O4321OOO1O5O..',
-        '.OOO1O8653O653O.',
-        'O8764666431542O.',
-        'O6643554311321O.',
-        'O442133211OO11O.',
-        '.O11861111653O..',
-        '..O6654OO5531O..',
-        '..O4431153211O..',
-        '...O11131111O...',
-        '....OOOOOOOO....',
-        '................',
-    ), {'O': '#3A3936', '8': '#F0EEEA', '7': '#D6D3CE', '6': '#BAB7B1', '5': '#9F9C96', '4': '#86837E', '3': '#706E69',
-        '2': '#5D5B57', '1': '#4D4B48'}),
     # a pillow briquette of coke and pitch flecked with rutile sand, the seam round its middle
     'rutile_briquette': ((
         '................',

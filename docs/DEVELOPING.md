@@ -108,8 +108,8 @@ pipes (their windowed pipes from Create's glass pipe), pumps and tanks, and the 
 `tools/create_fluid_textures.json` (Create is MIT licensed). The electric pumps and the sodium-sulfur and lead-acid
 batteries are Power Grid's own pump and Battery recoloured, kept the same way in `tools/powergrid_textures.json` (Create: Power
 Grid is Apache-2.0 licensed). Exposed and weathered iron and exposed steel are drawn clean, then rusted in patches
-(`rust_patches` in `gen_assets.py`). The metal blocks are drawn as each metal is worked
-(`tools/gen_metal_blocks.py`), most of the ores' items pixel by pixel (`tools/gen_ore_items.py`), as are the
+(`rust_patches` in `gen_assets.py`). The metal blocks are drawn by hand as each metal is worked
+(`tools/art_metal_blocks.py`), most of the ores' items pixel by pixel (`tools/gen_ore_items.py`), as are the
 cokes, the iron bloom, slag, bauxite, rutile, the briquettes, titanium sponge and silicon
 (`tools/gen_ingredient_items.py`), and the chemicals' items and the new colours' dyes shaded as vanilla shades its
 items (`tools/gen_chem_items.py`). The Iron, Steel, Aluminium and Titanium Casings, and so the faces of everything

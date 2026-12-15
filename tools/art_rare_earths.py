@@ -5,8 +5,8 @@ the Kroll process leaves, and tantalum's bars. gen_rare_earths.py writes their m
 salts, oxides, fluorides and charges are gen_chem_items.py's.
 
 The cell is the mod's steel (its casing's greys): an open trough of riveted plate, a rolled rim round its top, its
-plates butted at each end, so a row of cells reads as one long trough with a seam between each. Inside, the steel is a
-shade cleaner where the liquor wets it.
+plates butted at each end, so a row of cells reads as one long trough with a seam between each. Inside, a crust of salt
+marks the liquor's line, and below it the steel is a shade darker and cleaner where the liquor washes it.
 
 The blocks are the refinery metals' grained block (art_refinery's GRAIN_BLOCK) in each metal's own grey: lanthanum a
 soft, faintly warm silver; cerium the duller iron-grey it tarnishes to; praseodymium silver going faintly green, as its
@@ -29,96 +29,102 @@ OPTIONS = {}
 
 # ================================================================================================ the separation cell
 
-# Its outer walls: the rolled rim along the top (R lit, r its face, s the shadow under it), the plate (p) with one faint
-# streak (q), a rivet near each end of two rows (v lit, w its shade), the plates' butt joint at each end (E the lit
-# edge, e the shaded one), and the base band where the plate meets the floor (b, B its foot)
-CELL_SIDE = rows_of('''
-    RRRRRRRRRRRRRRRR
-    rrrrrrrrrrrrrrrr
-    ssssssssssssssss
-    Epppppppppppppqe
-    Epvpppppppppvpqe
-    Epwppppppppqwppe
-    Epppppppppqppppe
-    Epppppppppqppppe
-    Eppppppppqpppppe
-    Eppppppppqpppppe
-    Epppppppqppppppe
-    Epvpppppqppppvpe
-    Epwppppppppppwpe
-    Epppppppppppppee
+# The mod's steel (art_accelerator.STEEL), darkest first: the shadows (a, b), the seam and the shaded rivet (c, d), the
+# plate (e, f), its lit edges (g, h) and the rolled rim's highlight (i, j)
+CELL_STEEL = {'a': '#3C3C41', 'b': '#444449', 'c': '#4D4D52', 'd': '#56565B', 'e': '#5F5F63', 'f': '#68676B',
+              'g': '#727174', 'h': '#7E7D80', 'i': '#8C8B8E', 'j': '#9C9B9E'}
+# Its outer walls (rows 0 to 13; the floor's edge below them, rows 14 and 15): the rolled rim along the top, a round
+# bar lit along its top (j, h) and shaded under it (e), its shadow on the plate (b); the plate (f), lit along its
+# left end (h) where it is butted to the next cell's, the seam dark at its right (b); a domed rivet near each corner,
+# its shadow down and to the right; a flake of mill scale (e); the seam where the wall meets the floor (c), and the
+# floor's edge, lit along its top.
+CELL_SIDE = rows_of("""
+    jjjjjjjjjjjjjjjj
+    hhhhhhhhhhhhhhhh
+    eeeeeeeeeeeeeeee
     bbbbbbbbbbbbbbbb
-    BBBBBBBBBBBBBBBB
-''')
-CELL_STEEL = {'R': '#8C8C90', 'r': '#727276', 's': '#4E4E53', 'p': '#5C5C61', 'q': '#626267', 'E': '#68686D',
-              'e': '#4C4C51', 'v': '#7C7C81', 'w': '#4A4A4F', 'b': '#525257', 'B': '#48484D'}
+    hffffffffffffffb
+    hfihffffffffihfb
+    hfhedfffffffhedb
+    hffdeffffffffdeb
+    hffffffffffffffb
+    hffffffeeefffffb
+    hffffffffffffffb
+    hfihffffffffihfb
+    hfhedfffffffhedb
+    cccdccccccccccdc
+    gggggggggggggggg
+    dddddddddddddddd
+""")
 texture('block/separation_cell_side', lambda: H.draw(CELL_SIDE, CELL_STEEL), wrap=False)
 
-# Inside: the same plate a shade cleaner, washed by the liquor below its line (a little lighter, l) and dry above it
-CELL_INSIDE = rows_of('''
-    rrrrrrrrrrrrrrrr
-    pppppppppppppppp
-    pppppppppppppppp
-    ppppqppppppppppp
-    pppppppppppppppp
-    pppppppppppqpppp
-    llllllllllllllll
-    LLLLLLLLLLLLLLLL
-    LLLLLLLLLLLLLLLL
-    LLLLLLLLLQLLLLLL
-    LLLLLLLLLLLLLLLL
-    LLQLLLLLLLLLLLLL
-    LLLLLLLLLLLLLLLL
-    LLLLLLLLLLLLQLLL
-    LLLLLLLLLLLLLLLL
-    LLLLLLLLLLLLLLLL
-''')
-texture('block/separation_cell_inside', lambda: H.draw(CELL_INSIDE, {
-    'r': '#66666B', 'p': '#58585D', 'q': '#5E5E63', 'l': '#626267', 'L': '#606065', 'Q': '#66666B'}), wrap=False)
+# Inside (the walls' inner faces, rows 0 to 13, and the floor, all of it): the rim's inner lip lit along its edge (h)
+# over its shadow (c); the plate dry above the liquor's line (f, a flake of scale, e); the line itself, a crust of pale
+# salt (i) the liquor leaves as it falls, darker just under it where it is still wet (c); and below it the plate the
+# liquor washes, a shade darker and cleaner (e), its wet sheen catching the light in short streaks (g).
+CELL_INSIDE = rows_of("""
+    hhhhhhhhhhhhhhhh
+    cccccccccccccccc
+    ffffffffffffffff
+    fffeefffffffffff
+    ffffffffffeeffff
+    ffffffffffffffff
+    iiiiiiiiiiiiiiii
+    cccccccccccccccc
+    eeeeeeeeeeeeeeee
+    eeegggeeeeeeeeee
+    eeeeeeeeeeeggeee
+    eeeeeeeeeeeeeeee
+    eeeeeeegggeeeeee
+    eeeeeeeeeeeeeeee
+    eeeeggeeeeeeeeee
+    eeeeeeeeeeeeeeee
+""")
+texture('block/separation_cell_inside', lambda: H.draw(CELL_INSIDE, CELL_STEEL), wrap=False)
 
-# The rim's top all round (a frame: only its edges show, on the walls' tops and the weirs'), lit on its outer edge
-CELL_TOP = rows_of('''
-    RRRRRRRRRRRRRRRR
-    RrrrrrrrrrrrrrrR
-    Rr............rR
-    Rr............rR
-    Rr............rR
-    Rr............rR
-    Rr............rR
-    Rr............rR
-    Rr............rR
-    Rr............rR
-    Rr............rR
-    Rr............rR
-    Rr............rR
-    Rr............rR
-    RrrrrrrrrrrrrrrR
-    RRRRRRRRRRRRRRRR
-''')
-texture('block/separation_cell_top', lambda: H.draw(H.swap(CELL_TOP, {'.': 'r'}), {
-    'R': '#8E8E92', 'r': '#78787C'}), wrap=False)
 
-# Underneath: the floor plate, two runners across it
-CELL_BOTTOM = rows_of('''
+def cell_top():
+    """The rim's top all round (a frame: only its edges show, on the walls' tops and the weirs'): each side's rim a
+    round bar two pixels across, lit on the side toward the upper left (i) and shaded on the other (f), so the near and
+    far rims, and the two ends, read as the same rolled edge."""
+    rows = []
+    for y in range(16):
+        row = ''
+        for x in range(16):
+            if y in (0, 14) or (x in (0, 14) and 1 < y < 14):
+                ch = 'i'
+            elif y in (1, 15) or x in (1, 15):
+                ch = 'f'
+            else:
+                ch = 'f'
+            row += ch
+        rows.append(row)
+    return rows
+
+
+texture('block/separation_cell_top', lambda: H.draw(cell_top(), CELL_STEEL), wrap=False)
+
+# Underneath: the floor plate (d), two runners across it, each lit along its edge toward the light (g), its face (e)
+# and its shadow on the plate (b)
+CELL_BOTTOM = rows_of("""
+    dddddddddddddddd
+    dddddddddddddddd
+    gggggggggggggggg
+    eeeeeeeeeeeeeeee
     bbbbbbbbbbbbbbbb
+    dddddddddddddddd
+    dddddddddddddddd
+    dddddddddddddddd
+    dddddddddddddddd
+    dddddddddddddddd
+    gggggggggggggggg
+    eeeeeeeeeeeeeeee
     bbbbbbbbbbbbbbbb
-    BBBBBBBBBBBBBBBB
-    nnnnnnnnnnnnnnnn
-    bbbbbbbbbbbbbbbb
-    bbbbbbbbbbbbbbbb
-    bbbbbbbbbbbbbbbb
-    bbbbbbbbbbbbbbbb
-    bbbbbbbbbbbbbbbb
-    bbbbbbbbbbbbbbbb
-    bbbbbbbbbbbbbbbb
-    BBBBBBBBBBBBBBBB
-    nnnnnnnnnnnnnnnn
-    bbbbbbbbbbbbbbbb
-    bbbbbbbbbbbbbbbb
-    bbbbbbbbbbbbbbbb
-''')
-texture('block/separation_cell_bottom', lambda: H.draw(CELL_BOTTOM, {
-    'b': '#545459', 'B': '#606065', 'n': '#4A4A4F'}), wrap=False)
+    dddddddddddddddd
+    dddddddddddddddd
+    dddddddddddddddd
+""")
+texture('block/separation_cell_bottom', lambda: H.draw(CELL_BOTTOM, CELL_STEEL), wrap=False)
 
 # ================================================================================================ the metal blocks
 

@@ -13755,3 +13755,66 @@ there (see TEST_REPORT).
     flats 0.21 with 10 colours (were 0.13 with 4).
 - Ponder scenes, GameTests (`AcceleratorTests`, `AssemblyTests`; the superconducting magnet's forming split into its
   own test), the lang, JEI text, FEATURES and the quest book follow the new size.
+
+## 186. Core's weakest textures redrawn by hand (0.146.0)
+
+From the task "Improve Core's weakest textures". Taran (2026-12-15): "Can you improve all of Esoterra: Core's weakest
+textures?", then "The water cooler and heat sink are already good.", and then "Can you use the before textures for the
+radiator, barium, the titanium block, and titanium plating? For the steel block, can you make a new texture that reads
+more as a raw material? Next, can you update the weakest textures for functional machines in titanium, iron, copper,
+steel, and aluminum?" The weakest were the three groups under "What most needs redoing" in `docs/VISUAL_STYLE.md`
+(machines left flat, textures still drawn from noise, and the light metals' blocks sharing one design), and then the
+metal tiers' machines. Built on dev e74a314b (0.145.0); texture-only, so not built or tested (Taran, 2026-12-14:
+texture-only changes need neither).
+
+379 textures changed and nothing else: no model, blockstate, mcmeta or name. 144 are a grid of letters in a
+`hand_drawn` palette now, but for the frost on the aluminium column, which lies by a field set by hand
+(`gen_air_art.FROST_COARSE`, `FROST_FINE` and `GRAIN`) in place of a random one. The other 235 are the metal tiers'
+machines, still Create's drawings recoloured, in fewer and steadier shades.
+
+- **Machines that were flat** get Create's depth: an outer line, a bevel lit top and left, a dark gap, a panel in
+  bands and the working part. The Lead Pig is a round cast drum in bands with a trefoil on its lid; the Radiation
+  Counter a case with a handle and a needle dial (16 dial frames); the Polonium Heater, the Separation Cell, the Flow
+  Cell's plate, stack and terminals, the field magnets with their yoke, the Gas Lamp's brass, the Sintering Clamp's
+  bed, jaws and terminals, the Thermite Crucible's inside and the gasoline engine's block, sleeve, piston, belt,
+  flywheel, filler and muffler (the off-roader's baked texture follows). The Crystal Puller's susceptor, quartz and
+  carbon (cold and hot) too. In `tools/art_uranium.py`, `art_pile_uses.py`, `art_rare_earths.py`, `art_silicon.py`,
+  `art_refinery_uses.py`, `art_rare_earth_uses.py`, `art_hard_metals.py`, `art_refinery.py` and `gen_gasoline.py`.
+- **Faces still drawn from noise** (new `tools/art_faces.py`, saved by `gen_assets.save_faces`): the Electrolyser's
+  plate, Bakelite, poles and terminals, the carbon electrode block, the spark plug's shell, the Pressurizer's vessel
+  side, top and bottom in all five looks, the retort stand, the frosted and frozen aluminium column and frosted
+  expansion valve, and the coil winder's wire. The frosted column keeps the unfrosted column's colours under its rime,
+  so up to 61 colours. The procedural functions they replace are gone from `gen_assets.py`, `gen_air_art.py` and
+  `gen_coiling.py`. The Water Cooler and the Heat Sink keep their faces, and the radiator and titanium plating keep
+  theirs too (their generators in `gen_assets.py` stay), as Taran asked.
+- **Items still drawn from noise** (new `tools/art_parts.py`): the saw blades (stone, golden, diamond, as blocks and
+  items), the four drill bits, the beta-alumina tube fired and unfired, the carbon electrode baked and unbaked, the
+  polyethylene bushing, the PVC pipe item (`pvc_pipe_item_texture` is gone), the unfinished lead-acid and
+  sodium-sulfur batteries, and the titanium, zirconium and hafnium sponges.
+- **Metal blocks** (new `tools/art_metal_blocks.py`): their old designs typed as letters in each metal's palette from
+  `art_metals`: aluminium brushed, bronze beaten and the brass clockwork. Steel, which Taran asked to read more as a
+  raw material, is a cast block: a plain face under its mill scale, a lip lit top and left, a few dull lines where it
+  cooled, and its exposed looks rusting in blots over that face. The titanium block and its three tints stay as they
+  were (`tools/gen_metal_blocks.py` keeps titanium alone). Magnesium, calcium and strontium each have their own
+  (`tools/art_earths.py`): magnesium clouded with a dull film and worn bright at its edges, calcium blooming white
+  crusts, strontium yellowing in from two corners. Barium keeps the drawing the four shared, as Taran asked. The
+  sulfur block is a crust of crystals (`gen_dyes_art.py`).
+- **The metal tiers' machines** (`art_metals.MACHINE_FRAME`, `MACHINE_PANELS` and `machine_shades`, read by
+  `gen_assets.casing_shades`): the press, mixer, millstone, fan, saw, drill, deployer and arm of iron, steel,
+  aluminium and titanium, in all 13 of their looks, 18 or 19 textures each. They are Create's machines recoloured, and
+  each pixel used to take whichever of its casing's shades matched its brightness, the rivet heads' glints and the
+  seams' shadows among them, so the spruce grain in Create's panels came out as grey speckle at full contrast. Now
+  they work as copper's always have (`art_kinetic.MACHINE_FRAME` and `MACHINE_PANEL`): the frame in the letters the
+  casing's frame is drawn in, the panel in a few of its panel's, each repeated as often as it shows there. A panel
+  reads as the same plate as the casing beside it, and the grain fades to a shadow line or two. Rust still goes on as
+  before (`rust_patches`), and titanium's tints come in their own palettes. Copper's machines are left as they were,
+  as they already worked this way. The drill's top comes out as it was but in aluminium, and what Create draws in its
+  own colours (the millstone's stone, the saw's blade) doesn't change.
+- Numbers, over the 144 drawn by hand: colours a texture down from 13 to 8 (median; at most 183 down to 61), pixels
+  alone from 0.13 to 0.02 (median; at most 0.98 down to 0.30), sd/mean up from 0.17 to 0.24. Two are still over a
+  quarter alone: the frosted column's top (0.27, frost) and the Sintering Clamp's terminal (0.30, five colours). The
+  235 machines go from 13 to 11 colours (median) and the pixels alone from 0.12 to 0.09; what changes is how far apart
+  the panel's shades are, which the pictures show better than a number.
+- Left as they were: the Crystal Puller's front, inside, glass, melt and boule; the Pressurizer's axis, front, sides,
+  top, needle and valve; the unfrosted aluminium column; the Radiation Counter's items; the radiator, titanium plating,
+  the titanium block and barium, as Taran asked; and the cyclotron, redrawn in 0.145.0.

@@ -153,32 +153,24 @@ CRUCIBLE_TOP = rows_of('''
     ccccbjqqqqpjhhhm
     bbbbbjpppppjmmmm
 ''')
-# the inside: fired clay smoked a warm grey-brown, darker in patches (s) where the burns have scorched it
-CRUCIBLE_INSIDE = rows_of('''
-    ccccccssccccccbb
-    cccccsssscccccbb
-    ccbbcccsscccccbc
-    cbbbbccccccccccc
-    cccbbccccccssccc
-    cccccccccccsssbc
-    cccssccccccbsbbc
-    ccsssscccccccccc
-    cccsssccbbcccccc
-    ccccccccbbbccccc
-    cbbccccccbbcccss
-    cbbbccccccccccss
-    cccbccccssccccbc
-    ccccccccsssccccc
-    ccssccccsscccccc
-    cssscccccccbbccc
-''')
 # the bricks in the Fire Bricks block's own buff (art_workshop.FIRE_BRICK_COLOURS['buff'], copied, as importing that
 # module would draw its textures again); the inside in its smoked clay
 CRUCIBLE_COLOURS = {'H': '#DCC39E', 'h': '#D4B791', 'm': '#CCAC84', 'd': '#C1A17B', 'e': '#B79672',
                     'k': '#E5D1AC', 'c': '#D3B98E', 'b': '#C8AD84', 'a': '#BDA17B',
                     'r': '#D8BB9C', 'q': '#C8A486', 'p': '#BE9A7C', 'n': '#B38F73',
                     'j': '#A07E5E', 'o': '#967355'}
-CRUCIBLE_INSIDE_COLOURS = {'c': '#8C7A68', 'b': '#9A8774', 's': '#7C6B5B'}
+
+
+def _smoked(c, share=0.5, smoke=(0x3E, 0x33, 0x2C)):
+    """A brick's colour smoked by the burns: a share of the way to soot's brown-black."""
+    r, g, b, _ = H.colour(c)
+    return '#%02X%02X%02X' % tuple(round(v + (w - v) * share) for v, w in zip((r, g, b), smoke))
+
+
+# the inside: the same bricks and joints, the lining seen from within, smoked half way to soot by the burns (the walls'
+# inner faces and the hollow's floor each show the part of it where they lie)
+CRUCIBLE_INSIDE = CRUCIBLE_SIDE
+CRUCIBLE_INSIDE_COLOURS = {k: _smoked(v) for k, v in CRUCIBLE_COLOURS.items()}
 texture('block/thermite_crucible_side', lambda: H.draw(CRUCIBLE_SIDE, CRUCIBLE_COLOURS))
 texture('block/thermite_crucible_top', lambda: H.draw(CRUCIBLE_TOP, CRUCIBLE_COLOURS))
 texture('block/thermite_crucible_inside', lambda: H.draw(CRUCIBLE_INSIDE, CRUCIBLE_INSIDE_COLOURS))

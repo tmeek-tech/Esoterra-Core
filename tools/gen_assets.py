@@ -683,7 +683,7 @@ PVC_SHADES = hexes(0x80848A, 0x9EA2A8, 0xB8BCC0, 0xCCCFD2, 0xDCDEE0, 0xE8EAEB, 0
 # brown Bakelite, as the Arc Furnace's bushings are drawn (gen_arc_furnace)
 BAKELITE_SHADES = hexes(0x1E0C06, 0x2C1209, 0x401A0C, 0x562410, 0x6C2E14, 0x823A1A, 0x9C4C24, 0xC07848, 0xE8B488)
 # the Bakelite sheet is black (Taran, 2026-11-30: "Can you make bakelite sheets black instead?"), the warm black of the
-# Electrolyser's head (BLACK_BAKELITE) with a glossy light along its edge, about as dark as vanilla's coal and netherite
+# Electrolyser's head (art_faces.BAKELITE) with a glossy light along its edge, about as dark as vanilla's coal and netherite
 BLACK_BAKELITE_SHADES = hexes(0x121010, 0x181514, 0x1E1A19, 0x241F1E, 0x2A2523, 0x312B29, 0x3A3431, 0x4E4744, 0x7C736E)
 BLISTER_STEEL_SHADES = hexes(0x222226, 0x2E2E33, 0x3E3E43, 0x505055, 0x646469, 0x7A7A7F, 0x929297, 0xB0B0B4, 0xD0D0D2)
 
@@ -708,8 +708,6 @@ def create_item_texture(shape, shades, seed=None, blisters=False):
     return img
 
 
-# steel, as the Carbon Electrode's stub is drawn: outline, light, top, front, shadow
-STEEL_ITEM = ((0x18, 0x19, 0x1C), (0xAE, 0xAC, 0xAE), (0x7A, 0x79, 0x7C), (0x5A, 0x5A, 0x5E), (0x3E, 0x3E, 0x43))
 # unfired clay, coloured as vanilla's clay ball: outline, shade, body, lit face, highlight
 CLAY_BALL = ((0x40, 0x44, 0x5A), (0x75, 0x7D, 0x90), (0x94, 0x99, 0xA4), (0xA1, 0xA7, 0xB1), (0xAF, 0xB9, 0xD6))
 # the heap a clay pack's charge makes in its tub, and the lumps of it that catch the light
@@ -783,224 +781,6 @@ def cementation_pack_texture():
                              [(gen_colours.texture('minecraft:item/iron_ingot'), 9, 6, 5, 3)])
 
 
-# saw blades, drawn like vanilla's stonecutter blade: the top half of a disc centred on the bottom edge of the
-# texture, which Create's blade models show (rows 8-16). Each material has its own edge, and the pattern repeats
-# every three teeth so the animation, which turns the blade three teeth, loops.
-BLADE_CENTRE, BLADE_BODY, BLADE_TIP = (8.0, 16.0), 5.9, 7.7
-BLADE_REPEAT, BLADE_FRAMES = 3, 9
-BLADES = {
-    # chipped stone: uneven teeth, grit that turns with the disc
-    'stone': {'teeth': 18, 'edge': 'chipped', 'hub': (0x4E, 0x4C, 0x49),
-              'body': ((0x5A, 0x58, 0x55), (0xA6, 0xA3, 0x9E)), 'tooth': ((0x74, 0x72, 0x6E), (0xCE, 0xCB, 0xC4))},
-    # gold: hooked teeth and a polished band
-    'gold': {'teeth': 18, 'edge': 'hooked', 'hub': (0x8E, 0x62, 0x14),
-             'body': ((0xB8, 0x86, 0x1A), (0xFF, 0xE6, 0x6E)), 'tooth': ((0xC8, 0x92, 0x16), (0xFF, 0xF6, 0xB0))},
-    # diamond: a steel disc with diamond segments set into its rim, slots between them
-    'diamond': {'teeth': 15, 'edge': 'segmented', 'hub': (0x4A, 0x50, 0x58),
-                'body': ((0x5E, 0x64, 0x6C), (0xC2, 0xC9, 0xD0)), 'tooth': ((0x1E, 0x9C, 0x92), (0xB8, 0xFF, 0xF6))},
-}
-
-
-def blade_point(blade, x, y, turn):
-    """What the blade is at a point: None outside it, else (part, shade, place within the tooth, which tooth)."""
-    dx, dy = x - BLADE_CENTRE[0], BLADE_CENTRE[1] - y
-    r = math.hypot(dx, dy)
-    if r > BLADE_TIP + .3:
-        return None
-    a = (math.atan2(dy, dx) + turn) * blade['teeth'] / (2 * math.pi)
-    u, tooth = a % 1.0, int(math.floor(a)) % BLADE_REPEAT
-    edge = blade['edge']
-    if edge == 'hooked':
-        tip = BLADE_BODY - .3 + (BLADE_TIP - BLADE_BODY + .3) * u
-    elif edge == 'chipped':
-        tip = BLADE_BODY - .2 + (BLADE_TIP - BLADE_BODY + .2) * (.6, 1.0, .8)[tooth] * (1 - abs(u - .5) * 2) ** .7
-    else:
-        tip = BLADE_TIP - .25 if u > .22 else BLADE_BODY - 1.2
-    if r > tip:
-        return None
-    if r < 2.4:
-        return 'hub', 0, u, tooth
-    if r > BLADE_BODY - .35 and (edge != 'segmented' or u > .22):
-        return 'tooth', min(1.0, max(0.0, (r - BLADE_BODY) / (BLADE_TIP - BLADE_BODY))), u, tooth
-    return 'body', r / BLADE_BODY, u, tooth
-
-
-def saw_blade_frame(material, turn, ss=4):
-    """One frame of a blade, supersampled: a pixel is blade if most of it is, coloured by the part most of it is."""
-    blade = BLADES[material]
-    img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
-    for py in range(7, 16):
-        for px in range(16):
-            hits = [p for sy in range(ss) for sx in range(ss)
-                    if (p := blade_point(blade, px + (sx + .5) / ss, py + (sy + .5) / ss, turn)) is not None]
-            if len(hits) * 2 < ss * ss:
-                continue
-            parts = {}
-            for p in hits:
-                parts.setdefault(p[0], []).append(p)
-            part = max(parts, key=lambda k: len(parts[k]))
-            ps = parts[part]
-            t = sum(p[1] for p in ps) / len(ps)
-            u, tooth = ps[len(ps) // 2][2], ps[len(ps) // 2][3]
-            if part == 'hub':
-                col = blade['hub']
-            elif part == 'tooth':
-                col = mix(blade['tooth'][0], blade['tooth'][1], .35 + .65 * t)
-            else:
-                s = .35 + .45 * t
-                if blade['edge'] == 'chipped':
-                    s += (random.Random(f'grit/{tooth}/{int(u * 2)}/{int(t * 4)}').random() - .5) * .5
-                elif blade['edge'] == 'hooked':
-                    s += .35 if .62 < t < .8 else 0
-                else:
-                    s -= .2 if .55 < t < .7 else 0
-                col = mix(blade['body'][0], blade['body'][1], max(0.0, min(1.0, s)))
-            img.putpixel((px, py), col + (255,))
-    # outline: the upper left rim catches the light, every other outer edge is darker
-    src = img.load()
-    out = img.copy()
-    dst = out.load()
-    for py in range(7, 16):
-        for px in range(16):
-            if src[px, py][3] == 0:
-                continue
-            up = src[px, py - 1][3] == 0
-            side = any(not 0 <= px + d < 16 or src[px + d, py][3] == 0 for d in (-1, 1))
-            col = src[px, py][:3]
-            if up and px < 8:
-                col = mix(col, (255, 255, 255), .25)
-            elif up or side:
-                col = mix(col, (0, 0, 0), .3)
-            dst[px, py] = col + (255,)
-    return out
-
-
-def saw_blade_strip(material):
-    """The turning blade: BLADE_FRAMES frames, a third of a tooth apart, stacked for a .mcmeta animation."""
-    teeth = BLADES[material]['teeth']
-    img = Image.new('RGBA', (16, 16 * BLADE_FRAMES), (0, 0, 0, 0))
-    for k in range(BLADE_FRAMES):
-        img.paste(saw_blade_frame(material, -k / BLADE_FRAMES * BLADE_REPEAT * 2 * math.pi / teeth), (0, 16 * k))
-    return img
-
-
-# item icons for drill bits and saw blades (DrillBits, SawBlades). Bits are a fluted cone pointing up and right like a
-# tool, on the iron shank they are set on; a blade is the whole disc, on the iron sheet at its middle
-BIT_COLOURS = {
-    'stone': ((0x4E, 0x4C, 0x49), (0xB4, 0xB1, 0xAB)),
-    'iron': ((0x6A, 0x6A, 0x6A), (0xF0, 0xF0, 0xF0)),
-    'gold': ((0x9A, 0x6A, 0x10), (0xFF, 0xF0, 0x8A)),
-    'diamond': ((0x16, 0x80, 0x78), (0xC8, 0xFF, 0xF8)),
-}
-ICON_IRON = ((0x50, 0x50, 0x54), (0xB8, 0xB8, 0xBC))
-# Create's iron blade is vanilla's stonecutter blade; its icon gets hooked teeth like gold's
-ICON_BLADES = dict(BLADES, iron={'teeth': 16, 'edge': 'hooked', 'hub': (0x5C, 0x5C, 0x5C),
-                                 'body': ((0x80, 0x80, 0x80), (0xE2, 0xE2, 0xE2)),
-                                 'tooth': ((0x9A, 0x9A, 0x9A), (0xFF, 0xFF, 0xFF))})
-
-
-def icon_outline(img):
-    """An item's rim: dark on the lower right edges, a little dark on the upper left."""
-    src = img.load()
-    out = img.copy()
-    dst = out.load()
-
-    def clear(x, y):
-        return not (0 <= x < 16 and 0 <= y < 16) or src[x, y][3] == 0
-
-    for py in range(16):
-        for px in range(16):
-            if src[px, py][3] == 0:
-                continue
-            col = src[px, py][:3]
-            if clear(px + 1, py) or clear(px, py + 1):
-                col = mix(col, (0, 0, 0), .45)
-            elif clear(px - 1, py) or clear(px, py - 1):
-                col = mix(col, (0, 0, 0), .2)
-            dst[px, py] = col + (255,)
-    return out
-
-
-def drill_bits_icon(material, ss=4):
-    dark, light = BIT_COLOURS[material]
-    base, tip, radius, flutes, band = (5.2, 10.8), (14.4, 1.6), 5.0, 2.2, .45
-    length = math.hypot(tip[0] - base[0], tip[1] - base[1])
-    ux, uy = (tip[0] - base[0]) / length, (tip[1] - base[1]) / length
-    rnd = random.Random('bits/' + material)
-
-    def where(x, y):
-        dx, dy = x - base[0], y - base[1]
-        u, v = (dx * ux + dy * uy) / length, dx * -uy + dy * ux
-        if 0 <= u <= 1 and abs(v) <= radius * (1 - u):
-            return 'bit', u, v / max(radius * (1 - u), .01)
-        r = 1.5 * (1.4 if u > -.08 else 1)  # a collar where the shank meets the cone
-        if -.36 <= u < 0 and abs(v) <= r:
-            return 'shank', u, v / r
-        return None
-
-    img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
-    for py in range(16):
-        for px in range(16):
-            hits = [h for sy in range(ss) for sx in range(ss) if (h := where(px + (sx + .5) / ss, py + (sy + .5) / ss))]
-            if len(hits) * 2 < ss * ss:
-                continue
-            kinds = [h[0] for h in hits]
-            kind = max(set(kinds), key=kinds.count)
-            hs = [h for h in hits if h[0] == kind]
-            u, across = sum(h[1] for h in hs) / len(hs), sum(h[2] for h in hs) / len(hs)
-            if kind == 'shank':
-                col = mix(*ICON_IRON, max(0, min(1, .62 - across * .4)))
-            else:
-                # a flute winding round the cone, in shadow, and the lip of its cutting edge catching the light
-                phase = (u * length / flutes - across * .5) % 1.0
-                t = .7 - across * .3 + (-.45 if phase < band else .2 if phase < band + .12 else 0)
-                if material == 'stone':
-                    t += rnd.uniform(-.18, .18)
-                col = mix(dark, light, max(0, min(1, t)))
-            img.putpixel((px, py), col + (255,))
-    return icon_outline(img)
-
-
-def saw_blade_icon(material, ss=4):
-    global BLADE_CENTRE
-    blade = ICON_BLADES[material]
-    saved, BLADE_CENTRE = BLADE_CENTRE, (8.0, 8.0)
-    img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
-    try:
-        for py in range(16):
-            for px in range(16):
-                hits = [p for sy in range(ss) for sx in range(ss)
-                        if (p := blade_point(blade, px + (sx + .5) / ss, py + (sy + .5) / ss, .3)) is not None]
-                if len(hits) * 2 < ss * ss:
-                    continue
-                parts = {}
-                for p in hits:
-                    parts.setdefault(p[0], []).append(p)
-                part = max(parts, key=lambda k: len(parts[k]))
-                ps = parts[part]
-                t = sum(p[1] for p in ps) / len(ps)
-                u, tooth = ps[len(ps) // 2][2], ps[len(ps) // 2][3]
-                light = -(px + py - 15) / 40  # from the upper left, across the disc
-                if part == 'hub':
-                    r = math.hypot(px + .5 - 8, py + .5 - 8)
-                    col = (0x30, 0x30, 0x32) if r < 1.0 else mix(*ICON_IRON, .7 + light * 3)
-                elif part == 'tooth':
-                    col = mix(blade['tooth'][0], blade['tooth'][1], .35 + .65 * t)
-                else:
-                    s = .35 + .45 * t + light
-                    if blade['edge'] == 'chipped':
-                        s += (random.Random(f'grit/{tooth}/{int(u * 2)}/{int(t * 4)}').random() - .5) * .5
-                    elif blade['edge'] == 'hooked':
-                        s += .35 if .62 < t < .8 else 0
-                    else:
-                        s -= .2 if .55 < t < .7 else 0
-                    col = mix(blade['body'][0], blade['body'][1], max(0.0, min(1.0, s)))
-                img.putpixel((px, py), col + (255,))
-    finally:
-        BLADE_CENTRE = saved
-    return icon_outline(img)
-
-
 def gen_textures():
     import art_kinetic  # noqa: F401  (its drawings register themselves)
     import art_metals  # noqa: F401
@@ -1046,13 +826,13 @@ def gen_textures():
     # other metals' (art_metals.py, 0.111.0): drawn by hand as grids, written by hand_drawn.py
     hand_drawn.save(sys.modules[__name__])
 
+    # the saw blades (their items, and the turning strips the blade models show) and the drill bits, drawn in
+    # art_parts.py; each strip turns the blade three teeth in nine frames, a frame a tick
+    import art_parts
+    hand_drawn.save(sys.modules[__name__], names=[name for name in art_parts.NAMES
+                                                  if name.endswith(('saw_blade', 'saw_blade_static', 'drill_bits'))])
     for blade in SAWS:
-        save_png(saw_blade_strip(blade), asset('textures', 'block', blade_name(blade) + '.png'))
         write_json(asset('textures', 'block', blade_name(blade) + '.png.mcmeta'), {'animation': {'frametime': 1}})
-        save_png(saw_blade_frame(blade, 0), asset('textures', 'block', blade_name(blade) + '_static.png'))
-    for material in FITTINGS:
-        save_png(drill_bits_icon(material), asset('textures', 'item', bits_name(material) + '.png'))
-        save_png(saw_blade_icon(material), asset('textures', 'item', blade_name(material) + '.png'))
 
     # Steel Casing is the steel gearbox's casing texture as a block, connected like Create's casings, and Iron Casing
     # and Aluminium Casing are their gearboxes' the same way (an Iron Casing never rusts, as Create's Copper Casing
@@ -4165,37 +3945,19 @@ def shine(t):
     return along(BRASS_SHINE, t)
 
 
-def polish(x, y):
-    """Polished brass's soft fall of light across a face, brighter toward its upper left."""
-    return 0.06 * (1 - (x + y) / 15)
-
-
-def brass_clockwork_texture(seed):
-    """The polished brass of the clockwork shafts, cogs and brackets. Columns 0-2 are the arbor, lit on one side and
-    shaded on the other so the slender rod reads as round; 3-6 by 0-3 is a hub's face, a polished boss round the
-    arbor; 3-6 by 4-7 a hub's banded side; the rest is smooth polished brass for rims, spokes, teeth and bridges."""
-    rnd = random.Random(seed)
-    img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
-    for y in range(16):
-        for x in range(16):
-            img.putpixel((x, y), shine(0.6 + polish(x, y) + rnd.uniform(-0.015, 0.015)) + (255,))
-    for y in range(16):
-        for x, t in ((0, 0.92), (1, 0.64), (2, 0.32)):
-            img.putpixel((x, y), shine(t + rnd.uniform(-0.01, 0.01)) + (255,))
-    for y in range(4):
-        for x in range(3, 7):
-            img.putpixel((x, y), shine(0.34 if x in (3, 6) or y in (0, 3) else 0.78) + (255,))
-    for y in range(4, 8):
-        for x in range(3, 7):
-            img.putpixel((x, y), shine((0.3, 0.88, 0.66, 0.32)[y - 4]) + (255,))
-    return img
+def brass_clockwork_texture(seed=None):
+    """The polished brass of the clockwork shafts, cogs and brackets, drawn by hand (art_metal_blocks, 0.146.0):
+    columns 0-2 the arbor, 3-6 by 0-3 a hub's face, 3-6 by 4-7 a hub's banded side, the rest polished brass for rims,
+    spokes, teeth and bridges. seed is no longer used."""
+    import art_metal_blocks
+    return art_metal_blocks.image('block/brass_clockwork')
 
 
 # rough metal: base, dark, light. Iron and steel set grey, zinc a little green as Create's is, netherite near black
 
 
-# Each metal's block is drawn as that metal is worked (gen_metal_blocks): steel as tread plate, aluminium polished,
-# bronze beaten by hand and titanium faced on a lathe. (0.52.2 had drawn them from vanilla's and Create's storage blocks
+# Each metal's block is drawn as that metal is worked (art_metal_blocks, by hand since 0.146.0): steel cast with
+# its mill scale, aluminium polished, bronze beaten by hand, and titanium faced on a lathe (gen_metal_blocks). (0.52.2 had drawn them from vanilla's and Create's storage blocks
 # in the metals' colours; Taran asked for them to be unique.) Tin and lead have 0.52.2's drawings back, vanilla copper's
 # riveted plate and netherite's frame (its purple flecks left out) in their colours: Taran, on 0.61.1's rolled tin and
 # lead, "make lead and tin blocks be the 'until now' textures". (drawing, how much of its hue varies with it, None for
@@ -4205,15 +3967,18 @@ RESTYLED_METAL_BLOCKS = {'tin': ('minecraft:block/copper_block', None, 1.0),
 
 
 def metal_block_texture(metal):
-    """Block of a metal: its own drawing (gen_metal_blocks) in the metal's colours, or for tin and lead 0.52.2's
-    (RESTYLED_METAL_BLOCKS)."""
+    """Block of a metal: its own drawing (art_metal_blocks, or gen_metal_blocks for titanium), or for tin and lead
+    0.52.2's (RESTYLED_METAL_BLOCKS)."""
     import gen_colours
+    import art_metal_blocks
     import gen_metal_blocks
     if metal in RESTYLED_METAL_BLOCKS:
         drawing, hue, contrast = RESTYLED_METAL_BLOCKS[metal]
         return gen_colours.restyle(gen_colours.texture(drawing), PALETTES[metal][0], contrast, hue)
-    base, dark, light = PALETTES[metal][:3]
-    return gen_metal_blocks.texture(metal, base, dark, light)
+    if metal in gen_metal_blocks.DRAWINGS:
+        base, dark, light = PALETTES[metal][:3]
+        return gen_metal_blocks.texture(metal, base, dark, light)
+    return art_metal_blocks.image(f'block/{metal}_block')
 
 
 # The steel block's weathered stage, and the waxed twins of both stages. 0.65.0 added them after Taran asked to "add
@@ -4222,18 +3987,16 @@ def metal_block_texture(metal):
 # (gen_tinted_titanium_blocks).
 WEATHERED_METAL_BLOCKS = {'steel': ('exposed_steel_block', 'waxed_steel_block', 'waxed_exposed_steel_block')}
 # Each weathered block has four looks, picked at random per block as the ores' are (0.44.1). That way a floor or wall
-# of them doesn't repeat one block's rust as a grid. Each look has the same amount of rust, moved about (each look's
-# seed).
+# of them doesn't repeat one block's rust as a grid. Each look has the same amount of rust, moved about (art_metal_blocks
+# places it by hand; these were the procedural looks' seeds, and their count is the number of looks).
 WEATHERED_LOOKS = {'steel': (11, 3, 83, 13)}
 
 
 def weathered_metal_block_texture(metal, look=0):
-    """The weathered stage of a steel block, in one of its looks. It is steel's tread plate in exposed steel's colours,
-    spotted with rust as exposed steel parts are (rust_patches). The rust gathers in the shadows under its bars."""
-    import gen_metal_blocks
-    seed = WEATHERED_LOOKS[metal][look]
-    base, dark, light = PALETTES['exposed_steel'][:3]
-    return rust_patches(gen_metal_blocks.texture('steel', base, dark, light), 'exposed_steel', seed, cover=0.22)
+    """The weathered stage of a steel block, in one of its looks. It is steel's cast block in exposed steel's
+    colours, spotted with rust over its face (art_metal_blocks)."""
+    import art_metal_blocks
+    return art_metal_blocks.image('block/exposed_steel_block' + (f'_{look}' if look else ''))
 
 
 def soft_patches(img, colour, seed, cover, strong, faint, cells=((5, 0.7), (2, 0.3))):
@@ -4275,7 +4038,7 @@ def gen_weathered_metal_blocks():
 # stages, each a different color". Beside heat, or fired in a Furnace, a block of titanium turns gold at Hot, purple at
 # Searing and blue at Blazing for good, as plating and parts do (TitaniumBlock, Tints). Each colour has four looks,
 # picked at random per block as the ores' are (0.44.1). The next colour's soft patches are moved about by each look's
-# seed.
+# seed (art_metal_blocks places them by hand; the count of these is the number of looks).
 TINTED_TITANIUM_LOOKS = (9, 4, 12, 20)
 
 
@@ -4396,6 +4159,13 @@ def heat_sink_model():
             'textures': {'base': 'esoterra_core:block/heat_sink_base', 'fin': 'esoterra_core:block/heat_sink_fin',
                          'particle': 'esoterra_core:block/heat_sink_fin'},
             'elements': elements}
+
+
+def save_faces(*names):
+    """Write the machine faces drawn by hand in art_faces.py, by name (block/...)."""
+    import art_faces  # noqa: F401 (registers its drawings)
+    import hand_drawn
+    hand_drawn.save(sys.modules[__name__], names=set(names))
 
 
 def gen_heat_sink():
@@ -5765,177 +5535,11 @@ def gen_steam_engine_ponder():
 
 # ------------------------------------------------------------------------------------------------ electrolysis
 
-# moulded Bakelite, a deep glossy brown: dark, base, light. The Electrolyser's is black, as electrical Bakelite mostly
-# was (Taran, 0.26.0: fewer brown pixels on it)
-BAKELITE_MOULDED = ((0x3A, 0x1A, 0x0A), (0x62, 0x30, 0x14), (0xB8, 0x74, 0x40))
-BLACK_BAKELITE = ((0x0E, 0x0C, 0x0B), (0x20, 0x1C, 0x1A), (0x50, 0x49, 0x44))
-# tinned steel, for the clamps an Electrolyser's terminals sit in: dark, base, light
-TINNED = ((0x5E, 0x60, 0x66), (0x9C, 0x9E, 0xA4), (0xD8, 0xDA, 0xDE))
-# baked carbon, grey-black with a dull sheen; unbaked, browner and matt with the tar still soft in it
-CARBON = ((0x1A, 0x1A, 0x1E), (0x38, 0x39, 0x3E), (0x84, 0x86, 0x8E))
-GREEN_CARBON = ((0x1C, 0x16, 0x10), (0x36, 0x2D, 0x24), (0x5C, 0x50, 0x42))
-# the Electrolyser's terminals: copper studs in the red and blue of Power Grid's + and -. dark, base, light
-TERMINAL_COPPER = ((0xA4, 0x4C, 0x2F), (0xD6, 0x7B, 0x5B), (0xF4, 0xA6, 0x80))
-TERMINAL_RED = ((0x8A, 0x16, 0x16), (0xC8, 0x2A, 0x2A), (0xF2, 0x64, 0x5A))
-TERMINAL_BLUE = ((0x1A, 0x3A, 0x8A), (0x2C, 0x5E, 0xCC), (0x6E, 0xA0, 0xF4))
-
-
 def shade(palette, t):
     """A colour from dark (0) through base (0.5) to light (1)."""
     dark, base, light = palette
     t = max(0.0, min(1.0, t))
     return mix(dark, base, t * 2) if t < 0.5 else mix(base, light, (t - 0.5) * 2)
-
-
-def bakelite_texture(seed, palette=BAKELITE_MOULDED):
-    """Moulded Bakelite for the Electrolyser's head, faintly mottled where the wood flour in it shows. Rows 0 to 7
-    are its top, the moulded edge round it lit; rows 8 to 13 its sides, lit along the rounded top edge and shadowed
-    at the foot."""
-    rnd = random.Random(seed)
-    blobs = [(rnd.uniform(0, 16), rnd.uniform(0, 16), rnd.uniform(1.5, 3.5), rnd.choice((-1, 1))) for _ in range(10)]
-    img = Image.new('RGBA', (16, 16))
-    for y in range(16):
-        for x in range(16):
-            t = 0.5 + rnd.uniform(-0.03, 0.03)
-            for bx, by, r, sign in blobs:
-                d = math.hypot(x - bx, y - by)
-                if d < r:
-                    t += sign * 0.09 * (1 - d / r)
-            if y < 8 and (x in (2, 13) or y in (0, 7)):
-                t += 0.16
-            if y == 8:
-                t += 0.22
-            if y == 13:
-                t -= 0.18
-            img.putpixel((x, y), shade(palette, t) + (255,))
-    return img
-
-
-def electrolyser_plate_texture(seed):
-    """The steel plate the Electrolyser stands on: brushed along its length. Rows 0 to 11 are its faces, rows 12 and
-    13 its edge, lit along the top."""
-    base, dark, light, _ = PALETTES['steel']
-    rnd = random.Random(seed)
-    streak = [rnd.uniform(-0.1, 0.1) for _ in range(16)]
-    img = Image.new('RGBA', (16, 16))
-    for y in range(16):
-        for x in range(16):
-            t = 0.5 + streak[y] + rnd.uniform(-0.04, 0.04)
-            if y == 12:
-                t += 0.25
-            if y == 13:
-                t -= 0.2
-            img.putpixel((x, y), shade((dark, base, light), t) + (255,))
-    return img
-
-
-def terminals_texture(seed, copper=TERMINAL_COPPER):
-    """The terminals: copper for the studs (rows 0 to 3, the top lit), then the red collar of the + (rows 4 to 7) and
-    the blue of the - (rows 8 to 11), each with a lit rim round the top and a darker band for its sides at x 4 to 7.
-    The collars' tops have a dark hole in the middle, where an Electrolyser's electrode stands. The studs' copper is
-    dark, base and light, as shade() takes it."""
-    rnd = random.Random(seed)
-    img = Image.new('RGBA', (16, 16))
-    for y in range(16):
-        for x in range(16):
-            n = rnd.uniform(-0.04, 0.04)
-            if y < 4:
-                col = shade(copper, (0.78 if y < 2 else 0.42 - 0.1 * (y - 2)) + n)
-            elif y < 12:
-                palette = TERMINAL_RED if y < 8 else TERMINAL_BLUE
-                row = (y - 4) % 4
-                if x in (1, 2) and row in (1, 2):
-                    col = (0x14, 0x12, 0x12)
-                elif x < 4:
-                    col = shade(palette, (0.68 if x in (0, 3) or row in (0, 3) else 0.55) + n)
-                else:
-                    col = shade(palette, 0.36 + n)
-            else:
-                col = shade(copper, 0.5 + n)
-            img.putpixel((x, y), col + (255,))
-    return img
-
-
-def electrolyser_poles_texture(seed):
-    """The Electrolyser's terminals, laid out as terminals_texture's (Taran, 0.26.0: fewer red, blue and brown
-    pixels): tinned steel clamps (rows 0 to 3 and 12 to 15), and collars of black Bakelite, the + (rows 4 to 7) and
-    the - (rows 8 to 11) each marked by a single band of red or blue round the top of its side. The collars' tops
-    have a dark hole in the middle, where an electrode stands."""
-    rnd = random.Random(seed)
-    img = Image.new('RGBA', (16, 16))
-    for y in range(16):
-        for x in range(16):
-            n = rnd.uniform(-0.03, 0.03)
-            if y < 4 or y >= 12:
-                col = shade(TINNED, (0.72 if y < 2 else 0.45) + n)
-            else:
-                mark = TERMINAL_RED if y < 8 else TERMINAL_BLUE
-                row = (y - 4) % 4
-                if x in (1, 2) and row in (1, 2):
-                    col = (0x08, 0x07, 0x07)
-                elif x < 4:
-                    col = shade(BLACK_BAKELITE, (0.66 if x in (0, 3) or row in (0, 3) else 0.5) + n)
-                elif row == 0:
-                    col = shade(mark, 0.5 + n)
-                else:
-                    col = shade(BLACK_BAKELITE, 0.42 + n)
-            img.putpixel((x, y), col + (255,))
-    return img
-
-
-def carbon_rod_texture(seed):
-    """A Carbon Electrode as it hangs: grey-black carbon in faint lengthwise grain, each even column lit and each odd
-    one in shadow, so any two columns are a rod's lit and dark sides. Rows 0 and 1 are the cut end; the bottom rows,
-    down in the liquid, are pitted where the carbon is burning away."""
-    rnd = random.Random(seed)
-    grain = [rnd.uniform(-0.06, 0.06) for _ in range(16)]
-    img = Image.new('RGBA', (16, 16))
-    for y in range(16):
-        for x in range(16):
-            if y < 2:
-                t = 0.6 + rnd.uniform(-0.05, 0.05)
-            else:
-                t = (0.56 if x % 2 == 0 else 0.34) + grain[x] + rnd.uniform(-0.05, 0.05)
-                if y >= 12 and rnd.random() < 0.3 + 0.1 * (y - 12):
-                    t -= rnd.uniform(0.15, 0.3)
-            img.putpixel((x, y), shade(CARBON, t) + (255,))
-    return img
-
-
-def electrode_item_texture(seed, palette, stub):
-    """A Carbon Electrode as an item: a thick rod lying corner to corner, lit along its upper left side and outlined.
-    A baked one has a steel stub at its upper end to hang it by; an unbaked one is grainy with coke."""
-    rnd = random.Random(seed)
-    img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
-    ax, ay, bx, by = 3.5, 12.5, 10.5, 5.5
-
-    def capsule(px, py, x0, y0, x1, y1):
-        dx, dy = x1 - x0, y1 - y0
-        t = max(0.0, min(1.0, ((px - x0) * dx + (py - y0) * dy) / (dx * dx + dy * dy)))
-        cross = (dx * (py - y0) - dy * (px - x0)) / math.hypot(dx, dy)
-        return math.hypot(px - x0 - t * dx, py - y0 - t * dy), cross
-    steel = (STEEL_ITEM[4], STEEL_ITEM[2], STEEL_ITEM[1])
-    shape = set()
-    for y in range(16):
-        for x in range(16):
-            d, cross = capsule(x + 0.5, y + 0.5, ax, ay, bx, by)
-            if d < 2.1:
-                t = 0.5 - 0.42 * cross / 2.1 + rnd.uniform(-0.06, 0.06)
-                if not stub and rnd.random() < 0.15:
-                    t += rnd.choice((-0.25, 0.3))
-                img.putpixel((x, y), shade(palette, t) + (255,))
-                shape.add((x, y))
-            elif stub:
-                d, cross = capsule(x + 0.5, y + 0.5, bx, by, bx + 2.5, by - 2.5)
-                if d < 1.0:
-                    img.putpixel((x, y), shade(steel, 0.5 - 0.4 * cross + rnd.uniform(-0.05, 0.05)) + (255,))
-                    shape.add((x, y))
-    outline = mix(palette[0], (0, 0, 0), 0.5)
-    for y in range(16):
-        for x in range(16):
-            if (x, y) not in shape and any((x + dx, y + dy) in shape for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
-                img.putpixel((x, y), outline + (255,))
-    return img
 
 
 def electrolyser_model():
@@ -5983,15 +5587,13 @@ def electrode_rod_model(x):
 
 def gen_electrolysis():
     """The Electrolyser and its Carbon Electrodes, and the recipes that settle and split in basins and vats."""
-    save_png(bakelite_texture(1290, BLACK_BAKELITE), asset('textures', 'block', 'electrolyser_bakelite.png'))
-    save_png(electrolyser_plate_texture(1291), asset('textures', 'block', 'electrolyser_plate.png'))
-    # the arc furnace's and spark plug's terminals; the Electrolyser has poles of its own
-    save_png(terminals_texture(1292), asset('textures', 'block', 'electrolyser_terminals.png'))
-    save_png(electrolyser_poles_texture(1292), asset('textures', 'block', 'electrolyser_poles.png'))
-    save_png(carbon_rod_texture(1293), asset('textures', 'block', 'carbon_electrode.png'))
-    save_png(electrode_item_texture(1294, CARBON, True), asset('textures', 'item', 'carbon_electrode.png'))
-    save_png(electrode_item_texture(1295, GREEN_CARBON, False),
-             asset('textures', 'item', 'unbaked_carbon_electrode.png'))
+    # electrolyser_terminals are the spark plug's; the Electrolyser has poles of its own
+    save_faces('block/electrolyser_bakelite', 'block/electrolyser_plate', 'block/electrolyser_terminals',
+               'block/electrolyser_poles', 'block/carbon_electrode')
+    # the electrodes as items, baked and unbaked (art_parts.py)
+    import art_parts  # noqa: F401  (its drawings register themselves)
+    import hand_drawn
+    hand_drawn.save(sys.modules[__name__], names=['item/carbon_electrode', 'item/unbaked_carbon_electrode'])
     write_json(asset('models', 'block', 'electrolyser.json'), electrolyser_model())
     for side, x in (('anode', 4), ('cathode', 10)):
         write_json(asset('models', 'block', f'electrolyser_{side}.json'), electrode_rod_model(x))
@@ -6087,56 +5689,6 @@ def electrolysis_lang():
 
 # ------------------------------------------------------------------------------------------------ plastics
 
-# polyethylene: milky and waxy, a little see-through. outline, dark (shadow), base, light (the waxy sheen), how opaque
-POLYETHYLENE = ((0x4E, 0x58, 0x56), (0x9C, 0xA8, 0xA4), (0xDC, 0xE4, 0xE0), (0xFF, 0xFF, 0xFF), 235)
-
-
-def outline(img, colour):
-    """A dark rim round everything drawn, as items are drawn."""
-    shape = {(x, y) for y in range(16) for x in range(16) if img.getpixel((x, y))[3]}
-    for y in range(16):
-        for x in range(16):
-            if (x, y) not in shape and any((x + dx, y + dy) in shape for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
-                img.putpixel((x, y), colour + (255,))
-
-
-def bushing_texture(seed):
-    """A plastic bushing: a short thick sleeve seen from above and in front, its hole showing the shadowed inside, its
-    rim lit with a waxy sheen and its side shading off to the right."""
-    edge, dark, base, light, alpha = POLYETHYLENE
-    rnd = random.Random(seed)
-    img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
-    cx, top, bottom = 8, 5.5, 10.5
-    rx, ry, hx, hy = 5.6, 3.2, 3.0, 1.8
-
-    def within(x, y, cy, ax, ay):
-        dx, dy = (x + 0.5 - cx) / ax, (y + 0.5 - cy) / ay
-        return dx * dx + dy * dy <= 1
-    for y in range(16):
-        for x in range(16):
-            on_top = within(x, y, top, rx, ry)
-            on_side = not on_top and (within(x, y, bottom, rx, ry)
-                                      or (abs(x + 0.5 - cx) <= rx and top <= y + 0.5 <= bottom))
-            if not (on_top or on_side):
-                continue
-            n = rnd.uniform(-0.04, 0.04)
-            if within(x, y, top, hx, hy):
-                # the inside of the sleeve, in shadow, its far wall a little lit
-                col = mix(edge, dark, max(0.0, 0.7 - (y + 0.5 - (top - hy)) / (2 * hy) * 0.8 + n))
-            elif on_top:
-                t = 0.55 - (x + 0.5 - cx) / rx * 0.3 - (y + 0.5 - top) / ry * 0.25 + n
-                col = mix(base, light, min(1.0, (t - 0.55) * 3)) if t > 0.55 else mix(dark, base, min(1.0, t / 0.55 + 0.3))
-            else:
-                # the side, below the rim's edge, shades off to the right and towards the bottom
-                t = 0.65 - (x + 0.5 - cx) / rx * 0.4 - (y + 0.5 - top) / 14 + n
-                col = mix(dark, base, max(0.0, min(1.0, t)))
-                if within(x, y - 1, top, rx, ry):
-                    col = mix(col, edge, 0.35)
-            img.putpixel((x, y), col + (alpha,))
-    outline(img, edge)
-    return img
-
-
 # PVC: hard, opaque, bright white, nothing like polyethylene's waxy grey: edge, dark, base, light
 PVC = ((0x5E, 0x60, 0x64), (0xC4, 0xC6, 0xC8), (0xEE, 0xEF, 0xEE), (0xFF, 0xFF, 0xFF))
 
@@ -6155,35 +5707,14 @@ def pvc_block_texture(seed, fitting=False):
     return img
 
 
-def pvc_pipe_item_texture(seed):
-    """A length of white pipe bent through a right angle, a collar at each end, lit from the upper left."""
-    edge, dark, base, light = PVC
-    rnd = random.Random(seed)
-    img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
-    parts = [
-        # x0, y0, x1, y1, collar
-        (3, 10, 10, 12, False), (9, 4, 11, 12, False),
-        (1, 9, 2, 13, True), (8, 2, 12, 3, True),
-    ]
-    for x0, y0, x1, y1, collar in parts:
-        for y in range(y0, y1 + 1):
-            for x in range(x0, x1 + 1):
-                # across the pipe: lit on its upper or left side, shaded on the other
-                across = (y - y0) / max(1, y1 - y0) if x1 - x0 > y1 - y0 else (x - x0) / max(1, x1 - x0)
-                t = 1 - across + rnd.uniform(-0.06, 0.06)
-                col = mix(dark, base, min(1.0, t * 1.8)) if t < 0.55 else mix(base, light, min(1.0, (t - 0.55) * 2))
-                if collar:
-                    col = mix(col, dark, 0.25)
-                img.putpixel((x, y), col + (255,))
-    outline(img, edge)
-    return img
-
-
 def gen_plastics():
     """Stage 4's chemistry, from sugar to polyethylene and PVC."""
     import gen_chem_items
     save_png(gen_chem_items.texture('polyethylene_pellets'), asset('textures', 'item', 'polyethylene_pellets.png'))
-    save_png(bushing_texture(1301), asset('textures', 'item', 'polyethylene_bushing.png'))
+    # the bushing and the PVC pipe's item (art_parts.py)
+    import art_parts  # noqa: F401  (its drawings register themselves)
+    import hand_drawn
+    hand_drawn.save(sys.modules[__name__], names=['item/polyethylene_bushing', 'item/pvc_pipe'])
     for name in ('polyethylene_pellets', 'polyethylene_bushing'):
         write_json(asset('models', 'item', name + '.json'),
                    {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'esoterra_core:item/{name}'}})
@@ -6204,7 +5735,6 @@ def gen_plastics():
     # PVC: resin pressed into sheets, sheets made into pipes that lie flat on block faces
     save_png(gen_chem_items.texture('pvc_resin'), asset('textures', 'item', 'pvc_resin.png'))
     save_png(create_item_texture('sheet', PVC_SHADES), asset('textures', 'item', 'pvc_sheet.png'))
-    save_png(pvc_pipe_item_texture(1304), asset('textures', 'item', 'pvc_pipe.png'))
     save_png(pvc_block_texture(1305), asset('textures', 'block', 'pvc_pipe.png'))
     save_png(pvc_block_texture(1306, fitting=True), asset('textures', 'block', 'pvc_fitting.png'))
     for name in ('pvc_resin', 'pvc_sheet', 'pvc_pipe'):
@@ -6432,24 +5962,6 @@ def vat_mixer_lang():
 
 # ------------------------------------------------------------------------------------------------ spark plug
 
-def spark_plug_shell_texture(seed):
-    """The spark plug's iron shell. Rows 0 to 2 are the sides of its hex, two flats to a side, the left lit and the
-    right in shadow; rows 4 to 9 its outer face round the insulator, under a lit rim."""
-    base, dark, light, _ = PALETTES['iron']
-    rnd = random.Random(seed)
-    img = Image.new('RGBA', (16, 16))
-    for y in range(16):
-        for x in range(16):
-            if y < 3:
-                t = (0.62 if x % 6 < 3 else 0.4) + (0.08 if y == 0 else -0.08 if y == 2 else 0)
-            elif 4 <= y < 10:
-                t = 0.68 if x % 6 in (0, 5) or y in (4, 9) else 0.52
-            else:
-                t = 0.46
-            img.putpixel((x, y), shade((dark, base, light), t + rnd.uniform(-0.04, 0.04)) + (255,))
-    return img
-
-
 def spark_plug_elements(dz=0):
     """Drawn screwed into the block under it, low on that block's side once SparkPlugBlock turns it (the model's z is
     then its height): an iron hex shell, a Bakelite insulator standing out of it, and the copper cap of its + terminal
@@ -6481,7 +5993,7 @@ def spark_plug_textures():
 
 def gen_spark_plug():
     """The spark plug: Bakelite, iron and copper, as Taran chose (2026-10-22)."""
-    save_png(spark_plug_shell_texture(1310), asset('textures', 'block', 'spark_plug_shell.png'))
+    save_faces('block/spark_plug_shell')
     write_json(asset('models', 'block', 'spark_plug.json'),
                {'parent': 'minecraft:block/block', 'textures': spark_plug_textures(), 'elements': spark_plug_elements()})
     write_json(asset('models', 'item', 'spark_plug.json'),
@@ -6584,60 +6096,6 @@ def sooted_texture(img, seed):
         for x in range(16):
             col = img.getpixel((x, y))[:3]
             img.putpixel((x, y), mix(col, (0x1C, 0x19, 0x17), 0.45 + rnd.uniform(0, 0.2)) + (255,))
-    return img
-
-
-def pressurizer_vessel_side_texture(seed, look='steel'):
-    """The vessel's drum, laid out as its model reads it (row 16 - y for height y): plates of its metal, brushed
-    upright, with a riveted seam near its foot (y 1 to 2) and one under its shoulder (y 10 to 11), then the shoulder
-    and crown above, lit as they turn to the sky."""
-    base, dark, light, speck = PALETTES[look]
-    rnd = random.Random(seed)
-    polished = look in TINTED
-    deep = mix(dark, (0, 0, 0), 0.4)
-    streak = [rnd.uniform(-0.1, 0.1) * (1.4 if polished else 1) for _ in range(16)]
-    img = Image.new('RGBA', (16, 16))
-    for v in range(16):
-        y = 15 - v
-        for u in range(16):
-            t = 0.5 + streak[u] + rnd.uniform(-0.05, 0.05)
-            if polished:
-                t += 0.6 * math.exp(-((u - 5) / 2.2) ** 2)
-            if y >= 12:
-                t += 0.15 * (y - 11)
-            col = mix(dark, light, max(0.0, min(1.0, t)))
-            if y in (1, 10):
-                col = mix(col, light, 0.3) if u % 2 else mix(deep, dark, 0.5)
-            elif y in (0, 9) or y == 11:
-                col = mix(col, deep, 0.35)
-            elif y == 12:
-                col = mix(col, deep, 0.2)
-            if speck and rnd.random() < 0.08:
-                col = mix(col, speck, 0.5)
-            img.putpixel((u, v), col + (255,))
-    return img
-
-
-def pressurizer_vessel_top_texture(seed, look='steel'):
-    """The vessel's top from above, square as it is since 0.26.0: plate lit on its upper left, a darker line round the
-    edge of the tank (pixels 2 and 13), its shoulder (3 and 12) and its crown (5 and 10), darker round the valve's
-    foot."""
-    base, dark, light, speck = PALETTES[look]
-    rnd = random.Random(seed)
-    img = Image.new('RGBA', (16, 16))
-    for y in range(16):
-        for x in range(16):
-            dx, dy = x - 7.5, y - 7.5
-            d = max(abs(dx), abs(dy))
-            t = 0.55 - (dx + dy) * 0.035 + rnd.uniform(-0.05, 0.05)
-            if d in (2.5, 4.5, 5.5):
-                t -= 0.22
-            col = mix(dark, light, max(0.0, min(1.0, t)))
-            if d < 1.6:
-                col = mix(col, (0, 0, 0), 0.4)
-            if speck and rnd.random() < 0.08:
-                col = mix(col, speck, 0.5)
-            img.putpixel((x, y), col + (255,))
     return img
 
 
@@ -6755,11 +6213,8 @@ def pressurizer_textures(name, look, seed, vessel_seed):
     save_png(casing_texture(look, seed, hole=True), asset('textures', 'block', name + '_axis.png'))
     save_png(pressurizer_dial_texture(seed + 1, look), asset('textures', 'block', name + '_front.png'))
     save_png(casing_texture(look, seed + 2), asset('textures', 'block', name + '_top.png'))
-    save_png(sooted_texture(casing_texture(look, seed + 3), seed + 3), asset('textures', 'block', name + '_bottom.png'))
     save_png(pressurizer_port_texture(vessel_seed, look), asset('textures', 'block', name + '_side.png'))
-    save_png(pressurizer_vessel_side_texture(vessel_seed + 1, look),
-             asset('textures', 'block', name + '_vessel_side.png'))
-    save_png(pressurizer_vessel_top_texture(vessel_seed + 2, look), asset('textures', 'block', name + '_vessel_top.png'))
+    save_faces(f'block/{name}_bottom', f'block/{name}_vessel_side', f'block/{name}_vessel_top')
 
 
 def pressurizer_models(name):
@@ -7052,6 +6507,8 @@ def water_cooler_model():
             'elements': [base, jacket]}
 
 
+# The radiator's faces stay as 0.130's were, drawn a pixel at a time: Taran asked for its before textures back
+# (15 Dec 2026), when its hand-drawn ones came in.
 def radiator_header_texture(seed):
     """The inside and edges of a radiator's front and back plates, brushed aluminium with no rim, so the plates of
     radiators joined into a panel run on as one. Rows 0 and 1 and rows 14 and 15 are the edges: the tank crimped onto
@@ -7460,10 +6917,14 @@ def machine_shade(c, brass, stone=False):
 def casing_shades(stage):
     """The colours of a tier's casing (casing_texture), darkest first: its frame's, then its panel's, without rust,
     which machine_texture lays on where it lies on each machine. Copper's are the hand-drawn casing's shades
-    (art_kinetic.machine_shades)."""
+    (art_kinetic.machine_shades); iron's, steel's, aluminium's and titanium's a few of their casing's letters, in the
+    same way (art_metals.machine_shades, 0.146.0)."""
     import art_kinetic
+    import art_metals
     if stage in art_kinetic.LOOKS:
         return art_kinetic.machine_shades(stage)
+    if stage in art_metals.LOOKS and not os.environ.get('CASING_DESIGNS'):
+        return art_metals.machine_shades(stage)
     img = casing_texture(stage, 600 + TEXTURE_STAGES.index(stage), rust=False)
     frame, panel = [], []
     for y in range(16):
@@ -7736,13 +7197,13 @@ def gen_titanium():
     """Stage 5: titanium's own items and blocks, and the black sand its ore comes out of."""
     for shape in ('ingot', 'nugget', 'sheet'):
         save_png(create_item_texture(shape, TITANIUM_SHADES), asset('textures', 'item', f'titanium_{shape}.png'))
-    # rutile: red-black crystals, glinting; salt: a heap of clear grains; the sponge: grey and full of holes; burnt
-    # titanium: the whitest powder there is
+    # rutile: red-black crystals, glinting; salt: a heap of clear grains; the sponge: grey granules, as the other
+    # metals' sponges are; burnt titanium: the whitest powder there is
     import gen_ingredient_items
     save_png(gen_ingredient_items.texture('rutile'), asset('textures', 'item', 'rutile.png'))
     import gen_chem_items
     save_png(gen_chem_items.texture('salt'), asset('textures', 'item', 'salt.png'))
-    save_png(gen_ingredient_items.texture('titanium_sponge'), asset('textures', 'item', 'titanium_sponge.png'))
+    save_png(gen_chem_items.texture('titanium_sponge'), asset('textures', 'item', 'titanium_sponge.png'))
     save_png(gen_chem_items.texture('titanium_dioxide'), asset('textures', 'item', 'titanium_dioxide.png'))
     for name in ('titanium_ingot', 'titanium_nugget', 'titanium_sheet', 'rutile', 'salt', 'titanium_sponge',
                  'titanium_dioxide'):
@@ -7779,6 +7240,7 @@ def gen_titanium():
         'ingredients': [item('esoterra_core:titanium_dioxide')], 'result': item('minecraft:white_dye', 2)})
 
 
+# Titanium plating stays as 0.68.0 drew it, as Taran asked (15 Dec 2026).
 def titanium_plating_texture(look, seed):
     """Titanium plating: four polished plates, brushed alternately across and down so that each catches the light its
     own way, with a domed rivet where the corners of four meet. A tinted one has the next temper colour creeping in from each
@@ -9830,19 +9292,6 @@ def lab_glass_texture(seed, cracked=False):
     return img
 
 
-def retort_stand_texture(seed):
-    """A retort stand's black-painted cast iron, a little worn."""
-    rnd = random.Random(seed)
-    img = Image.new('RGBA', (16, 16))
-    for y in range(16):
-        for x in range(16):
-            g = clamp(46 + rnd.uniform(-7, 7) - (x + y) * 0.6)
-            if rnd.random() < 0.04:
-                g = clamp(g + 30)
-            img.putpixel((x, y), (g, g, clamp(g + 3), 255))
-    return img
-
-
 def lab_coil_texture():
     """The glass coil inside a condenser, seen through its water jacket: turns running round it."""
     img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
@@ -10335,7 +9784,7 @@ def lab_glass_loot(name):
 def gen_glass_lab():
     save_png(lab_glass_texture(1700), asset('textures', 'block', 'lab_glass.png'))
     save_png(lab_glass_texture(1700, cracked=True), asset('textures', 'block', 'lab_glass_cracked.png'))
-    save_png(retort_stand_texture(1701), asset('textures', 'block', 'retort_stand.png'))
+    save_faces('block/retort_stand')
     save_png(lab_bench_base_texture(), asset('textures', 'block', 'lab_bench_base.png'))
     save_png(lab_coil_texture(), asset('textures', 'block', 'lab_coil.png'))
     save_png(thermometer_texture(), asset('textures', 'block', 'thermometer.png'))

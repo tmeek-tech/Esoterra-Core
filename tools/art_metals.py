@@ -573,6 +573,26 @@ def gearbox(look, patches=True, design=None, details=True):
     return casing(look, hole=True, patches=patches, design=design, details=details)
 
 
+# The shades a metal's machines are recoloured in, darkest first, as art_kinetic.MACHINE_FRAME and MACHINE_PANEL are
+# copper's (gen_assets.recoloured places each pixel along these by its brightness). Taran, 15 Dec 2026: "update the
+# weakest textures for functional machines in titanium, iron, copper, steel, and aluminum". Till 0.146.0 these metals'
+# machines took every shade of their casing, its rivet heads' glints and its seams' shadows too, so the spruce grain
+# in Create's panels came out as grey speckle at full contrast. Now, as copper's always have, the frame takes the
+# letters the casing's frame is drawn in and the panel a few of its panel's, each repeated as often as it shows there,
+# so a machine's panel reads as the same plate as the casing beside it and the grain fades to a shadow line or two.
+# One list for each metal, every look of it in its own palette (rust still goes on in gen_assets.rust_patches).
+MACHINE_FRAME = 'eeegjjjjjkkl'
+MACHINE_PANELS = {'iron': 'bbcccceeffff', 'steel': 'cceeeegghhhh', 'aluminium': 'ccddddfggggj',
+                  'titanium': 'ddeeeeffhhhh'}
+
+
+def machine_shades(look):
+    """The colours of a machine's frame and panel in a look (gen_assets.casing_shades): titanium's tints in their own
+    palettes, without patches."""
+    table = palette(look, patches=False)
+    return [rgb(table[ch]) for ch in MACHINE_FRAME], [rgb(table[ch]) for ch in MACHINE_PANELS[METAL_OF[look]]]
+
+
 def clutch(look, lit, turned=False):
     """A clutch's side: the slot across it (along it on a turned face, whose panel stays upright)."""
     face = Face(design_of(look))
@@ -705,8 +725,8 @@ def bracket(look, kind):
 # Brass's parts, polished like a clock's works (Taran, 0.23.0) and never tarnished: no casing design of gen_casings'
 # but its own, as gen_assets painted it from 0.23.0 to 0.110.0, a smooth bevel round a plate with one fine groove inset
 # in it, the bushing a plain polished ring, and a fine chain. Typed in the same letters, a to l, each a place along the
-# polished brass's shine (BRASS_SHINE, gen_assets' own, which its clockwork is still painted in) from its shadow to its
-# glint. Brass has no clutches, gearshifts or brackets of these (its bracket is a clock bridge).
+# polished brass's shine (BRASS_SHINE, gen_assets' own) from its shadow to its glint. Brass has no clutches,
+# gearshifts or brackets of these (its bracket is a clock bridge).
 BRASS_SHINE = ('#4A2A08', '#7A4C12', '#A67022', '#CC9838', '#E6B852', '#F6D87E', '#FFF2C0')
 BRASS_T = {'a': 0.06, 'b': 0.2, 'c': 0.3, 'd': 0.38, 'e': 0.44, 'f': 0.5, 'g': 0.56, 'h': 0.62, 'i': 0.68,
            'j': 0.76, 'k': 0.86, 'l': 0.95}

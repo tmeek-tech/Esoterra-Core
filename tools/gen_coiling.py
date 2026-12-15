@@ -11,7 +11,6 @@ its two cheeks, and the bobbin on it is drawn upright, as Create draws a shaft, 
 axis with it. The bobbin and its wire are octagons, so they read as round as they turn.
 """
 import math
-import random
 
 from PIL import Image
 
@@ -69,23 +68,26 @@ def every_look():
 
 # ------------------------------------------------------------------------------------------------ textures
 
-def wire_texture(seed, colour=None, across=False):
+def wire_texture(colour=None, across=False):
     """Turns of wire side by side, a pixel each, every other one in the light: grey, for the renderer to tint the
-    colour of what is wound, or `colour` for the item. Across, the turns run up the texture rather than along it."""
-    rnd = random.Random(seed)
+    colour of what is wound, or `colour` for the item. Each lit turn has a glint every eight pixels where its round
+    catches the light, a step along from the last lit turn's, so the turns read as wound on a slant. Across, the turns
+    run up the texture rather than along it."""
     img = Image.new('RGBA', (16, 16))
     for y in range(16):
         for x in range(16):
-            turn = x if across else y
-            v = max(0, min(255, (238 if turn % 2 == 0 else 184) + rnd.randint(-8, 8)))
+            turn, along = (x, y) if across else (y, x)
+            v = 184
+            if turn % 2 == 0:
+                v = 252 if (along + 3 * (turn // 2)) % 8 == 0 else 236
             rgb = (v, v, v) if colour is None else tuple(v * c // 255 for c in colour)
             img.putpixel((x, y), rgb + (255,))
     return img
 
 
 def textures():
-    G.save_png(wire_texture(3700), G.asset('textures', 'block', 'coil_winder', 'wire.png'))
-    G.save_png(wire_texture(3701, COPPER_WIRE, across=True),
+    G.save_png(wire_texture(), G.asset('textures', 'block', 'coil_winder', 'wire.png'))
+    G.save_png(wire_texture(COPPER_WIRE, across=True),
                G.asset('textures', 'block', 'coil_winder', 'copper_wire.png'))
 
 

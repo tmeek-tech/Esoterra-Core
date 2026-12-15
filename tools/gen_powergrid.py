@@ -14,9 +14,6 @@ gen_vacuum's, the trace of neon off the air column gen_air's, and the electric m
 gen_assets' gen_power_grid_recipes. gen_assets.py calls run() last, passing itself; this file adds to the lang and tag
 files written before it rather than owning any shared file.
 """
-import math
-import random
-
 from PIL import Image
 
 import gen_decor as D
@@ -71,10 +68,6 @@ RIBS = [(126, 100, 10), (150, 122, 14), (172, 142, 18), (192, 160, 22), (210, 18
 # how light Power Grid's grey frame is (its mean of red, green and blue) against a shade of dark steel
 # (gen_decor.STEEL, 0 to 6): its darkest corner, its plain grey and its lit edge
 FRAME_LIGHT = ((56, 0), (97, 3), (186, 6))
-# beta-alumina, ivory once fired; pressed and unfired, a chalky grey (dark, base, light, for gen_assets' shade)
-FIRED = ((0x9C, 0x92, 0x7A), (0xE4, 0xDC, 0xC4), (0xFF, 0xFB, 0xF0))
-UNFIRED = ((0x80, 0x7E, 0x78), (0xBC, 0xBA, 0xB2), (0xDE, 0xDC, 0xD4))
-SULFUR = ((0x9A, 0x6E, 0x08), (0xE8, 0xB4, 0x1C), (0xFF, 0xE0, 0x70))
 
 
 def steel(i):
@@ -120,76 +113,13 @@ def recoloured(name):
     return img
 
 
-def outline(img, shape, colour):
-    for y in range(16):
-        for x in range(16):
-            if (x, y) not in shape and any((x + dx, y + dy) in shape for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
-                img.putpixel((x, y), colour + (255,))
-
-
-def tube_texture(seed, palette, fired):
-    """
-    A beta-alumina tube lying corner to corner, closed and rounded at its upper end and open at its lower one, where
-    its dark bore shows, lit along its upper left. An unfired one is chalky and flecked.
-    """
-    rng = random.Random(seed)
-    img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
-    ax, ay, bx, by = 3.6, 12.4, 11.4, 4.6
-    dx, dy = bx - ax, by - ay
-    length = math.hypot(dx, dy)
-    shape = set()
-    for y in range(16):
-        for x in range(16):
-            cx, cy = x + 0.5, y + 0.5
-            t = max(0.0, min(1.0, ((cx - ax) * dx + (cy - ay) * dy) / (length * length)))
-            d = math.hypot(cx - ax - t * dx, cy - ay - t * dy)
-            if d >= 2.2:
-                continue
-            cross = (dx * (cy - ay) - dy * (cx - ax)) / length
-            light = 0.55 - 0.4 * cross / 2.2 + rng.uniform(-0.04, 0.04)
-            if not fired and rng.random() < 0.12:
-                light += rng.choice((-0.2, 0.15))
-            colour = G.shade(palette, light)
-            if math.hypot(cx - ax - 0.3, cy - ay + 0.3) < 1.25:
-                colour = G.mix(palette[0], (0, 0, 0), 0.55)
-            img.putpixel((x, y), colour + (255,))
-            shape.add((x, y))
-    outline(img, shape, G.mix(palette[0], (0, 0, 0), 0.55))
-    return img
-
-
-def incomplete_battery_texture(seed):
-    """A Steel Casing on the assembly line, seen from above the front: its open top shows the white beta-alumina
-    tube standing in yellow sulfur, and its front the sulfur-yellow ribs the battery will have."""
-    rng = random.Random(seed)
-    img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
-    shape = set()
-    for y in range(4, 15):
-        for x in range(3, 13):
-            if y < 7:
-                colour = steel(5 if y == 4 else 1.5)
-                if 4 <= x <= 11 and y >= 5:
-                    colour = G.shade(SULFUR, 0.35 + 0.3 * (y - 5) + rng.uniform(-0.05, 0.05))
-            elif 6 <= x <= 9 and 8 <= y <= 13:
-                colour = RIBS[(6, 2)[y % 2] + (1 if x == 6 else -1 if x == 9 else 0)]
-            else:
-                colour = steel(5 if x == 3 else 1.5 if x == 12 else 3.5 - (y == 14) + rng.uniform(-0.3, 0.3))
-            img.putpixel((x, y), colour + (255,))
-            shape.add((x, y))
-    for x, y, t in ((7, 3, 0.9), (8, 3, 0.7), (7, 4, 0.75), (8, 4, 0.5), (7, 5, 0.55), (8, 5, 0.35)):
-        img.putpixel((x, y), G.shade(FIRED, t) + (255,))
-        shape.add((x, y))
-    outline(img, shape, (0x14, 0x15, 0x17))
-    return img
-
-
 def battery():
     for face, theirs in FACES.items():
         D.png(recoloured(theirs), BATTERY + face)
-    item_png = lambda img, name: G.save_png(img, G.asset('textures', 'item', name + '.png'))
-    item_png(tube_texture(4813, UNFIRED, False), 'unfired_beta_alumina_tube')
-    item_png(tube_texture(4814, FIRED, True), 'beta_alumina_tube')
-    item_png(incomplete_battery_texture(4815), 'incomplete_sodium_sulfur_battery')
+    # the tubes, ivory once fired and chalky grey before, and the battery on the assembly line (art_parts.py)
+    import art_parts  # noqa: F401  (its drawings register themselves)
+    import hand_drawn
+    hand_drawn.save(G, names=['item/' + name for name in BATTERY_ITEMS])
     D.model(BATTERY, {'parent': 'minecraft:block/cube_column', 'textures': {
         'side': f'esoterra_core:block/{BATTERY}_side', 'end': f'esoterra_core:block/{BATTERY}_top',
         'particle': f'esoterra_core:block/{BATTERY}_side'}})
