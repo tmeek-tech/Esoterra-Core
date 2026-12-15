@@ -401,58 +401,65 @@ texture('block/tungsten_heater_burnt', lambda: H.draw(heater_sheet(True, 'cC', '
 
 # ================================================================================================ the Sintering Clamp
 
-# The steel bed (gen_hard_metals' clamp_elements): its top at 0-16 x 0-12, lit along its back and left (h), bolted (n)
-# at its corners, an alumina strip (w W) between the jaws where the bar lies over it; its sides at 0-16 x 12-15, lit
-# along their top
+# The steel bed (gen_hard_metals' clamp_elements): its top at 0-16 x 0-12, lit along its back and left (h) and shaded
+# along its right and front (m, d), a domed bolt at each front corner (n glint, o, u shade); between the jaws an
+# alumina strip (c lit, C, V shaded) the bar lies over, set into the steel, its top and left in the steel's shadow (e)
+# and the steel's lip lit under it (l); the jaws stand on columns 1-4 and 11-14, rows 2-9. Its sides at 0-16 x 12-15,
+# lit along their top and shaded at their foot
 CLAMP_BED = rows_of('''
-    hhhhhhhhhhhhhhhh
-    hnaaaaaaaaaaaana
-    haaaaaaaaaaaaaaa
-    haaaaaaaaaaaaaaa
-    haaaawwwwwwwaaaa
-    haaaawWWWWWWaaaa
-    haaaawWWWWWWaaaa
-    haaaawWWWWWWaaaa
-    haaaaaaaaaaaaaaa
-    haaaaaaaaaaaaaaa
-    hnaaaaaaaaaaaana
-    haaaaaaaaaaaaaaa
+    hhhhhhhhhhhhhhhm
+    haaaaaaaaaaaaaam
+    haaaaaaaaaaaaaam
+    haaaaeeeeeeaaaam
+    haaaaecccccaaaam
+    haaaaeCCCCVaaaam
+    haaaaeCCCCVaaaam
+    haaaaeCCCCVaaaam
+    haaaaeVVVVVaaaam
+    haaaallllllaaaam
+    hnoaaaaaaaaaanom
+    mouddddddddddoum
     hhhhhhhhhhhhhhhh
     aaaaaaaaaaaaaaaa
     dddddddddddddddd
     ................
 ''')
 texture('block/sintering_clamp_bed', lambda: H.draw(CLAMP_BED, {
-    'h': '#B6BAC0', 'a': '#9EA2A8', 'd': '#7C8086', 'n': '#848890', 'w': '#ECEAE4', 'W': '#D6D4CE'}), wrap=False)
+    'h': '#C0C4CA', 'a': '#9EA2A8', 'l': '#B0B4BA', 'm': '#8A8E94', 'd': '#767A80', 'e': '#6A6E74',
+    'n': '#DCDFE3', 'o': '#8E9298', 'u': '#6E7278', 'c': '#F2F0EA', 'C': '#DEDBD3', 'V': '#C2BFB7'}), wrap=False)
 
-# A copper jaw: its sides at 0-8 x 0-7, lit along their top (h) and shaded at their foot (b), the water channels' two
-# plugs (c) at either end; its top at 0-4 x 8-16, lit along its left and back
+# A copper jaw, water-cooled: its sides at 0-8 x 0-7 (its ends show columns 0-3), lit along their top (L) and left (l),
+# shaded at their foot (d) and far end (m), the water channels' two brass plugs (P lit, p, q shaded) casting their
+# shadows (m) down and right; its top at 0-4 x 8-16, lit along its left and back, the terminal's collar standing on rows
+# 11-12
 CLAMP_JAW = rows_of('''
-    hhhhhhhhhhhhhhhh
-    aaaaaaaaaaaaaaaa
-    acaaaaaaaaaaaaca
-    acaaaaaaaaaaaaca
-    aaaaaaaaaaaaaaaa
-    aaaaaaaaaaaaaaaa
-    bbbbbbbbbbbbbbbb
+    LLLLLLLm........
+    lccccccm........
+    lPpccPpm........
+    lpqmcpqm........
+    lcmmccmm........
+    lccccccm........
+    dddddddd........
     ................
-    hhhh............
-    hlll............
-    hlll............
-    hlll............
-    hlll............
-    hlll............
-    hlll............
-    hlll............
+    LLLm............
+    Lccm............
+    Lccm............
+    Lccm............
+    Lccm............
+    Lccm............
+    Lccm............
+    mddd............
 ''')
 texture('block/sintering_clamp_jaw', lambda: H.draw(CLAMP_JAW, {
-    'h': '#EAA67E', 'l': '#DC9068', 'a': '#D4865C', 'b': '#B46A46', 'c': '#8E5236'}), wrap=False)
+    'L': '#F4A680', 'l': '#EA9068', 'c': '#E07952', 'm': '#C4643F', 'd': '#A44C2F',
+    'P': '#F6D87C', 'p': '#D9A94C', 'q': '#9C6B26'}), wrap=False)
 
-# The terminals, in the Flow Cell's layout (gen_refinery_uses): a collar's side at 0-2 x 0-2 and its top at 2-4 x 0-2,
-# the copper stud's side at 0-1 x 8-9 and its top at 1-2 x 8-9
+# The terminals, in the Flow Cell's layout (gen_refinery_uses): a steel collar's side at 0-2 x 0-2 (lit along its upper
+# row, shaded under) and its top at 2-4 x 0-2 (lit to the upper left), the copper stud's side at 0-1 x 8-9 and its top
+# at 1-2 x 8-9
 CLAMP_TERMINAL = rows_of('''
-    kkKK............
-    mmKK............
+    KKKk............
+    mmkm............
     ................
     ................
     ................
@@ -469,7 +476,8 @@ CLAMP_TERMINAL = rows_of('''
     ................
 ''')
 texture('block/sintering_clamp_terminal', lambda: H.draw(CLAMP_TERMINAL, {
-    'k': '#6E7278', 'm': '#5C6066', 'K': '#80848A', 's': '#D88A5E', 'S': '#F0B48A'}), colours=16, wrap=False)
+    'K': '#8C9096', 'k': '#72767C', 'm': '#5C6066', 's': '#D88A5E', 'S': '#F4B88E'}), colours=16, wrap=False,
+    lone=0.5)
 
 # The bar in the jaws, its faces two pixels across: lit above (h) and shaded below (m), every face the same pair of rows
 # down the texture. Pressed, a grey with its grains; sintered, bright; glowing, white hot with yellow beneath
