@@ -736,8 +736,9 @@ GLASS = rows_of('''
 texture('block/crystal_puller_glass', lambda: H.draw(GLASS, {'w': '#F0F6F8', 'v': '#D2E0E4'}), lone=0.5,
         wrap=False)
 
-# The crucible the charge melts in: fused quartz, milky white (q, Q lit, k at its foot), in a cup of graphite (s, S lit,
-# t the line its two halves meet at). Hot, the graphite glows orange and the quartz a pale gold.
+# The crucible the charge melts in: fused quartz, milky white (q, Q its lit inner lip, k in shadow at the foot of its
+# walls and on the floor under its north and west walls), in a cup of graphite (s, S its lit lip, t the shadow at its
+# foot). The cup's walls show rows 9-13; its floor rows 5-10. Hot, the graphite glows orange and the quartz a pale gold.
 SUSCEPTOR = rows_of('''
     SSSSSSSSSSSSSSSS
     ssssssssssssssss
@@ -748,31 +749,31 @@ SUSCEPTOR = rows_of('''
     SSSSSSSSSSSSSSSS
     ssssssssssssssss
     ssssssssssssssss
+    SSSSSSSSSSSSSSSS
+    ssssssssssssssss
+    ssssssssssssssss
     ssssssssssssssss
     tttttttttttttttt
-    ssssssssssssssss
-    ssssssssssssssss
-    ssssssssssssssss
     SSSSSSSSSSSSSSSS
     ssssssssssssssss
 ''')
 SUSCEPTOR_COLD = {'S': '#6A6A70', 's': '#58585E', 't': '#47474C'}
 SUSCEPTOR_HOT = {'S': '#FFC266', 's': '#F2A24A', 't': '#D27A32'}
 QUARTZ_WALL = rows_of('''
+    qqqqqqqqqqqqqqqq
+    qqqqqqqqqqqqqqqq
+    qqqqqqqqqqqqqqqq
+    qqqqqqqqqqqqqqqq
+    qqqqqqqqqqqqqqqq
+    qqqqqkkkkkkqqqqq
+    qqqqqkkkkkkqqqqq
+    qqqqqkqqqqqqqqqq
+    qqqqqkqqqqqqqqqq
     QQQQQQQQQQQQQQQQ
     qqqqqqqqqqqqqqqq
     qqqqqqqqqqqqqqqq
-    qqqqqqqqqqqqqqqq
-    qqqqqqqqqqqqqqqq
-    qqqqqqqqqqqqqqqq
-    qqqqqqqqqqqqqqqq
-    qqqqqqqqqqqqqqqq
-    QQQQQQQQQQQQQQQQ
-    qqqqqqqqqqqqqqqq
-    qqqqqqqqqqqqqqqq
-    qqqqqqqqqqqqqqqq
-    qqqqqqqqqqqqqqqq
-    qqqqqqqqqqqqqqqq
+    kkkkkkkkkkkkkkkk
+    kkkkkkkkkkkkkkkk
     kkkkkkkkkkkkkkkk
     kkkkkkkkkkkkkkkk
 ''')
