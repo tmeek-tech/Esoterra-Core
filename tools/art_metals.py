@@ -573,6 +573,26 @@ def gearbox(look, patches=True, design=None, details=True):
     return casing(look, hole=True, patches=patches, design=design, details=details)
 
 
+# The shades a metal's machines are recoloured in, darkest first, as art_kinetic.MACHINE_FRAME and MACHINE_PANEL are
+# copper's (gen_assets.recoloured places each pixel along these by its brightness). Taran, 15 Dec 2026: "update the
+# weakest textures for functional machines in titanium, iron, copper, steel, and aluminum". Till 0.146.0 these metals'
+# machines took every shade of their casing, its rivet heads' glints and its seams' shadows too, so the spruce grain
+# in Create's panels came out as grey speckle at full contrast. Now, as copper's always have, the frame takes the
+# letters the casing's frame is drawn in and the panel a few of its panel's, each repeated as often as it shows there,
+# so a machine's panel reads as the same plate as the casing beside it and the grain fades to a shadow line or two.
+# One list for each metal, every look of it in its own palette (rust still goes on in gen_assets.rust_patches).
+MACHINE_FRAME = 'eeegjjjjjkkl'
+MACHINE_PANELS = {'iron': 'bbcccceeffff', 'steel': 'cceeeegghhhh', 'aluminium': 'ccddddfggggj',
+                  'titanium': 'ddeeeeffhhhh'}
+
+
+def machine_shades(look):
+    """The colours of a machine's frame and panel in a look (gen_assets.casing_shades): titanium's tints in their own
+    palettes, without patches."""
+    table = palette(look, patches=False)
+    return [rgb(table[ch]) for ch in MACHINE_FRAME], [rgb(table[ch]) for ch in MACHINE_PANELS[METAL_OF[look]]]
+
+
 def clutch(look, lit, turned=False):
     """A clutch's side: the slot across it (along it on a turned face, whose panel stays upright)."""
     face = Face(design_of(look))

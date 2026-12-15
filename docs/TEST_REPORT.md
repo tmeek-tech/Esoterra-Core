@@ -7,18 +7,20 @@ Newest first: [0.146.0](#01460-cores-weakest-textures-redrawn-by-hand), [0.145.0
 ## 0.146.0: Core's weakest textures redrawn by hand
 
 This covers section 186 of [BUILD_NOTES.md](BUILD_NOTES.md). Taran asked for Core's weakest textures to be improved,
-and said the water cooler and heat sink are already good. 171 textures changed and nothing else: the flat machines,
-the faces and items still drawn from noise, and the metal and light metal blocks, each now a grid of letters. Made on
-dev e74a314b (0.145.0).
+said the water cooler and heat sink are already good, then asked for the radiator, barium, the titanium block and
+titanium plating as they were, a steel block that reads more as a raw material, and the weakest textures on the
+titanium, iron, copper, steel and aluminium machines. 379 textures changed and nothing else: 144 drawn by hand (the
+flat machines, the faces and items still drawn from noise, and the metal and light metal blocks) and 235 on the metal
+tiers' machines, recoloured in fewer shades. Made on dev e74a314b (0.145.0).
 
 **Result:** not built or run, as Taran said texture-only changes need neither (14 Dec 2026). The session that made it
 could not reach the Forge and Create mavens.
 
 | Check | Result | How |
 | --- | --- | --- |
-| Generators | Pass | `gen_assets.py`, with the game's colours stubbed, wrote the 171 textures and nothing else; a second run rewrites nothing. Only `gen_wood` was skipped, which needs the game jar and is unchanged |
-| Style checks | Pass | every texture drawn through `hand_drawn` passes its `check()` (16 colours or fewer on 16 by 16) when saved; the frosted aluminium column, rime over the unfrosted column, has 19 to 61. Two are over a quarter of pixels alone: the frosted column's top (0.27) and the Sintering Clamp's terminal (0.30) |
-| Looks | Pass | `tools/look_preview.py` on 36 machines and blocks from the south-east, before and after; the coil winder and the brass gearbox can't be drawn without Create's assets |
+| Generators | Pass | `gen_assets.py`, with the game's colours stubbed, wrote the 379 textures and nothing else; a second run rewrites nothing. Only `gen_wood` was skipped, which needs the game jar and is unchanged. The radiator, barium, titanium block and plating textures are byte for byte as dev has them |
+| Style checks | Pass | every texture drawn through `hand_drawn` passes its `check()` (16 colours or fewer on 16 by 16) when saved; the frosted aluminium column, rime over the unfrosted column, has 19 to 61. Two are over a quarter of pixels alone: the frosted column's top (0.27) and the Sintering Clamp's terminal (0.30). The machines have at most 47 colours on Create's 32 by 32 sheets and 29 on the rest (the saw's top, mostly Create's own stone, with rust), none over a quarter alone |
+| Looks | Pass | `tools/look_preview.py` on 26 of Core's own machines and blocks from the south-east, before and after; the metal machines side by side with their casings, flat, as their models are Create's and can't be drawn without Create's assets, nor can the coil winder or the brass gearbox |
 
 ## 0.145.0: The cyclotron's magnet bigger and open, lit while it runs, and its parts redrawn to the style guide
 

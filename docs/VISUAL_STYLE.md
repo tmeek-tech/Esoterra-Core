@@ -364,17 +364,26 @@ bushing and the beta-alumina tube. Of the 2,175 textures scanned, 155 are still 
 
 ![Textures still drawn by noise](visual-style/redo-noisy.png)
 
-Done in 0.146.0 for all of these but the water cooler and the heat sinks, which Taran said are already good (15 Dec
-2026). Over the 171 textures redrawn, the median colours fell from 23 to 8 and the median share of pixels alone from
-0.35 to 0.02. Two are still over a quarter alone: the frosted column's top (frost) and the Sintering Clamp's terminal.
+Done in 0.146.0 for all of these but the water cooler, the heat sinks, the radiator and titanium plating, which Taran
+asked to keep (15 Dec 2026). Over the 144 textures drawn by hand, the median colours fell from 13 to 8 and the median
+share of pixels alone from 0.13 to 0.02. Two are still over a quarter alone: the frosted column's top (frost) and the
+Sintering Clamp's terminal.
 
 ![The items once drawn by noise](visual-style/noisy-items-redrawn.png)
 
 **4. The light metals' blocks.** Barium, calcium, magnesium and strontium share one flat streaked design; each needs
 its own, as Taran asked of the metal blocks.
 
-Done in 0.146.0, with the worked metals' blocks (steel, aluminium, bronze, titanium, brass clockwork) and the sulfur
-block, which were still painted a pixel at a time.
+Done in 0.146.0 for magnesium, calcium and strontium; barium keeps the shared design, as Taran asked. The worked
+metals' blocks (steel, now a cast block, aluminium, bronze and the brass clockwork) and the sulfur block were redrawn
+with them, as they were still painted a pixel at a time; the titanium block stays as it was.
+
+**5. The metal tiers' machines** (added in 0.146.0, when Taran asked for them). Iron's, steel's, aluminium's and
+titanium's presses, mixers, fans, saws, drills, deployers and arms took every shade of their casing, so the grain in
+Create's panels came out as grey speckle. They now take a few of the casing's letters, as copper's machines always
+have, and their panels read as the casing's plate.
+
+![The metal machines' faces before and after](visual-style/metal-machines-redrawn.png)
 
 ![The metal blocks redrawn](visual-style/metal-blocks-redrawn.png)
 

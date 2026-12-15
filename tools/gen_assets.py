@@ -6917,10 +6917,14 @@ def machine_shade(c, brass, stone=False):
 def casing_shades(stage):
     """The colours of a tier's casing (casing_texture), darkest first: its frame's, then its panel's, without rust,
     which machine_texture lays on where it lies on each machine. Copper's are the hand-drawn casing's shades
-    (art_kinetic.machine_shades)."""
+    (art_kinetic.machine_shades); iron's, steel's, aluminium's and titanium's a few of their casing's letters, in the
+    same way (art_metals.machine_shades, 0.146.0)."""
     import art_kinetic
+    import art_metals
     if stage in art_kinetic.LOOKS:
         return art_kinetic.machine_shades(stage)
+    if stage in art_metals.LOOKS and not os.environ.get('CASING_DESIGNS'):
+        return art_metals.machine_shades(stage)
     img = casing_texture(stage, 600 + TEXTURE_STAGES.index(stage), rust=False)
     frame, panel = [], []
     for y in range(16):
