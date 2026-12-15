@@ -6,7 +6,6 @@ Java, recipes, loot, tags and lang are written elsewhere. The column section is 
 steel column's, on its connected-texture sheet and with its flange lips, but polished rather than drawn as steel.
 """
 import math
-import random
 
 from PIL import Image
 
@@ -76,18 +75,49 @@ def states(name, obj):
 
 # ------------------------------------------------------------------------------------------------ frost
 
-def blotches(seed):
-    """Soft, uneven patches over a texture, about 0 to 1: two sizes of smoothed random grid, wrapped so they tile."""
-    rng = random.Random(seed)
+# the two layers of a frost field, set by hand (0 bare to 9 frost-bound) and smoothed between: a value every four
+# pixels and one every two, both wrapping, so a field tiles
+FROST_COARSE = ['2683',
+                '1375',
+                '4128',
+                '7415']
+FROST_FINE = ['53684257',
+              '21467314',
+              '64235842',
+              '87312675',
+              '46851358',
+              '13574226',
+              '32148634',
+              '75226873']
+# rime's grain: a crystal that catches the light (+), one in shadow (-)
+GRAIN = ['....+.......-...',
+         '.........++.....',
+         '..-............+',
+         '......+.........',
+         '+..........-....',
+         '....-.....+.....',
+         '.........+......',
+         '..++........-...',
+         '.......-.....+..',
+         '...........+....',
+         '.+..-...........',
+         '......++....-...',
+         '..............+.',
+         '...-.....+......',
+         '......+.....-...',
+         '.+.........+....']
+
+
+def blotches(ox, oy):
+    """Soft, uneven patches over a texture, about 0 to 1: the two hand-set layers, smoothed, read from (ox, oy) on."""
     out = [[0.0] * 16 for _ in range(16)]
     smooth = lambda t: t * t * (3 - 2 * t)
-    for cell, weight in ((4, 0.65), (2, 0.35)):
+    for grid, cell, weight in ((FROST_COARSE, 4, 0.65), (FROST_FINE, 2, 0.35)):
         n = 16 // cell
-        grid = [[rng.random() for _ in range(n)] for _ in range(n)]
-        g = lambda i, j: grid[j % n][i % n]
+        g = lambda i, j: int(grid[j % n][i % n]) / 9
         for y in range(16):
             for x in range(16):
-                gx, gy = (x + 0.5) / cell - 0.5, (y + 0.5) / cell - 0.5
+                gx, gy = (x + ox + 0.5) / cell - 0.5, (y + oy + 0.5) / cell - 0.5
                 x0, y0 = math.floor(gx), math.floor(gy)
                 fx, fy = smooth(gx - x0), smooth(gy - y0)
                 top = g(x0, y0) + (g(x0 + 1, y0) - g(x0, y0)) * fx
@@ -100,17 +130,18 @@ def blotches(seed):
 COVER = {1: (0.76, 0.66), 2: (0.40, 0.30)}
 
 
-def frost(img, seed, level, cold=lambda x, y: 0.0, pal=POLISHED):
+def frost(img, place, level, cold=lambda x, y: 0.0, pal=POLISHED):
     """
     Rime over a texture drawn in `pal`. Level 1: white patches, granular, thickest where `cold` says frost gathers,
     each a crust with a faint shadow under its lower right edge. Level 2: thick frost over nearly all of it, whiter,
     the plate's seams and rivets showing through only as faint bumps, what metal still shows sunk in shadow. A bore,
-    drawn in the palette's deepest shade, stays dark.
+    drawn in the palette's deepest shade, stays dark. `place` sets where on the hand-set field and grain the texture
+    lies, so faces frosted alike are not frosted the same.
     """
     if not level:
         return img
-    rng = random.Random(seed)
-    field = blotches(seed)
+    ox, oy = place % 16, place // 16 % 16
+    field = blotches(ox, oy)
     index = {c: i for i, c in enumerate(pal)}
     hard, soft = COVER[level]
     px = img.load()
@@ -123,7 +154,7 @@ def frost(img, seed, level, cold=lambda x, y: 0.0, pal=POLISHED):
             i = index.get(c[:3])
             if i is None:
                 i = min(range(len(pal)), key=lambda k: sum(abs(pal[k][j] - c[j]) for j in range(3)))
-            under[x, y] = (i, field[y][x] * 0.8 + rng.random() * 0.2 + cold(x, y))
+            under[x, y] = (i, field[y][x] * 0.8 + 0.1 + cold(x, y))
     for (x, y), (i, v) in under.items():
         c = px[x, y]
         if i == 0:
@@ -138,13 +169,11 @@ def frost(img, seed, level, cold=lambda x, y: 0.0, pal=POLISHED):
             continue
         # rime is whiter than the plate under it; thick frost evens the plate out, leaving only a trace of it
         i = (i + 6) // 2 if level == 2 else i + 1
-        r = rng.random()
         # rime is granular: a few crystals catch the light, a few lie in shadow
-        j = max(1, min(6, i + (2 if r < 0.15 else -1 if r < 0.27 else 0)))
-        col = RIME[j]
-        if v < hard:
-            col = mix(c[:3], col, 0.5)
-        px[x, y] = col + (255,)
+        grain = GRAIN[(y + oy) % 16][(x + ox) % 16]
+        j = max(1, min(6, i + (2 if grain == '+' else -1 if grain == '-' else 0)))
+        # a thin bloom of it, at a patch's edge, is the cold blue of rime's shadow
+        px[x, y] = RIME[max(0, j - 2) if v < hard else j] + (255,)
     return img
 
 
