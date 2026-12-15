@@ -644,7 +644,7 @@ def lang():
         'esoterra_core.goggles.beehive_oven.below': 'Heat from below: %s',
         'esoterra_core.goggles.beehive_oven.fanned': 'Fanned by bellows: heating twice as fast',
         'esoterra_core.goggles.beehive_oven.fanned_hotter': 'Fanned by bellows: a level hotter, heating twice as fast',
-        'esoterra_core.goggles.beehive_oven.unlit': 'Not lit: rub a stick on the firebox, or use flint and steel',
+        'esoterra_core.goggles.beehive_oven.unlit': 'Not lit: rub a stick on it, or use flint and steel',
         'esoterra_core.goggles.beehive_oven.gas': 'Its charge\'s gas burns inside, keeping it %s',
         'esoterra_core.goggles.beehive_oven.done': '%s done, waiting to come out',
         'esoterra_core.goggles.bellows.oven_wall': 'Air only reaches the oven\'s fire through its footing',

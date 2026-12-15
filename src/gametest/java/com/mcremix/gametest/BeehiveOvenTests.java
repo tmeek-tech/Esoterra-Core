@@ -11,6 +11,7 @@ import com.mcremix.crucible.CrucibleBlockEntity;
 import com.mcremix.fluids.Chemical;
 import com.mcremix.fluids.MoltenMetal;
 import com.mcremix.heat.HeatLevel;
+import com.mcremix.kiln.FireByFriction;
 import com.mcremix.kiln.KilnBlockEntity;
 import com.mcremix.kiln.KilnProcessing;
 import com.mcremix.oven.BeehiveOven;
@@ -32,6 +33,7 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -658,6 +660,59 @@ public class BeehiveOvenTests {
 				wrong.add("raw iron over the burner should fire, " + KilnTests.kiln(h, overBurner).getSlotState(0));
 			BellowsTests.expectEffect(h, fanned.east(), "max_heat");
 			h.assertTrue(wrong.isEmpty(), String.join("; ", wrong));
+			h.succeed();
+		});
+	}
+
+	// ------------------------------------------------------------------------------------------------ lit by a stick
+
+	/**
+	 * 0.148.0 (Taran: "Can you make it so that you can light a beehive oven with a stick?"): a stick held to any part of
+	 * an unlit oven with fuel in it, not only its firebox, rubs it alight after three seconds and is used up; the rest of
+	 * the hold puts no sticks in after it.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 200)
+	public static void aStickRubbedAnywhereOnAnOvenLightsIt(GameTestHelper h) {
+		BlockPos at = p(3, 2, 4);
+		BeehiveOvenBlockEntity oven = oven(h, at, Direction.NORTH);
+		h.assertTrue(oven.insertFuel(new ItemStack(ModItems.COAL_COKE.get(), 8)).isEmpty(), "coke should go in the firebox");
+		BlockPos wall = part(at, 0, Direction.NORTH), door = part(at, BeehiveOven.DOOR, Direction.NORTH);
+		TestPlayer player = GT.player(h, p(4, 2, 1));
+		player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.STICK, 16));
+		int start = 5, end = start + FireByFriction.RUB_TICKS;
+		// a second on the door, then on round to the wall beside it: still one oven, so the rubbing goes on
+		FireByFrictionTests.hold(h, player, door, start, start + 20);
+		FireByFrictionTests.hold(h, player, wall, start + 24, end + 12);
+		h.runAtTickTime(end - 1, () -> {
+			h.assertFalse(oven.isLit(), "rubbed for just short of three seconds, it shouldn't have caught yet");
+			h.assertTrue(player.getMainHandItem().getCount() == 16, "no stick should go in or be used up while rubbing, held "
+				+ player.getMainHandItem());
+		});
+		h.runAtTickTime(end + 14, () -> {
+			h.assertTrue(oven.isLit(), "three seconds of rubbing anywhere on it should light it");
+			h.assertTrue(player.getMainHandItem().getCount() == 15, "lighting it should use up one stick and the rest of the "
+				+ "hold none, held " + player.getMainHandItem());
+			h.assertTrue(oven.getFuelItem().is(ModItems.COAL_COKE.get()), "no stick should have followed in as fuel, firebox "
+				+ oven.getFuelItem());
+			h.succeed();
+		});
+	}
+
+	/**
+	 * A stick held to an oven with nothing in its firebox only smokes: it never catches, and the sticks in hand stay
+	 * there rather than going in as fuel, as a handful once did.
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 200)
+	public static void aStickOnAnEmptyOvenOnlySmokes(GameTestHelper h) {
+		BlockPos at = p(3, 2, 4);
+		BeehiveOvenBlockEntity oven = oven(h, at, Direction.NORTH);
+		TestPlayer player = GT.player(h, p(4, 2, 1));
+		player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.STICK, 16));
+		FireByFrictionTests.hold(h, player, part(at, BeehiveOven.FIREBOX, Direction.NORTH), 5, 5 + FireByFriction.RUB_TICKS + 30);
+		h.runAtTickTime(5 + FireByFriction.RUB_TICKS + 34, () -> {
+			h.assertFalse(oven.isLit(), "with no fuel it shouldn't light");
+			h.assertTrue(player.getMainHandItem().getCount() == 16 && oven.getFuelItem().isEmpty(),
+				"the sticks should stay in hand, held " + player.getMainHandItem() + ", firebox " + oven.getFuelItem());
 			h.succeed();
 		});
 	}

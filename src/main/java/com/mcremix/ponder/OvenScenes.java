@@ -80,12 +80,16 @@ public class OvenScenes {
 		oven.fuel = new ItemStack(Items.CHARCOAL, 16);
 		oven.update();
 		scene.idle(20);
-		scene.overlay().showControls(firebox, Pointing.LEFT, 25).rightClick().withItem(new ItemStack(Items.FLINT_AND_STEEL));
-		scene.idle(10);
+		scene.overlay().showControls(firebox, Pointing.LEFT, 40).rightClick().withItem(new ItemStack(Items.STICK));
+		for (int rub = 0; rub < 6; rub++) {
+			scene.effects().emitParticles(firebox.add(-0.1, 0, 0),
+				scene.effects().simpleParticleEmitter(ParticleTypes.SMOKE, new Vec3(-0.01, 0.02, 0)), 1 + rub / 2, 1);
+			scene.idle(5);
+		}
 		oven.light(HeatLevel.HOT);
 		scene.overlay().showText(80)
 			.attachKeyFrame()
-			.text("Fuel goes in its firebox, low in the front. Light it as you would a Furnace")
+			.text("Fuel goes in its firebox, low in the front. Hold a stick to it until it catches, or use flint and steel")
 			.pointAt(firebox)
 			.placeNearTarget();
 		scene.idle(50);

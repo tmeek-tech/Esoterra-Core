@@ -217,7 +217,8 @@ from underneath needs no lighting.
 
 **The Beehive Oven.** Thirty-two **Fire Bricks**, a 3 by 3 footing and three rings round a hollow middle with a gap in the front
 of the lowest ring for its door, form a **Beehive Oven** as the last one is laid. Fuel goes in its firebox, low in the
-front, lit and put out as a Furnace's is, and burns twice as fast. Its brickwork warms toward what burns, about a level
+front, lit and put out as a Furnace's is (a stick held to any part of it rubs it alight; by hand a stick never goes in
+as fuel), and burns twice as fast. Its brickwork warms toward what burns, about a level
 every half minute (wood Warm, coal and charcoal Hot, Coal Coke Searing), and holds its heat long after the fire is out,
 firing on as it cools; goggles show how hot it is and how long till the next level. Sixteen pieces fire side by side
 on its floor, put in at its door, its walls or down its chimney, by hand, hopper, chute or funnel; what is done waits
