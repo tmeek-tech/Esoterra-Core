@@ -250,14 +250,19 @@ public class BeehiveOvenBlock extends Block implements IBE<BeehiveOvenBlockEntit
 				held.shrink(1);
 			return InteractionResult.SUCCESS;
 		}
-		// a stick rubbed on its firebox lights it too, slowly, if it has fuel to catch
-		if (firebox && FireByFriction.isFireStick(held) && FireByFriction.canRub(player)) {
-			if (level.isClientSide)
+		// a stick rubbed anywhere on an unlit oven lights it too, slowly, once there is fuel in its firebox to catch
+		// (Taran 2026-12-15: "make it so that you can light a beehive oven with a stick"). By hand a stick is never
+		// fuel here: rubbed on an oven with nothing to catch it only smokes, so a handful isn't lost into the firebox.
+		// A Deployer, which never rubs, still feeds sticks in as fuel below.
+		if (FireByFriction.isFireStick(held) && FireByFriction.canRub(player)) {
+			// the rest of the hold that lit it does nothing more, so the sticks left in hand don't follow in as fuel
+			// rubbed as one whole, at its heart, so working round from one face of it to another doesn't start over
+			BlockPos heart = oven.getBlockPos();
+			if (!level.isClientSide && FireByFriction.stillHeldAfterLighting(player, level, heart))
 				return InteractionResult.SUCCESS;
-			if (FireByFriction.stillHeldAfterLighting(player, level, pos))
-				return InteractionResult.SUCCESS;
-			if (oven.canLight()) {
-				FireByFriction.rub(player, hand, (ServerLevel) level, pos, hit.getLocation(), oven::light);
+			if (!oven.isLit()) {
+				if (!level.isClientSide)
+					FireByFriction.rub(player, hand, (ServerLevel) level, heart, hit.getLocation(), oven::light);
 				return InteractionResult.SUCCESS;
 			}
 		}

@@ -13843,3 +13843,25 @@ rather than round, no domes and no large plain faces, so the stove broke all thr
 Not built and no GameTests run: the session couldn't reach the Forge and Create mavens. The collision change is Java, so
 this is more than texture-only; a build and a GameTest run are still owed. `stove_body.png` was checked against
 `CasingLookTests.blocks` by hand (every tile opaque, darkest luma 61 against 22, darkest 2% at least 0.68 of the mean).
+
+## 188. A Beehive Oven lit with a stick anywhere on it (0.148.0)
+
+From the thread "Light a Beehive Oven with a stick". Taran (2026-12-15): "Can you make it so that you can light a beehive
+oven with a stick?" Built on dev 5650ecc1 (0.147.0, which holds Claude Duet's stove work, claude/stove-fits).
+
+Since 0.112.0 a stick could rub an oven alight (`FireByFriction`), but only held to the one firebox block with fuel
+already in it. A probe GameTest found what a player runs into: on the door or a wall a stick did nothing, and on an empty
+firebox the whole stack in hand went in as fuel at the first click, leaving nothing to rub with.
+
+- **Anywhere** (`BeehiveOvenBlock.use`): a stick held to any of the oven's parts rubs it while its fire is out. The
+  rubbing is kept at the oven's heart, so working round from the door to a wall doesn't start it over.
+- **Never fuel by hand**: by hand a stick on an unlit oven only rubs. With nothing in the firebox it smokes and never
+  catches, and the sticks stay in hand. On a lit oven a stick still goes in as fuel, as before; the rest of the hold that
+  lit it puts none in. A Deployer, which never rubs, still feeds sticks in as fuel.
+- **Text**: the goggles' "Not lit" line says "rub a stick on it"; the oven's Ponder intro rubs a stick on the firebox,
+  smoke rising, in place of flint and steel, and its text says so.
+- **Tests** (`BeehiveOvenTests`): `aStickRubbedAnywhereOnAnOvenLightsIt` (a second on the door, then the wall; catches at
+  three seconds, one stick used, coke left alone) and `aStickOnAnEmptyOvenOnlySmokes`.
+
+Known gap, left: a stick rubbed on an oven with no fuel still shows the small flames that come late in a rub.
+
