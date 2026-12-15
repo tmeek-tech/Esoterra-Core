@@ -1,12 +1,13 @@
-"""The worked metals' blocks drawn by hand (hand_drawn.py): steel's tread plate and its exposed looks, aluminium
-polished, bronze beaten by hand, titanium faced on a lathe and its three temper colours, and the polished brass of the
-clockwork parts. Until 0.146.0 gen_metal_blocks.py painted them a pixel at a time, with a random shade in each, so they
-came out with 35 to 78 colours and up to half their pixels alone; these are the same designs typed as letters.
+"""The worked metals' blocks drawn by hand (hand_drawn.py): steel cast with its mill scale and its exposed looks,
+aluminium polished, bronze beaten by hand, and the polished brass of the clockwork parts. Until 0.146.0
+gen_metal_blocks.py painted them a pixel at a time, with a random shade in each, so they came out with 35 to 78
+colours and up to half their pixels alone; aluminium's, bronze's and the clockwork's are the same designs typed as
+letters, and steel's is new (Taran asked for one that reads as a raw material). Titanium's lathe-faced block and its
+temper colours stay in gen_metal_blocks, as Taran asked on 15 Dec 2026.
 
 Each keeps its metal's palette from art_metals (the one its kinetic parts and casings are drawn in), so a block of
-steel sits beside a steel casing in the same greys, and a tinted titanium block's patches are the next temper colour
-as on titanium's parts. The letters a to l run darkest to brightest along a look's palette; A to L are the same where
-a patch lies (rust on exposed steel, the next temper colour on tinted titanium). gen_assets asks image() for them.
+steel sits beside a steel casing in the same greys. The letters a to l run darkest to brightest along a look's
+palette; on exposed steel G and I are its rust, brown and orange. gen_assets asks image() for them.
 """
 import math
 
@@ -22,12 +23,6 @@ def image(name):
     return H.check(name, H.TEXTURES[name]())
 
 
-def patched(rows, mask, keep=''):
-    """rows with every letter under the mask's '#' turned upper case (a patch), but those in keep."""
-    return [''.join(ch.upper() if m == '#' and ch not in keep else ch for ch, m in zip(row, mrow))
-            for row, mrow in zip(rows, mask)]
-
-
 def mask(patches):
     """A 16 x 16 mask from patches laid at (x, y), wrapping round the edges as the block tiles."""
     out = [['.'] * 16 for _ in range(16)]
@@ -39,27 +34,53 @@ def mask(patches):
     return [''.join(r) for r in out]
 
 
-# ================================================================================================ steel's tread plate
+# ================================================================================================ steel, as cast
+#
+# Taran, 15 Dec 2026: "For the steel block, can you make a new texture that reads more as a raw material?" So no
+# tread plate: a block of the metal as the mill turns it out, a cast block with a chamfered edge, lit along its top and
+# left (k, j) and shaded along its bottom and right (g, f). Its face is plain steel (i) with a broad soft sheen along
+# the diagonal from upper left to lower right (j), and a few short dark streaks of the mill scale left on it (h), as
+# steel stock is before anyone has worked it.
+STEEL_CAST = rows_of('''
+    kkkkkkkkkkkkkkkj
+    kjjjjjjjjjjjjjhf
+    kjiiiiiiijjjiigf
+    kjiiiihhiiijjigf
+    kjihhiiiiiiijjgf
+    kjiiiiiiiiiiijgf
+    kjjiiiiiiihhiigf
+    kjjjiiiiiiiiiigf
+    kjijjiiiiiiiiigf
+    kjiijjiiihhhiigf
+    kjiiijjiiiiiiigf
+    kjihhijjiiiiiigf
+    kjiiiiijjiiiiigf
+    kjiiiiiijjiiiigf
+    khggggggggggggff
+    jfffffffffffffff
+''')
+texture('block/steel_block', lambda: draw(STEEL_CAST, M.palette('steel')))
 
-def tread_plate():
-    """Tread plate: four by four raised bars to a block, each turned the other way from its neighbours and a
-    pixel clear of them, so a floor of it runs on unbroken. A bar is three pixels along a diagonal (i), lit, and
-    casts a pixel of shadow below each of its three (d) onto the plate (g)."""
-    rows = [['g'] * 16 for _ in range(16)]
-    rising = (((3, 0), 'i'), ((2, 1), 'i'), ((1, 2), 'i'), ((3, 1), 'd'), ((2, 2), 'd'), ((1, 3), 'd'))
-    falling = (((1, 0), 'i'), ((2, 1), 'i'), ((3, 2), 'i'), ((1, 1), 'd'), ((2, 2), 'd'), ((3, 3), 'd'))
-    for j in range(4):
-        for i in range(4):
-            for (u, v), ch in (falling if (i + j) % 2 else rising):
-                rows[j * 4 + v][i * 4 + u] = ch
-    return [''.join(r) for r in rows]
+
+def rusted(rows, mask, keep):
+    """rows with rust over the mask's '#': brown (G) at a patch's edge and its bright orange (I) inside, where all four
+    neighbours are rusted too; letters in keep stay bare metal."""
+    def inside(x, y):
+        return mask[y % 16][x % 16] == '#'
+    out = []
+    for y, row in enumerate(rows):
+        line = ''
+        for x, ch in enumerate(row):
+            if inside(x, y) and ch not in keep:
+                core = all(inside(x + dx, y + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+                line += 'I' if core else 'G'
+            else:
+                line += ch
+        out.append(line)
+    return out
 
 
-TREAD = tread_plate()
-texture('block/steel_block', lambda: draw(TREAD, M.palette('steel')))
-
-# Exposed steel's rust lies where water stands: in the bars' shadows and over the plate between them, never on the
-# bars' worn tops. Each of its four looks (picked at random per block, gen_assets.WEATHERED_LOOKS) has about a fifth
+# Exposed steel's rust lies where water stands, in patches over its face, never on its lit edge. Each of its four looks (picked at random per block, gen_assets.WEATHERED_LOOKS) has about a fifth
 # of the block rusted, in different places.
 RUST = [
     [(1, 1, ['.##', '####', '###.', '.#']), (9, 5, ['..##', '#####', '.####', '..##']), (4, 11, ['.###', '#####', '.##']),
@@ -73,7 +94,7 @@ RUST = [
 ]
 for _n, _patches in enumerate(RUST):
     texture('block/exposed_steel_block' + (f'_{_n}' if _n else ''),
-            lambda p=_patches: draw(patched(TREAD, mask(p), keep='i'), M.palette('exposed_steel')))
+            lambda p=_patches: draw(rusted(STEEL_CAST, mask(p), 'k'), M.palette('exposed_steel')))
 
 # ================================================================================================ aluminium, polished
 
@@ -139,69 +160,6 @@ def beaten():
 
 
 texture('block/bronze_block', lambda: draw(beaten(), BRONZE_PALETTE))
-
-# ================================================================================================ titanium, lathe-faced
-
-
-def lathe_faced():
-    """Titanium faced on a lathe: fine rings about the middle of the block, every other one a step brighter, the light
-    catching them along the diagonal from upper left to lower right (i, h) and missing them across it (g, f), plain
-    between (h, g); a chamfered edge lit along its top and left (j) and shaded along its bottom and right (e)."""
-    rows = []
-    for y in range(16):
-        row = ''
-        for x in range(16):
-            if (x == 0 or y == 0) and x != 15 and y != 15:
-                row += 'j'
-                continue
-            if x == 15 or y == 15:
-                row += 'e'
-                continue
-            dx, dy = x + 0.5 - 8, y + 0.5 - 8
-            r = math.hypot(dx, dy)
-            ring = int(r) % 2
-            catch = math.cos(2 * math.atan2(dy, dx) - math.pi / 2)   # 1 along the lit diagonal, -1 across it
-            if catch > 0.6:
-                row += 'ih'[ring]
-            elif catch < -0.6:
-                row += 'gf'[ring]
-            else:
-                row += 'hg'[ring]
-        rows.append(row)
-    return rows
-
-
-LATHE = lathe_faced()
-texture('block/titanium_block', lambda: draw(LATHE, M.palette('titanium')))
-
-# The temper colours run into each other: each tinted block's four looks (gen_assets.TINTED_TITANIUM_LOOKS) carry soft
-# patches of the next colour over about a fifth of the block, in different places, as titanium's parts do.
-TEMPER = [
-    [(2, 2, ['.###', '#####', '####', '.##']), (10, 9, ['..###', '.#####', '######', '.###']), (12, 1, ['##', '###'])],
-    [(8, 2, ['.####', '######', '.###']), (1, 9, ['.##', '####', '#####', '.###', '..#']), (12, 13, ['###', '.##'])],
-    [(4, 6, ['..###', '.#####', '######', '.###']), (13, 2, ['.##', '###', '##']), (0, 13, ['###', '.###'])],
-    [(11, 5, ['.###', '#####', '.####', '..#']), (3, 1, ['###', '.##']), (5, 11, ['.####', '#####', '.##'])],
-]
-
-
-def tinted(look):
-    """A tinted titanium look's letters, and its patches': each the letter's own colour taken a third of the way
-    toward the next temper colour at the same lightness (art_metals.PATCHES), so the rings show through a patch."""
-    body = M.shades(M.SOURCES[look])
-    out = {k: M.hexed(c) for k, c in body.items()}
-    source = tuple(M.rgb(c) for c in M.PATCHES[look][1])
-    for k, c in body.items():
-        target = M.gen_casings.ramp(source, M.T[k])
-        scale = M.gen_casings.luma(c) / max(1.0, M.gen_casings.luma(target))
-        target = tuple(M.gen_casings.clamp(v * scale) for v in target)
-        out[k.upper()] = M.hexed(M.lifted(M.gen_casings.mix(c, target, 0.4)))
-    return out
-
-
-for _tint in ('gold', 'purple', 'blue'):
-    for _n, _patches in enumerate(TEMPER):
-        texture(f'block/{_tint}_tinted_titanium_block' + (f'_{_n}' if _n else ''),
-                lambda look=f'{_tint}_tinted_titanium', p=_patches: draw(patched(LATHE, mask(p)), tinted(look)))
 
 # ================================================================================================ brass clockwork
 

@@ -1,30 +1,25 @@
 """The machine faces gen_assets still painted from noise until 0.146.0, drawn by hand (VISUAL_STYLE's "What most needs
 redoing", #3): the Electrolyser's plate, Bakelite head, poles and carbon rod, the spark plug's shell and terminals,
-the Radiator's tubes, fins, header and panel in each of copper's looks, the Pressurizers' vessels and sooted
-undersides in steel and in titanium's four temper colours, titanium plating, and the retort stand's painted iron.
+the Pressurizers' vessels and sooted undersides in steel and in titanium's four temper colours, and the retort stand's
+painted iron.
 
 Taran, 15 Dec 2026: "Can you improve all of Esoterra: Core's weakest textures?" These were among the weakest left: each
 pixel a random shade, so a face had 30 to 180 colours and most of its pixels matched none round them. Here every face
 is a grid of letters (hand_drawn's rules), drawn to the UVs its model reads, in the palettes the hand-drawn metals
 already use: art_metals' twelve letters for steel, iron, aluminium and titanium (a darkest to l brightest, capitals a
-patch: the next temper colour on tinted titanium), art_kinetic's eight for copper in its four looks (capitals its
-patina or the last of its copper), and its masks, EARLY for where patina starts (seams, round fittings, where water
-sits) and LATE for the raised parts that keep their metal longest, so the Radiator weathers as the copper kinetic parts
-do. The Water Cooler and the Heat Sink keep their faces: Taran, 15 Dec 2026, "The water cooler and heat sink are
-already good."
+patch: the next temper colour on tinted titanium).
+
+The Water Cooler and the Heat Sink keep their faces: Taran, 15 Dec 2026, "The water cooler and heat sink are already
+good." So do the Radiator and titanium plating, whose redraws Taran turned back the same day for their before
+textures.
 
 gen_assets writes these from the functions that make each machine (save_faces), so they replace what those painted.
 """
-from PIL import Image
-
 import art_kinetic as K
 import art_metals as M
 import hand_drawn
-from hand_drawn import draw, lay, rows_of, texture
+from hand_drawn import draw, rows_of, texture
 
-COPPER_LOOKS = K.LOOKS
-# a look's name suffix, as gen_assets names the copper machines' textures
-SUFFIX = {'copper': '', 'exposed_copper': '_exposed', 'weathered_copper': '_weathered', 'oxidized_copper': '_oxidized'}
 TITANIUM_LOOKS = M.METALS['titanium']
 
 # black Bakelite, as electrical Bakelite mostly was: dark greys, cooler in the shadows and warmer in the light, never
@@ -56,11 +51,6 @@ def iron_heads():
     """A steel head's letters on another material's face: lit, mid and shadow (iron's palette)."""
     p = M.palette('iron')
     return {'S': p['k'], 'T': p['g'], 'V': p['d']}
-
-
-def copper_digits(look):
-    """Copper's eight shades in one of its looks as the digits 1 to 8, for copper on a face of another metal."""
-    return {str(i + 1): c for i, c in enumerate(K.BODY[look])}
 
 
 def checked(name, img):
@@ -206,135 +196,6 @@ gggggggggggggggg
 ''')
 
 
-# ------------------------------------------------------------------------------------------------ the Radiator
-
-# A copper tube (columns 0 and 1, rows 2 to 13 on each side): its lit side and its shaded side, a shade darker where it
-# goes into the plates at each end. Patina starts there, where water sits (EARLY), and its lit side keeps its copper
-# longest (LATE).
-TUBE = rows_of('''
-fcfcfcfcfcfcfcfc
-fcfcfcfcfcfcfcfc
-ebebebebebebebeb
-fcfcfcfcfcfcfcfc
-gcgcgcgcgcgcgcgc
-gcgcgcgcgcgcgcgc
-gcgcgcgcgcgcgcgc
-gcgcgcgcgcgcgcgc
-gcgcgcgcgcgcgcgc
-gcgcgcgcgcgcgcgc
-fcfcfcfcfcfcfcfc
-fcfcfcfcfcfcfcfc
-fcfcfcfcfcfcfcfc
-ebebebebebebebeb
-fcfcfcfcfcfcfcfc
-fcfcfcfcfcfcfcfc
-''')
-TUBE_EARLY = rows_of('''
-................
-................
-xxxxxxxxxxxxxxxx
-xxxxxxxxxxxxxxxx
-.x.x.x.x.x.x.x.x
-................
-................
-................
-................
-.x.x.x.x.x.x.x.x
-.x.x.x.x.x.x.x.x
-xxxxxxxxxxxxxxxx
-xxxxxxxxxxxxxxxx
-xxxxxxxxxxxxxxxx
-................
-................
-''')
-TUBE_LATE = rows_of('''
-................
-................
-................
-................
-x.x.x.x.x.x.x.x.
-x.x.x.x.x.x.x.x.
-x.x.x.x.x.x.x.x.
-x.x.x.x.x.x.x.x.
-x.x.x.x.x.x.x.x.
-x.x.x.x.x.x.x.x.
-................
-................
-................
-................
-................
-................
-''')
-
-# A thin aluminium fin (rows 1 to 14, columns 1 to 14 its face; row 0 its edge, rippled where the louvres bend): a
-# collar pressed round each of the four tubes, lit on its upper left, and louvres between, each a lit lip over a dark
-# slit, that turn the air through it.
-FIN = rows_of('''
-khehkhehkhehkheh
-hhhhhhhhhhhhhhhh
-hhjjjfhkkhjjjfhh
-hhjccfheehjccfhh
-hhjccfhhhhjccfhh
-hhjfffhkkhjfffhh
-hheeeeeeeeeeeehh
-hhhhhhhhhhhhhhhh
-hhkkkkkkkkkkkkhh
-hheeeeeeeeeeeehh
-hhjjjfhhhhjjjfhh
-hhjccfhkkhjccfhh
-hhjccfheehjccfhh
-hhjfffhhhhjfffhh
-hhkkkkkkkkkkkkhh
-hheeeeeeeeeeeehh
-''')
-
-# The inside and edges of a radiator's end plates, aluminium with no rim, so radiators joined into a panel run on as
-# one. Rows 0 and 1 are the top plate's edge (a lit lip over a row of crimped tabs), rows 14 and 15 the bottom
-# plate's (its tabs over its lip, in shadow); between them the inside of a plate, between the fins, with the sheen
-# of the sheet across it.
-HEADER = rows_of('''
-kkkkkkkkkkkkkkkk
-ejjeejjeejjeejje
-hhhhhhhhhhhhhhhh
-hhhhhhhhhhhhhhhh
-hhhhhhhhhhhhhhhh
-iiihhhhhhhhhhhhh
-hiiihhhhhhhhhhhh
-hhiiihhhhhhhhhhh
-hhhiiihhhhhhhhhh
-hhhhiiihhhhhhhhh
-hhhhhiiihhhhhhhh
-hhhhhhhhhhhhhhhh
-gggggggggggggggg
-gggggggggggggggg
-dhhddhhddhhddhhd
-ffffffffffffffff
-''')
-
-# The outside of a radiator's end plates: a pressed aluminium tank face with a rib across its middle each way (lit on
-# its upper side, in shadow on its lower), and the ends of the four copper tubes brazed into it (digits: the tubes'
-# copper in its look), each a ring lit on its upper left round a dark bore with its far wall lit. Radiators joined
-# into a panel show an even grid of them.
-PANEL = rows_of('''
-hhhhhhhjihhhhhhh
-hhhhhhhjihhhhhhh
-hhh66hhjihhh66hh
-hh6zz3hjihh6zz3h
-hh6z23hjihh6z23h
-hhh33hhjihhh33hh
-hhhhhhhjihhhhhhh
-jjjjjjjkjjjjjjjj
-eeeeeeejeeeeeeee
-hhhhhhhjehhhhhhh
-hhh66hhjehhh66hh
-hh6zz3hjehh6zz3h
-hh6z23hjehh6z23h
-hhh33hhjehhh33hh
-hhhhhhhjehhhhhhh
-hhhhhhhjehhhhhhh
-''')
-
-
 # -------------------------------------------------------------------------------------------- the Pressurizers' vessels
 
 # A vessel's sides, as its model reads them: row 2 the crown's side, row 3 the shoulder's, rows 4 to 15 the tank's
@@ -462,56 +323,6 @@ def sooted_rows(look):
     return out
 
 
-# ------------------------------------------------------------------------------------------------ titanium plating
-
-# One polished plate, eight pixels square, brushed across: lit along its top and left, in shadow along its bottom and
-# right, the brushing in long faint streaks. A tile is four, the brushing turned on two of them so each catches the
-# light its own way, and a domed rivet where the corners of four meet.
-PLATE_ACROSS = rows_of('''
-iiiiiiih
-ihhhhggf
-iggggggf
-ighhhhgf
-iggggggf
-iggghhhf
-iggggggf
-hfffffee
-''')
-
-
-def plating_rows():
-    a, b = PLATE_ACROSS, M.transposed(PLATE_ACROSS)
-    rows = [ra + rb for ra, rb in zip(a, b)] + [rb + ra for ra, rb in zip(a, b)]
-    rows = [list(r) for r in rows]
-    for cx in (7, 15):
-        for cy in (7, 15):
-            for (dx, dy), ch in (((0, 0), 'k'), ((1, 0), 'i'), ((0, 1), 'h'), ((1, 1), 'e')):
-                rows[(cy + dy) % 16][(cx + dx) % 16] = ch
-    return [''.join(r) for r in rows]
-
-
-PLATING = plating_rows()
-# where a tinted plate's next temper colour creeps in: blotches reaching in from its edges, where the heat came first
-PLATING_LATE = rows_of('''
-................
-.xx.......xxx...
-.xxx.......xx...
-..x.............
-.............x..
-....x.......xxx.
-...xxx.......x..
-................
-................
-..........xx....
-.xx......xxxx...
-.xxx......xx....
-..x.............
-.....xx.........
-....xxxx.....xx.
-................
-''')
-
-
 # ------------------------------------------------------------------------------------------------ the retort stand
 
 # A retort stand's black-painted cast iron, as its rods and foot read it wherever they lie on it: the paint's soft sheen
@@ -538,10 +349,6 @@ bbbbbbbbccccdccc
 
 # ------------------------------------------------------------------------------------------------ registering
 
-def copper_face(rows, early, late, look, extra=None):
-    return draw(K.look_of(rows, look, early, late), pal(K.palette(look), iron_heads(), PAD, extra or {}))
-
-
 def metal_face(rows, look, late=None, extra=None, patches=True):
     if late and M.mask_of(look) == 'LATE':
         rows = M.weather(rows, late)
@@ -555,24 +362,13 @@ texture('block/electrolyser_terminals', lambda: draw(TERMINALS, pal(K.palette('c
 texture('block/carbon_electrode', lambda: draw(CARBON_ROD, CARBON))
 texture('block/spark_plug_shell', lambda: metal_face(SHELL, 'iron'))
 
-for _look in COPPER_LOOKS:
-    _s = SUFFIX[_look]
-    texture(f'block/radiator_tube{_s}', lambda look=_look: copper_face(TUBE, TUBE_EARLY, TUBE_LATE, look))
-    texture(f'block/radiator_panel{_s}',
-            lambda look=_look: draw(PANEL, pal(M.palette('aluminium'), copper_digits(look), K.HOLE)))
-texture('block/radiator_fin', lambda: metal_face(FIN, 'aluminium'))
-texture('block/radiator_header', lambda: metal_face(HEADER, 'aluminium'))
-
 # each Pressurizer: its name, and the look its metal is drawn in
 PRESSURIZERS = [('pressurizer', 'steel')] + [(look + '_pressurizer', look) for look in TITANIUM_LOOKS]
 for _name, _look in PRESSURIZERS:
     texture(f'block/{_name}_vessel_side', lambda look=_look: metal_face(VESSEL_SIDE, look, VESSEL_SIDE_LATE))
     texture(f'block/{_name}_vessel_top', lambda look=_look: metal_face(VESSEL_TOP, look, VESSEL_TOP_LATE))
     texture(f'block/{_name}_bottom', lambda look=_look: M.drawn(sooted_rows(look), look))
-for _look in TITANIUM_LOOKS:
-    texture(f'block/{_look}_plating', lambda look=_look: metal_face(PLATING, look, PLATING_LATE))
 texture('block/retort_stand', lambda: draw(STAND, PAINT))
 
-COOLING = [n for n in hand_drawn.TEXTURES if n.split('/')[1].startswith('radiator_')]
 ELECTROLYSIS = ['block/electrolyser_plate', 'block/electrolyser_bakelite', 'block/electrolyser_poles',
                 'block/electrolyser_terminals', 'block/carbon_electrode']

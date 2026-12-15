@@ -5,7 +5,7 @@ anodes of magnesium and zinc as they're eaten away. gen_earths.py writes their m
 Each block is a cast block framed by its edge, lit along its top and left and shaded along its bottom and right, and
 since 0.146.0 each is drawn on its own, as the metal itself sits in air: magnesium under a dull grey film rubbed bright
 along its edges; calcium silver with white blooms of lime where the air has eaten into it; strontium yellowing as its
-tarnish creeps in from two corners; barium dark with tarnish, a fresh knife cut showing the bright metal under it.
+tarnish creeps in from two corners. Barium keeps the one drawing they shared before, as Taran asked.
 
 An anode's bar is cast metal, lit along its top rows and shaded along its bottom ones, with a few streaks where the
 mould's surface showed. As it's eaten it pits: white crusts of its corrosion (magnesium hydroxide on magnesium, white
@@ -86,25 +86,24 @@ STRONTIUM = rows_of('''
     dddddddddddddddd
 ''')
 
-# Barium: tarnished dark grey (t, mottled u), soft enough to cut with a knife: a short cut in it shows the bright metal
-# with its faint gold cast (w), lit along its upper edge (x) and stepping down into the tarnish in shadow (s). The cut
-# stops short of the edges, so a wall of barium reads as scored blocks, not as stripes.
+# Barium keeps the design the four blocks shared until 0.146.0, as Taran asked (15 Dec 2026): a darker grey film (t)
+# over metal with a faint gold cast, a few darker pits in it (u), and scratches through it to the bright metal (w).
 BARIUM = rows_of('''
     hhhhhhhhhhhhhhhd
     httttttttttttttd
+    httwwttttttttttd
+    htttwwtttttuuttd
+    httttwwttttttttd
+    htuttttwwtttuttd
+    httttttttwtttttd
     htttuutttttttttd
-    httuuutttttttttd
-    htttutttttxwsttd
-    httttttttxwwsttd
-    htttttttxwwsttud
-    httttttxwwstttud
-    htttttxwwsttttud
-    httttxwwsttttttd
-    htttxwwsttuutttd
-    httxwstttuuutttd
-    httttttttuttttud
+    httttttttttwwttd
+    httttttuttttwwtd
+    httwttttttttttwd
+    httwwttttuttttud
+    htttwwttttttuttd
     htttttttttttttud
-    htttttttttttttud
+    httttuttttttuuud
     dddddddddddddddd
 ''')
 
@@ -114,8 +113,7 @@ EARTH_BLOCKS = {
     'calcium': (CALCIUM, {'h': '#E8E6E0', 'w': '#F2F1EC', 'm': '#CFCDC5', 'v': '#BAB8B0', 'd': '#A8A69E'}),
     'strontium': (STRONTIUM, {'h': '#E2DED0', 's': '#EEECE4', 'm': '#DCDAD0', 'u': '#D2CAA6', 'y': '#C2B784',
                               'd': '#A29E8E'}),
-    'barium': (BARIUM, {'x': '#EAE4CE', 'w': '#D4CDB6', 'h': '#B8B4A8', 't': '#8E8C84', 'u': '#82807A',
-                        's': '#6E6C66', 'd': '#76746C'}),
+    'barium': (BARIUM, {'h': '#C8C4B8', 'd': '#86847C', 't': '#9E9C94', 'u': '#8E8C84', 'w': '#D6D2C6'}),
 }
 
 for _metal, (_rows, _palette) in EARTH_BLOCKS.items():

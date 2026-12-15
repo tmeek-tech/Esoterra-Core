@@ -3956,8 +3956,8 @@ def brass_clockwork_texture(seed=None):
 # rough metal: base, dark, light. Iron and steel set grey, zinc a little green as Create's is, netherite near black
 
 
-# Each metal's block is drawn as that metal is worked (art_metal_blocks, by hand since 0.146.0): steel as tread
-# plate, aluminium polished, bronze beaten by hand and titanium faced on a lathe. (0.52.2 had drawn them from vanilla's and Create's storage blocks
+# Each metal's block is drawn as that metal is worked (art_metal_blocks, by hand since 0.146.0): steel cast with
+# its mill scale, aluminium polished, bronze beaten by hand, and titanium faced on a lathe (gen_metal_blocks). (0.52.2 had drawn them from vanilla's and Create's storage blocks
 # in the metals' colours; Taran asked for them to be unique.) Tin and lead have 0.52.2's drawings back, vanilla copper's
 # riveted plate and netherite's frame (its purple flecks left out) in their colours: Taran, on 0.61.1's rolled tin and
 # lead, "make lead and tin blocks be the 'until now' textures". (drawing, how much of its hue varies with it, None for
@@ -3967,12 +3967,17 @@ RESTYLED_METAL_BLOCKS = {'tin': ('minecraft:block/copper_block', None, 1.0),
 
 
 def metal_block_texture(metal):
-    """Block of a metal: its own drawing (art_metal_blocks), or for tin and lead 0.52.2's (RESTYLED_METAL_BLOCKS)."""
+    """Block of a metal: its own drawing (art_metal_blocks, or gen_metal_blocks for titanium), or for tin and lead
+    0.52.2's (RESTYLED_METAL_BLOCKS)."""
     import gen_colours
     import art_metal_blocks
+    import gen_metal_blocks
     if metal in RESTYLED_METAL_BLOCKS:
         drawing, hue, contrast = RESTYLED_METAL_BLOCKS[metal]
         return gen_colours.restyle(gen_colours.texture(drawing), PALETTES[metal][0], contrast, hue)
+    if metal in gen_metal_blocks.DRAWINGS:
+        base, dark, light = PALETTES[metal][:3]
+        return gen_metal_blocks.texture(metal, base, dark, light)
     return art_metal_blocks.image(f'block/{metal}_block')
 
 
@@ -3988,8 +3993,8 @@ WEATHERED_LOOKS = {'steel': (11, 3, 83, 13)}
 
 
 def weathered_metal_block_texture(metal, look=0):
-    """The weathered stage of a steel block, in one of its looks. It is steel's tread plate in exposed steel's colours,
-    spotted with rust in the shadows under its bars and over the plate between them (art_metal_blocks)."""
+    """The weathered stage of a steel block, in one of its looks. It is steel's cast block in exposed steel's
+    colours, spotted with rust over its face (art_metal_blocks)."""
     import art_metal_blocks
     return art_metal_blocks.image('block/exposed_steel_block' + (f'_{look}' if look else ''))
 
@@ -4042,11 +4047,15 @@ def tinted_titanium_blocks():
 
 
 def tinted_titanium_block_texture(prefix, look=0):
-    """A block of titanium in a temper colour, in one of its looks: the lathe face drawn in that colour's palette, the
-    one its parts take theirs from, with soft patches of the next colour over a fifth of it, as real temper colours
-    run into each other (art_metal_blocks)."""
-    import art_metal_blocks
-    return art_metal_blocks.image(f'block/{prefix}titanium_block' + (f'_{look}' if look else ''))
+    """A block of titanium in a temper colour, in one of its looks.
+
+    It is the lathe face drawn in that colour's palette, the one plating and parts take theirs from: two fifths of the
+    way from titanium's grey to the full colour. Soft patches of the next colour lie over a fifth of it, as real temper
+    colours run into each other."""
+    import gen_metal_blocks
+    base, dark, light, speck = PALETTES[prefix + 'titanium']
+    img = gen_metal_blocks.texture('titanium', base, dark, light)
+    return soft_patches(img, speck, TINTED_TITANIUM_LOOKS[look] * 31 + len(prefix), 0.22, 0.45, 0.22)
 
 
 def gen_tinted_titanium_blocks():
@@ -6498,6 +6507,88 @@ def water_cooler_model():
             'elements': [base, jacket]}
 
 
+# The radiator's faces stay as 0.130's were, drawn a pixel at a time: Taran asked for its before textures back
+# (15 Dec 2026), when its hand-drawn ones came in.
+def radiator_header_texture(seed):
+    """The inside and edges of a radiator's front and back plates, brushed aluminium with no rim, so the plates of
+    radiators joined into a panel run on as one. Rows 0 and 1 and rows 14 and 15 are the edges: the tank crimped onto
+    the plate, a lit lip on the outside and a row of crimped tabs inside it."""
+    palette = PALETTES['aluminium']
+    rnd = random.Random(seed)
+    img = Image.new('RGBA', (16, 16))
+    for y in range(16):
+        for x in range(16):
+            if y in (0, 15):
+                t = 0.84
+            elif y in (1, 14):
+                t = 0.62 if x % 4 in (1, 2) else 0.3
+            else:
+                t = 0.42
+            img.putpixel((x, y), ramp(palette, t + rnd.uniform(-0.04, 0.04)) + (255,))
+    return img
+
+
+def radiator_panel_texture(seed, stage='unaffected'):
+    """The outside of a radiator's front and back plates: a pressed aluminium tank face with a rib across the middle
+    each way, lit on one side and shaded on the other, and the ends of the four copper tubes brazed into it in rings,
+    so radiators joined into a panel show an even grid of them. The copper at a weathering stage."""
+    palette, copper = PALETTES['aluminium'], PALETTES[copper_look(stage)]
+    rnd, specks = random.Random(seed), random.Random(seed + 7919)
+    img = Image.new('RGBA', (16, 16))
+    for y in range(16):
+        for x in range(16):
+            t = 0.55 + rnd.uniform(-0.03, 0.03)
+            if x == 7 or y == 7:
+                t = 0.8
+            elif x == 8 or y == 8:
+                t = 0.32
+            col = ramp(palette, t)
+            # the tube ends at the four corners of the core: a dark bore in a ring of braze, lit on its upper left
+            dx, dy = x % 8 - 4, y % 8 - 4
+            if -2 <= dx <= 1 and -2 <= dy <= 1 and not (dx in (-2, 1) and dy in (-2, 1)):
+                if dx in (-1, 0) and dy in (-1, 0):
+                    col = ramp(copper, 0.12 if (dx, dy) == (0, 0) else 0.3)
+                else:
+                    col = speckle(ramp(copper, 0.85 if dx + dy < -1 else 0.55 if dx + dy < 1 else 0.35), copper,
+                                  specks)
+            img.putpixel((x, y), col + (255,))
+    return img
+
+
+def radiator_fin_texture(seed):
+    """A radiator's thin aluminium fins: rows 1 to 14 are a fin's face, pressed with louvres, slits lit on one lip and
+    dark on the other, that turn the air through it; row 0 is its edge, seen side on, rippled where the louvres
+    bend."""
+    palette = PALETTES['aluminium']
+    rnd = random.Random(seed)
+    img = Image.new('RGBA', (16, 16))
+    for y in range(16):
+        for x in range(16):
+            if y == 0:
+                t = (0.86, 0.62, 0.34, 0.62)[x % 4]
+            elif 2 <= x <= 13 and (y - 1) % 3 == 1:
+                t = 0.78
+            elif 2 <= x <= 13 and (y - 1) % 3 == 2:
+                t = 0.3
+            else:
+                t = 0.55
+            img.putpixel((x, y), ramp(palette, t + rnd.uniform(-0.03, 0.03)) + (255,))
+    return img
+
+
+def radiator_tube_texture(seed, stage='unaffected'):
+    """Copper tube, as Create's fluid pipes are, lit down one side with a bright line where it catches the light:
+    any two columns side by side are a tube's two faces. Its copper at a weathering stage."""
+    palette = PALETTES[copper_look(stage)]
+    rnd, specks = random.Random(seed), random.Random(seed + 7919)
+    img = Image.new('RGBA', (16, 16))
+    for y in range(16):
+        for x in range(16):
+            t = (0.9 if x % 4 == 0 else 0.62 if x % 4 == 1 else 0.38 if x % 4 == 2 else 0.22) + rnd.uniform(-0.04, 0.04)
+            img.putpixel((x, y), speckle(ramp(palette, t), palette, specks) + (255,))
+    return img
+
+
 # fins half a pixel off the grid, so the gaps at both ends match; tubes at the four corners of the core
 RADIATOR_FINS = [3.5, 5.5, 7.5, 9.5, 11.5]
 RADIATOR_TUBES = [(3, 3), (11, 3), (3, 11), (11, 11)]
@@ -6556,15 +6647,16 @@ def gen_cooling():
                         {'tag': 'forge:plates/copper'}, {'tag': 'forge:plates/copper'}],
         'result': item('esoterra_core:water_cooler')})
 
-    save_faces('block/radiator_header')
+    save_png(radiator_header_texture(1271), asset('textures', 'block', 'radiator_header.png'))
     for stage in COPPER_STAGES:
         sfx = look_suffix(stage)
-        save_faces(f'block/radiator_panel{sfx}', f'block/radiator_tube{sfx}')
+        save_png(radiator_panel_texture(1273, stage), asset('textures', 'block', f'radiator_panel{sfx}.png'))
+        save_png(radiator_tube_texture(1272, stage), asset('textures', 'block', f'radiator_tube{sfx}.png'))
         if sfx:
             write_json(asset('models', 'block', f'radiator{sfx}.json'), {
                 'parent': 'esoterra_core:block/radiator',
                 'textures': {'panel': f'esoterra_core:block/radiator_panel{sfx}', 'tube': f'esoterra_core:block/radiator_tube{sfx}'}})
-    save_faces('block/radiator_fin')
+    save_png(radiator_fin_texture(1276), asset('textures', 'block', 'radiator_fin.png'))
     write_json(asset('models', 'block', 'radiator.json'), radiator_model())
     write_json(asset('models', 'item', 'radiator.json'), {'parent': 'esoterra_core:block/radiator'})
     turns = {'y': {}, 'z': {'x': 90}, 'x': {'x': 90, 'y': 90}}
@@ -7144,6 +7236,37 @@ def gen_titanium():
         'ingredients': [item('esoterra_core:titanium_dioxide')], 'result': item('minecraft:white_dye', 2)})
 
 
+# Titanium plating stays as 0.68.0 drew it, as Taran asked (15 Dec 2026).
+def titanium_plating_texture(look, seed):
+    """Titanium plating: four polished plates, brushed alternately across and down so that each catches the light its
+    own way, with a domed rivet where the corners of four meet. A tinted one has the next temper colour creeping in from each
+    plate's edges, where the Furnace's heat reached first."""
+    palette = PALETTES[look]
+    _, dark, light, speck = palette
+    rnd = random.Random(seed)
+    streaks = [[rnd.uniform(-0.08, 0.08) for _ in range(8)] for _ in range(4)]
+    img = Image.new('RGBA', (16, 16))
+    for y in range(16):
+        for x in range(16):
+            px, py = x % 8, y % 8
+            plate = (y // 8) * 2 + x // 8
+            # polished, a sheen runs across each plate
+            gleam = 0.28 * math.exp(-((px + py - 6) / 1.8) ** 2)
+            col = ramp(palette, 0.55 + streaks[plate][py if plate in (0, 3) else px] + rnd.uniform(-0.04, 0.04) + gleam)
+            edge = min(px, py, 7 - px, 7 - py)
+            if speck and rnd.random() < (0.5, 0.22, 0.06, 0.0)[edge]:
+                col = mix(col, speck, 0.55)
+            if px in (0, 7) and py in (0, 7):
+                # the rivet over the corners, lit on its upper left: the corner pixels of the four plates round it
+                col = ramp(palette, {(7, 7): 0.95, (0, 0): 0.15}.get((px, py), 0.6))
+            elif px == 0 or py == 0:
+                col = mix(col, light, 0.4)
+            elif px == 7 or py == 7:
+                col = mix(col, dark, 0.6)
+            img.putpixel((x, y), col + (255,))
+    return img
+
+
 def titanium_plating_blocks():
     return [f'esoterra_core:{prefix}titanium_plating' for prefix in TINT_PREFIXES.values()]
 
@@ -7152,9 +7275,9 @@ def gen_titanium_plating():
     """Titanium plating for building with, plain and in each temper colour. Each fires in a Furnace to any deeper
     colour: gold at Hot, purple at Searing, blue at Blazing; the Furnace does the deepest its heat reaches."""
     tints = list(TINT_PREFIXES.values())
-    for prefix in tints:
+    for n, prefix in enumerate(tints):
         name = f'{prefix}titanium_plating'
-        save_faces(f'block/{name}')
+        save_png(titanium_plating_texture(prefix + 'titanium', 1311 + n), asset('textures', 'block', name + '.png'))
         write_json(asset('models', 'block', name + '.json'),
                    {'parent': 'minecraft:block/cube_all', 'textures': {'all': f'esoterra_core:block/{name}'}})
         write_json(asset('models', 'item', name + '.json'), {'parent': f'esoterra_core:block/{name}'})
