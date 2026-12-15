@@ -1,8 +1,7 @@
 """The machine faces gen_assets still painted from noise until 0.146.0, drawn by hand (VISUAL_STYLE's "What most needs
 redoing", #3): the Electrolyser's plate, Bakelite head, poles and carbon rod, the spark plug's shell and terminals,
-the Radiator's tubes, fins, header and panel and the Water Cooler's jacket and base in each of copper's looks, the
-Heat Sink, the Pressurizers' vessels and sooted undersides in steel and in titanium's four temper colours, titanium
-plating, and the retort stand's painted iron.
+the Radiator's tubes, fins, header and panel in each of copper's looks, the Pressurizers' vessels and sooted
+undersides in steel and in titanium's four temper colours, titanium plating, and the retort stand's painted iron.
 
 Taran, 15 Dec 2026: "Can you improve all of Esoterra: Core's weakest textures?" These were among the weakest left: each
 pixel a random shade, so a face had 30 to 180 colours and most of its pixels matched none round them. Here every face
@@ -10,8 +9,9 @@ is a grid of letters (hand_drawn's rules), drawn to the UVs its model reads, in 
 already use: art_metals' twelve letters for steel, iron, aluminium and titanium (a darkest to l brightest, capitals a
 patch: the next temper colour on tinted titanium), art_kinetic's eight for copper in its four looks (capitals its
 patina or the last of its copper), and its masks, EARLY for where patina starts (seams, round fittings, where water
-sits) and LATE for the raised parts that keep their metal longest, so the Radiator and the Water Cooler weather as the
-copper kinetic parts do.
+sits) and LATE for the raised parts that keep their metal longest, so the Radiator weathers as the copper kinetic parts
+do. The Water Cooler and the Heat Sink keep their faces: Taran, 15 Dec 2026, "The water cooler and heat sink are
+already good."
 
 gen_assets writes these from the functions that make each machine (save_faces), so they replace what those painted.
 """
@@ -335,193 +335,6 @@ hhhhhhhjehhhhhhh
 ''')
 
 
-# ------------------------------------------------------------------------------------------------ the Water Cooler
-
-# The top of its copper jacket (columns and rows 1 to 14): a lid with a bevelled rim, lit on its upper left, a domed
-# steel screw in each corner, and in the middle a plate let into it, in the rim's shadow along its top and left and
-# catching the light along its far edges, with the serpentine channel the water runs through pressed into it.
-COOLER_TOP = rows_of('''
-eeeeeeeeeeeeeeec
-egggggggggggggec
-egSTeeeeeeeeSTcc
-egTVeeeeeeeeTVcc
-egeebbbbbbbbeecc
-egeebddddddfeecc
-egeebbbbbbbfeecc
-egeebdddddbfeecc
-egeebbbbbbbfeecc
-egeebbddddddfecc
-egeebbbbbbbfeecc
-egeebffffffffecc
-egSTeeeeeeeeSTcc
-egTVeeeeeeeeTVcc
-edcccccccccccccc
-cccccccccccccccc
-''')
-COOLER_TOP_EARLY = rows_of('''
-................
-................
-................
-...xx.......xx..
-...xxxx..x..xx..
-....x........x..
-....x...........
-................
-.........x......
-....x...........
-....x.......x...
-....x.......x...
-...xx......xxx..
-...xx......xxx..
-.xxx.......xxxx.
-................
-''')
-COOLER_TOP_LATE = rows_of('''
-................
-.xxxxxxx........
-.x...xx.........
-.x..............
-.x..............
-.x....xxx.......
-.x.....x........
-.....xxxx.......
-......xx........
-................
-................
-................
-................
-................
-................
-................
-''')
-
-# The sides of the jacket (columns 1 to 14, rows 4 to 11): the lid's lit edge, its side with a screw at each end, the
-# seam in shadow under it, then the body, catching the light left of its middle, with a round pipe fitting in it, a
-# ring lit on its upper left round a dark bore, where water comes in or goes out, and the shadow at its foot.
-COOLER_SIDE = rows_of('''
-ffffeeeeeeeeeddd
-ffffeeeeeeeeeddd
-ffffeeeeeeeeeddd
-ffffeeeeeeeeeddd
-eggggggggggggged
-eeTeeeeeeeeeeTed
-bbbbbbbbbbbbbbbb
-ffffeeegeeeeeddd
-ffffeegzzceeeddd
-ffffeegzycceeddd
-ffffeeeccceeeddd
-cccccccccccccccc
-ffffeeeeeeeeeddd
-ffffeeeeeeeeeddd
-ffffeeeeeeeeeddd
-ffffeeeeeeeeeddd
-''')
-COOLER_SIDE_EARLY = rows_of('''
-................
-................
-................
-................
-................
-..x..........x..
-xxxx..xxx..xxxxx
-.x....x.xx...x..
-......x..x......
-.....xx..xx.....
-x.....xxxx.....x
-xxxx.xxxxxx.xxxx
-................
-................
-................
-................
-''')
-COOLER_SIDE_LATE = rows_of('''
-................
-................
-................
-................
-.xxxxxxxxx......
-................
-................
-.xxx............
-.xxx............
-.xx.............
-.x..............
-................
-................
-................
-................
-................
-''')
-
-# Its aluminium base plate, as the Heat Sink's: row 0 a lit chamfer and row 1 the grey thermal pad it is bolted down
-# on, as the base's sides read them; as its top, only a pixel shows round the jacket, lit on the upper left.
-COOLER_BASE = rows_of('''
-kkkkkkkkkkkkkkkj
-QPPPPPPPPPPPPPPP
-khhhhhhhhhhhhhhf
-khhhhhhhhhhhhhhf
-khhhhhhhhhhhhhhf
-khhhhhhhhhhhhhhf
-khhhhhhhhhhhhhhf
-khhhhhhhhhhhhhhf
-khhhhhhhhhhhhhhf
-khhhhhhhhhhhhhhf
-khhhhhhhhhhhhhhf
-khhhhhhhhhhhhhhf
-khhhhhhhhhhhhhhf
-khhhhhhhhhhhhhhf
-khhhhhhhhhhhhhhf
-jfffffffffffffff
-''')
-
-
-# ------------------------------------------------------------------------------------------------ the Heat Sink
-
-# Extruded aluminium fins: rows 0 to 5 a fin's side (columns 4 to 11), lit along its rounded top edge, then two ribs,
-# each lit over a groove, darkening to the root where it meets the base; column 14 its sawn end and column 15 its
-# edge seen from above (rows 4 to 11). Its rows repeat on down for particles.
-SINK_FIN = rows_of('''
-kkkkkkkkkkkkkkkj
-iiiiiiiiiiiiiijj
-ffffffffffffffij
-hhhhhhhhhhhhhhhj
-eeeeeeeeeeeeeegj
-ddddddddddddddej
-kkkkkkkkkkkkkkkj
-iiiiiiiiiiiiiijj
-ffffffffffffffij
-hhhhhhhhhhhhhhhj
-eeeeeeeeeeeeeegj
-ddddddddddddddej
-kkkkkkkkkkkkkkkk
-iiiiiiiiiiiiiiii
-ffffffffffffffff
-hhhhhhhhhhhhhhhh
-''')
-
-# The Heat Sink's base plate as its top (columns and rows 2 to 13): a ledge in front of the fins and one behind them,
-# each lit along its far edge with a domed steel bolt at each end, and between them the floor of the extrusion in
-# shadow, seen only between the fins. Rows 14 and 15 its edge: a lit chamfer over the grey thermal pad.
-SINK_BASE = rows_of('''
-hhhhhhhhhhhhhhhh
-hhhhhhhhhhhhhhhh
-hhjSTjjjjjjSTjhh
-hhhTVhhhhhhTVghh
-hheeeeeeeeeeeehh
-hhdddddddddddehh
-hhdddddddddddehh
-hhdddddddddddehh
-hhdddddddddddehh
-hhdddddddddddehh
-hhdddddddddddehh
-hhffffffffffffhh
-hhjSTjjjjjjSTjhh
-hhhTVhhhhhhTVghh
-kkkkkkkkkkkkkkkk
-QPPPPPPPPPPPPPPP
-''')
-
-
 # -------------------------------------------------------------------------------------------- the Pressurizers' vessels
 
 # A vessel's sides, as its model reads them: row 2 the crown's side, row 3 the shoulder's, rows 4 to 15 the tank's
@@ -747,15 +560,8 @@ for _look in COPPER_LOOKS:
     texture(f'block/radiator_tube{_s}', lambda look=_look: copper_face(TUBE, TUBE_EARLY, TUBE_LATE, look))
     texture(f'block/radiator_panel{_s}',
             lambda look=_look: draw(PANEL, pal(M.palette('aluminium'), copper_digits(look), K.HOLE)))
-    texture(f'block/water_cooler_top{_s}',
-            lambda look=_look: copper_face(COOLER_TOP, COOLER_TOP_EARLY, COOLER_TOP_LATE, look))
-    texture(f'block/water_cooler_side{_s}',
-            lambda look=_look: copper_face(COOLER_SIDE, COOLER_SIDE_EARLY, COOLER_SIDE_LATE, look))
 texture('block/radiator_fin', lambda: metal_face(FIN, 'aluminium'))
 texture('block/radiator_header', lambda: metal_face(HEADER, 'aluminium'))
-texture('block/water_cooler_base', lambda: metal_face(COOLER_BASE, 'aluminium'))
-texture('block/heat_sink_fin', lambda: metal_face(SINK_FIN, 'aluminium'))
-texture('block/heat_sink_base', lambda: metal_face(SINK_BASE, 'aluminium'))
 
 # each Pressurizer: its name, and the look its metal is drawn in
 PRESSURIZERS = [('pressurizer', 'steel')] + [(look + '_pressurizer', look) for look in TITANIUM_LOOKS]
@@ -767,6 +573,6 @@ for _look in TITANIUM_LOOKS:
     texture(f'block/{_look}_plating', lambda look=_look: metal_face(PLATING, look, PLATING_LATE))
 texture('block/retort_stand', lambda: draw(STAND, PAINT))
 
-COOLING = [n for n in hand_drawn.TEXTURES if n.split('/')[1].startswith(('radiator_', 'water_cooler_'))]
+COOLING = [n for n in hand_drawn.TEXTURES if n.split('/')[1].startswith('radiator_')]
 ELECTROLYSIS = ['block/electrolyser_plate', 'block/electrolyser_bakelite', 'block/electrolyser_poles',
                 'block/electrolyser_terminals', 'block/carbon_electrode']

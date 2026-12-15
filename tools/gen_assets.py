@@ -4323,6 +4323,58 @@ DOWN_TURNS = {'down': {}, 'up': {'x': 180}, 'south': {'x': 90}, 'west': {'x': 90
               'north': {'x': 90, 'y': 180}, 'east': {'x': 90, 'y': 270}}
 
 
+def heat_sink_fin_texture(seed):
+    """Extruded aluminium fins, ribbed along their length as extrusions are: rows 0 to 5 are a fin's side, lit along
+    its rounded edge at the top, then two ribs, each lit over a groove, darkening down to the root where it meets the
+    base; column 14 is a fin's sawn end and column 15 its edge, seen from above. The sides repeat on down for the
+    particles."""
+    palette = PALETTES['aluminium']
+    rnd = random.Random(seed)
+    depth = (0.96, 0.7, 0.46, 0.62, 0.36, 0.16)
+    streak = [rnd.uniform(-0.04, 0.04) for _ in range(16)]
+    img = Image.new('RGBA', (16, 16))
+    for y in range(16):
+        for x in range(16):
+            n = rnd.uniform(-0.03, 0.03)
+            if x == 15:
+                t = 0.88 + n
+            elif x == 14:
+                t = (0.98, 0.8, 0.72, 0.64, 0.52, 0.3)[y % 6] + n
+            else:
+                t = depth[y % 6] + streak[x] + n
+            img.putpixel((x, y), ramp(palette, t) + (255,))
+    return img
+
+
+def heat_sink_base_texture(seed):
+    """The Heat Sink's base plate, drawn as its top (columns 2 to 13, rows 2 to 13): a ledge two pixels deep in front
+    of the fins and behind them, each with a pair of bolt heads, and between them the shadowed floor of the
+    extrusion, seen only in the channels between the fins. Rows 14 and 15 are its edge: a lit chamfer over a grey
+    thermal pad where it is bolted to what it cools."""
+    palette = PALETTES['aluminium']
+    rnd = random.Random(seed)
+    img = Image.new('RGBA', (16, 16))
+    for y in range(16):
+        for x in range(16):
+            n = rnd.uniform(-0.03, 0.03)
+            if y == 14:
+                col = ramp(palette, 0.82 + n)
+            elif y == 15:
+                col = mix((0x4E, 0x54, 0x5E), (0x6A, 0x70, 0x7A), 0.5 + n * 4)
+            elif y in (2, 3, 12, 13):
+                col = ramp(palette, (0.74 if y in (2, 12) else 0.58) + n)
+            else:
+                col = ramp(palette, 0.26 + n)
+            img.putpixel((x, y), col + (255,))
+    # the bolts: steel heads, a glint on the upper left
+    steel = PALETTES['steel']
+    for bx, by in ((3, 2), (11, 2), (3, 12), (11, 12)):
+        for (dx, dy), col in (((0, 0), palette[2]), ((1, 0), ramp(steel, 0.8)), ((0, 1), ramp(steel, 0.7)),
+                              ((1, 1), ramp(steel, 0.25))):
+            img.putpixel((bx + dx, by + dy), col + (255,))
+    return img
+
+
 # the Heat Sink's six fins, a pixel thick and a pixel apart across its base, half a pixel off the grid so it is centred
 HEAT_SINK_FINS = [2.5 + 2 * i for i in range(6)]
 
@@ -4354,7 +4406,8 @@ def save_faces(*names):
 
 
 def gen_heat_sink():
-    save_faces('block/heat_sink_fin', 'block/heat_sink_base')
+    save_png(heat_sink_fin_texture(1250), asset('textures', 'block', 'heat_sink_fin.png'))
+    save_png(heat_sink_base_texture(1251), asset('textures', 'block', 'heat_sink_base.png'))
     write_json(asset('models', 'block', 'heat_sink.json'), heat_sink_model())
     write_json(asset('models', 'item', 'heat_sink.json'), {'parent': 'esoterra_core:block/heat_sink'})
     write_json(asset('blockstates', 'heat_sink.json'), {'variants': {
@@ -6717,6 +6770,78 @@ def patina_keys(stage):
     return '|'.join(patina for patina, look in PATINAS.items() if look == stage)
 
 
+def water_cooler_top_texture(seed, stage='unaffected'):
+    """The top of the Water Cooler's copper jacket (columns and rows 1 to 14): a lid with a bevelled rim, lit on its
+    upper left, a steel screw in each corner, and in the middle a recessed plate with the serpentine channel the water
+    runs through pressed into it. Its copper at a weathering stage, for the patina the jacket takes."""
+    palette = PALETTES[copper_look(stage)]
+    rnd, specks = random.Random(seed), random.Random(seed + 7919)
+    # the channel: three runs across, joined at alternate ends
+    channel = {(x, y) for y in (5, 7, 9) for x in range(5, 11)} | {(10, 6), (5, 8), (10, 10)} \
+        | {(x, 10) for x in range(6, 11)}
+    img = Image.new('RGBA', (16, 16))
+    for y in range(16):
+        for x in range(16):
+            n = rnd.uniform(-0.04, 0.04)
+            edge = min(x, y, 15 - x, 15 - y)
+            if edge <= 1:
+                # the rim: lit along the top and left, shadowed along the bottom and right
+                t = 0.82 if (x <= 1 or y <= 1) and x < 14 and y < 14 else 0.3
+            elif edge == 2:
+                t = 0.6
+            elif edge == 3:
+                # the plate is let into the lid: a shadow under its top and left lip, light on the far edges
+                t = 0.28 if x == 3 or y == 3 else 0.7
+            elif (x, y) in channel:
+                t = 0.24
+            else:
+                t = 0.52
+            img.putpixel((x, y), speckle(ramp(palette, t + n), palette, specks) + (255,))
+    steel = PALETTES['iron']
+    for sx, sy in ((2, 2), (13, 2), (2, 13), (13, 13)):
+        img.putpixel((sx, sy), ramp(steel, 0.7) + (255,))
+    return img
+
+
+def water_cooler_side_texture(seed, stage='unaffected'):
+    """The sides of the Water Cooler's jacket (columns 1 to 14, rows 4 to 11): the lid's lit edge and its seam over
+    the body, the lid's screws, and a round pipe fitting in the middle, a dark bore in a lit ring, where water comes
+    in or goes out. Its copper at a weathering stage, as the top's."""
+    palette = PALETTES[copper_look(stage)]
+    rnd, specks = random.Random(seed), random.Random(seed + 7919)
+    img = Image.new('RGBA', (16, 16))
+    for y in range(16):
+        streak = rnd.uniform(-0.05, 0.05)
+        for x in range(16):
+            t = {4: 0.85, 5: 0.6, 6: 0.22, 11: 0.3}.get(y, 0.5 + streak) + rnd.uniform(-0.04, 0.04)
+            if y == 5 and x in (2, 13):
+                t = 0.2  # a screw holding the lid down
+            r = math.hypot(x - 7.5, y - 8.5)
+            if r < 1.2:
+                t = 0.08  # the fitting's bore
+            elif r < 2:
+                t = 0.88 if x + y < 16 else 0.4
+            img.putpixel((x, y), speckle(ramp(palette, t), palette, specks) + (255,))
+    return img
+
+
+def water_cooler_base_texture(seed):
+    """The Water Cooler's aluminium base plate, as the Heat Sink's: rows 0 and 1 are its edge, a lit chamfer over a
+    grey thermal pad; drawn as its top, only a pixel shows round the jacket, lit on the upper left."""
+    palette = PALETTES['aluminium']
+    rnd = random.Random(seed)
+    img = Image.new('RGBA', (16, 16))
+    for y in range(16):
+        for x in range(16):
+            n = rnd.uniform(-0.03, 0.03)
+            if y == 1 and 0 < x < 15:
+                col = mix((0x4E, 0x54, 0x5E), (0x6A, 0x70, 0x7A), 0.5 + n * 4)
+            else:
+                col = ramp(palette, (0.82 if y == 0 or x == 0 else 0.4 if y == 15 or x == 15 else 0.6) + n)
+            img.putpixel((x, y), col + (255,))
+    return img
+
+
 def water_cooler_model():
     """Drawn bolted to the block below: a heat sink's base plate, two pixels thick, under a copper water jacket eight
     high. WaterCoolerBlock's shape is the same two boxes."""
@@ -6770,13 +6895,14 @@ def gen_cooling():
     a model for each stage, which waxed ones keep."""
     for stage in COPPER_STAGES:
         sfx = look_suffix(stage)
-        save_faces(f'block/water_cooler_top{sfx}', f'block/water_cooler_side{sfx}')
+        save_png(water_cooler_top_texture(1270, stage), asset('textures', 'block', f'water_cooler_top{sfx}.png'))
+        save_png(water_cooler_side_texture(1274, stage), asset('textures', 'block', f'water_cooler_side{sfx}.png'))
         if sfx:
             write_json(asset('models', 'block', f'water_cooler{sfx}.json'), {
                 'parent': 'esoterra_core:block/water_cooler',
                 'textures': {'top': f'esoterra_core:block/water_cooler_top{sfx}', 'side': f'esoterra_core:block/water_cooler_side{sfx}',
                              'particle': f'esoterra_core:block/water_cooler_side{sfx}'}})
-    save_faces('block/water_cooler_base')
+    save_png(water_cooler_base_texture(1275), asset('textures', 'block', 'water_cooler_base.png'))
     write_json(asset('models', 'block', 'water_cooler.json'), water_cooler_model())
     write_json(asset('models', 'item', 'water_cooler.json'), {'parent': 'esoterra_core:block/water_cooler'})
     write_json(asset('blockstates', 'water_cooler.json'), {'variants': {
