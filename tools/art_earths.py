@@ -86,24 +86,25 @@ STRONTIUM = rows_of('''
     dddddddddddddddd
 ''')
 
-# Barium: tarnished dark grey (t, mottled u), soft enough to cut with a knife: a cut across it shows the bright metal
-# with its faint gold cast (w), lit along its upper edge (x) and stepping down into the tarnish in shadow (s).
+# Barium: tarnished dark grey (t, mottled u), soft enough to cut with a knife: a short cut in it shows the bright metal
+# with its faint gold cast (w), lit along its upper edge (x) and stepping down into the tarnish in shadow (s). The cut
+# stops short of the edges, so a wall of barium reads as scored blocks, not as stripes.
 BARIUM = rows_of('''
     hhhhhhhhhhhhhhhd
-    htttttttttxxwwsd
-    htttuuttttxwwwsd
-    httuuutttxwwwstd
-    htttuttttxwwwstd
-    htttttttxwwwsttd
-    httttttxwwwsttud
-    htttttxwwwstttud
-    httttxwwwsttttud
-    htttxwwwsttttttd
-    httxwwwsttuutttd
-    htxwwwsttuuutttd
-    htwwwstttuttttud
-    hxwwwsttttttttud
-    hwwwstttttttttud
+    httttttttttttttd
+    htttuutttttttttd
+    httuuutttttttttd
+    htttutttttxwsttd
+    httttttttxwwsttd
+    htttttttxwwsttud
+    httttttxwwstttud
+    htttttxwwsttttud
+    httttxwwsttttttd
+    htttxwwsttuutttd
+    httxwstttuuutttd
+    httttttttuttttud
+    htttttttttttttud
+    htttttttttttttud
     dddddddddddddddd
 ''')
 
