@@ -75,27 +75,22 @@ SHADES = {metal: [tuple(round(d + (l - d) * t) for d, l in zip(dark, light)) for
           for metal, (dark, light) in _ENDS.items()}
 CREATE_SHAPED = [(f'{metal}_{shape}', metal, shape) for metal in CAST + KROLL for shape in ('ingot', 'nugget')]
 
-# the minerals, salts, oxides, fluorides and charges, drawn as the chemicals' items are (gen_chem_items)
+# the minerals, salts, oxides, fluorides, charges and sponges, drawn as the chemicals' items are (gen_chem_items)
 DRAWN = (['heavy_sand', 'zircon', 'monazite', 'xenotime', 'columbite', 'cracked_monazite', 'cracked_xenotime',
           'thorium_hydroxide', 'ceric_hydroxide', 'europium_sulfate', 'ceria']
          + [f'{e}_oxide' for e in OXIDES] + ['niobium_oxide', 'hafnia']
          + [f'{e}_fluoride' for e in CALCIUM_REDUCED] + [f'{e}_charge' for e in CALCIUM_REDUCED]
-         + ['niobium_thermite', 'potassium_tantalum_fluoride', 'tantalum_powder'])
+         + ['niobium_thermite', 'potassium_tantalum_fluoride', 'tantalum_powder', 'zirconium_sponge',
+            'hafnium_sponge'])
 # drawn by hand (art_rare_earths)
 HAND = ([f'{e}_button' for e in CALCIUM_REDUCED] + ['niobium_button'] + [f'{e}_crystal' for e in DISTILLED]
         + ['pressed_tantalum_bar', 'tantalum_bar'])
-# drawn here, in rutile's briquette and titanium's sponge (gen_ingredient_items): zircon's briquette flecked with its
-# pale honey sand, hafnia's with white; zirconium's sponge a lighter, cooler grey than titanium's, hafnium's darker
+# drawn here, in rutile's briquette (gen_ingredient_items): zircon's briquette flecked with its pale honey sand,
+# hafnia's with white. Zirconium's and hafnium's sponges are drawn in granules with the other metals' (gen_chem_items)
 _BRIQUETTE_ROWS, _BRIQUETTE = gen_ingredient_items.ART['rutile_briquette']
-_SPONGE_ROWS, _ = gen_ingredient_items.ART['titanium_sponge']
 ART = {
     'zirconium_briquette': (_BRIQUETTE_ROWS, dict(_BRIQUETTE, G='#E0C8A0', g='#BCA27C', q='#8C785A')),
     'hafnium_briquette': (_BRIQUETTE_ROWS, dict(_BRIQUETTE, G='#EEEEEA', g='#CACAC4', q='#9A9A94')),
-    'zirconium_sponge': (_SPONGE_ROWS, {'O': '#3C3E41', '8': '#F2F3F4', '7': '#D9DBDE', '6': '#BEC1C5',
-                                        '5': '#A4A7AC', '4': '#8B8E93', '3': '#75787D', '2': '#626569',
-                                        '1': '#525559'}),
-    'hafnium_sponge': (_SPONGE_ROWS, {'O': '#36383B', '8': '#E2E3E5', '7': '#C6C8CB', '6': '#ABAEB2', '5': '#919498',
-                                      '4': '#797C80', '3': '#64676B', '2': '#535659', '1': '#45484B'}),
 }
 
 # ---- the chemistry, in mB

@@ -19,8 +19,6 @@ The lead-acid battery (the lead-acid card, "overcharging fogs acid"): Power Grid
 Battery is on a Conductive Casing, from lead sheet, litharge and sulfuric acid; charged past full it gasses acid fog
 (battery/LeadAcidBatteryBlockEntity). It looks like Power Grid's Battery with lead-grey ribs in a hard-rubber case.
 """
-import random
-
 from PIL import Image
 
 import gen_decor as D
@@ -156,13 +154,6 @@ def sprite(name):
     return img
 
 
-def outline(img, shape, colour):
-    for y in range(16):
-        for x in range(16):
-            if (x, y) not in shape and any((x + dx, y + dy) in shape for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
-                img.putpixel((x, y), colour + (255,))
-
-
 def solder_wire_texture():
     """
     Solder wire wound on a wooden reel: Power Grid's copper coil, as its other wire comes, with the wire in solder's
@@ -224,30 +215,6 @@ def recoloured(name):
     return img
 
 
-def incomplete_battery_texture(seed):
-    """A Conductive Casing on the assembly line, seen from above the front: its open top shows the grey lead plates
-    standing in acid, and its front the lead-grey ribs the battery will have."""
-    rng = random.Random(seed)
-    img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
-    shape = set()
-    acid = (0xD6, 0xD8, 0xC8)
-    for y in range(4, 15):
-        for x in range(3, 13):
-            if y < 7:
-                colour = rubber(5 if y == 4 else 1.5)
-                if 4 <= x <= 11 and y >= 5:
-                    # plates edge-on, in rows, with acid between
-                    colour = RIBS[5 + (y == 5)] if x % 2 == 0 else G.mix(acid, RIBS[2], 0.25 + 0.1 * (y - 5))
-            elif 6 <= x <= 9 and 8 <= y <= 13:
-                colour = RIBS[(6, 2)[y % 2] + (1 if x == 6 else -1 if x == 9 else 0)]
-            else:
-                colour = rubber(5 if x == 3 else 1.5 if x == 12 else 3.5 - (y == 14) + rng.uniform(-0.3, 0.3))
-            img.putpixel((x, y), colour + (255,))
-            shape.add((x, y))
-    outline(img, shape, RUBBER[0])
-    return img
-
-
 def bronze_mix_texture():
     """Three copper ingots and one of tin, cut up and packed in clay: a tub of clay heaped with bits of both, a copper
     ingot and a tin one lying crossed on top (G.clay_pack_texture, as the cementation pack)."""
@@ -274,7 +241,10 @@ def textures():
         item_png(sprite(name), name)
     for face, theirs in FACES.items():
         D.png(recoloured(theirs), BATTERY + face)
-    item_png(incomplete_battery_texture(4540), 'incomplete_' + BATTERY)
+    # the battery on the assembly line, its hard rubber case open on its plates (art_parts.py)
+    import art_parts  # noqa: F401  (its drawings register themselves)
+    import hand_drawn
+    hand_drawn.save(G, names=['item/incomplete_' + BATTERY])
 
 
 def items():

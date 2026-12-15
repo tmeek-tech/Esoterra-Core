@@ -861,6 +861,18 @@ BEADS = {
     'iridium_sponge': ((0x9E, 0xA0, 0x9C), (0.002, -0.006),
                        [('granule_wide', 3, 2), ('granule', 10, 3), ('granule', 2, 7), ('granule_small', 8, 7),
                         ('granule_wide', 9, 10), ('granule', 4, 11)], None),
+    # the Kroll sponges, as magnesium or sodium leaves them: porous grains of metal sintered together,
+    # drawn as the other sponges are (until then a grid of their own, flecked a pixel at a time): titanium a faintly
+    # warm grey, zirconium a lighter, cooler silver, hafnium a darker steel grey
+    'titanium_sponge': ((0x9C, 0x9A, 0x97), (0.000, -0.008),
+                        [('granule_small', 4, 2), ('granule', 8, 2), ('granule', 1, 6), ('granule_wide', 9, 7),
+                         ('granule', 5, 7), ('granule_small', 2, 11), ('granule_wide', 6, 11)], None),
+    'zirconium_sponge': ((0xAA, 0xAE, 0xB4), (-0.004, -0.010),
+                         [('granule', 3, 2), ('granule_small', 9, 2), ('granule_wide', 9, 6), ('granule', 1, 7),
+                          ('granule_wide', 5, 8), ('granule_small', 11, 11), ('granule', 3, 11)], None),
+    'hafnium_sponge': ((0x8C, 0x90, 0x95), (-0.004, -0.010),
+                       [('granule_wide', 3, 2), ('granule', 10, 3), ('granule', 2, 7), ('granule_small', 8, 7),
+                        ('granule_wide', 9, 10), ('granule', 4, 11)], None),
     # (0.127.0) crude nickel, grey granules as hydrogen leaves the calcine, flecked rust where its iron shows
     'crude_nickel': ((0x8E, 0x8A, 0x84), (-0.002, -0.008),
                      [('granule', 3, 2), ('granule_small', 9, 2), ('granule_wide', 9, 6), ('granule', 1, 7),
