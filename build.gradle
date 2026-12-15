@@ -182,6 +182,9 @@ dependencies {
     // ./gradlew runClient -Pquests (or runGameTestServer -Pquests) also loads FTB Quests 2001.4.22 with FTB Library
     // 2001.2.13 and FTB Teams 2001.3.2, so the quest book the mod installs (src/main/resources/esoterra_core_questbook, made
     // by tools/gen_quests.py) can be seen in the game. FTB Quests stays optional for players
+    // compiled against so compat/jei/QuestRecipes can open JEI from a quest's item task (0.149.0); never in the jar
+    modCompileOnly('dev.ftb.mods:ftb-quests-forge:2001.4.22') { transitive = false }
+    modCompileOnly('dev.ftb.mods:ftb-library-forge:2001.2.13') { transitive = false }
     if (project.hasProperty('quests')) {
         modRuntimeOnly('dev.ftb.mods:ftb-quests-forge:2001.4.22') { transitive = false }
         modRuntimeOnly('dev.ftb.mods:ftb-library-forge:2001.2.13') { transitive = false }
