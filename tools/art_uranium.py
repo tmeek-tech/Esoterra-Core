@@ -199,56 +199,66 @@ texture('item/photomultiplier_tube', lambda: H.draw(PMT, {
 # brass, as Create's brass parts are coloured: lit (h), its body (b), shaded (s), screws (v their lit side, w the shade)
 BRASS = {'H': '#F6DC98', 'h': '#EAC676', 'b': '#D6AA58', 's': '#B88A40', 'd': '#9C7034', 'v': '#F2D488', 'w': '#8E6630'}
 
-# The case's sides: brass sheet, its rolled top edge lit (h, row 8, the top of the case on the faces the model shows),
-# its foot shaded (s, row 15), a screw near each end of its middle. The model takes its faces from the lower half: the
-# back from columns 2 to 13 and the ends from 5 to 10; the bottom from the top half
+# Deeper shades for the case's faces (the counter in hand keeps BRASS alone): the gap under the rolled edge (D), the
+# black Bakelite of the range knob (k lit, K) and the rubber feet underneath (g)
+CASE = dict(BRASS, D='#7A5626', G='#FCEFC4', k='#6A625C', K='#4C4642', g='#5C5E64')
+
+# The case's sides: brass sheet. The model takes the back from columns 2 to 13 and the ends from 5 to 10, rows 8 to
+# 15, and the bottom from columns 2 to 13, rows 0 to 5. Along the top the case's rolled edge (H lit, h its face) over
+# the dark gap under it (D); the back's corners turned, lit on the left (h) and shaded on the right (s); in the middle a
+# riveted nameplate (columns 5 to 10, so on the ends it spans the face, a rivet in each corner) with an engraved mark,
+# its shadow cast down and to the right; and the foot (d) where it stands. Underneath, rubber feet at the corners.
 COUNTER_SIDE = rows_of('''
-    bbbbbbbbbbbbbbbb
-    bbbbbbbbbbbbbbbb
-    bbbbbbbbbbbbbbbb
-    bbbbbbbbbbbbbbbb
-    bbbbbbbbbbbbbbbb
-    bbbbbbbbbbbbbbbb
-    bbbbbbbbbbbbbbbb
-    bbbbbbbbbbbbbbbb
-    hhhhhhhhhhhhhhhh
-    bbbbbbbbbbbbbbbb
-    bbbvbbbbbbbbvbbb
-    bbbwbbbbbbbbwbbb
-    bbbbbbbbbbbbbbbb
-    bbbbbbbbbbbbbbbb
-    bbbbbbbbbbbbbbbb
+    ggggssssssssgggg
+    ggggssssssssgggg
     ssssssssssssssss
+    ssssssssssssssss
+    ggggssssssssgggg
+    ggggssssssssgggg
+    dddddddddddddddd
+    dddddddddddddddd
+    HHHHHHHHHHHHHHHH
+    hhhhhhhhhhhhhhhh
+    DDhDDDDDDDDDDsDD
+    bbhbbvHHHHvbbsbb
+    bbhbbhbddbssbsbb
+    bbhbbvssssvsbsbb
+    bbhbbbssssssbsbb
+    dddddddddddddddd
 ''')
-texture('block/radiation_counter_side', lambda: H.draw(COUNTER_SIDE, BRASS))
-# Its top: the plate (b) lit along its front edge (h), the handle's shadow across its middle (s), and the speaker's
-# slots (d) toward the back, where the clicks come out. The model shows columns 2 to 13, rows 5 to 10
+texture('block/radiation_counter_side', lambda: H.draw(COUNTER_SIDE, CASE))
+# Its top (columns 2 to 13, rows 5 to 10; row 5 its front edge, over the dial): the rolled edge all round, lit along
+# the front and left (H, h) and shaded along the back and right (s, d); the speaker's slots front left (D), where the
+# clicks come out; the black range knob in front of the handle's right post, a domed cap lit on its upper left; and
+# the handle's shadow cast across the plate behind its bar (s).
 COUNTER_TOP = rows_of('''
     bbbbbbbbbbbbbbbb
     bbbbbbbbbbbbbbbb
     bbbbbbbbbbbbbbbb
     bbbbbbbbbbbbbbbb
     bbbbbbbbbbbbbbbb
-    hhhhhhhhhhhhhhhh
-    bbbbbbbbbbbbbbbb
-    bbbbsssssssbbbbb
-    bbbbbbbbbbbbbbbb
-    bbbdbdbdbdbdbbbb
-    bbbbbbbbbbbbbbbb
+    bbHHHHHHHHHHHHbb
+    bbhDbDbDbkKbbsbb
+    bbhDbDbDbKKdbsbb
+    bbhbbbbbbbsdbsbb
+    bbhbbsssssssssbb
+    bbdddddddddddddb
     bbbbbbbbbbbbbbbb
     bbbbbbbbbbbbbbbb
     bbbbbbbbbbbbbbbb
     bbbbbbbbbbbbbbbb
     bbbbbbbbbbbbbbbb
 ''')
-texture('block/radiation_counter_top', lambda: H.draw(COUNTER_TOP, BRASS))
-# The handle: dark grey rubber, lit along its top
-texture('block/radiation_counter_handle', lambda: H.draw(['h' * 16] + ['b' * 16] * 14 + ['s' * 16], {
-    'h': '#7A7C80', 'b': '#66686C', 's': '#56585C'}))
+texture('block/radiation_counter_top', lambda: H.draw(COUNTER_TOP, CASE))
+# The handle: dark grey rubber. The bar's sides take rows 5.5 to 6.5 (lit along their top), the posts' sides rows 6.5
+# to 8, the tops rows 7.5 to 8.5 (lit, as they face up)
+texture('block/radiation_counter_handle', lambda: H.draw(['h' * 16] * 6 + ['b' * 16] + ['l' * 16] * 2 + ['b' * 16] * 6
+                                                         + ['s' * 16], {
+    'h': '#82848A', 'l': '#72747A', 'b': '#626469', 's': '#525459'}))
 
 # the dial: cream (c), its scale's ticks (t) and red stretch (r), the needle (n) and where it only partly covers a pixel
 # (k), its pivot (p)
-DIAL = {'c': '#ECE4CA', 't': '#A89A78', 'r': '#D06A58', 'n': '#5E4A40', 'k': '#A89282', 'p': '#7A6A5C'}
+DIAL = {'C': '#D6CCAE', 'c': '#ECE4CA', 't': '#A89A78', 'r': '#D06A58', 'n': '#5E4A40', 'k': '#A89282', 'p': '#7A6A5C'}
 READINGS = 16
 # the needle's sweep either side of upright, in degrees, its length in pixels, and the reading where the red begins:
 # 12.8, where a steady dose fills whoever stays (about 770 clicks a second, Radiation's FULL against its FADE)
@@ -296,15 +306,21 @@ def dial_rows(reading, w=10, h=6):
     return rows
 
 
-# The face: the case's brass round a window, the dial in it. The model shows columns 2 to 13, rows 8 to 15, so the
-# window is columns 3 to 12, rows 9 to 14
+# The face: the case's brass round a window (columns 3 to 12, rows 9 to 14; the model shows columns 2 to 13, rows 8 to
+# 15), the rolled edge along the top (H), the turned corners lit on the left (h) and shaded on the right (s), the foot
+# below (d). The dial is sunk behind the case, so its top row and left column lie in the case's shadow (C).
 def counter_face(reading):
-    rows = H.lay(COUNTER_SIDE, ['s' * 12] + ['s' + '.' * 10 + 'h'] * 6 + ['s' * 12], 2, 8)
-    return H.lay(rows, dial_rows(reading), 3, 9)
+    rows = H.lay(COUNTER_SIDE, ['H' * 12] + ['h' + '.' * 10 + 's'] * 6 + ['d' * 12], 2, 8)
+    dial = [list(r) for r in dial_rows(reading)]
+    for y, row in enumerate(dial):
+        for x, ch in enumerate(row):
+            if ch == 'c' and (y == 0 or x == 0):
+                row[x] = 'C'
+    return H.lay(rows, [''.join(r) for r in dial], 3, 9)
 
 
 for _r in range(READINGS):
-    texture(f'block/radiation_counter_dial_{_r}', lambda r=_r: H.draw(counter_face(r), dict(BRASS, **DIAL)))
+    texture(f'block/radiation_counter_dial_{_r}', lambda r=_r: H.draw(counter_face(r), dict(CASE, **DIAL)))
 
 # The counter in hand or in a slot: the case face on (b), lit along its top and left (h) and shaded on its right and
 # bottom (s), its handle (g) over it, the dial in it, and under the dial the speaker's slots (d)
@@ -338,49 +354,83 @@ for _r in range(READINGS):
 
 # ================================================================================================ the Lead Pig
 
-# lead's dull blue-grey (the block of lead's), lit on the left (l h) and shaded on the right (s o)
-LEAD = {'h': '#8C92A4', 'l': '#7A8092', 'm': '#6A6F82', 's': '#5A5F70', 'o': '#4E5262'}
-# The pot's sides: cast lead, a raised band (h over s) round its middle, its foot shaded. The model shows columns 4 to
-# 11, rows 7 to 15 on each side
-PIG_SIDE = rows_of('''
-    mmmmmmmmmmmmmmmm
-    mmmmmmmmmmmmmmmm
-    mmmmmmmmmmmmmmmm
-    mmmmmmmmmmmmmmmm
-    mmmmmmmmmmmmmmmm
-    mmmmmmmmmmmmmmmm
-    mmmmmmmmmmmmmmmm
-    mmmmlmmmmmmmmsmm
-    mmmmlmmmmmmmmsmm
-    hhhhhhhhhhhhhhhh
-    ssssssssssssssss
-    mmmmlmmmmmmmmsmm
-    mmmmlmmmmmmmmsmm
-    mmmmlmmmmmmmmsmm
-    mmmmlmmmmmmmmsmm
-    oooooooooooooooo
-''')
-texture('block/lead_pig_side', lambda: H.draw(PIG_SIDE, LEAD))
-# The lid's rim all round, and its top: lit toward the front left, a ring where the lid is turned down to the rim, the
-# knob's shadow falling right of the middle
-PIG_TOP = rows_of('''
-    llllllllllllllll
-    lhhhhhhhhhhhhhhs
-    lhmmmmmmmmmmmmms
-    lhmlllllllllllms
-    lhmlmmmmmmmmmlms
-    lhmlmmmmmmmmmlms
-    lhmlmmmmmmmmmlms
-    lhmlmmmmmsmmmlms
-    lhmlmmmmmsmmmlms
-    lhmlmmmmmmmmmlms
-    lhmlmmmmmmmmmlms
-    lhmlmmmmmmmmmlms
-    lhmlllllllllllms
-    lhmmmmmmmmmmmmms
-    lsssssssssssssss
-    ssssssssssssssss
-''')
-texture('block/lead_pig_top', lambda: H.draw(PIG_TOP, LEAD))
-texture('block/lead_pig_lid', lambda: H.draw(['h' * 16] + ['l' * 16] * 7 + ['m' * 16] * 7 + ['s' * 16], LEAD))
-texture('block/lead_pig_bottom', lambda: H.draw(['m' * 16] * 16, LEAD))
+# Lead's dull blue-grey (the block of lead's), lightest first: a glint (G), the lit band (h), its sides (l), the body
+# (m), the shaded band (s), the dark edge (o) and the shadows under the lid and band (d). Shadows lean cooler, lights
+# warmer, as the style guide has them. The trefoil on the lid is painted: yellow (Y, y in shade) with the hazard's
+# black blades in a dark warm grey (K), so nothing goes near black.
+LEAD = {'G': '#B2B5C0', 'h': '#989CAC', 'l': '#84899B', 'm': '#717689', 's': '#5F6377', 'o': '#4F5368', 'd': '#43465B',
+        'Y': '#D8B24C', 'y': '#B48E34', 'K': '#4A4440'}
+# The pot is cast round, so each side shows the same bands across it (dark edge, lit band left of the middle, the
+# body, the shaded band, the far edge), and the model's square body reads as a drum. Its sides show columns 4 to 11,
+# rows 7 to 15: the lid's shadow along the top, a raised band round the middle (lit along its top, shadow under it)
+# and its foot darker where it stands.
+PIG_BANDS = 'mlhlmmso'  # columns 4 to 11
+PIG_ROWS = {7: 1, 8: 0, 9: 0, 10: 0, 11: -1, 12: 0, 13: 1, 14: 0, 15: 1}  # a row's shade: up (lighter) or down
+PIG_ORDER = 'Ghlmsod'
+
+
+def pig_side():
+    rows = []
+    for y in range(16):
+        k = PIG_ROWS.get(y, 0)
+        row = ''
+        for x in range(16):
+            band = PIG_BANDS[(x - 4) % 8]
+            row += PIG_ORDER[max(1, min(len(PIG_ORDER) - 1, PIG_ORDER.index(band) + k))]
+        rows.append(row)
+    return rows
+
+
+texture('block/lead_pig_side', lambda: H.draw(pig_side(), LEAD))
+
+
+# The lid's top (columns and rows 3.5 to 12.5): its edge turned down, lit on the top and left and shaded on the bottom
+# and right, and on it the hazard trefoil painted round the knob (the knob is the trefoil's hub): three blades, one
+# pointing down and two up, on a yellow disc.
+def pig_top():
+    rows = []
+    for y in range(16):
+        row = ''
+        for x in range(16):
+            cx, cy = x + .5 - 8, y + .5 - 8
+            d = math.hypot(cx, cy)
+            if x in (3, 12) or y in (3, 12):
+                lit, shaded = x == 3 or y == 3, x == 12 or y == 12
+                row += 'h' if lit and not shaded else 's' if shaded and not lit else 'l'
+                continue
+            if x in (4, 11) or y in (4, 11):
+                row += 'l' if (x == 4 or y == 4) and not (x == 11 or y == 11) else 'm'
+                continue
+            if not (4 < x < 11 and 4 < y < 11):
+                row += 'm'
+                continue
+            angle = math.degrees(math.atan2(cy, cx)) % 360  # 90 is straight down
+            blade = any(abs((angle - a + 180) % 360 - 180) < 27 for a in (90, 210, 330))
+            if blade and 1.4 < d < 3.2:
+                row += 'K'
+            elif d < 3.5:
+                row += 'y' if cx + cy > 3.2 else 'Y'
+            else:
+                row += 'm'
+        rows.append(row)
+    return rows
+
+
+texture('block/lead_pig_top', lambda: H.draw(pig_top(), LEAD))
+
+
+# The lid's edge (rows 0 and 1, lit along the top) and the knob: its sides the same rows, its top (columns 7 and 8,
+# rows 2 and 3) a dome lit on its upper left. The rest repeats the edge for the particles.
+def pig_lid():
+    lit = ''.join(PIG_ORDER[max(1, PIG_ORDER.index(PIG_BANDS[(x - 4) % 8]) - 1)] for x in range(16))
+    rows = [lit, ''.join(PIG_BANDS[(x - 4) % 8] for x in range(16))]
+    rows += [rows[1]] * 14
+    rows[2] = rows[2][:7] + 'Gh' + rows[2][9:]
+    rows[3] = rows[3][:7] + 'hl' + rows[3][9:]
+    return rows
+
+
+texture('block/lead_pig_lid', lambda: H.draw(pig_lid(), LEAD))
+# Underneath: the lid's underside round the edge (columns and rows 3 and 12) and the pot's foot, in shade
+PIG_BOTTOM = H.lay(['s' * 16] * 16, ['o' * 10] + ['o' + 's' * 8 + 'o'] * 8 + ['o' * 10], 3, 3)
+texture('block/lead_pig_bottom', lambda: H.draw(PIG_BOTTOM, LEAD))
