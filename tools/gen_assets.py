@@ -683,7 +683,7 @@ PVC_SHADES = hexes(0x80848A, 0x9EA2A8, 0xB8BCC0, 0xCCCFD2, 0xDCDEE0, 0xE8EAEB, 0
 # brown Bakelite, as the Arc Furnace's bushings are drawn (gen_arc_furnace)
 BAKELITE_SHADES = hexes(0x1E0C06, 0x2C1209, 0x401A0C, 0x562410, 0x6C2E14, 0x823A1A, 0x9C4C24, 0xC07848, 0xE8B488)
 # the Bakelite sheet is black (Taran, 2026-11-30: "Can you make bakelite sheets black instead?"), the warm black of the
-# Electrolyser's head (BLACK_BAKELITE) with a glossy light along its edge, about as dark as vanilla's coal and netherite
+# Electrolyser's head (art_faces.BAKELITE) with a glossy light along its edge, about as dark as vanilla's coal and netherite
 BLACK_BAKELITE_SHADES = hexes(0x121010, 0x181514, 0x1E1A19, 0x241F1E, 0x2A2523, 0x312B29, 0x3A3431, 0x4E4744, 0x7C736E)
 BLISTER_STEEL_SHADES = hexes(0x222226, 0x2E2E33, 0x3E3E43, 0x505055, 0x646469, 0x7A7A7F, 0x929297, 0xB0B0B4, 0xD0D0D2)
 
@@ -4398,6 +4398,13 @@ def heat_sink_model():
             'elements': elements}
 
 
+def save_faces(*names):
+    """Write the machine faces drawn by hand in art_faces.py, by name (block/...)."""
+    import art_faces  # noqa: F401 (registers its drawings)
+    import hand_drawn
+    hand_drawn.save(sys.modules[__name__], names=set(names))
+
+
 def gen_heat_sink():
     save_png(heat_sink_fin_texture(1250), asset('textures', 'block', 'heat_sink_fin.png'))
     save_png(heat_sink_base_texture(1251), asset('textures', 'block', 'heat_sink_base.png'))
@@ -5765,19 +5772,11 @@ def gen_steam_engine_ponder():
 
 # ------------------------------------------------------------------------------------------------ electrolysis
 
-# moulded Bakelite, a deep glossy brown: dark, base, light. The Electrolyser's is black, as electrical Bakelite mostly
-# was (Taran, 0.26.0: fewer brown pixels on it)
-BAKELITE_MOULDED = ((0x3A, 0x1A, 0x0A), (0x62, 0x30, 0x14), (0xB8, 0x74, 0x40))
-BLACK_BAKELITE = ((0x0E, 0x0C, 0x0B), (0x20, 0x1C, 0x1A), (0x50, 0x49, 0x44))
 # tinned steel, for the clamps an Electrolyser's terminals sit in: dark, base, light
 TINNED = ((0x5E, 0x60, 0x66), (0x9C, 0x9E, 0xA4), (0xD8, 0xDA, 0xDE))
 # baked carbon, grey-black with a dull sheen; unbaked, browner and matt with the tar still soft in it
 CARBON = ((0x1A, 0x1A, 0x1E), (0x38, 0x39, 0x3E), (0x84, 0x86, 0x8E))
 GREEN_CARBON = ((0x1C, 0x16, 0x10), (0x36, 0x2D, 0x24), (0x5C, 0x50, 0x42))
-# the Electrolyser's terminals: copper studs in the red and blue of Power Grid's + and -. dark, base, light
-TERMINAL_COPPER = ((0xA4, 0x4C, 0x2F), (0xD6, 0x7B, 0x5B), (0xF4, 0xA6, 0x80))
-TERMINAL_RED = ((0x8A, 0x16, 0x16), (0xC8, 0x2A, 0x2A), (0xF2, 0x64, 0x5A))
-TERMINAL_BLUE = ((0x1A, 0x3A, 0x8A), (0x2C, 0x5E, 0xCC), (0x6E, 0xA0, 0xF4))
 
 
 def shade(palette, t):
@@ -5785,121 +5784,6 @@ def shade(palette, t):
     dark, base, light = palette
     t = max(0.0, min(1.0, t))
     return mix(dark, base, t * 2) if t < 0.5 else mix(base, light, (t - 0.5) * 2)
-
-
-def bakelite_texture(seed, palette=BAKELITE_MOULDED):
-    """Moulded Bakelite for the Electrolyser's head, faintly mottled where the wood flour in it shows. Rows 0 to 7
-    are its top, the moulded edge round it lit; rows 8 to 13 its sides, lit along the rounded top edge and shadowed
-    at the foot."""
-    rnd = random.Random(seed)
-    blobs = [(rnd.uniform(0, 16), rnd.uniform(0, 16), rnd.uniform(1.5, 3.5), rnd.choice((-1, 1))) for _ in range(10)]
-    img = Image.new('RGBA', (16, 16))
-    for y in range(16):
-        for x in range(16):
-            t = 0.5 + rnd.uniform(-0.03, 0.03)
-            for bx, by, r, sign in blobs:
-                d = math.hypot(x - bx, y - by)
-                if d < r:
-                    t += sign * 0.09 * (1 - d / r)
-            if y < 8 and (x in (2, 13) or y in (0, 7)):
-                t += 0.16
-            if y == 8:
-                t += 0.22
-            if y == 13:
-                t -= 0.18
-            img.putpixel((x, y), shade(palette, t) + (255,))
-    return img
-
-
-def electrolyser_plate_texture(seed):
-    """The steel plate the Electrolyser stands on: brushed along its length. Rows 0 to 11 are its faces, rows 12 and
-    13 its edge, lit along the top."""
-    base, dark, light, _ = PALETTES['steel']
-    rnd = random.Random(seed)
-    streak = [rnd.uniform(-0.1, 0.1) for _ in range(16)]
-    img = Image.new('RGBA', (16, 16))
-    for y in range(16):
-        for x in range(16):
-            t = 0.5 + streak[y] + rnd.uniform(-0.04, 0.04)
-            if y == 12:
-                t += 0.25
-            if y == 13:
-                t -= 0.2
-            img.putpixel((x, y), shade((dark, base, light), t) + (255,))
-    return img
-
-
-def terminals_texture(seed, copper=TERMINAL_COPPER):
-    """The terminals: copper for the studs (rows 0 to 3, the top lit), then the red collar of the + (rows 4 to 7) and
-    the blue of the - (rows 8 to 11), each with a lit rim round the top and a darker band for its sides at x 4 to 7.
-    The collars' tops have a dark hole in the middle, where an Electrolyser's electrode stands. The studs' copper is
-    dark, base and light, as shade() takes it."""
-    rnd = random.Random(seed)
-    img = Image.new('RGBA', (16, 16))
-    for y in range(16):
-        for x in range(16):
-            n = rnd.uniform(-0.04, 0.04)
-            if y < 4:
-                col = shade(copper, (0.78 if y < 2 else 0.42 - 0.1 * (y - 2)) + n)
-            elif y < 12:
-                palette = TERMINAL_RED if y < 8 else TERMINAL_BLUE
-                row = (y - 4) % 4
-                if x in (1, 2) and row in (1, 2):
-                    col = (0x14, 0x12, 0x12)
-                elif x < 4:
-                    col = shade(palette, (0.68 if x in (0, 3) or row in (0, 3) else 0.55) + n)
-                else:
-                    col = shade(palette, 0.36 + n)
-            else:
-                col = shade(copper, 0.5 + n)
-            img.putpixel((x, y), col + (255,))
-    return img
-
-
-def electrolyser_poles_texture(seed):
-    """The Electrolyser's terminals, laid out as terminals_texture's (Taran, 0.26.0: fewer red, blue and brown
-    pixels): tinned steel clamps (rows 0 to 3 and 12 to 15), and collars of black Bakelite, the + (rows 4 to 7) and
-    the - (rows 8 to 11) each marked by a single band of red or blue round the top of its side. The collars' tops
-    have a dark hole in the middle, where an electrode stands."""
-    rnd = random.Random(seed)
-    img = Image.new('RGBA', (16, 16))
-    for y in range(16):
-        for x in range(16):
-            n = rnd.uniform(-0.03, 0.03)
-            if y < 4 or y >= 12:
-                col = shade(TINNED, (0.72 if y < 2 else 0.45) + n)
-            else:
-                mark = TERMINAL_RED if y < 8 else TERMINAL_BLUE
-                row = (y - 4) % 4
-                if x in (1, 2) and row in (1, 2):
-                    col = (0x08, 0x07, 0x07)
-                elif x < 4:
-                    col = shade(BLACK_BAKELITE, (0.66 if x in (0, 3) or row in (0, 3) else 0.5) + n)
-                elif row == 0:
-                    col = shade(mark, 0.5 + n)
-                else:
-                    col = shade(BLACK_BAKELITE, 0.42 + n)
-            img.putpixel((x, y), col + (255,))
-    return img
-
-
-def carbon_rod_texture(seed):
-    """A Carbon Electrode as it hangs: grey-black carbon in faint lengthwise grain, each even column lit and each odd
-    one in shadow, so any two columns are a rod's lit and dark sides. Rows 0 and 1 are the cut end; the bottom rows,
-    down in the liquid, are pitted where the carbon is burning away."""
-    rnd = random.Random(seed)
-    grain = [rnd.uniform(-0.06, 0.06) for _ in range(16)]
-    img = Image.new('RGBA', (16, 16))
-    for y in range(16):
-        for x in range(16):
-            if y < 2:
-                t = 0.6 + rnd.uniform(-0.05, 0.05)
-            else:
-                t = (0.56 if x % 2 == 0 else 0.34) + grain[x] + rnd.uniform(-0.05, 0.05)
-                if y >= 12 and rnd.random() < 0.3 + 0.1 * (y - 12):
-                    t -= rnd.uniform(0.15, 0.3)
-            img.putpixel((x, y), shade(CARBON, t) + (255,))
-    return img
 
 
 def electrode_item_texture(seed, palette, stub):
@@ -5983,12 +5867,9 @@ def electrode_rod_model(x):
 
 def gen_electrolysis():
     """The Electrolyser and its Carbon Electrodes, and the recipes that settle and split in basins and vats."""
-    save_png(bakelite_texture(1290, BLACK_BAKELITE), asset('textures', 'block', 'electrolyser_bakelite.png'))
-    save_png(electrolyser_plate_texture(1291), asset('textures', 'block', 'electrolyser_plate.png'))
-    # the arc furnace's and spark plug's terminals; the Electrolyser has poles of its own
-    save_png(terminals_texture(1292), asset('textures', 'block', 'electrolyser_terminals.png'))
-    save_png(electrolyser_poles_texture(1292), asset('textures', 'block', 'electrolyser_poles.png'))
-    save_png(carbon_rod_texture(1293), asset('textures', 'block', 'carbon_electrode.png'))
+    # electrolyser_terminals are the spark plug's; the Electrolyser has poles of its own
+    save_faces('block/electrolyser_bakelite', 'block/electrolyser_plate', 'block/electrolyser_terminals',
+               'block/electrolyser_poles', 'block/carbon_electrode')
     save_png(electrode_item_texture(1294, CARBON, True), asset('textures', 'item', 'carbon_electrode.png'))
     save_png(electrode_item_texture(1295, GREEN_CARBON, False),
              asset('textures', 'item', 'unbaked_carbon_electrode.png'))
@@ -6432,24 +6313,6 @@ def vat_mixer_lang():
 
 # ------------------------------------------------------------------------------------------------ spark plug
 
-def spark_plug_shell_texture(seed):
-    """The spark plug's iron shell. Rows 0 to 2 are the sides of its hex, two flats to a side, the left lit and the
-    right in shadow; rows 4 to 9 its outer face round the insulator, under a lit rim."""
-    base, dark, light, _ = PALETTES['iron']
-    rnd = random.Random(seed)
-    img = Image.new('RGBA', (16, 16))
-    for y in range(16):
-        for x in range(16):
-            if y < 3:
-                t = (0.62 if x % 6 < 3 else 0.4) + (0.08 if y == 0 else -0.08 if y == 2 else 0)
-            elif 4 <= y < 10:
-                t = 0.68 if x % 6 in (0, 5) or y in (4, 9) else 0.52
-            else:
-                t = 0.46
-            img.putpixel((x, y), shade((dark, base, light), t + rnd.uniform(-0.04, 0.04)) + (255,))
-    return img
-
-
 def spark_plug_elements(dz=0):
     """Drawn screwed into the block under it, low on that block's side once SparkPlugBlock turns it (the model's z is
     then its height): an iron hex shell, a Bakelite insulator standing out of it, and the copper cap of its + terminal
@@ -6481,7 +6344,7 @@ def spark_plug_textures():
 
 def gen_spark_plug():
     """The spark plug: Bakelite, iron and copper, as Taran chose (2026-10-22)."""
-    save_png(spark_plug_shell_texture(1310), asset('textures', 'block', 'spark_plug_shell.png'))
+    save_faces('block/spark_plug_shell')
     write_json(asset('models', 'block', 'spark_plug.json'),
                {'parent': 'minecraft:block/block', 'textures': spark_plug_textures(), 'elements': spark_plug_elements()})
     write_json(asset('models', 'item', 'spark_plug.json'),
@@ -6584,60 +6447,6 @@ def sooted_texture(img, seed):
         for x in range(16):
             col = img.getpixel((x, y))[:3]
             img.putpixel((x, y), mix(col, (0x1C, 0x19, 0x17), 0.45 + rnd.uniform(0, 0.2)) + (255,))
-    return img
-
-
-def pressurizer_vessel_side_texture(seed, look='steel'):
-    """The vessel's drum, laid out as its model reads it (row 16 - y for height y): plates of its metal, brushed
-    upright, with a riveted seam near its foot (y 1 to 2) and one under its shoulder (y 10 to 11), then the shoulder
-    and crown above, lit as they turn to the sky."""
-    base, dark, light, speck = PALETTES[look]
-    rnd = random.Random(seed)
-    polished = look in TINTED
-    deep = mix(dark, (0, 0, 0), 0.4)
-    streak = [rnd.uniform(-0.1, 0.1) * (1.4 if polished else 1) for _ in range(16)]
-    img = Image.new('RGBA', (16, 16))
-    for v in range(16):
-        y = 15 - v
-        for u in range(16):
-            t = 0.5 + streak[u] + rnd.uniform(-0.05, 0.05)
-            if polished:
-                t += 0.6 * math.exp(-((u - 5) / 2.2) ** 2)
-            if y >= 12:
-                t += 0.15 * (y - 11)
-            col = mix(dark, light, max(0.0, min(1.0, t)))
-            if y in (1, 10):
-                col = mix(col, light, 0.3) if u % 2 else mix(deep, dark, 0.5)
-            elif y in (0, 9) or y == 11:
-                col = mix(col, deep, 0.35)
-            elif y == 12:
-                col = mix(col, deep, 0.2)
-            if speck and rnd.random() < 0.08:
-                col = mix(col, speck, 0.5)
-            img.putpixel((u, v), col + (255,))
-    return img
-
-
-def pressurizer_vessel_top_texture(seed, look='steel'):
-    """The vessel's top from above, square as it is since 0.26.0: plate lit on its upper left, a darker line round the
-    edge of the tank (pixels 2 and 13), its shoulder (3 and 12) and its crown (5 and 10), darker round the valve's
-    foot."""
-    base, dark, light, speck = PALETTES[look]
-    rnd = random.Random(seed)
-    img = Image.new('RGBA', (16, 16))
-    for y in range(16):
-        for x in range(16):
-            dx, dy = x - 7.5, y - 7.5
-            d = max(abs(dx), abs(dy))
-            t = 0.55 - (dx + dy) * 0.035 + rnd.uniform(-0.05, 0.05)
-            if d in (2.5, 4.5, 5.5):
-                t -= 0.22
-            col = mix(dark, light, max(0.0, min(1.0, t)))
-            if d < 1.6:
-                col = mix(col, (0, 0, 0), 0.4)
-            if speck and rnd.random() < 0.08:
-                col = mix(col, speck, 0.5)
-            img.putpixel((x, y), col + (255,))
     return img
 
 
@@ -6755,11 +6564,8 @@ def pressurizer_textures(name, look, seed, vessel_seed):
     save_png(casing_texture(look, seed, hole=True), asset('textures', 'block', name + '_axis.png'))
     save_png(pressurizer_dial_texture(seed + 1, look), asset('textures', 'block', name + '_front.png'))
     save_png(casing_texture(look, seed + 2), asset('textures', 'block', name + '_top.png'))
-    save_png(sooted_texture(casing_texture(look, seed + 3), seed + 3), asset('textures', 'block', name + '_bottom.png'))
     save_png(pressurizer_port_texture(vessel_seed, look), asset('textures', 'block', name + '_side.png'))
-    save_png(pressurizer_vessel_side_texture(vessel_seed + 1, look),
-             asset('textures', 'block', name + '_vessel_side.png'))
-    save_png(pressurizer_vessel_top_texture(vessel_seed + 2, look), asset('textures', 'block', name + '_vessel_top.png'))
+    save_faces(f'block/{name}_bottom', f'block/{name}_vessel_side', f'block/{name}_vessel_top')
 
 
 def pressurizer_models(name):
@@ -7052,86 +6858,6 @@ def water_cooler_model():
             'elements': [base, jacket]}
 
 
-def radiator_header_texture(seed):
-    """The inside and edges of a radiator's front and back plates, brushed aluminium with no rim, so the plates of
-    radiators joined into a panel run on as one. Rows 0 and 1 and rows 14 and 15 are the edges: the tank crimped onto
-    the plate, a lit lip on the outside and a row of crimped tabs inside it."""
-    palette = PALETTES['aluminium']
-    rnd = random.Random(seed)
-    img = Image.new('RGBA', (16, 16))
-    for y in range(16):
-        for x in range(16):
-            if y in (0, 15):
-                t = 0.84
-            elif y in (1, 14):
-                t = 0.62 if x % 4 in (1, 2) else 0.3
-            else:
-                t = 0.42
-            img.putpixel((x, y), ramp(palette, t + rnd.uniform(-0.04, 0.04)) + (255,))
-    return img
-
-
-def radiator_panel_texture(seed, stage='unaffected'):
-    """The outside of a radiator's front and back plates: a pressed aluminium tank face with a rib across the middle
-    each way, lit on one side and shaded on the other, and the ends of the four copper tubes brazed into it in rings,
-    so radiators joined into a panel show an even grid of them. The copper at a weathering stage."""
-    palette, copper = PALETTES['aluminium'], PALETTES[copper_look(stage)]
-    rnd, specks = random.Random(seed), random.Random(seed + 7919)
-    img = Image.new('RGBA', (16, 16))
-    for y in range(16):
-        for x in range(16):
-            t = 0.55 + rnd.uniform(-0.03, 0.03)
-            if x == 7 or y == 7:
-                t = 0.8
-            elif x == 8 or y == 8:
-                t = 0.32
-            col = ramp(palette, t)
-            # the tube ends at the four corners of the core: a dark bore in a ring of braze, lit on its upper left
-            dx, dy = x % 8 - 4, y % 8 - 4
-            if -2 <= dx <= 1 and -2 <= dy <= 1 and not (dx in (-2, 1) and dy in (-2, 1)):
-                if dx in (-1, 0) and dy in (-1, 0):
-                    col = ramp(copper, 0.12 if (dx, dy) == (0, 0) else 0.3)
-                else:
-                    col = speckle(ramp(copper, 0.85 if dx + dy < -1 else 0.55 if dx + dy < 1 else 0.35), copper,
-                                  specks)
-            img.putpixel((x, y), col + (255,))
-    return img
-
-
-def radiator_fin_texture(seed):
-    """A radiator's thin aluminium fins: rows 1 to 14 are a fin's face, pressed with louvres, slits lit on one lip and
-    dark on the other, that turn the air through it; row 0 is its edge, seen side on, rippled where the louvres
-    bend."""
-    palette = PALETTES['aluminium']
-    rnd = random.Random(seed)
-    img = Image.new('RGBA', (16, 16))
-    for y in range(16):
-        for x in range(16):
-            if y == 0:
-                t = (0.86, 0.62, 0.34, 0.62)[x % 4]
-            elif 2 <= x <= 13 and (y - 1) % 3 == 1:
-                t = 0.78
-            elif 2 <= x <= 13 and (y - 1) % 3 == 2:
-                t = 0.3
-            else:
-                t = 0.55
-            img.putpixel((x, y), ramp(palette, t + rnd.uniform(-0.03, 0.03)) + (255,))
-    return img
-
-
-def radiator_tube_texture(seed, stage='unaffected'):
-    """Copper tube, as Create's fluid pipes are, lit down one side with a bright line where it catches the light:
-    any two columns side by side are a tube's two faces. Its copper at a weathering stage."""
-    palette = PALETTES[copper_look(stage)]
-    rnd, specks = random.Random(seed), random.Random(seed + 7919)
-    img = Image.new('RGBA', (16, 16))
-    for y in range(16):
-        for x in range(16):
-            t = (0.9 if x % 4 == 0 else 0.62 if x % 4 == 1 else 0.38 if x % 4 == 2 else 0.22) + rnd.uniform(-0.04, 0.04)
-            img.putpixel((x, y), speckle(ramp(palette, t), palette, specks) + (255,))
-    return img
-
-
 # fins half a pixel off the grid, so the gaps at both ends match; tubes at the four corners of the core
 RADIATOR_FINS = [3.5, 5.5, 7.5, 9.5, 11.5]
 RADIATOR_TUBES = [(3, 3), (11, 3), (3, 11), (11, 11)]
@@ -7190,16 +6916,15 @@ def gen_cooling():
                         {'tag': 'forge:plates/copper'}, {'tag': 'forge:plates/copper'}],
         'result': item('esoterra_core:water_cooler')})
 
-    save_png(radiator_header_texture(1271), asset('textures', 'block', 'radiator_header.png'))
+    save_faces('block/radiator_header')
     for stage in COPPER_STAGES:
         sfx = look_suffix(stage)
-        save_png(radiator_panel_texture(1273, stage), asset('textures', 'block', f'radiator_panel{sfx}.png'))
-        save_png(radiator_tube_texture(1272, stage), asset('textures', 'block', f'radiator_tube{sfx}.png'))
+        save_faces(f'block/radiator_panel{sfx}', f'block/radiator_tube{sfx}')
         if sfx:
             write_json(asset('models', 'block', f'radiator{sfx}.json'), {
                 'parent': 'esoterra_core:block/radiator',
                 'textures': {'panel': f'esoterra_core:block/radiator_panel{sfx}', 'tube': f'esoterra_core:block/radiator_tube{sfx}'}})
-    save_png(radiator_fin_texture(1276), asset('textures', 'block', 'radiator_fin.png'))
+    save_faces('block/radiator_fin')
     write_json(asset('models', 'block', 'radiator.json'), radiator_model())
     write_json(asset('models', 'item', 'radiator.json'), {'parent': 'esoterra_core:block/radiator'})
     turns = {'y': {}, 'z': {'x': 90}, 'x': {'x': 90, 'y': 90}}
@@ -7779,36 +7504,6 @@ def gen_titanium():
         'ingredients': [item('esoterra_core:titanium_dioxide')], 'result': item('minecraft:white_dye', 2)})
 
 
-def titanium_plating_texture(look, seed):
-    """Titanium plating: four polished plates, brushed alternately across and down so that each catches the light its
-    own way, with a domed rivet where the corners of four meet. A tinted one has the next temper colour creeping in from each
-    plate's edges, where the Furnace's heat reached first."""
-    palette = PALETTES[look]
-    _, dark, light, speck = palette
-    rnd = random.Random(seed)
-    streaks = [[rnd.uniform(-0.08, 0.08) for _ in range(8)] for _ in range(4)]
-    img = Image.new('RGBA', (16, 16))
-    for y in range(16):
-        for x in range(16):
-            px, py = x % 8, y % 8
-            plate = (y // 8) * 2 + x // 8
-            # polished, a sheen runs across each plate
-            gleam = 0.28 * math.exp(-((px + py - 6) / 1.8) ** 2)
-            col = ramp(palette, 0.55 + streaks[plate][py if plate in (0, 3) else px] + rnd.uniform(-0.04, 0.04) + gleam)
-            edge = min(px, py, 7 - px, 7 - py)
-            if speck and rnd.random() < (0.5, 0.22, 0.06, 0.0)[edge]:
-                col = mix(col, speck, 0.55)
-            if px in (0, 7) and py in (0, 7):
-                # the rivet over the corners, lit on its upper left: the corner pixels of the four plates round it
-                col = ramp(palette, {(7, 7): 0.95, (0, 0): 0.15}.get((px, py), 0.6))
-            elif px == 0 or py == 0:
-                col = mix(col, light, 0.4)
-            elif px == 7 or py == 7:
-                col = mix(col, dark, 0.6)
-            img.putpixel((x, y), col + (255,))
-    return img
-
-
 def titanium_plating_blocks():
     return [f'esoterra_core:{prefix}titanium_plating' for prefix in TINT_PREFIXES.values()]
 
@@ -7817,9 +7512,9 @@ def gen_titanium_plating():
     """Titanium plating for building with, plain and in each temper colour. Each fires in a Furnace to any deeper
     colour: gold at Hot, purple at Searing, blue at Blazing; the Furnace does the deepest its heat reaches."""
     tints = list(TINT_PREFIXES.values())
-    for n, prefix in enumerate(tints):
+    for prefix in tints:
         name = f'{prefix}titanium_plating'
-        save_png(titanium_plating_texture(prefix + 'titanium', 1311 + n), asset('textures', 'block', name + '.png'))
+        save_faces(f'block/{name}')
         write_json(asset('models', 'block', name + '.json'),
                    {'parent': 'minecraft:block/cube_all', 'textures': {'all': f'esoterra_core:block/{name}'}})
         write_json(asset('models', 'item', name + '.json'), {'parent': f'esoterra_core:block/{name}'})
@@ -9830,19 +9525,6 @@ def lab_glass_texture(seed, cracked=False):
     return img
 
 
-def retort_stand_texture(seed):
-    """A retort stand's black-painted cast iron, a little worn."""
-    rnd = random.Random(seed)
-    img = Image.new('RGBA', (16, 16))
-    for y in range(16):
-        for x in range(16):
-            g = clamp(46 + rnd.uniform(-7, 7) - (x + y) * 0.6)
-            if rnd.random() < 0.04:
-                g = clamp(g + 30)
-            img.putpixel((x, y), (g, g, clamp(g + 3), 255))
-    return img
-
-
 def lab_coil_texture():
     """The glass coil inside a condenser, seen through its water jacket: turns running round it."""
     img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
@@ -10335,7 +10017,7 @@ def lab_glass_loot(name):
 def gen_glass_lab():
     save_png(lab_glass_texture(1700), asset('textures', 'block', 'lab_glass.png'))
     save_png(lab_glass_texture(1700, cracked=True), asset('textures', 'block', 'lab_glass_cracked.png'))
-    save_png(retort_stand_texture(1701), asset('textures', 'block', 'retort_stand.png'))
+    save_faces('block/retort_stand')
     save_png(lab_bench_base_texture(), asset('textures', 'block', 'lab_bench_base.png'))
     save_png(lab_coil_texture(), asset('textures', 'block', 'lab_coil.png'))
     save_png(thermometer_texture(), asset('textures', 'block', 'thermometer.png'))
