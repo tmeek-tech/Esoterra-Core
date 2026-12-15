@@ -1,0 +1,197 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {
+    "yoke": "esoterra_core:block/cyclotron/yoke",
+    "yoke_top": "esoterra_core:block/cyclotron/yoke_top",
+    "yoke_tier": "esoterra_core:block/cyclotron/yoke_tier",
+    "yoke_rim": "esoterra_core:block/cyclotron/yoke_rim",
+    "yoke_under": "esoterra_core:block/cyclotron/yoke_under",
+    "coil": "esoterra_core:block/cyclotron/coil",
+    "coil_top": "esoterra_core:block/cyclotron/coil_top",
+    "chamber": "esoterra_core:block/cyclotron/chamber",
+    "particle": "esoterra_core:block/cyclotron/yoke"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        6
+      ],
+      "to": [
+        14.0,
+        1,
+        6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#coil",
+          "uv": [
+            0.0,
+            0.0,
+            4.1364,
+            0.25
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        15,
+        6
+      ],
+      "to": [
+        14.0,
+        16,
+        6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#coil",
+          "uv": [
+            0.0,
+            2.0,
+            4.1364,
+            2.25
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        1,
+        12
+      ],
+      "to": [
+        12.0,
+        15,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#chamber",
+          "uv": [
+            0.0,
+            0.0,
+            1.5,
+            1.75
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        1,
+        0
+      ],
+      "to": [
+        16,
+        1,
+        16
+      ],
+      "faces": {
+        "up": {
+          "texture": "#coil_top",
+          "uv": [
+            9.1429,
+            0.0,
+            11.4286,
+            2.2857
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        15,
+        0
+      ],
+      "to": [
+        16,
+        15,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#coil_top",
+          "uv": [
+            9.1429,
+            2.2857,
+            11.4286,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        4,
+        11
+      ],
+      "to": [
+        10,
+        12,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#chamber",
+          "uv": [
+            5.0,
+            2.0,
+            6.0,
+            3.0
+          ]
+        },
+        "up": {
+          "texture": "#chamber",
+          "uv": [
+            6.0,
+            2.0,
+            7.0,
+            2.125
+          ]
+        },
+        "down": {
+          "texture": "#chamber",
+          "uv": [
+            6.0,
+            2.0,
+            7.0,
+            2.125
+          ]
+        },
+        "west": {
+          "texture": "#chamber",
+          "uv": [
+            6.0,
+            2.0,
+            7.0,
+            2.125
+          ]
+        },
+        "east": {
+          "texture": "#chamber",
+          "uv": [
+            6.0,
+            2.0,
+            7.0,
+            2.125
+          ]
+        }
+      },
+      "forge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      },
+      "shade": false
+    }
+  ]
+}

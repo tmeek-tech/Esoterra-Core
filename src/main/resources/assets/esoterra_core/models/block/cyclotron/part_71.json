@@ -5,6 +5,7 @@
   "textures": {
     "yoke": "esoterra_core:block/cyclotron/yoke",
     "yoke_top": "esoterra_core:block/cyclotron/yoke_top",
+    "yoke_tier": "esoterra_core:block/cyclotron/yoke_tier",
     "yoke_rim": "esoterra_core:block/cyclotron/yoke_rim",
     "yoke_under": "esoterra_core:block/cyclotron/yoke_under",
     "coil": "esoterra_core:block/cyclotron/coil",
@@ -15,93 +16,46 @@
   "elements": [
     {
       "from": [
-        0.0,
-        6,
-        16
-      ],
-      "to": [
-        16,
-        14,
-        16
-      ],
-      "faces": {
-        "south": {
-          "texture": "#yoke",
-          "uv": [
-            0.0,
-            5.0,
-            4.0,
-            7.0
-          ],
-          "cullface": "south"
-        }
-      }
-    },
-    {
-      "from": [
-        4.0,
         0,
-        10
-      ],
-      "to": [
-        16,
-        6,
-        10
-      ],
-      "faces": {
-        "south": {
-          "texture": "#coil",
-          "uv": [
-            0.0,
-            0.0,
-            3.0,
-            1.5
-          ]
-        }
-      }
-    },
-    {
-      "from": [
-        0,
-        6,
+        1,
         0
       ],
       "to": [
         16,
-        6,
-        16
-      ],
-      "faces": {
-        "down": {
-          "texture": "#yoke_under",
-          "uv": [
-            3.2,
-            16.0,
-            6.4,
-            12.8
-          ]
-        }
-      }
-    },
-    {
-      "from": [
-        0,
-        14,
-        0
-      ],
-      "to": [
-        16,
-        14,
+        1,
         16
       ],
       "faces": {
         "up": {
-          "texture": "#yoke_rim",
+          "texture": "#coil_top",
           "uv": [
-            3.2,
-            12.8,
-            6.4,
-            16.0
+            2.2857,
+            6.8571,
+            4.5714,
+            9.1429
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        15,
+        0
+      ],
+      "to": [
+        16,
+        15,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#coil_top",
+          "uv": [
+            2.2857,
+            9.1429,
+            4.5714,
+            6.8571
           ]
         }
       }

@@ -113,19 +113,19 @@ public class AcceleratorTests {
 	// ------------------------------------------------------------------------------------------------ a whole cyclotron
 
 	/**
-	 * Where a whole cyclotron stands on the platform: its magnet facing north from (3, 2, 5) to (7, 4, 9), its heart at
-	 * (5, 4, 9); the west RF cavity (3x3x3, facing east) from (0, 2, 6), its amplifier at (0, 2, 7), and the east one
-	 * (facing west) from (8, 2, 6), its amplifier at (10, 2, 7); the ion injector at (5, 5, 7), its source on top at
-	 * (5, 6, 7); the pumps at (4, 3, 10) and (6, 3, 10), turned by motors behind them; a beam pipe at (5, 3, 4) into the
-	 * target station from (4, 2, 1), its target chamber at (5, 3, 3) and its port at (5, 3, 0).
+	 * Where a whole cyclotron stands on the platform: its magnet facing north from (3, 2, 5) to (9, 5, 11), its heart at
+	 * (6, 4, 11); the west RF cavity (3x3x3, facing east) from (0, 2, 7), its amplifier at (0, 2, 8), and the east one
+	 * (facing west) from (10, 2, 7), its amplifier at (12, 2, 8); the ion injector at (6, 6, 8), its source on top at
+	 * (6, 7, 8); the pumps at (5, 3, 12) and (7, 3, 12), turned by motors behind them; a beam pipe at (6, 3, 4) into the
+	 * target station from (5, 2, 1), its target chamber at (6, 3, 3) and its port at (6, 3, 0).
 	 */
-	static final BlockPos MAGNET = p(3, 2, 5), WEST = p(0, 2, 6), EAST = p(8, 2, 6), INJECTOR = p(5, 5, 7),
-		STATION = p(4, 2, 1), LINE = p(5, 3, 4);
-	static final BlockPos HEART = p(5, 4, 9), WEST_AMPLIFIER = p(0, 2, 7), EAST_AMPLIFIER = p(10, 2, 7),
-		SOURCE = p(5, 6, 7), CHAMBER = p(5, 3, 3), PORT = p(5, 3, 0);
-	static final BlockPos[] PUMPS = { p(4, 3, 10), p(6, 3, 10) }, MOTORS = { p(4, 3, 11), p(6, 3, 11) };
+	static final BlockPos MAGNET = p(3, 2, 5), WEST = p(0, 2, 7), EAST = p(10, 2, 7), INJECTOR = p(6, 6, 8),
+		STATION = p(5, 2, 1), LINE = p(6, 3, 4);
+	static final BlockPos HEART = p(6, 4, 11), WEST_AMPLIFIER = p(0, 2, 8), EAST_AMPLIFIER = p(12, 2, 8),
+		SOURCE = p(6, 7, 8), CHAMBER = p(6, 3, 3), PORT = p(6, 3, 0);
+	static final BlockPos[] PUMPS = { p(5, 3, 12), p(7, 3, 12) }, MOTORS = { p(5, 3, 13), p(7, 3, 13) };
 	/** Where the supplies stand: by each amplifier, and behind the magnet's heart. */
-	static final BlockPos WEST_SUPPLY = p(0, 2, 9), EAST_SUPPLY = p(10, 2, 9), MAGNET_SUPPLY = p(5, 2, 11);
+	static final BlockPos WEST_SUPPLY = p(0, 2, 10), EAST_SUPPLY = p(12, 2, 10), MAGNET_SUPPLY = p(6, 2, 13);
 
 	record Cyclotron(CyclotronBlockEntity magnet, RfCavityBlockEntity west, RfCavityBlockEntity east,
 		IonInjectorBlockEntity injector, TargetStationBlockEntity station) {}
@@ -241,18 +241,12 @@ public class AcceleratorTests {
 		RfCavityLayout.BLUEPRINT.lay(level, h.absolutePos(WEST), Direction.EAST, RfCavityLayout.HEART);
 		IonInjectorLayout.BLUEPRINT.lay(level, h.absolutePos(INJECTOR), Direction.NORTH, IonInjectorLayout.HEART);
 		TargetStationLayout.BLUEPRINT.lay(level, h.absolutePos(STATION), Direction.NORTH, TargetStationLayout.HEART);
-		// a superconducting magnet in the far corner, built by someone looking west
-		BlockPos cold = p(11, 2, 11);
-		int lastCoil = CyclotronLayout.MAGNET.part(1, 0, 1);
-		CyclotronLayout.SUPERCONDUCTING.lay(level, h.absolutePos(cold), Direction.EAST, lastCoil);
 		TestPlayer player = GT.player(h, p(13, 2, 2));
 		BlockPos dee = CyclotronLayout.COPPER.at(MAGNET, CyclotronLayout.DEE, Direction.NORTH);
 		AssemblyTests.place(h, player, dee, ModAccelerator.DEE_CHAMBER.get());
 		AssemblyTests.place(h, player, WEST_AMPLIFIER, ModAccelerator.RF_AMPLIFIER.get());
 		AssemblyTests.place(h, player, CHAMBER, ModAccelerator.TARGET_CHAMBER.get());
 		player.setYRot(90);
-		AssemblyTests.place(h, player, CyclotronLayout.SUPERCONDUCTING.at(cold, lastCoil, Direction.EAST),
-			ModAccelerator.SUPERCONDUCTING_MAGNET_COIL.get());
 		h.runAfterDelay(2, () -> {
 			// the injector's source goes in once the magnet under it has formed, by the same builder looking west
 			AssemblyTests.place(h, player, SOURCE, ModAccelerator.ION_SOURCE.get());
@@ -261,13 +255,31 @@ public class AcceleratorTests {
 			AssemblyTests.assertFormed(h, CyclotronLayout.COPPER, MAGNET, Direction.NORTH);
 			AssemblyTests.assertFormed(h, RfCavityLayout.BLUEPRINT, WEST, Direction.EAST);
 			AssemblyTests.assertFormed(h, TargetStationLayout.BLUEPRINT, STATION, Direction.NORTH);
-			AssemblyTests.assertFormed(h, CyclotronLayout.SUPERCONDUCTING, cold, Direction.EAST);
 			AssemblyTests.assertFormed(h, IonInjectorLayout.BLUEPRINT, INJECTOR, Direction.NORTH);
 			h.assertTrue(h.getBlockEntity(HEART) instanceof CyclotronBlockEntity magnet && !magnet.superconducting(),
 				"the copper magnet's heart should be the middle of its upper plate's back");
+			h.succeed();
+		});
+	}
+
+	/**
+	 * A superconducting magnet forms when its last coil goes in, facing its builder, someone looking west (since
+	 * 0.138.0 a test of its own: two magnets seven blocks square and the rest of a cyclotron don't fit one platform).
+	 */
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 20)
+	public static void aSuperconductingMagnetFormsWhenItsLastCoilGoesIn(GameTestHelper h) {
+		BlockPos cold = p(4, 2, 4);
+		int lastCoil = CyclotronLayout.MAGNET.part(2, 0, 2);
+		CyclotronLayout.SUPERCONDUCTING.lay(h.getLevel(), h.absolutePos(cold), Direction.EAST, lastCoil);
+		TestPlayer player = GT.player(h, p(13, 2, 2));
+		player.setYRot(90);
+		AssemblyTests.place(h, player, CyclotronLayout.SUPERCONDUCTING.at(cold, lastCoil, Direction.EAST),
+			ModAccelerator.SUPERCONDUCTING_MAGNET_COIL.get());
+		h.runAfterDelay(2, () -> {
+			AssemblyTests.assertFormed(h, CyclotronLayout.SUPERCONDUCTING, cold, Direction.EAST);
 			BlockPos coldHeart = CyclotronLayout.SUPERCONDUCTING.at(cold, CyclotronLayout.HEART, Direction.EAST);
 			h.assertTrue(h.getBlockEntity(coldHeart) instanceof CyclotronBlockEntity magnet && magnet.superconducting(),
-				"and the superconducting one's its own: " + coldHeart);
+				"its heart should be its own, superconducting: " + coldHeart);
 			h.succeed();
 		});
 	}
@@ -505,7 +517,7 @@ public class AcceleratorTests {
 		CyclotronBlockEntity wet = (CyclotronBlockEntity) level.getBlockEntity(
 			CyclotronLayout.build(level, h.absolutePos(p(0, 2, 0)), Direction.NORTH, false));
 		CyclotronBlockEntity dry = (CyclotronBlockEntity) level.getBlockEntity(
-			CyclotronLayout.build(level, h.absolutePos(p(10, 2, 0)), Direction.NORTH, false));
+			CyclotronLayout.build(level, h.absolutePos(p(8, 2, 0)), Direction.NORTH, false));
 		h.assertTrue(wet.fluids().fill(new FluidStack(Fluids.WATER, 1000), FluidAction.EXECUTE) == 1000,
 			"water should go into its coils");
 		wet.coilTemperature(100);

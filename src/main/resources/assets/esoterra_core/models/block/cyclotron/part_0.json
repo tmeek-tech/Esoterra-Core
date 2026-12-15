@@ -5,6 +5,7 @@
   "textures": {
     "yoke": "esoterra_core:block/cyclotron/yoke",
     "yoke_top": "esoterra_core:block/cyclotron/yoke_top",
+    "yoke_tier": "esoterra_core:block/cyclotron/yoke_tier",
     "yoke_rim": "esoterra_core:block/cyclotron/yoke_rim",
     "yoke_under": "esoterra_core:block/cyclotron/yoke_under",
     "coil": "esoterra_core:block/cyclotron/coil",
@@ -15,23 +16,23 @@
   "elements": [
     {
       "from": [
-        -3.3137,
+        -4.9706,
         0,
-        8.0
+        12.0
       ],
       "to": [
-        19.3137,
-        10,
-        8.0
+        28.9706,
+        8,
+        12.0
       ],
       "faces": {
         "north": {
           "texture": "#yoke",
           "uv": [
+            8.0,
             0.0,
-            2.5,
-            5.6569,
-            5.0
+            12.2426,
+            1.0
           ]
         }
       },
@@ -39,45 +40,9 @@
         "angle": 45,
         "axis": "y",
         "origin": [
-          8.0,
-          5.0,
-          8.0
-        ]
-      },
-      "forge_data": {
-        "color": "FFB3B3B3"
-      },
-      "shade": false
-    },
-    {
-      "from": [
-        3.1005,
-        10,
-        13.0
-      ],
-      "to": [
-        22.8995,
-        16,
-        13.0
-      ],
-      "faces": {
-        "north": {
-          "texture": "#coil",
-          "uv": [
-            0.0,
-            3.5,
-            4.9497,
-            5.0
-          ]
-        }
-      },
-      "rotation": {
-        "angle": 45,
-        "axis": "y",
-        "origin": [
-          13.0,
-          13.0,
-          13.0
+          12.0,
+          4.0,
+          12.0
         ]
       },
       "forge_data": {
@@ -101,8 +66,8 @@
           "texture": "#yoke_under",
           "uv": [
             0.0,
-            3.2,
-            3.2,
+            2.2857,
+            2.2857,
             0.0
           ],
           "cullface": "down"
@@ -112,12 +77,12 @@
     {
       "from": [
         0,
-        10,
+        8,
         0
       ],
       "to": [
         16,
-        10,
+        8,
         16
       ],
       "faces": {
@@ -126,49 +91,49 @@
           "uv": [
             0.0,
             0.0,
-            3.2,
-            3.2
+            2.2857,
+            2.2857
           ]
         }
       }
     },
     {
       "from": [
-        1.8284,
-        10,
-        7.8284
+        1.5355,
+        8,
+        11.5355
       ],
       "to": [
-        19.8284,
+        29.5355,
         16,
-        13.8284
+        19.5355
       ],
       "faces": {
         "north": {
           "texture": "#yoke",
           "uv": [
-            6.0,
-            14.5,
-            10.5,
-            16.0
+            0.0,
+            7.0,
+            3.5,
+            8.0
           ]
         },
         "east": {
           "texture": "#yoke",
           "uv": [
-            10.5,
-            14.5,
-            12.0,
-            16.0
+            3.5,
+            7.0,
+            4.5,
+            8.0
           ]
         },
         "west": {
           "texture": "#yoke",
           "uv": [
-            10.5,
-            14.5,
-            12.0,
-            16.0
+            3.5,
+            7.0,
+            4.5,
+            8.0
           ]
         }
       },
@@ -176,9 +141,9 @@
         "angle": 45,
         "axis": "y",
         "origin": [
-          10.8284,
-          13.0,
-          10.8284
+          15.5355,
+          12.0,
+          15.5355
         ]
       },
       "forge_data": {

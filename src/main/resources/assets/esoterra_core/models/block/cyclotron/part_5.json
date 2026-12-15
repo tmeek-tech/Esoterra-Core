@@ -5,6 +5,7 @@
   "textures": {
     "yoke": "esoterra_core:block/cyclotron/yoke",
     "yoke_top": "esoterra_core:block/cyclotron/yoke_top",
+    "yoke_tier": "esoterra_core:block/cyclotron/yoke_tier",
     "yoke_rim": "esoterra_core:block/cyclotron/yoke_rim",
     "yoke_under": "esoterra_core:block/cyclotron/yoke_under",
     "coil": "esoterra_core:block/cyclotron/coil",
@@ -17,46 +18,23 @@
       "from": [
         0,
         0,
-        0.0
+        0
       ],
       "to": [
-        0,
-        10,
-        16
+        8.0,
+        8,
+        0
       ],
       "faces": {
-        "west": {
+        "north": {
           "texture": "#yoke",
           "uv": [
             0.0,
             0.0,
-            4.0,
-            2.5
-          ],
-          "cullface": "west"
-        }
-      }
-    },
-    {
-      "from": [
-        6,
-        10,
-        4.0
-      ],
-      "to": [
-        6,
-        16,
-        16
-      ],
-      "faces": {
-        "west": {
-          "texture": "#coil",
-          "uv": [
-            0.0,
             1.0,
-            3.0,
-            2.5
-          ]
+            1.0
+          ],
+          "cullface": "north"
         }
       }
     },
@@ -75,10 +53,10 @@
         "down": {
           "texture": "#yoke_under",
           "uv": [
-            0.0,
-            6.4,
-            3.2,
-            3.2
+            11.4286,
+            2.2857,
+            13.7143,
+            0.0
           ],
           "cullface": "down"
         }
@@ -87,22 +65,22 @@
     {
       "from": [
         0,
-        10,
+        8,
         0
       ],
       "to": [
         16,
-        10,
+        8,
         16
       ],
       "faces": {
         "up": {
           "texture": "#yoke_under",
           "uv": [
+            11.4286,
             0.0,
-            3.2,
-            3.2,
-            6.4
+            13.7143,
+            2.2857
           ]
         }
       }

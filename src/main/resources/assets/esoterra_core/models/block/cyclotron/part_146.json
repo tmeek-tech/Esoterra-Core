@@ -1,0 +1,131 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {
+    "yoke": "esoterra_core:block/cyclotron/yoke",
+    "yoke_top": "esoterra_core:block/cyclotron/yoke_top",
+    "yoke_tier": "esoterra_core:block/cyclotron/yoke_tier",
+    "yoke_rim": "esoterra_core:block/cyclotron/yoke_rim",
+    "yoke_under": "esoterra_core:block/cyclotron/yoke_under",
+    "coil": "esoterra_core:block/cyclotron/coil",
+    "coil_top": "esoterra_core:block/cyclotron/coil_top",
+    "chamber": "esoterra_core:block/cyclotron/chamber",
+    "particle": "esoterra_core:block/cyclotron/yoke"
+  },
+  "elements": [
+    {
+      "from": [
+        -12.9706,
+        8,
+        4.0
+      ],
+      "to": [
+        20.9706,
+        16,
+        4.0
+      ],
+      "faces": {
+        "south": {
+          "texture": "#yoke",
+          "uv": [
+            8.0,
+            1.0,
+            12.2426,
+            2.0
+          ]
+        }
+      },
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          4.0,
+          12.0,
+          4.0
+        ]
+      },
+      "forge_data": {
+        "color": "FFB3B3B3"
+      },
+      "shade": false
+    },
+    {
+      "from": [
+        0,
+        8,
+        0
+      ],
+      "to": [
+        16,
+        8,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#yoke_under",
+          "uv": [
+            13.7143,
+            16.0,
+            16.0,
+            13.7143
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        -13.5355,
+        0,
+        -3.5355
+      ],
+      "to": [
+        14.4645,
+        8,
+        4.4645
+      ],
+      "faces": {
+        "south": {
+          "texture": "#yoke",
+          "uv": [
+            0.0,
+            4.0,
+            3.5,
+            5.0
+          ]
+        },
+        "east": {
+          "texture": "#yoke",
+          "uv": [
+            3.5,
+            4.0,
+            4.5,
+            5.0
+          ]
+        },
+        "west": {
+          "texture": "#yoke",
+          "uv": [
+            3.5,
+            4.0,
+            4.5,
+            5.0
+          ]
+        }
+      },
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          0.4645,
+          4.0,
+          0.4645
+        ]
+      },
+      "forge_data": {
+        "color": "FFB3B3B3"
+      },
+      "shade": false
+    }
+  ]
+}

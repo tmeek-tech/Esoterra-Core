@@ -13661,8 +13661,7 @@ wait. Built on dev de820ca1 (0.138.0).
 ## 183. Each quest chapter one chain (0.143.0)
 
 Taran (2026-12-14, 18:18 UTC), after 0.138.0: "It's better to have quests in a chapter chained together and match
-thematically if you can." Built on dev 0aea1067 (0.142.0). Section 180 is 0.140.0, on `claude/bigger-open-magnet`, not
-yet in dev, and 0.141.0 was this work's number until 0.142.0 merged first.
+thematically if you can." Built on dev 0aea1067 (0.142.0). Section 180 was 0.140.0, on `claude/bigger-open-magnet`, since merged as section 185 (0.145.0), and 0.141.0 was this work's number until 0.142.0 merged first.
 
 - **What sat apart:** 0.138.0's moved blocks sat beside their new chapters with no line between them: Tar, Spirit and
   Glass was two groups (the lab and the column), Aluminium and Titanium three (aluminium, coolant and titanium) and Oil
@@ -13725,3 +13724,34 @@ never burn out; a shovel puts out), one open (every generated lantern unlit, the
   mixins carry SRG names and no refmap, as Exploration Remix's release jar did. So the river lanterns were checked with
   a datapack placing Tectonic's own configured feature, copied from its jar, in every overworld cave.
 
+## 185. The cyclotron's magnet bigger and open, lit while it runs, and its parts redrawn to the style guide (0.145.0)
+
+From the task "Settle the new cyclotron's design cards". Taran (2026-12-14): the cyclotron "doesn't look as cool as it
+sounds", and it should stay in separate parts; of three ideas, Taran liked all three: a bigger, open magnet, lamps that
+light while it runs, and its textures redrawn to `docs/VISUAL_STYLE.md`. Made on dev 1384b649 (0.137.0), moved onto dev de820ca1 (0.138.0) as 0.140.0 on
+`claude/bigger-open-magnet`, where it was not built; merged onto dev 7f455c2a (0.144.0) as 0.145.0, built and tested
+there (see TEST_REPORT).
+
+- **The magnet** (`CyclotronLayout`, `tools/shape_cyclotron.py`): seven across and four tall (was five by three),
+  95 industrial iron. Its yoke stands on four corner posts with the side open between them, so the copper coils, the
+  stainless chamber, its two viewports and its ports show between the plates. The heart is part (3,2,6), the dees'
+  part (3,1,3), and the beam leaves through a new `PORT` part (3,1,0); the RF cavities, pumps, injector and station
+  moved out to match, and the frost on the ports (`CyclotronEffects`) follows `PORTS_FROM` and `PORTS_TO`.
+- **Lit while it runs**: four lamps on the upper plate and the two viewports are `FormedPartBlock.LIT` parts
+  (`CyclotronLayout.glows`), lit while the beam runs; a lamp is a steel foot, a red lens behind a bar, and a cap, and
+  glows white-hot in the middle when lit.
+- **Textures** (`tools/art_cyclotron.py`):
+  - `panel` is Create's depth in full: an outer line, a bevel lit top and left, a dark gap, and the panel in three
+    bands along the light. The amplifier, station, target chamber, beam port and rf_amplifier block draw through it.
+  - `flat_of` shades an eight-sided body's flats in up to five bands across.
+  - The RF cavity's flats have a brazed cooling-water tube along each, held by steel clips, and courses dressed at
+    their ends; its end caps a flange bolted once on each side, a step and a plate in bands.
+  - The amplifier's front is a door, hinged on the left with its handle on the right.
+  - The cryostat's sides are in three bands, bolted either side of each weld; its lid bolted round its flange, welded
+    where its rings meet and turned inside.
+  - The lead bricks' tops are lit along their upper left; the injector's plate and chamber tops and the beamline
+    chamber's side are banded.
+  - Numbers: framed faces now 0.20 to 0.45 sd/mean with 5 to 11 colours (were 0.13 to 0.39, 4 to 10); the cavity's
+    flats 0.21 with 10 colours (were 0.13 with 4).
+- Ponder scenes, GameTests (`AcceleratorTests`, `AssemblyTests`; the superconducting magnet's forming split into its
+  own test), the lang, JEI text, FEATURES and the quest book follow the new size.

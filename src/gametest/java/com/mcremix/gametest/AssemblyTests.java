@@ -186,10 +186,11 @@ public class AssemblyTests {
 		h.assertTrue(blueprints.size() == 13, "there should be thirteen multiblocks, not " + blueprints.size());
 		BlockPos[] origins = new BlockPos[blueprints.size()], broken = new BlockPos[blueprints.size()];
 		for (int i = 0; i < blueprints.size(); i++) {
-			// four to a row; the two cyclotron magnets (0.134.0), five blocks square, in a row of their own, and beside
-			// them the cyclotron's other parts (0.135.0): an RF cavity, the ion injector and the target station
-			origins[i] = i < 8 ? p(i % 4 * 4, 2, i / 4 * 5) : i < 10 ? p((i - 8) * 6, 2, 10)
-				: i == 10 ? p(11, 2, 10) : i == 11 ? p(15, 2, 10) : p(11, 2, 13);
+			// four to a row, three blocks deep; then the cyclotron's other parts (0.135.0), an RF cavity, the ion
+			// injector and the target station, in a row of their own; and the two cyclotron magnets, seven blocks square
+			// since 0.138.0, side by side across the back
+			origins[i] = i < 8 ? p(i % 4 * 4, 2, i / 4 * 3) : i == 8 ? p(0, 2, 9) : i == 9 ? p(9, 2, 9)
+				: p((i - 10) * 4, 2, 6);
 			blueprints.get(i).build(h.getLevel(), h.absolutePos(origins[i]), Direction.NORTH);
 		}
 		for (int i = 0; i < blueprints.size(); i++) {

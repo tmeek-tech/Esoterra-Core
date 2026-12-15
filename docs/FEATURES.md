@@ -919,8 +919,9 @@ molten metal in each.
 
 **The accelerator.** Astatine, francium and mendelevium to oganesson are made in a **Cyclotron**, five multiblocks
 that each form when their last block goes in and turn back into their blocks when one is broken. Its **Magnet**,
-eight-sided, five across and three tall, is 38 blocks of Create's industrial iron round sixteen magnet coils and a Dee
-Chamber. Against each side lies an **RF Cavity**, thirteen copper casings with an RF Amplifier at its foot; on top
+eight-sided, seven across and four tall, is 95 blocks of Create's industrial iron round sixteen magnet coils and a Dee
+Chamber, its coils and chamber open to view between its plates and red lamps on its top that light with its
+viewports while the beam runs. Against each side lies an **RF Cavity**, thirteen copper casings with an RF Amplifier at its foot; on top
 stands the **Ion Injector**, an Ion Source on a magnet coil; on each back port a **Turbomolecular Pump** turns at 256
 RPM or faster (none is needed on the moon); and out of its front a **beamline** of Beam Pipes, red Quadrupole Magnets
 at least every four blocks and blue Bending Magnets at its corners, level and up to 64 blocks long, takes the beam to

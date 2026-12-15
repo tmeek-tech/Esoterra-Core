@@ -38,28 +38,34 @@ def sheet(name, size, regions):
     REGIONS[name] = regions
 
 
-L_CUT = 16 * SQ2          # the magnet's plates' cut corners, 22.6 pixels along
-COIL_CUT = 14 * SQ2       # the coils' rings', 19.8
-CHAMBER_CUT = 8 * SQ2     # the dee chamber's, 11.3
+# The magnet (0.138.0): seven blocks across, its pictures of whole surfaces 112 pixels across (CYC: its middle, 56)
+CYC = 56
+L_CUT = 24 * SQ2          # the magnet's plates' cut corners, 33.9 pixels along
+TIER_CUT = 22 * SQ2       # the tier's, 31.1
+BOSS_CUT = 12 * SQ2       # the pole cap's, 17.0
+COIL_CUT = 20 * SQ2       # the coils' rings', 28.3
+CHAMBER_CUT = 24 * SQ2    # the dee chamber's, 33.9
 
-sheet('yoke', 64, {
-    'plate': (0, 0, 48, 10), 'plate_cut': (0, 10, L_CUT, 20),
-    'rim': (0, 20, 48, 28), 'rim_cut': (0, 28, L_CUT, 36),
-    'step': (48, 0, 64, 2), 'step_cut': (0, 36, L_CUT, 38),
-    'post': (24, 36, 42, 64), 'post_end': (42, 36, 48, 64),
-    'lug': (48, 4, 56, 9), 'lug_edge': (56, 4, 58, 9), 'lug_top': (48, 10, 56, 12),
+sheet('yoke', 128, {
+    'plate': (0, 0, 64, 8), 'plate_cut': (64, 0, 64 + L_CUT, 8),
+    'rim': (0, 8, 64, 16), 'rim_cut': (64, 8, 64 + L_CUT, 16),
+    'tier': (0, 16, 40, 24), 'tier_cut': (40, 16, 40 + TIER_CUT, 24),
+    'boss': (0, 24, 28, 32), 'boss_cut': (28, 24, 28 + BOSS_CUT, 32),
+    'post': (0, 32, 28, 64), 'post_end': (28, 32, 36, 64),
+    'lug': (40, 32, 50, 38), 'lug_edge': (50, 32, 52, 38), 'lug_top': (40, 40, 50, 42),
 })
-for _name in ('yoke_top', 'yoke_rim', 'yoke_under', 'coil_top', 'cryostat_top'):
-    sheet(_name, 80, {})
-sheet('coil', 64, {'flat': (0, 0, 40, 10), 'cut': (0, 10, COIL_CUT, 20)})
-sheet('cryostat', 64, {'flat': (0, 0, 40, 10), 'cut': (0, 10, COIL_CUT, 20)})
-sheet('chamber', 64, {
-    'flat': (0, 0, 40, 8), 'cut': (0, 8, CHAMBER_CUT, 16),
-    'flange': (40, 0, 52, 12), 'flange_edge': (52, 0, 64, 2), 'flange_side': (52, 2, 54, 14),
-    'tube': (0, 16, 10, 24), 'tube_top': (10, 16, 18, 26),
-    'viewport': (40, 12, 46, 18), 'viewport_edge': (46, 12, 52, 13),
-    'bushing': (52, 14, 56, 18), 'bushing_side': (56, 14, 58, 18), 'stud': (58, 14, 60, 16),
-    'plaque': (0, 26, 14, 32),
+for _name in ('yoke_top', 'yoke_tier', 'yoke_rim', 'yoke_under', 'coil_top', 'cryostat_top'):
+    sheet(_name, 112, {})
+sheet('coil', 64, {'flat': (0, 0, 52, 9), 'cut': (0, 9, COIL_CUT, 18)})
+sheet('cryostat', 64, {'flat': (0, 0, 52, 9), 'cut': (0, 9, COIL_CUT, 18)})
+sheet('chamber', 128, {
+    'flat': (0, 0, 40, 14), 'cut': (40, 0, 40 + CHAMBER_CUT, 14),
+    'flange': (80, 0, 92, 12), 'flange_edge': (80, 12, 92, 14), 'flange_side': (92, 0, 94, 12),
+    'tube': (0, 16, 10, 24), 'tube_top': (16, 16, 24, 26),
+    'viewport': (32, 16, 40, 24), 'viewport_lit': (40, 16, 48, 24), 'viewport_edge': (48, 16, 56, 17),
+    'bushing': (56, 16, 60, 20), 'bushing_side': (60, 16, 62, 20), 'stud': (62, 16, 64, 18),
+    'lamp_foot': (0, 40, 8, 43), 'lamp_foot_top': (8, 40, 16, 48), 'lamp_lens': (16, 40, 22, 45),
+    'lamp_lens_lit': (24, 40, 30, 45), 'lamp_cap': (32, 40, 38, 46),
 })
 
 
@@ -123,7 +129,7 @@ CERAMIC = [(150, 140, 124), (176, 166, 150), (200, 192, 176), (222, 216, 202), (
 
 
 def cell_region(cx, cz):
-    """A block's sixteen-pixel cell of an eighty-pixel picture of the magnet's top."""
+    """A block's sixteen-pixel cell of a picture of the whole magnet's top, 112 pixels across."""
     return (cx * 16, cz * 16, cx * 16 + 16, cz * 16 + 16)
 
 
@@ -188,234 +194,279 @@ def mottle(x, y, pal, base, seed=0, calm=False):
     return pick(pal, base + (1 if r > up else -1 if r < down else 0))
 
 
-def octagon_rho(x, z, a, b, c=40):
+def octagon_rho(x, z, a, b, c=CYC):
     """How far out a pixel's middle is in an eight-sided outline round (c, c), as a share of the outline (1 on it)."""
     dx, dz = abs(x + 0.5 - c), abs(z + 0.5 - c)
     return max(dx / a, dz / a, (dx + dz) / (b * SQ2))
 
 
-def octagon_depth(x, z, a, b, c=40):
+def octagon_depth(x, z, a, b, c=CYC):
     """How many pixels in from an eight-sided outline a pixel's middle is (negative outside)."""
     dx, dz = abs(x + 0.5 - c), abs(z + 0.5 - c)
     return min(a - dx, a - dz, (b * SQ2 - dx - dz) / SQ2)
 
 
 def cut_b(nw_sum):
-    return (80 - nw_sum) / SQ2
+    return (2 * CYC - nw_sum) / SQ2
 
 
-PLATE = (40, cut_b(16))
-BOSS = (24, cut_b(48))
-COIL = (34, cut_b(26))
-CHAMBER = (28, cut_b(32))
+PLATE = (56, cut_b(24))
+TIER = (42, cut_b(50))
+BOSS = (26, cut_b(72))
+COIL = (50, cut_b(40))
+CHAMBER = (44, cut_b(48))
+LAMPS = ((28, 28), (84, 28), (28, 84), (84, 84))
+
+
+def quiet(x, z, base, seed):
+    """A big top's surface: the base shade with a few broad patches a shade lighter, where it was ground smooth; never
+    darker patches, which read as stains."""
+    return pick(IRON, base + 1 if smooth(x, z, seed, 7.0) > 0.78 else base)
+
+
+def shadowed(x, z, outline, by=2):
+    """Whether a pixel just outside an outline lies in the shadow it casts down and to the right (light from the upper
+    left): inside it once moved by up to `by` pixels toward the light."""
+    if octagon_depth(x, z, *outline) >= 0:
+        return False
+    return any(octagon_depth(x - s, z - s, *outline) >= 0 for s in range(1, by + 1))
 
 
 # ---------------------------------------------------------------------------------------------------- the yoke's sides
 
-def band_shade(r, h):
-    """A plate's side from top to bottom: a lit bevel where it turns from the top, the forged face, a groove a third of
-    the way up, and a dark line along its foot."""
-    if r == 0:
-        return 10
-    if r == 1:
-        return 8
-    if r == h - 1:
-        return 2
-    if r == h - 3:
-        return 3
-    if r == h - 2:
-        return 7
-    return None
-
-
-def plate_side(img, region, bolts):
+def plate_band(img, region, bolts, bolt_row, seed):
+    """A forged plate's side, as Create frames industrial iron: a lit bevel where it turns from the top, the face in three
+    bands along the light (lightest at the top), a dark gap above a mid-toned foot line, its ends lit on the left and
+    shaded on the right; and a row of domed bolts through it."""
     def at(x, y, w, h):
-        s = band_shade(y, h)
-        if s is not None:
-            return pick(IRON, s)
-        return mottle(x + int(region[0]) * 7, y, IRON, 5, 3)
+        if y == 0:
+            return pick(IRON, 10)
+        if y == 1:
+            return pick(IRON, 8)
+        if y == h - 1:
+            return pick(IRON, 3)
+        if y == h - 2:
+            return pick(IRON, 2)
+        if x == 0:
+            return pick(IRON, 8)
+        if x == w - 1:
+            return pick(IRON, 3)
+        band = 6 if y < 2 + (h - 4) / 3 else 5 if y < 2 + 2 * (h - 4) / 3 else 4
+        return mottle(x + int(region[0]) * 7, y + seed, IRON, band, seed, calm=True)
     paint(img, region, at)
     u0, v0 = int(region[0]), int(region[1])
     for bx in bolts:
-        bolt(img, u0 + bx, v0 + 3, IRON, 8)
+        bolt(img, u0 + bx, v0 + bolt_row, IRON, 8)
 
 
 def post_face(img, region):
-    """A return post's outer face, 18 by 28, as Create's industrial iron is framed: a lit frame round a sunken,
-    mottled panel, a rivet at each corner of it."""
+    """A return post's outer face, 28 by 32, framed as Create's industrial iron is: a mid-toned outer line, a bevel lit
+    along the top and left, a dark gap, and a sunken panel in three bands along the light, bolted at its corners, with a
+    cast nameplate's raised edge across its upper third."""
     def at(x, y, w, h):
-        if x == 0 or y == 0:
-            return pick(IRON, 2)
-        if x == w - 1 or y == h - 1:
-            return pick(IRON, 1)
+        if x == 0 or y == 0 or x == w - 1 or y == h - 1:
+            return pick(IRON, 4)
         if x == 1 or y == 1:
-            return pick(IRON, 8)
+            return pick(IRON, 10)
         if x == w - 2 or y == h - 2:
-            return pick(IRON, 5)
+            return pick(IRON, 6)
         if x == 2 or y == 2:
-            return pick(IRON, 2)
+            return pick(IRON, 8)
         if x == w - 3 or y == h - 3:
-            return pick(IRON, 7)
-        return mottle(x, y, IRON, 6, 7)
+            return pick(IRON, 5)
+        if x == 3 or y == 3 or x == w - 4 or y == h - 4:
+            return pick(IRON, 2)
+        # the nameplate's raised rim: lit above and left, shaded below and right
+        if 7 <= x <= w - 8 and 7 <= y <= 11:
+            if y == 7 or x == 7:
+                return pick(IRON, 9)
+            if y == 11 or x == w - 8:
+                return pick(IRON, 3)
+            return pick(IRON, 6)
+        band = 6 if y < 12 else 5 if y < 21 else 4
+        return mottle(x, y, IRON, band, 7, calm=True)
     paint(img, region, at)
     u0, v0 = int(region[0]), int(region[1])
-    for bx, by in ((1, 1), (16, 1), (1, 26), (16, 26)):
-        put(img, u0 + bx, v0 + by, pick(IRON, 11))
+    for bx, by in ((5, 5), (21, 5), (5, 25), (21, 25)):
+        bolt(img, u0 + bx, v0 + by, IRON, 7)
 
 
 def post_end(img, region):
     def at(x, y, w, h):
+        if y == 0:
+            return pick(IRON, 9)
+        if y == h - 1:
+            return pick(IRON, 2)
         if x == 0:
             return pick(IRON, 8)
         if x == w - 1:
-            return pick(IRON, 2)
-        if y == 0:
-            return pick(IRON, 8)
-        if y == h - 1:
-            return pick(IRON, 2)
-        return mottle(x, y, IRON, 4, 11)
+            return pick(IRON, 3)
+        return mottle(x, y, IRON, 5 if y < h / 2 else 4, 11, calm=True)
     paint(img, region, at)
 
 
 def lug(img, region, edge, top):
+    """A lifting lug: an iron plate with a hole through its top for the crane's shackle."""
     def at(x, y, w, h):
-        if 3 <= x <= 4 and 1 <= y <= 2:
-            return pick(IRON, 1)
+        if w // 2 - 1 <= x <= w // 2 and 1 <= y <= 2:
+            return pick(IRON, 1 if (x, y) != (w // 2 - 1, 1) else 2)
         if y == 0:
-            return pick(IRON, 9)
+            return pick(IRON, 10)
         if x == 0:
-            return pick(IRON, 7)
-        if x == w - 1:
+            return pick(IRON, 8)
+        if x == w - 1 or y == h - 1:
             return pick(IRON, 3)
-        return mottle(x, y, IRON, 5, 13)
+        return pick(IRON, 6 if y < 3 else 5)
     paint(img, region, at)
-    paint(img, edge, lambda x, y, w, h: pick(IRON, 7 if y == 0 else 4))
-    paint(img, top, lambda x, y, w, h: pick(IRON, 9 if y == 0 else 7))
+    paint(img, edge, lambda x, y, w, h: pick(IRON, 8 if y == 0 else 4))
+    paint(img, top, lambda x, y, w, h: pick(IRON, 10 if y == 0 else 8))
 
 
 def yoke():
-    img = blank(64)
+    img = blank(128)
     R = REGIONS['yoke']
-    plate_side(img, R['plate'], (6, 22, 38))
-    plate_side(img, R['plate_cut'], (5, 15))
-    plate_side(img, R['rim'], (6, 22, 38))
-    plate_side(img, R['rim_cut'], (5, 15))
-    paint(img, R['step'], lambda x, y, w, h: pick(IRON, 10 if y == 0 else 7))
-    paint(img, R['step_cut'], lambda x, y, w, h: pick(IRON, 10 if y == 0 else 7))
+    plate_band(img, R['plate'], (7, 23, 39, 55), 4, 3)
+    plate_band(img, R['plate_cut'], (8, 24), 4, 3)
+    plate_band(img, R['rim'], (7, 23, 39, 55), 4, 5)
+    plate_band(img, R['rim_cut'], (8, 24), 4, 5)
+    plate_band(img, R['tier'], (9, 29), 3, 9)
+    plate_band(img, R['tier_cut'], (15,), 3, 9)
+    plate_band(img, R['boss'], (), 3, 13)
+    plate_band(img, R['boss_cut'], (), 3, 13)
     post_face(img, R['post'])
     post_end(img, R['post_end'])
     lug(img, R['lug'], R['lug_edge'], R['lug_top'])
     return img
 
 
-# ---------------------------------------------------------------------------------------------------- the yoke's top
+# ---------------------------------------------------------------------------------------------------- the yoke's tops
 
-def yoke_top():
-    """The raised middle of the upper plate, over the poles: machined iron, a lit edge where it turns down to the rim,
-    and a ring of bolts round the ion injector's seat."""
-    a, b = BOSS
-    img = blank(80)
-    bolts = []
-    for k in range(8):
-        t = math.radians(22.5 + 45 * k)
-        bolts.append((40 + 17 * math.cos(t), 40 + 17 * math.sin(t)))
-    for z in range(80):
-        for x in range(80):
-            d = octagon_depth(x, z, a, b)
+def top_ring(outer, inner, base, seed, bolt_depth=None, bolt_step=8, groove=None, pal=None, patches=True):
+    """A flat iron top between two eight-sided outlines: a lit edge where it turns down, the inner outline's shadow at
+    its foot, a calm forged mottle, and optionally a row of bolts bolt_depth in from the edge and a turned groove. In iron
+    unless pal is given."""
+    IRON = pal or globals()['IRON']
+    img = blank(112)
+    for z in range(112):
+        for x in range(112):
+            d = octagon_depth(x, z, *outer)
             if d < 0:
                 continue
+            if inner and octagon_depth(x, z, *inner) >= 0:
+                put(img, x, z, pick(IRON, base))       # under what stands on it: filled, so nothing shows through
+                continue
             if d < 1:
-                c = pick(IRON, 9)
+                c = pick(IRON, 10)
+            elif d < 2:
+                c = pick(IRON, base + 2)
+            elif inner and shadowed(x, z, inner):
+                c = pick(IRON, base - 2)
+            elif groove is not None and groove <= d < groove + 1:
+                c = pick(IRON, base - 2)
+            elif groove is not None and groove + 1 <= d < groove + 2:
+                c = pick(IRON, base + 2)
             else:
-                # the injector's seat: a groove eight pixels out from the middle, all round it
-                seat = octagon_depth(x, z, 11, 11 * 1.08)
-                if -1 < seat <= 0:
-                    c = pick(IRON, 2)
-                elif 0 < seat <= 1:
-                    c = pick(IRON, 7)
-                else:
-                    c = mottle(x, z, IRON, 6, 17, calm=True)
+                c = pick(IRON, base + 1 if patches and smooth(x, z, seed, 7.0) > 0.78 else base)
             put(img, x, z, c)
-    for bx, bz in bolts:
-        bolt(img, round(bx - 1), round(bz - 1), IRON, 7)
+    if bolt_depth is not None:
+        a, b = outer
+        k = b * SQ2 - a                     # half the straight side
+        along = bolt_step * 0.5
+        for i in range(-int(k // bolt_step), int(k // bolt_step) + 1):
+            u = CYC + i * bolt_step
+            if abs(u - CYC) > k - 3:
+                continue
+            e0, e1 = round(CYC - a + bolt_depth - 1), round(CYC + a - bolt_depth - 1)
+            for bx, bz in ((u - 1, e0), (u - 1, e1), (e0, u - 1), (e1, u - 1)):
+                bolt(img, bx, bz, IRON, base + 1)
+        cut = (a - k) * SQ2
+        n = max(1, int(cut // bolt_step))
+        for sx, sz in ((-1, -1), (1, -1), (-1, 1), (1, 1)):
+            mx, mz = CYC + sx * b / SQ2, CYC + sz * b / SQ2      # the cut's middle
+            nx, nz = -sx / SQ2, -sz / SQ2                        # in from it
+            tx, tz = sx / SQ2, -sz / SQ2                         # along it
+            for j in range(n):
+                t = (j - (n - 1) / 2) * bolt_step
+                bolt(img, round(mx + bolt_depth * nx + t * tx - 1), round(mz + bolt_depth * nz + t * tz - 1),
+                     IRON, base + 1)
     return img
 
 
 def yoke_rim():
-    """The upper plate's rim round the raised middle: a lit edge where it turns down its sides, a row of bolts round it,
-    and the raised middle's shadow at its foot."""
-    a, b = PLATE
-    img = blank(80)
-    for z in range(80):
-        for x in range(80):
-            d = octagon_depth(x, z, a, b)
-            if d < 0:
-                continue
-            boss = octagon_depth(x, z, *BOSS)
-            if d < 1:
-                c = pick(IRON, 9)
-            elif -1 < boss <= 0:
-                c = pick(IRON, 2)
-            else:
-                c = mottle(x, z, IRON, 5, 19, calm=True)
-            put(img, x, z, c)
-    # bolts round the rim, four pixels in from its edge, every eight along its straight sides and two on each cut
-    for i in range(6):
-        u = 20 + 8 * i
-        for bx, bz in ((u - 1, 3), (u - 1, 75), (3, u - 1), (75, u - 1)):
-            bolt(img, bx, bz, IRON, 6)
-    for sx, sz in ((-1, -1), (1, -1), (-1, 1), (1, 1)):
-        mx, mz = 40 + sx * 32, 40 + sz * 32          # the cut's middle
-        nx, nz = -sx / SQ2, -sz / SQ2                # in from it
-        tx, tz = sx / SQ2, -sz / SQ2                 # along it
-        for t in (-6, 6):
-            bolt(img, round(mx + 4 * nx + t * tx - 1), round(mz + 4 * nz + t * tz - 1), IRON, 6)
+    """The upper plate's top round the tier: a lit edge, a row of bolts through it and the tier's shadow at its foot."""
+    return top_ring(PLATE, TIER, 5, 19, bolt_depth=5, bolt_step=8)
+
+
+def yoke_tier():
+    """The tier's top round the pole's cap: machined, a turned groove half way in, and the cap's shadow at its foot."""
+    return top_ring(TIER, BOSS, 6, 21, groove=9)
+
+
+def yoke_top():
+    """The pole's cap, over the poles: machined iron, a lit edge where it turns down, and a ring of bolts round the ion
+    injector's seat, a groove round the middle block."""
+    img = top_ring(BOSS, None, 6, 17)
+    for z in range(112):
+        for x in range(112):
+            seat = octagon_depth(x, z, 9, 9 * 1.08)
+            if -1 < seat <= 0:
+                put(img, x, z, pick(IRON, 3))
+            elif 0 < seat <= 1:
+                put(img, x, z, pick(IRON, 8))
+    for k in range(8):
+        t = math.radians(22.5 + 45 * k)
+        bolt(img, round(CYC + 16 * math.cos(t) - 1), round(CYC + 16 * math.sin(t) - 1), IRON, 7)
     return img
 
 
 def yoke_under():
     a, b = PLATE
-    img = blank(80)
-    for z in range(80):
-        for x in range(80):
+    img = blank(112)
+    for z in range(112):
+        for x in range(112):
             d = octagon_depth(x, z, a, b)
             if d >= 0:
-                put(img, x, z, pick(IRON, 9) if d < 1 else mottle(x, z, IRON, 4, 23))
+                put(img, x, z, pick(IRON, 8) if d < 1 else quiet(x, z, 4, 23))
     return img
 
 
 # ---------------------------------------------------------------------------------------------------- the coils
 
 def coil_flat(img, region, clamps):
-    """A copper coil's outside: its turns, each two pixels, lit along the top and shaded along the bottom, with the
-    tape's dark amber showing between every few, and steel clamps holding the stack."""
+    """A copper coil's outside: its turns, each two pixels, lit along the top and shaded along the bottom, the glass-epoxy
+    tape's dark amber showing under every other one, and steel clamps holding the stack, lit on their left."""
     def at(x, y, w, h):
         for c in clamps:
             if c <= x < c + 3:
                 if y == 0:
                     return pick(STEEL, 9)
                 if y == h - 1:
-                    return pick(STEEL, 2)
+                    return pick(STEEL, 1)
                 return pick(STEEL, 8 if x == c else 3 if x == c + 2 else 6)
-        if y == h - 1:
-            return pick(EPOXY, 0)
+            if x == c + 3:
+                return pick(EPOXY, 0) if y == h - 1 else pick(COPPER, 2)     # the clamp's shadow
         if y == 0:
             return pick(COPPER, 6)
-        return pick(COPPER, 5) if y % 2 == 1 else pick(COPPER, 3)
+        if y == h - 1:
+            return pick(EPOXY, 0)
+        turn = (y - 1) // 2
+        if (y - 1) % 2 == 0:
+            return pick(COPPER, 5 if turn < 2 else 4)
+        return pick(EPOXY, 1) if turn % 2 else pick(COPPER, 2)
     paint(img, region, at)
 
 
 def coil():
     img = blank(64)
     R = REGIONS['coil']
-    coil_flat(img, R['flat'], (3, 18, 34))
-    coil_flat(img, R['cut'], (8,))
+    coil_flat(img, R['flat'], (5, 24, 44))
+    coil_flat(img, R['cut'], (12,))
     return img
 
 
 def cryostat_flat(img, region, welds):
-    """A superconducting coil's cryostat: brushed stainless, welded where its plates meet (a dark line and a lit one),
-    a bolted flange along its top."""
+    """A superconducting coil's cryostat: brushed stainless in three bands along the light under a lit top edge, welded
+    where its plates meet (a dark line and a lit one), a bolted flange along its top, and a shaded foot."""
     def at(x, y, w, h):
         if y == 0:
             return pick(STAINLESS, 7)
@@ -423,131 +474,208 @@ def cryostat_flat(img, region, welds):
             return pick(STAINLESS, 3)
         if y == h - 1:
             return pick(STAINLESS, 1)
+        if y == h - 2:
+            return pick(STAINLESS, 3)
         for wx in welds:
             if x == wx:
                 return pick(STAINLESS, 2)
             if x == wx + 1:
                 return pick(STAINLESS, 6)
-        return pick(STAINLESS, 5 if noise(x, y, 29) > 0.2 else 4)
+        band = 6 if y < 4 else 5 if y < 6 else 4
+        return pick(STAINLESS, band + (1 if band < 6 and smooth(x, y, 57, 4.0) > 0.82 else 0))
     paint(img, region, at)
     u0, v0 = int(region[0]), int(region[1])
     for wx in welds:
-        bolt(img, u0 + wx - 4, v0 + 4, STAINLESS, 4)
+        bolt(img, u0 + wx - 5, v0 + 4, STAINLESS, 4)
+        bolt(img, u0 + wx + 5, v0 + 4, STAINLESS, 4)
 
 
 def cryostat():
     img = blank(64)
     R = REGIONS['cryostat']
-    cryostat_flat(img, R['flat'], (13, 27))
-    cryostat_flat(img, R['cut'], (10,))
+    cryostat_flat(img, R['flat'], (17, 35))
+    cryostat_flat(img, R['cut'], (14,))
     return img
 
 
 def coil_top():
     """The top of a copper coil's ring, seen round the chamber: its turns' edges, ring inside ring."""
     a, b = COIL
-    img = blank(80)
-    for z in range(80):
-        for x in range(80):
+    img = blank(112)
+    for z in range(112):
+        for x in range(112):
             d = octagon_depth(x, z, a, b)
             if d < 0:
                 continue
             if d < 1:
                 c = pick(COPPER, 6)
             else:
-                turn = int(d / 1.5)
-                c = pick(EPOXY, 1) if turn % 2 else pick(COPPER, 4 if turn % 4 == 0 else 3)
+                turn = int((d - 1) / 2)
+                c = pick(EPOXY, 1) if (d - 1) % 2 >= 1.5 else pick(COPPER, 4 if turn % 2 == 0 else 3)
             put(img, x, z, c)
     return img
 
 
 def cryostat_top():
-    a, b = COIL
-    img = blank(80)
-    for z in range(80):
-        for x in range(80):
-            d = octagon_depth(x, z, a, b)
-            if d < 0:
-                continue
-            put(img, x, z, pick(STAINLESS, 7) if d < 1 else pick(STAINLESS, 2) if 3 <= d < 4 else
-                pick(STAINLESS, 5))
+    """The cryostat's lid round the chamber: stainless, a lit edge where it turns down, a row of bolts round its
+    flange, a weld where the lid's two rings meet, and the inner ring turned."""
+    img = top_ring(COIL, None, 5, 59, bolt_depth=3, bolt_step=6, groove=7, pal=STAINLESS, patches=False)
+    for z in range(112):
+        for x in range(112):
+            d = octagon_depth(x, z, *COIL)
+            if d >= 9:
+                # inside the weld, turned: a fine lighter ring every few pixels, as a lathe leaves stainless
+                put(img, x, z, pick(STAINLESS, 6 if int(d) % 4 == 0 else 5))
     return img
 
 
 # ---------------------------------------------------------------------------------------------------- the dee chamber
 
+# the beam's glow, which lights what is round a viewport while the beam runs (the renderer draws the glass itself in
+# the beam's own colour)
+GLOW = (236, 196, 255)
+
+
+def lift(c, k):
+    """A colour lifted toward the viewports' glow, k of the way."""
+    return tuple(round(c[i] + (GLOW[i] - c[i]) * k) for i in range(3))
+
+
 def chamber():
-    img = blank(64)
+    img = blank(128)
     R = REGIONS['chamber']
 
     def rim(x, y, w, h):
-        # the chamber's two halves, bolted along the flange where they meet
+        # the chamber's two halves, clamped together along a vacuum flange round its middle: its many small bolts
         if y == 0:
-            return pick(STAINLESS, 6)
+            return pick(STAINLESS, 7)
         if y == h - 1:
             return pick(STAINLESS, 1)
-        if y in (3, 4):
-            return pick(STAINLESS, 7 if y == 3 else 2)
-        return pick(STAINLESS, 4 if noise(x, y, 31) > 0.15 else 3)
+        if y == 1:
+            return pick(STAINLESS, 5)
+        if y in (5, 8):
+            return pick(STAINLESS, 2)                           # the flange's edges, a step proud
+        if y == 6:
+            return pick(STAINLESS, 8) if x % 3 == 1 else pick(STAINLESS, 6)
+        if y == 7:
+            return pick(STAINLESS, 2) if x % 3 == 1 else pick(STAINLESS, 4)
+        return pick(STAINLESS, 6 if y < 3 else 5 if y < 5 else 4 if y < 11 else 3)
     paint(img, R['flat'], rim)
     paint(img, R['cut'], rim)
-    for bx in (2, 10, 18, 26, 34):
-        put(img, R['flat'][0] + bx, R['flat'][1] + 3, pick(STAINLESS, 8))
-    # a port's flange, seen face on: a ring of bolts round a blanking plate in its middle
+
+    # a port's flange, seen face on: eight small bolts round a blanking plate
     def flange(x, y, w, h):
-        d = max(abs(x + 0.5 - 6), abs(y + 0.5 - 6))
         if x == 0 or y == 0:
-            return pick(STEEL, 8)
+            return pick(STEEL, 9)
         if x == w - 1 or y == h - 1:
             return pick(STEEL, 2)
+        d = max(abs(x + 0.5 - 6), abs(y + 0.5 - 6))
         if d < 3:
-            return pick(STEEL, 6 if x + y < 11 else 5)
+            return pick(STEEL, 7 if x + y < 11 else 6)
         if d < 3.6:
-            return pick(STEEL, 2 if x + y < 12 else 7)
+            return pick(STEEL, 3 if x + y < 12 else 8)
         return pick(STEEL, 5)
     paint(img, R['flange'], flange)
     u0, v0 = int(R['flange'][0]), int(R['flange'][1])
-    for bx, by in ((1, 1), (9, 1), (1, 9), (9, 9)):
-        bolt(img, u0 + bx, v0 + by, STEEL, 5)
-    paint(img, R['flange_edge'], lambda x, y, w, h: pick(STEEL, 7 if y == 0 else 4))
-    paint(img, R['flange_side'], lambda x, y, w, h: pick(STEEL, 6 if x == 0 else 4))
-    paint(img, R['tube'], lambda x, y, w, h: pick(STAINLESS, 4 if y == 0 else 0 if y == h - 1 else
-                                                   1 if x == 1 else 4 if x == 2 else 3))
-    paint(img, R['tube_top'], lambda x, y, w, h: pick(STAINLESS, 4 if x == 0 else 3))
-    # a viewport: a steel ring round dark glass
-    def view(x, y, w, h):
-        if x == 0 or y == 0:
-            return pick(STAINLESS, 7)
-        if x == w - 1 or y == h - 1:
-            return pick(STAINLESS, 2)
-        return pick(A.GLASS_DARK, 2 if (x, y) == (1, 1) else 0 if x + y > 6 else 1)
-    paint(img, R['viewport'], view)
+    for bx, by in ((2, 1), (6, 1), (9, 2), (10, 6), (9, 9), (5, 10), (1, 9), (1, 5)):
+        put(img, u0 + bx, v0 + by, pick(STEEL, 9))
+    paint(img, R['flange_edge'], lambda x, y, w, h: pick(STEEL, 8 if y == 0 else 4))
+    paint(img, R['flange_side'], lambda x, y, w, h: pick(STEEL, 7 if x == 0 else 4))
+    # the tubes, round, in bands across them: lit left of the middle, the far edge darkest
+    paint(img, R['tube'], lambda x, y, w, h: pick(STAINLESS, (6, 7, 5, 4, 4, 3, 2, 1)[y]))
+    paint(img, R['tube_top'], lambda x, y, w, h: pick(STAINLESS, (6, 7, 6, 5, 5, 4, 3, 2)[x]))
+
+    # a viewport: a stainless ring bolted round thick glass; lit, the ring takes the beam's glow
+    def view(lit):
+        def at(x, y, w, h):
+            glass = 2 <= x <= 5 and 2 <= y <= 5
+            if glass:
+                if lit:
+                    return GLOW if (x, y) == (2, 2) else lift(pick(A.VIOLET_GLASS, 2), 0.55 if x + y < 9 else 0.4)
+                return pick(A.GLASS_DARK, 3) if (x, y) == (2, 2) else pick(A.GLASS_DARK, 1 if x + y < 9 else 0)
+            if x == 0 or y == 0:
+                c = pick(STAINLESS, 7)
+            elif x == w - 1 or y == h - 1:
+                c = pick(STAINLESS, 2)
+            elif (x, y) in ((1, 1), (6, 1), (1, 6), (6, 6)):
+                c = pick(STAINLESS, 8)
+            elif x == 1 or y == 1:
+                c = pick(STAINLESS, 3)
+            else:
+                c = pick(STAINLESS, 5)
+            return lift(c, 0.35) if lit else c
+        return at
+    paint(img, R['viewport'], view(False))
+    paint(img, R['viewport_lit'], view(True))
     paint(img, R['viewport_edge'], lambda x, y, w, h: pick(STAINLESS, 5))
     paint(img, R['bushing'], lambda x, y, w, h: (226, 222, 210) if x + y < 3 else (196, 190, 178) if x + y < 5
           else (160, 154, 144))
     paint(img, R['bushing_side'], lambda x, y, w, h: (200, 194, 182) if y % 2 == 0 else (150, 144, 134))
     paint(img, R['stud'], lambda x, y, w, h: (240, 200, 110) if x + y == 0 else (196, 150, 70))
+
+    # a beam-on lamp: a steel foot, a red lens behind a steel cage's two bars, a steel cap
+    paint(img, R['lamp_foot'], lambda x, y, w, h: pick(STEEL, 8 if y == 0 else 4 if x < w - 1 else 3))
+    paint(img, R['lamp_foot_top'], lambda x, y, w, h: pick(STEEL, 8 if x == 0 or y == 0 else
+                                                           3 if x == w - 1 or y == h - 1 else 6))
+
+    def lens(lit):
+        # the cage's two posts at the edges and its middle bar across, the lens's dome behind them, its highlight top
+        # left; lit, the dome glows from a white-hot middle out to orange
+        def at(x, y, w, h):
+            if x == 0:
+                return pick(STEEL, 7)
+            if x == w - 1:
+                return pick(STEEL, 4)
+            if y == h // 2:
+                return pick(STEEL, 6 if x < w // 2 else 5)
+            if lit:
+                if (x, y) == (1, 1):
+                    return (255, 248, 230)
+                return (255, 214, 150) if 1 < x < w - 2 else (255, 150, 96) if y < h // 2 else (236, 96, 60)
+            return (232, 124, 96) if (x, y) == (1, 1) else pick(RED, 3 if y < h // 2 else 1)
+        return at
+    paint(img, R['lamp_lens'], lens(False))
+    paint(img, R['lamp_lens_lit'], lens(True))
+    paint(img, R['lamp_cap'], lambda x, y, w, h: pick(STEEL, 8 if x == 0 or y == 0 else
+                                                      3 if x == w - 1 or y == h - 1 else 6))
     return img
+
 
 
 # ---------------------------------------------------------------------------------------------------- RF cavities
 
 def copper_flat(x, y, w, h, across_is_x=True):
-    """An RF cavity tank's flat: copper plate, lit along one edge where it folds from the next flat and shaded along
-    the other, welded across its middle into two courses."""
+    """An RF cavity tank's flat: copper plate lit along the edge where it folds from the next flat and shaded along the
+    other, welded across its middle into two courses, each course's ends dressed a shade down; and along the middle of
+    the flat the brazed tube the cooling water runs in (lit on its upper side, a shadow under it), held by steel clips."""
     a, b = (x, y) if across_is_x else (y, x)       # across the flat, along the tank
     n = (w if across_is_x else h)
     m = (h if across_is_x else w)
+    t = n // 2                                      # the cooling tube
+    if b in (5, m - 6) and t - 1 <= a <= t + 2:
+        return pick(STEEL, 8 if a == t - 1 else 3 if a == t + 2 else 6)
+    if a == t:
+        return pick(COPPER, 7 if b % 4 else 6)
+    if a == t + 1:
+        return pick(COPPER, 3)
+    if a == t + 2:
+        return pick(COPPER, 2)
     if a == 0:
         return pick(COPPER, 6)
+    if a == 1:
+        return pick(COPPER, 5)
     if a == n - 1:
-        return pick(COPPER, 2)
+        return pick(COPPER, 1)
+    if a == n - 2:
+        return pick(COPPER, 3)
     if b == m // 2 - 1:
         return pick(COPPER, 2)
     if b == m // 2:
         return pick(COPPER, 6)
+    if b in (0, m - 1):
+        return pick(COPPER, 3)
     r = smooth(a, b, 41, 4.0)
-    return pick(COPPER, 5 if r > 0.86 else 4)
+    return pick(COPPER, 5 if r > 0.8 else 4)
 
 
 def cavity():
@@ -572,7 +700,8 @@ def cavity():
     u0, v0 = int(R['saddle_side'][0]), int(R['saddle_side'][1])
     for bx in (2, 26):
         bolt(img, u0 + bx, v0 + 4, STEEL, 6)
-    paint(img, R['saddle_top'], lambda x, y, w, h: pick(STEEL, 7 if y == 0 else 6))
+    paint(img, R['saddle_top'], lambda x, y, w, h: pick(STEEL, 8 if y == 0 else 3 if y == h - 1 else
+          6 if smooth(x, y, 44, 4.0) > 0.7 else 5))
     paint(img, R['saddle_end'], saddle)
     drive = lambda x, y, w, h: pick(STEEL, 8 if y == 0 else 2 if y == h - 1 else 5)
     paint(img, R['drive_end'], drive)
@@ -611,14 +740,21 @@ def cavity_cap(back=False):
                 c = pick(COPPER, 6)
             elif d < 2:
                 c = pick(COPPER, 5)
-            elif d < 3:
-                c = pick(COPPER, 2)
+            elif d < 3.5:
+                c = pick(COPPER, 4)                       # the flange, its bolts through it
+            elif d < 4.5:
+                c = pick(COPPER, 2)                       # the step down to the end plate
+            elif d < 5.5:
+                c = pick(COPPER, 5 if x + y < 48 else 3)  # the plate's edge, lit where the light falls on it
             else:
-                c = pick(COPPER, 5 if smooth(x, y, 47 if back else 45, 5.0) > 0.86 else 4)
+                # the end plate, in three bands along the light, a few patches where it was dressed
+                t = (x + y) / 94
+                band = 5 if t < 0.42 else 4 if t < 0.6 else 3
+                c = pick(COPPER, band + (1 if smooth(x, y, 47 if back else 45, 5.0) > 0.84 else 0))
             put(img, x, y, c)
     for k in range(8):
-        t = math.radians(22.5 + 45 * k)
-        bolt(img, round(24 + 16.6 * math.cos(t) - 1), round(24 + 16.6 * math.sin(t) - 1), COPPER, 4)
+        t = math.radians(45 * k)                 # one in the middle of each of the flange's eight sides
+        bolt(img, round(24 + 16.2 * math.cos(t) - 1), round(24 + 16.2 * math.sin(t) - 1), COPPER, 5)
     if back:
         # the coupling loop's port, high on the back, above the cabinet
         for y in range(9, 16):
@@ -641,14 +777,7 @@ def amplifier():
     img = blank(64)
     R = REGIONS['amplifier']
 
-    def panel(x, y, w, h):
-        if x == 0 or y == 0:
-            return pick(STEEL, 8)
-        if x == w - 1 or y == h - 1:
-            return pick(STEEL, 2)
-        if x == 1 or y == 1:
-            return pick(STEEL, 3)
-        return pick(STEEL, 5 if smooth(x, y, 53) > 0.3 else 4)
+    case = panel(STEEL, 5, 53)                   # the cabinet's framed steel
 
     def back(x, y, w, h):
         if 9 <= x < 19 and 15 <= y < 22:
@@ -663,21 +792,30 @@ def amplifier():
         # louvres in its upper half
         if 3 <= y <= 12 and 3 <= x < w - 3:
             return pick(STEEL, 2) if y % 3 == 0 else pick(STEEL, 7) if y % 3 == 1 else pick(STEEL, 5)
-        return panel(x, y, w, h)
+        return case(x, y, w, h)
     paint(img, R['back'], back)
 
     def side(x, y, w, h):
         if 3 <= y <= 15 and 2 <= x < w - 2:
             return pick(STEEL, 2) if y % 3 == 0 else pick(STEEL, 7) if y % 3 == 1 else pick(STEEL, 5)
-        return panel(x, y, w, h)
+        return case(x, y, w, h)
     paint(img, R['side'], side)
 
     def top(x, y, w, h):
         if 3 <= x < w - 3 and 2 <= y < h - 2:
             return pick(STEEL, 2) if x % 2 == 0 else pick(STEEL, 6)
-        return panel(x, y, w, h)
+        return case(x, y, w, h)
     paint(img, R['top'], top)
-    paint(img, R['front'], panel)
+    def front(x, y, w, h):
+        # the cabinet's door: hinged on the left, its latch handle on the right
+        if x in (3, 4) and (5 <= y <= 8 or h - 9 <= y <= h - 6):
+            return pick(STEEL, 8 if x == 3 else 3)
+        if x in (w - 6, w - 5) and 11 <= y <= 18:
+            return pick(STEEL, 9 if x == w - 6 and y < 18 else 2 if y == 18 or x == w - 5 else 7)
+        if x == w - 4 and 12 <= y <= 18:
+            return pick(STEEL, 2)                 # the handle's shadow
+        return case(x, y, w, h)
+    paint(img, R['front'], front)
 
     def lit(x, y, w, h):
         if x in (0, w - 1) or y in (0, h - 1):
@@ -691,19 +829,25 @@ def amplifier():
 # ---------------------------------------------------------------------------------------------------- painters
 
 def panel(pal, base, seed=0, frame=True):
-    """Create's depth: a frame lit along its top and left, shaded along its bottom and right, a dark gap inside it,
-    and the sunken panel."""
+    """Create's depth, from the outside in: an outer line in a mid tone, a bevel lit along its top and left and shaded
+    along its bottom and right, a dark gap, and the sunken panel in three bands along the light (lightest toward the
+    upper left) with a few broad patches a shade lighter. A face too small for a frame (under 8 pixels) is drawn as a
+    band lit along its top; frame=False draws the panel alone."""
     def at(x, y, w, h):
-        if frame:
-            if x == 0 or y == 0:
-                return pick(pal, base + 3)
-            if x == w - 1 or y == h - 1:
-                return pick(pal, base - 2)
-            if x == 1 or y == 1:
-                return pick(pal, base - 2)
-            if x == w - 2 or y == h - 2:
-                return pick(pal, base + 1)
-        return pick(pal, base + (1 if smooth(x, y, seed, 4.0) > 0.7 else 0))
+        if frame and w >= 8 and h >= 8:
+            e = min(x, y, w - 1 - x, h - 1 - y)
+            if e == 0:
+                return pick(pal, base - 1)
+            if e == 1:
+                lit = (x == 1 or y == 1) and x < w - 2 and y < h - 2
+                return pick(pal, base + 4 if lit else base - 2)
+            if e == 2:
+                return pick(pal, base - 4)
+        elif frame:
+            return edged(pal, base, seed)(x, y, w, h)
+        t = (x + y) / max(1, w + h - 2)
+        band = 1 if t < 0.34 else 0 if t < 0.67 else -1
+        return pick(pal, base + band + (1 if smooth(x, y, seed, 4.0) > 0.8 else 0))
     return at
 
 
@@ -719,7 +863,8 @@ def edged(pal, base, seed=0):
 
 
 def flat_of(pal, base, seed=0, across_is_x=True):
-    """A flat of an eight-sided body: lit along one edge, shaded along the other."""
+    """A flat of an eight-sided body, in flat bands across it: its lit edge, a lit band, the face, a shaded band and its
+    shaded edge (fewer on a narrow flat), with a few broad patches a shade lighter."""
     def at(x, y, w, h):
         a = x if across_is_x else y
         n = w if across_is_x else h
@@ -727,7 +872,11 @@ def flat_of(pal, base, seed=0, across_is_x=True):
             return pick(pal, base + 2)
         if a == n - 1 and n > 2:
             return pick(pal, base - 2)
-        return pick(pal, base + (1 if smooth(x, y, seed, 4.0) > 0.75 else 0))
+        if n >= 5 and a == 1:
+            return pick(pal, base + 1)
+        if n >= 6 and a == n - 2:
+            return pick(pal, base - 1)
+        return pick(pal, base + (1 if smooth(x, y, seed, 4.0) > 0.8 else 0))
     return at
 
 
@@ -766,8 +915,10 @@ def injector():
     paint(img, R['insulator'], lambda x, y, w, h: pick(CERAMIC, 4 if y == 0 else 2))
     paint(img, R['insulator_neck'], lambda x, y, w, h: pick(CERAMIC, 1))
     paint(img, R['cap'], lambda x, y, w, h: pick(A.GOLD, 4))
-    disc(img, R['plate_top'], 7.5, lambda d, x, y: pick(STEEL, 9) if d < 1 else pick(STEEL, 6))
-    disc(img, R['chamber_top'], 5, lambda d, x, y: pick(STAINLESS, 7) if d < 1 else pick(STAINLESS, 5))
+    disc(img, R['plate_top'], 7.5, lambda d, x, y: pick(STEEL, 9) if d < 1 else pick(STEEL, 3) if d < 2 else
+         pick(STEEL, 7 if x + y < 11 else 6 if x + y < 19 else 5))
+    disc(img, R['chamber_top'], 5, lambda d, x, y: pick(STAINLESS, 7) if d < 1 else pick(STAINLESS, 2) if d < 1.8 else
+         pick(STAINLESS, 6 if x + y < 8 else 5 if x + y < 12 else 4))
     paint(img, R['ring'], lambda x, y, w, h: pick(STAINLESS, 7))
     disc(img, R['ring_top'], 5.5, lambda d, x, y: pick(STAINLESS, 7) if d < 1 else pick(STAINLESS, 4))
     disc(img, R['insulator_top'], 4, lambda d, x, y: pick(CERAMIC, 4) if d < 1 else pick(CERAMIC, 3))
@@ -829,7 +980,7 @@ def beamline():
     paint(img, R['dipole_wall_end'], lambda x, y, w, h: pick(BLUE, 4))
     paint(img, R['dipole_coil'], lambda x, y, w, h: pick(COPPER, 5 if y == 0 else 3))
     paint(img, R['dipole_coil_top'], lambda x, y, w, h: pick(COPPER, 4 if (x + y) % 3 else 3))
-    paint(img, R['chamber_side'], lambda x, y, w, h: pick(STAINLESS, 4))
+    paint(img, R['chamber_side'], edged(STAINLESS, 4, 79))
 
     def flange_sq(x, y, w, h):
         if x == 0 or y == 0:
@@ -870,7 +1021,8 @@ def station():
             return pick(LEAD, 5)
         return pick(LEAD, 4 if smooth(x, y, 95, 3.0) > 0.4 else 3)
     paint(img, R['lead'], lead)
-    paint(img, R['lead_top'], lambda x, y, w, h: pick(LEAD, 1) if x % 7 == 6 or y % 7 == 6 else pick(LEAD, 4))
+    paint(img, R['lead_top'], lambda x, y, w, h: pick(LEAD, 1) if x % 7 == 6 or y % 7 == 6 else
+          pick(LEAD, 5) if x % 7 == 0 or y % 7 == 0 else pick(LEAD, 4 if smooth(x, y, 97, 3.0) > 0.4 else 3))
     return img
 
 
@@ -955,7 +1107,8 @@ def amplifier_block_top():
 # ---------------------------------------------------------------------------------------------------- all of them
 
 def textures():
-    return {'yoke': yoke(), 'yoke_top': yoke_top(), 'yoke_rim': yoke_rim(), 'yoke_under': yoke_under(),
+    return {'yoke': yoke(), 'yoke_top': yoke_top(), 'yoke_tier': yoke_tier(), 'yoke_rim': yoke_rim(),
+            'yoke_under': yoke_under(),
             'coil': coil(), 'cryostat': cryostat(), 'coil_top': coil_top(), 'cryostat_top': cryostat_top(),
             'chamber': chamber(), 'cavity': cavity(), 'cavity_cap': cavity_cap(), 'cavity_back': cavity_cap(True),
             'amplifier': amplifier(), 'injector': injector(), 'pump': pump(), 'beamline': beamline(),
