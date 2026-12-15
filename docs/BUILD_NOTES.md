@@ -13818,3 +13818,28 @@ machines, still Create's drawings recoloured, in fewer and steadier shades.
 - Left as they were: the Crystal Puller's front, inside, glass, melt and boule; the Pressurizer's axis, front, sides,
   top, needle and valve; the unfrosted aluminium column; the Radiation Counter's items; the radiator, titanium plating,
   the titanium block and barium, as Taran asked; and the cyclotron, redrawn in 0.145.0.
+
+## 187. The hot blast stove made to fit the furnace beside it (0.147.0)
+
+From the task "Fix the hot blast stove's model and texture". Taran (2026-12-15): "Can you fix the model and texture for
+the hot blast stove?", then "It's not very bad. I just don't think it fits." Built on dev ca0c0156 (0.146.0).
+
+Since 0.105.0 the stove had been a smooth dark tank, sixteen flats round, under a dome, beside a furnace that is
+eight-sided, lighter, panelled, ringed and capped with a lapped cone. The style guide (9 Dec 2026) asks for eight sides
+rather than round, no domes and no large plain faces, so the stove broke all three.
+
+- **Shape** (`tools/gen_blast_furnace.py`, `STOVE_*`, `stove_profile`): eight-sided like the furnace's rings (gen_obj's
+  FACET, so each flat has the same drawing, as the furnace's do), the same 14 pixels to its flats; the two proud bands
+  kept at 52 and 99; a cone like the furnace's top, 10.5 pixels tall from the top band up to a flat ring 4 pixels from
+  the axis, in place of the dome; the vent and its lip on that ring as before. The plinth and burner are unchanged.
+- **Texture** (`stove_body`, 16 x 128 in place of the wrapped sheet): the furnace's steel (`plate`'s tone, its clean
+  patches lighter only), shaded darker at each flat's edges and under each band, the plate lapped and riveted in
+  courses at 30 and 77 as `top_cone` laps the furnace's top, and the cone in two lapped courses. The rivet columns up
+  every flat were left out, as they read as dice on dark steel.
+- **Collision** (`HotBlastStove`): `DOME` is gone; `CONE` (10.5) and `CONE_TOP` (4) step the shape up the cone in two
+  pixel courses, and the vent stands on the cone's top.
+- The stove item (`models/item/hot_blast_stove.obj`) follows.
+
+Not built and no GameTests run: the session couldn't reach the Forge and Create mavens. The collision change is Java, so
+this is more than texture-only; a build and a GameTest run are still owed. `stove_body.png` was checked against
+`CasingLookTests.blocks` by hand (every tile opaque, darkest luma 61 against 22, darkest 2% at least 0.68 of the mean).

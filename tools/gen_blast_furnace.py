@@ -26,9 +26,9 @@ its hearth, swelling through its bosh to the belly and tapering up its stack to 
   top. The goal is to make it look good and also believable"); and only where a pipe joins the middle of a side, a
   square duct out to it (DUCT), where its top gas goes.
 The stove is two across and seven tall, its burner to the north: a stone brick plinth with the burner on its front, and
-on it a round steel body, sixteen flats round, two riveted bands, a dome and a vent out of the dome's top (0.105.0,
-Taran: "the column and the domed stove are both cylinders in real life", "I also like how the domed stove sits on top of
-the stone bricks"). The converter is one block: a cradle of Create's industrial iron, drawn as the block, and its
+on it a steel body, eight flats round like the furnace's rings, plate lapped and riveted in courses, two bands, a
+cone like the furnace's top and a vent out of the cone's top (0.147.0, Taran: "I just don't think it fits"; a round
+body under a dome from 0.105.0, Taran: "the column and the domed stove are both cylinders in real life"). The converter is one block: a cradle of Create's industrial iron, drawn as the block, and its
 vessel, a steel pear lined with fire brick, its mouth to the south, which tips (BessemerConverterRenderer draws it).
 
 A section's layers are drawn by its middle blocks (a model reaches a block either side of its own): the hearth's lower
@@ -41,7 +41,8 @@ layer of its body by the block at that layer's north-west corner in the world, u
 The smooth parts are shapes turned about an upright axis, meshes for Forge's OBJ loader written by tools/gen_obj.py
 (shared with the rocket's nose), each block's set in one OBJ file with a material for each texture, their shading baked
 in. The rest are block model boxes. The furnace's textures are unrolled a flat at a time (gen_obj's FACET), painted by
-how far up the profile a texel is; the stove's body goes once round it (WRAP), cut a block at a time.
+how far up the profile a texel is, and so is the stove's body (since 0.147.0; once round it, WRAP, before), cut a
+block at a time.
 
 Textures are painted as Create paints its own (gen_rocket_looks): a few shades each, picked by hand. Stone bricks in
 vanilla's own shades for the plinths, arches and stack rings; the furnace's steel in the Steel Casing's palette, in the
@@ -149,14 +150,17 @@ HOPPER_BOWL = (((16, 10, 16), (32, 11, 32)), ((16, 11, 16), (18, 16, 32)), ((30,
 DUCT = ((4, 4, 0), (12, 12, 17))
 DUCT_FLANGE = ((3, 3, 0), (13, 13, 1))
 
-# the stove (HotBlastStove), domed since 0.105.0 (Taran: "The domed stove looks better", "the column and the domed stove
-# are both cylinders in real life", "I also like how the domed stove sits on top of the stone bricks"): a round steel
-# body, sixteen flats round, STOVE_R from its axis, on a plinth of stone bricks STOVE_PLINTH tall; a riveted band round
-# it at each of STOVE_BANDS, standing STOVE_BAND_OUT proud; a dome on it, STOVE_DOME tall, and a vent out of the dome's
-# top, its lip round its mouth (HotBlastStove.FLUE); and the burner on the plinth's front
-STOVE_R, STOVE_SIDES, STOVE_PLINTH = 14, 16, 8
+# the stove (HotBlastStove), domed in 0.105.0 (Taran: "The domed stove looks better", "the column and the domed stove
+# are both cylinders in real life", "I also like how the domed stove sits on top of the stone bricks") and made to fit the
+# furnace beside it in 0.147.0 (Taran: "I just don't think it fits"): eight-sided as the furnace is, STOVE_R from its
+# axis to its flats, on a plinth of stone bricks STOVE_PLINTH tall; its plate in riveted courses, lapped at each of
+# STOVE_LAPS; a riveted band round it at each of STOVE_BANDS, standing STOVE_BAND_OUT proud; a cone on it, as the
+# furnace's top, STOVE_CONE tall up to a flat ring STOVE_CONE_TOP from its axis, and a vent out of that, its lip round
+# its mouth (HotBlastStove.FLUE); and the burner on the plinth's front. No dome: the style guide has none (Taran, 9 Dec)
+STOVE_R, STOVE_SIDES, STOVE_PLINTH = 14, 8, 8
 STOVE_BANDS, STOVE_BAND_OUT = ((52, 54), (99, 101)), 0.75
-STOVE_DOME, STOVE_VENT, STOVE_VENT_TOP = 11, 2.5, 114.5
+STOVE_LAPS = (30, 77)
+STOVE_CONE, STOVE_CONE_TOP, STOVE_VENT, STOVE_VENT_TOP = 10.5, 4, 2.5, 114.5
 STOVE_LAYERS = 7
 BURNER = ((11, 2, -3), (21, 10, 0))
 PEEPHOLE = ((15, 5), (17, 7))
@@ -563,10 +567,9 @@ def top_cone(course):
 
 def stove_profile():
     """
-    The stove's round body from its plinth up, its (y, r) and what each segment of it is, for painting: plain plate,
+    The stove's eight-sided body from its plinth up, its (y, r) and what each segment of it is, for painting: plate,
     with a pair at each block's foot so each layer's block can draw its own part (gen_obj's above and below); each band,
-    a step out, its face and a step back; the dome, a quarter ellipse up to the vent; and the vent, its lip and its
-    mouth.
+    a step out, its face and a step back; the cone up to its flat top ring; and the vent, its lip and its mouth.
     """
     profile, kinds = [(STOVE_PLINTH, STOVE_R)], []
 
@@ -581,10 +584,8 @@ def stove_profile():
             to(band_top, STOVE_R + STOVE_BAND_OUT, 'band')
             to(band_top, STOVE_R, 'band_over')
     foot = profile[-1][0]
-    reach = math.acos(STOVE_VENT / STOVE_R)
-    for k in range(1, 9):
-        t = reach * k / 8
-        to(foot + STOVE_DOME * math.sin(t), STOVE_R * math.cos(t), 'dome')
+    to(foot + STOVE_CONE, STOVE_CONE_TOP, 'cone')
+    to(foot + STOVE_CONE, STOVE_VENT, 'cone_top')
     to(STOVE_VENT_TOP - 1, STOVE_VENT, 'vent')
     to(STOVE_VENT_TOP - 1, STOVE_VENT + 0.75, 'lip_under')
     to(STOVE_VENT_TOP, STOVE_VENT + 0.75, 'lip')
@@ -592,45 +593,85 @@ def stove_profile():
     return profile, kinds
 
 
-# the stove's texture goes once round its body (gen_obj's WRAP), six texels a flat, and once up it
-STOVE_BODY_SIZE = (6 * STOVE_SIDES, 128)
+# the stove's texture: one flat's drawing, which every flat shows (gen_obj's FACET), and once up the body; its clean
+# patches from a grid as tall as it, so they don't repeat up it, lighter ones only (darker ones read as stains, 0.105.0)
+STOVE_BODY_SIZE = (16, 128)
 STOVE_PATCHES = []
 
 
+def stove_plate(x, row):
+    """A pixel of the stove's plate: the furnace's, its patches not repeating up the body."""
+    if not STOVE_PATCHES:
+        STOVE_PATCHES.extend(patch_grid(4407, STOVE_BODY_SIZE[1]))
+    return steel_tone(PLATE_TONE + PATCH_STEP * max(0, STOVE_PATCHES[row % 128][x % 128]))
+
+
 def stove_shape():
-    return O.Revolved(stove_profile()[0], STOVE_SIDES, mode=O.WRAP)
+    return O.Revolved(stove_profile()[0], STOVE_SIDES, mode=O.FACET)
 
 
 def stove_body():
     """
-    The stove's body, its texture once round it and once up it: the furnace's steel, plain plate in clean patches, as
-    Claude drew the domed stove; each band lit along its top and riveted round its face, casting its shadow on the plate
-    under it; the dome a little lighter; the vent steel pipe, lit round its lip, dark down its mouth.
+    A flat of the stove's body, drawn as the furnace's steel is, so the stove and the furnace read as one plant: plate
+    in its clean patches, darker where each flat turns from the next (no rivets down the flats: a column on every flat read
+    as dice); a lap at each of STOVE_LAPS, as the furnace's top is lapped (the plate above's edge lit and riveted, its
+    shadow under it); each band lit along its top and riveted round its face, its shadow on the plate under it; the cone in two
+    courses lapped and riveted, as the furnace's top is, lit along its top edge; the vent steel pipe, lit round its lip,
+    dark down its mouth.
     """
     shape = stove_shape()
     kinds = stove_profile()[1]
     w, h = STOVE_BODY_SIZE
-    if not STOVE_PATCHES:
-        STOVE_PATCHES.extend(patch_grid(4407, w))
     under = {b0 - 1 for b0, _ in STOVE_BANDS}
+    cone = kinds.index('cone')
+    cone_slant = shape.slant[cone + 1] - shape.slant[cone]
+    cone_lap = int(cone_slant / 2)
+    middle = w / 2
 
-    def at(x, row):
-        s = min(max(h - row - 0.5, 0.01), shape.length - 0.01)
+    def body(x, y, inset, half):
+        """The body's plate at height y (pixels up), texel column x, inset pixels in from the flat's edge."""
+        row = int(y)
+        for lap in STOVE_LAPS:
+            d = lap - row  # rows under the lap's edge: the plate above's edge, lit and riveted, then its shadow
+            if d == 0:
+                return steel_tone(1.3 if (x - 1) % 4 == 0 else 1.0)
+            if d == 1:
+                return steel_tone(0.15)
+            if d == 2:
+                return C.dim(stove_plate(x, row), 0.84)
+        c = stove_plate(x, row)
+        if row in under:
+            c = C.dim(c, 0.8)
+        if inset < 1:
+            c = C.dim(c, 0.88)
+        return c
+
+    def at(x, trow):
+        s = min(max(h - trow - 0.5, 0.01), shape.length - 0.01)
         i = max(k for k in range(len(shape.profile) - 1) if shape.slant[k] <= s)
         along = s - shape.slant[i]
         kind = kinds[i]
-        patch = max(0, STOVE_PATCHES[row % w][x % w]) * 0.6
+        half = shape.half_width(s)
+        inset = half - abs(x + 0.5 - middle)
         if kind == 'plate':
-            c = steel_tone(PLATE_TONE + PATCH_STEP * patch)
-            return C.dim(c, 0.8) if int(shape.y_at(s)) in under else c
+            return body(x, shape.y_at(s), inset, half)
         if kind == 'band_under':
             return steel_tone(0.3)
         if kind == 'band':
             return band_at(0 if along >= 1 else 1, x)
         if kind == 'band_over':
             return steel_tone(1.0)
-        if kind == 'dome':
-            return steel_tone(PLATE_TONE + 0.05 + PATCH_STEP * patch)
+        if kind == 'cone':
+            if along > cone_slant - 1:
+                return steel_tone(1.15)
+            if int(along) == cone_lap:
+                return steel_tone(1.3 if (x - 1) % 4 == 0 else 1.0)
+            if int(along) == cone_lap - 1:
+                return steel_tone(0.15)
+            c = stove_plate(x, trow)
+            return C.dim(c, 0.88) if inset < 1 else c
+        if kind == 'cone_top':
+            return steel_tone(0.95)
         if kind == 'vent':
             return shade(PIPE, 4)
         if kind == 'lip_under':
@@ -1027,7 +1068,7 @@ def stove_base(lit):
 
 
 def stove_shapes(layer=None):
-    """The stove's round body, bands, dome and vent, about its axis; the part of it a layer's block draws, if given
+    """The stove's eight-sided body, bands, cone and vent, about its axis; the part of it a layer's block draws, if given
     (each layer is drawn by the block at its north-west corner however the stove faces, its axis at that block's
     corner, since a blockstate can't turn an OBJ model's shading)."""
     cut = () if layer is None else ((16 * layer, 16 * layer + 16 if layer < STOVE_LAYERS - 1 else None),)

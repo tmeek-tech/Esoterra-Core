@@ -23,9 +23,10 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 /**
  * A hot blast stove's shape (0.53.0, built on Claude's pick for the card, "separate stoves burning its own top gas"):
  * two blocks across and seven tall, built block by block since 0.63.0 ({@link #BLUEPRINT}). A stone brick plinth
- * (0.78.0) with the burner at its front, and on it since 0.105.0 a round steel body full of checker bricks, banded, and
- * domed, with a vent out of the dome's top (Taran: "The domed stove looks better", "the column and the domed stove are
- * both cylinders in real life", "I also like how the domed stove sits on top of the stone bricks").
+ * (0.78.0) with the burner at its front, and on it since 0.105.0 a steel body full of checker bricks, banded (Taran:
+ * "the column and the domed stove are both cylinders in real life", "I also like how the domed stove sits on top of the
+ * stone bricks"); since 0.147.0 eight-sided in riveted courses with a cone on top, in place of the round body and its
+ * dome, so it fits the furnace beside it (Taran: "I just don't think it fits"), with a vent out of the cone's top.
  * <p>
  * Its blocks are its parts, numbered {@code x + 2z + 4y} from its lowest north-west corner as drawn facing north, the
  * burner to the north; faced another way the whole turns about its middle, the corner its four columns share. Its
@@ -39,7 +40,7 @@ public final class HotBlastStove {
 	/** The part that keeps everything the stove holds and does its work: the north-west block of its plinth. */
 	public static final int CORE = 0;
 
-	/** The burner's peephole on the plinth's front, and the vent's mouth atop the dome, in pixels. */
+	/** The burner's peephole on the plinth's front, and the vent's mouth atop the cone, in pixels. */
 	public static final double[] BURNER = { 16, 6, -3.2 };
 	public static final double[] FLUE = { 16, 114.5, 16 };
 
@@ -85,25 +86,27 @@ public final class HotBlastStove {
 	private static final List<AABB> SOLID = new ArrayList<>();
 
 	/**
-	 * The plinth's height; how far the stove's round body (sixteen flats) stands from its axis; the top of the band round
-	 * its top; and the height of the dome on that, in pixels.
+	 * The plinth's height; how far the stove's eight-sided body stands from its axis to its flats; the top of the band
+	 * round its top; the height of the cone on that (0.147.0, in place of 0.105.0's dome, so it fits the furnace); and
+	 * how far the flat ring at the cone's top reaches from its axis, in pixels.
 	 */
-	public static final double PLINTH = 8, BODY = 14, BAND_TOP = 101, DOME = 11;
+	public static final double PLINTH = 8, BODY = 14, BAND_TOP = 101, CONE = 10.5, CONE_TOP = 4;
 
 	static {
 		// the plinth and the burner on its front
 		solid(0, 0, 0, 32, PLINTH, 32);
 		solid(11, 2, -3, 21, 10, 0);
-		// the body, roughly eight-sided, its bands and the dome on it, a quarter ellipse, in steps of two pixels
+		// the body, roughly eight-sided, its bands and the cone on it, in steps of two pixels, each as wide as the cone
+		// at its foot
 		octagon(16 - BODY, PLINTH, 99);
 		octagon(16 - BODY - 0.75, 99, BAND_TOP);
 		octagon(16 - BODY - 0.75, 52, 54);
-		for (double y = BAND_TOP; y < BAND_TOP + DOME - 1; y += 2) {
-			double up = Math.min(1, (y + 2 - BAND_TOP) / DOME);
-			octagon(16 - BODY * Math.sqrt(1 - up * up * 0.97), y, y + 2);
+		for (double y = BAND_TOP; y < BAND_TOP + CONE; y += 2) {
+			double up = (y - BAND_TOP) / CONE;
+			octagon(16 - (BODY - (BODY - CONE_TOP) * up), y, Math.min(y + 2, BAND_TOP + CONE));
 		}
-		// the vent out of the dome's top, which stands two and a half pixels over the top block
-		solid(13.5, BAND_TOP + DOME - 1, 13.5, 18.5, FLUE[1], 18.5);
+		// the vent out of the cone's top, which stands two and a half pixels over the top block
+		solid(13.5, BAND_TOP + CONE, 13.5, 18.5, FLUE[1], 18.5);
 	}
 
 	private static final VoxelShaper[] SHAPES = new VoxelShaper[PARTS];

@@ -79,7 +79,7 @@ public class CasingLookTests {
 	private static final String[] STYLIZED = { "steel_column_section", "steel_column_section_top",
 		"steel_column_flange", "steel_column_nozzle", "steel_condenser_shell", "steel_condenser_head" };
 	/** The blast furnace's and the hot blast stove's steel: the hearth's jacket, the bosh, the bustle pipe, each ring's
-	 * casing corners, the top's cone on each ring and the stove's round body. */
+	 * casing corners, the top's cone on each ring and the stove's eight-sided body. */
 	private static final String[] FURNACE_STEEL = { "blast_furnace/hearth_side", "blast_furnace/bosh_side",
 		"blast_furnace/bustle", "blast_furnace/stack_casing_0", "blast_furnace/stack_casing_1",
 		"blast_furnace/stack_casing_2", "blast_furnace/stack_casing_3", "blast_furnace/top_cone_0",
