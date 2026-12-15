@@ -5,6 +5,7 @@
   "textures": {
     "yoke": "esoterra_core:block/cyclotron/yoke",
     "yoke_top": "esoterra_core:block/cyclotron/yoke_top",
+    "yoke_tier": "esoterra_core:block/cyclotron/yoke_tier",
     "yoke_rim": "esoterra_core:block/cyclotron/yoke_rim",
     "yoke_under": "esoterra_core:block/cyclotron/yoke_under",
     "coil": "esoterra_core:block/cyclotron/coil",
@@ -15,47 +16,47 @@
   "elements": [
     {
       "from": [
-        0.0,
         0,
-        16
+        0,
+        0
       ],
       "to": [
-        16,
-        10,
+        0,
+        8,
         16
       ],
       "faces": {
-        "south": {
+        "west": {
           "texture": "#yoke",
           "uv": [
+            3.0,
             0.0,
-            0.0,
-            4.0,
-            2.5
+            5.0,
+            1.0
           ],
-          "cullface": "south"
+          "cullface": "west"
         }
       }
     },
     {
       "from": [
-        4.0,
-        10,
-        10
+        6,
+        8,
+        0
       ],
       "to": [
+        6,
         16,
-        16,
-        10
+        16
       ],
       "faces": {
-        "south": {
+        "west": {
           "texture": "#coil",
           "uv": [
-            0.0,
-            1.0,
-            3.0,
-            2.5
+            4.1364,
+            0.25,
+            8.8636,
+            2.25
           ]
         }
       }
@@ -75,10 +76,10 @@
         "down": {
           "texture": "#yoke_under",
           "uv": [
-            3.2,
-            16.0,
-            6.4,
-            12.8
+            0.0,
+            9.1429,
+            2.2857,
+            6.8571
           ],
           "cullface": "down"
         }
@@ -87,22 +88,22 @@
     {
       "from": [
         0,
-        10,
+        8,
         0
       ],
       "to": [
         16,
-        10,
+        8,
         16
       ],
       "faces": {
         "up": {
           "texture": "#yoke_under",
           "uv": [
-            3.2,
-            12.8,
-            6.4,
-            16.0
+            0.0,
+            6.8571,
+            2.2857,
+            9.1429
           ]
         }
       }

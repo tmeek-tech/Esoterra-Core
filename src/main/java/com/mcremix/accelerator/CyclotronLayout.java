@@ -13,62 +13,80 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * The cyclotron's magnet (0.135.0, Taran: "make the cyclotron composed of several multiblock components instead of
- * being one closed box"; card 147's pick, an eight-sided stack five across and three tall). Drawn facing north, the way
- * its beam leaves: an iron yoke, a plate below and a plate above, cut at the corners, held apart by four return posts
- * on the cut corners; round each plate's pole a ring of coils; and between the rings, where the poles face each other,
- * the dee chamber, its ports running out between the coils to the yoke's edge: the beam's out of the front, an RF
- * cavity's into each side, and two vacuum pumps' at the back. The ion injector stands on its top, over the middle.
+ * being one closed box"; since 0.140.0 bigger and open, Taran's pick of "a bigger, open magnet", seven across and four
+ * tall). Drawn facing north, the way its beam leaves: an iron yoke, a plate below and a plate above, cut at the corners,
+ * held apart by four return posts on the cut corners, the upper plate stepped up in a tier and a cap over the pole;
+ * round each plate's pole a ring of coils, set in from the plates' edge so they show whole; and between the rings, in
+ * a gap opened wide so it shows, the dee chamber, its ports running out to the yoke's edge: the beam's out of the
+ * front, an RF cavity's into each side, and two vacuum pumps' at the back, with a viewport either side of the beam's.
+ * Four red lamps stand on the tier's cut corners, and they and the viewports light up while the beam runs. The ion
+ * injector stands on its top, over the middle.
  * <p>
  * The rest of the cyclotron stands round it, each a multiblock of its own: two {@link RfCavityLayout RF cavities} against
  * its sides, the {@link IonInjectorLayout ion injector} on top, two {@link TurbomolecularPumpBlock turbomolecular pumps}
  * on its back ports (none on the moon) and, at the end of a beamline from its front, the {@link TargetStationLayout
  * target station}. Its heart, in the middle of the upper plate's back, is the magnet's Power Grid device, with its two
  * terminals on its back, and the cyclotron's controller ({@link CyclotronBlockEntity}). Pixel sizes are across the
- * whole magnet as drawn facing north; tools/gen_accelerator.py draws it to the same numbers.
+ * whole magnet as drawn facing north; tools/shape_cyclotron.py draws it to the same numbers.
  */
 public final class CyclotronLayout {
-	public static final Footprint MAGNET = new Footprint(5, 3)
-		// the yoke's plates, cut at the corners, and the upper plate's raised middle over the poles
-		.solid(0, 0, 16, 80, 10, 64).solid(16, 0, 0, 64, 10, 80).solid(8, 0, 8, 72, 10, 72)
-		.solid(0, 38, 16, 80, 46, 64).solid(16, 38, 0, 64, 46, 80).solid(8, 38, 8, 72, 46, 72)
-		.solid(16, 46, 24, 64, 48, 56).solid(24, 46, 16, 56, 48, 64)
-		// the coils, poles and the dee chamber between them
-		.solid(6, 10, 20, 74, 38, 60).solid(20, 10, 6, 60, 38, 74).solid(12, 10, 12, 68, 38, 68)
+	public static final Footprint MAGNET = new Footprint(7, 4)
+		// the yoke's plates, cut at the corners, and over the upper one its tier and the pole's cap
+		.solid(0, 0, 24, 112, 8, 88).solid(24, 0, 0, 88, 8, 112).solid(12, 0, 12, 100, 8, 100)
+		.solid(0, 40, 24, 112, 48, 88).solid(24, 40, 0, 88, 48, 112).solid(12, 40, 12, 100, 48, 100)
+		.solid(14, 48, 36, 98, 56, 76).solid(36, 48, 14, 76, 56, 98).solid(25, 48, 25, 87, 56, 87)
+		.solid(30, 56, 42, 82, 64, 70).solid(42, 56, 30, 70, 64, 82).solid(36, 56, 36, 76, 64, 76)
+		// the coils' rings, below and above the dee chamber, and the chamber between them
+		.solid(6, 8, 34, 106, 17, 78).solid(34, 8, 6, 78, 17, 106).solid(20, 8, 20, 92, 17, 92)
+		.solid(6, 31, 34, 106, 40, 78).solid(34, 31, 6, 78, 40, 106).solid(20, 31, 20, 92, 40, 92)
+		.solid(12, 17, 36, 100, 31, 76).solid(36, 17, 12, 76, 31, 100).solid(24, 17, 24, 88, 31, 88)
 		// the return posts on the cut corners
-		.solid(4, 10, 4, 14, 38, 14).solid(66, 10, 4, 76, 38, 14).solid(4, 10, 66, 14, 38, 76)
-		.solid(66, 10, 66, 76, 38, 76)
+		.solid(8, 8, 8, 20, 40, 20).solid(92, 8, 8, 104, 40, 20).solid(8, 8, 92, 20, 40, 104)
+		.solid(92, 8, 92, 104, 40, 104)
 		// the dee chamber's ports, a tube out to a flange at the edge: the beam's out of the front, the RF cavities'
 		// at the sides, the pumps' at the back
-		.solid(34, 18, 0, 46, 30, 2).solid(36, 20, 2, 44, 28, 12)
-		.solid(0, 18, 34, 2, 30, 46).solid(2, 20, 36, 12, 28, 44)
-		.solid(78, 18, 34, 80, 30, 46).solid(68, 20, 36, 78, 28, 44)
-		.solid(18, 18, 78, 30, 30, 80).solid(20, 20, 68, 28, 28, 78)
-		.solid(50, 18, 78, 62, 30, 80).solid(52, 20, 68, 60, 28, 78);
+		.solid(50, 18, 0, 62, 30, 2).solid(52, 20, 2, 60, 28, 12)
+		.solid(0, 18, 50, 2, 30, 62).solid(2, 20, 52, 12, 28, 60)
+		.solid(110, 18, 50, 112, 30, 62).solid(100, 20, 52, 110, 28, 60)
+		.solid(34, 18, 110, 46, 30, 112).solid(36, 20, 100, 44, 28, 110)
+		.solid(66, 18, 110, 78, 30, 112).solid(68, 20, 100, 76, 28, 110);
 	public static final int PARTS = MAGNET.parts();
 	/** The heart, the middle of the upper plate's back, with the magnet's terminals on its back. */
-	public static final int HEART = MAGNET.part(2, 2, 4);
+	public static final int HEART = MAGNET.part(3, 2, 6);
 	/** The dee chamber, in the middle of everything. */
-	public static final int DEE = MAGNET.part(2, 1, 2);
+	public static final int DEE = MAGNET.part(3, 1, 3);
+	/** The block the beam's port is in, in the middle of the front, which a beamline starts from. */
+	public static final int PORT = MAGNET.part(3, 1, 0);
 
 	/** Where the beam leaves, from the lowest north-west corner as drawn facing north: the block before the port. */
-	public static final BlockPos EXTRACTION = new BlockPos(2, 1, -1);
+	public static final BlockPos EXTRACTION = new BlockPos(3, 1, -1);
 	/** Where each RF cavity's stem comes in: the block beside each side port, west then east. */
-	public static final BlockPos[] STEMS = { new BlockPos(-1, 1, 2), new BlockPos(5, 1, 2) };
+	public static final BlockPos[] STEMS = { new BlockPos(-1, 1, 3), new BlockPos(7, 1, 3) };
 	/** Where the two turbomolecular pumps go, on the back ports. */
-	public static final BlockPos[] PUMPS = { new BlockPos(1, 1, 5), new BlockPos(3, 1, 5) };
+	public static final BlockPos[] PUMPS = { new BlockPos(2, 1, 7), new BlockPos(4, 1, 7) };
 	/** Where the ion injector's foot stands, on the middle of the top. */
-	public static final BlockPos INJECTOR = new BlockPos(2, 3, 2);
+	public static final BlockPos INJECTOR = new BlockPos(3, 4, 3);
 
-	/** The dee chamber's viewports, either side of the beam port in its front rim: their middles, and half sizes. */
-	public static final float[] VIEWPORT_X = { 25, 55 };
-	public static final float VIEWPORT_Y = 24, VIEWPORT_Z = 11, VIEWPORT_HALF = 2;
-	/** The coils' rings, eight-sided, seen from above: their straight sides from 20 to 60, out at 6 and 74. */
-	public static final float RING_NEAR = 6, RING_FAR = 74, RING_SIDE_FROM = 20, RING_SIDE_TO = 60;
-	public static final float LOW_RING_FROM = 10, LOW_RING_TO = 20, HIGH_RING_FROM = 28, HIGH_RING_TO = 38;
+	/** The dee chamber's viewports, either side of the beam port on its front: their glass's middles, and half sizes. */
+	public static final float[] VIEWPORT_X = { 42, 70 };
+	public static final float VIEWPORT_Y = 24, VIEWPORT_Z = 11, VIEWPORT_HALF = 3;
+	/**
+	 * The coils' rings, eight-sided, seen from above: their straight sides from 34 to 78, out at 6 and 106, clear of the
+	 * ports between 48 and 64.
+	 */
+	public static final float RING_NEAR = 6, RING_FAR = 106, RING_SIDE_FROM = 34, RING_SIDE_TO = 78;
+	public static final float PORTS_FROM = 48, PORTS_TO = 64;
+	public static final float LOW_RING_FROM = 8, LOW_RING_TO = 17, HIGH_RING_FROM = 31, HIGH_RING_TO = 40;
+
+	/** The beam-on lamps on the tier's cut corners: the blocks they stand in, as drawn facing north. */
+	private static final int[] LAMPS = { MAGNET.part(1, 3, 1), MAGNET.part(5, 3, 1), MAGNET.part(1, 3, 5),
+		MAGNET.part(5, 3, 5) };
+	/** The blocks with the dee chamber's viewports, front left and front right. */
+	private static final int[] VIEWPORTS = { MAGNET.part(2, 1, 0), MAGNET.part(4, 1, 0) };
 
 	/**
-	 * What it is built from: Create's industrial iron for the yoke, poles and posts (38 blocks), sixteen magnet coils and
-	 * the dee chamber in the middle. Copper coils bend the light beams; superconducting coils any beam, kept cold by
+	 * What it is built from: Create's industrial iron for the yoke, poles and posts (95 blocks), sixteen magnet coils and
+	 * the dee chamber in the middle, with the gap round it, and round the top's three by three, left open. Copper coils bend the light beams; superconducting coils any beam, kept cold by
 	 * liquid helium. It fits any way round; whichever way it was built, it faces its builder, and its beam leaves out
 	 * of its front.
 	 */
@@ -81,9 +99,10 @@ public final class CyclotronLayout {
 		Supplier<Block> coil = superconducting ? () -> ModAccelerator.SUPERCONDUCTING_MAGNET_COIL.get()
 			: () -> ModAccelerator.COPPER_MAGNET_COIL.get();
 		return Blueprint.builder(name)
-			.layer("IIIII/ICCCI/ICICI/ICCCI/IIIII")
-			.layer("I...I/...../..D../...../I...I")
-			.layer("IIIII/ICCCI/ICICI/ICCCI/IIIII")
+			.layer("IIIIIII/IIIIIII/IICCCII/IICICII/IICCCII/IIIIIII/IIIIIII")
+			.layer("I.....I/......./......./...D.../......./......./I.....I")
+			.layer("IIIIIII/IIIIIII/IICCCII/IICICII/IICCCII/IIIIIII/IIIIIII")
+			.layer("......./......./..III../..III../..III../......./.......")
 			.where('I', () -> AllBlocks.INDUSTRIAL_IRON_BLOCK.get())
 			.where('C', coil)
 			.where('D', () -> ModAccelerator.DEE_CHAMBER.get())
@@ -153,8 +172,14 @@ public final class CyclotronLayout {
 		return (superconducting ? SUPERCONDUCTING : COPPER).build(level, origin, facing);
 	}
 
-	/** The parts that glow while the beam runs: those with the dee chamber's viewports, front left and front right. */
+	/** The parts that glow while the beam runs: those with the dee chamber's viewports and the four lamps. */
 	public static boolean glows(int part) {
-		return part == MAGNET.part(1, 1, 0) || part == MAGNET.part(3, 1, 0);
+		for (int lit : VIEWPORTS)
+			if (part == lit)
+				return true;
+		for (int lit : LAMPS)
+			if (part == lit)
+				return true;
+		return false;
 	}
 }

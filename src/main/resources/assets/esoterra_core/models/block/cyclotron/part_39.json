@@ -5,6 +5,7 @@
   "textures": {
     "yoke": "esoterra_core:block/cyclotron/yoke",
     "yoke_top": "esoterra_core:block/cyclotron/yoke_top",
+    "yoke_tier": "esoterra_core:block/cyclotron/yoke_tier",
     "yoke_rim": "esoterra_core:block/cyclotron/yoke_rim",
     "yoke_under": "esoterra_core:block/cyclotron/yoke_under",
     "coil": "esoterra_core:block/cyclotron/coil",
@@ -15,225 +16,47 @@
   "elements": [
     {
       "from": [
-        10,
+        0,
         0,
         0
       ],
       "to": [
-        10,
-        4,
-        16
-      ],
-      "faces": {
-        "east": {
-          "texture": "#coil",
-          "uv": [
-            3.0,
-            0.0,
-            7.0,
-            1.0
-          ]
-        }
-      }
-    },
-    {
-      "from": [
-        10,
-        12,
-        0
-      ],
-      "to": [
-        10,
         16,
-        16
-      ],
-      "faces": {
-        "east": {
-          "texture": "#coil",
-          "uv": [
-            3.0,
-            1.5,
-            7.0,
-            2.5
-          ]
-        }
-      }
-    },
-    {
-      "from": [
-        4,
-        4,
-        0
-      ],
-      "to": [
-        4,
-        12,
-        16
-      ],
-      "faces": {
-        "east": {
-          "texture": "#chamber",
-          "uv": [
-            3.0,
-            0.0,
-            7.0,
-            2.0
-          ]
-        }
-      }
-    },
-    {
-      "from": [
         0,
-        4,
-        0
-      ],
-      "to": [
-        16,
-        4,
-        16
-      ],
-      "faces": {
-        "up": {
-          "texture": "#coil_top",
-          "uv": [
-            12.8,
-            6.4,
-            16.0,
-            9.6
-          ]
-        }
-      }
-    },
-    {
-      "from": [
-        0,
-        12,
-        0
-      ],
-      "to": [
-        16,
-        12,
         16
       ],
       "faces": {
         "down": {
-          "texture": "#coil_top",
+          "texture": "#yoke_under",
           "uv": [
-            12.8,
-            9.6,
-            16.0,
-            6.4
-          ]
-        }
-      }
-    },
-    {
-      "from": [
-        4,
-        4,
-        4
-      ],
-      "to": [
-        14,
-        12,
-        12
-      ],
-      "faces": {
-        "up": {
-          "texture": "#chamber",
-          "uv": [
-            2.5,
-            4.0,
-            4.5,
-            6.5
-          ]
-        },
-        "down": {
-          "texture": "#chamber",
-          "uv": [
-            0.0,
-            4.0,
-            2.5,
-            6.0
-          ]
-        },
-        "north": {
-          "texture": "#chamber",
-          "uv": [
-            0.0,
-            4.0,
-            2.5,
-            6.0
-          ]
-        },
-        "south": {
-          "texture": "#chamber",
-          "uv": [
-            0.0,
-            4.0,
-            2.5,
-            6.0
-          ]
-        }
-      }
-    },
-    {
-      "from": [
-        14,
-        2,
-        2
-      ],
-      "to": [
-        16,
-        14,
-        14
-      ],
-      "faces": {
-        "east": {
-          "texture": "#chamber",
-          "uv": [
-            10.0,
-            0.0,
-            13.0,
-            3.0
+            9.1429,
+            13.7143,
+            11.4286,
+            11.4286
           ],
-          "cullface": "east"
-        },
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        8,
+        0
+      ],
+      "to": [
+        16,
+        8,
+        16
+      ],
+      "faces": {
         "up": {
-          "texture": "#chamber",
+          "texture": "#yoke_under",
           "uv": [
-            13.0,
-            0.0,
-            16.0,
-            0.5
-          ]
-        },
-        "down": {
-          "texture": "#chamber",
-          "uv": [
-            13.0,
-            0.0,
-            16.0,
-            0.5
-          ]
-        },
-        "north": {
-          "texture": "#chamber",
-          "uv": [
-            13.0,
-            0.5,
-            13.5,
-            3.5
-          ]
-        },
-        "south": {
-          "texture": "#chamber",
-          "uv": [
-            13.0,
-            0.5,
-            13.5,
-            3.5
+            9.1429,
+            11.4286,
+            11.4286,
+            13.7143
           ]
         }
       }

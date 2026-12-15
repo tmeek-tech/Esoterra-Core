@@ -60,27 +60,27 @@ public class AcceleratorScenes {
 	public static void cyclotron(SceneBuilder builder, SceneBuildingUtil util) {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 		scene.title("cyclotron_intro", "Building a Cyclotron");
-		scene.configureBasePlate(0, 0, 13);
-		scene.scaleSceneView(0.6f);
+		scene.configureBasePlate(0, 0, 15);
+		scene.scaleSceneView(0.5f);
 		scene.setSceneOffsetY(-1);
 		Scenery.showPlate(scene, util, "cyclotron/intro");
 		scene.idle(5);
 
 		// the magnet, a layer at a time
-		BlockPos magnet = util.grid().at(4, 1, 6), heart = util.grid().at(6, 3, 10);
-		Selection magnetAll = util.select().fromTo(4, 1, 6, 8, 3, 10);
+		BlockPos magnet = util.grid().at(4, 1, 6), heart = util.grid().at(7, 3, 12);
+		Selection magnetAll = util.select().fromTo(4, 1, 6, 10, 4, 12);
 		build(scene, util, CyclotronLayout.COPPER, magnet, FACING, magnetAll, 8);
 		scene.idle(15);
 		scene.overlay().showText(100)
 			.attachKeyFrame()
 			.text("A Cyclotron is five multiblocks in one. Its Magnet comes first: Industrial Iron round 16 Magnet Coils and a Dee Chamber")
-			.pointAt(util.vector().topOf(util.grid().at(6, 3, 8)))
+			.pointAt(util.vector().topOf(util.grid().at(7, 4, 9)))
 			.placeNearTarget();
 		scene.idle(110);
 
 		// an RF cavity against each side
-		BlockPos west = util.grid().at(1, 1, 7), east = util.grid().at(9, 1, 7);
-		Selection westAll = util.select().fromTo(1, 1, 7, 3, 3, 9), eastAll = util.select().fromTo(9, 1, 7, 11, 3, 9);
+		BlockPos west = util.grid().at(1, 1, 8), east = util.grid().at(11, 1, 8);
+		Selection westAll = util.select().fromTo(1, 1, 8, 3, 3, 10), eastAll = util.select().fromTo(11, 1, 8, 13, 3, 10);
 		Assembling.unform(scene, RfCavityLayout.BLUEPRINT, west, Direction.EAST);
 		Assembling.unform(scene, RfCavityLayout.BLUEPRINT, east, Direction.WEST);
 		for (int y = 0; y < 3; y++) {
@@ -91,17 +91,17 @@ public class AcceleratorScenes {
 		Assembling.form(scene, RfCavityLayout.BLUEPRINT, west, Direction.EAST, westAll);
 		Assembling.form(scene, RfCavityLayout.BLUEPRINT, east, Direction.WEST, eastAll);
 		scene.idle(15);
-		BlockPos amplifier = util.grid().at(1, 1, 8);
+		BlockPos amplifier = util.grid().at(1, 1, 9);
 		scene.overlay().showText(100)
 			.attachKeyFrame()
 			.text("Against each side goes an RF Cavity: 13 Copper Casings round an open middle, and an RF Amplifier at its foot")
-			.pointAt(util.vector().blockSurface(util.grid().at(10, 2, 7), Direction.NORTH))
+			.pointAt(util.vector().blockSurface(util.grid().at(12, 2, 8), Direction.NORTH))
 			.placeNearTarget();
 		scene.idle(110);
 
 		// the ion injector on top
-		BlockPos injector = util.grid().at(6, 4, 8), source = util.grid().at(6, 5, 8);
-		build(scene, util, IonInjectorLayout.BLUEPRINT, injector, FACING, util.select().fromTo(6, 4, 8, 6, 5, 8), 8);
+		BlockPos injector = util.grid().at(7, 5, 9), source = util.grid().at(7, 6, 9);
+		build(scene, util, IonInjectorLayout.BLUEPRINT, injector, FACING, util.select().fromTo(7, 5, 9, 7, 6, 9), 8);
 		scene.idle(15);
 		scene.overlay().showText(80)
 			.attachKeyFrame()
@@ -113,15 +113,15 @@ public class AcceleratorScenes {
 		// round the back: the pumps, and the magnet's terminals
 		scene.rotateCameraY(180);
 		scene.idle(25);
-		Selection back = util.select().fromTo(5, 1, 11, 7, 2, 12);
+		Selection back = util.select().fromTo(6, 1, 13, 8, 2, 14);
 		scene.world().showSection(back, Direction.DOWN);
 		scene.idle(10);
-		scene.world().setKineticSpeed(util.select().fromTo(5, 2, 11, 7, 2, 12), 256);
+		scene.world().setKineticSpeed(util.select().fromTo(6, 2, 13, 8, 2, 14), 256);
 		scene.idle(10);
 		scene.overlay().showText(100)
 			.attachKeyFrame()
 			.text("Turbomolecular Pumps on its back ports pump the Dee Chamber to a vacuum at 256 RPM or more")
-			.pointAt(util.vector().topOf(util.grid().at(7, 2, 11)))
+			.pointAt(util.vector().topOf(util.grid().at(8, 2, 13)))
 			.placeNearTarget();
 		scene.idle(110);
 		scene.overlay().showText(90)
@@ -134,10 +134,10 @@ public class AcceleratorScenes {
 		scene.idle(25);
 
 		// the beamline, and the target station at its end
-		scene.world().showSection(util.select().fromTo(6, 2, 4, 6, 2, 5), Direction.DOWN);
+		scene.world().showSection(util.select().fromTo(7, 2, 4, 7, 2, 5), Direction.DOWN);
 		scene.idle(10);
-		BlockPos stationOrigin = util.grid().at(5, 1, 1), station = util.grid().at(6, 2, 3);
-		build(scene, util, TargetStationLayout.BLUEPRINT, stationOrigin, FACING, util.select().fromTo(5, 1, 1, 7, 2, 3), 8);
+		BlockPos stationOrigin = util.grid().at(6, 1, 1), station = util.grid().at(7, 2, 3);
+		build(scene, util, TargetStationLayout.BLUEPRINT, stationOrigin, FACING, util.select().fromTo(6, 1, 1, 8, 2, 3), 8);
 		scene.idle(15);
 		scene.overlay().showText(110)
 			.attachKeyFrame()
@@ -147,7 +147,7 @@ public class AcceleratorScenes {
 		scene.idle(120);
 
 		// power for the RF cavities
-		scene.world().showSection(util.select().position(0, 1, 8).add(util.select().position(12, 1, 8)), Direction.DOWN);
+		scene.world().showSection(util.select().position(0, 1, 9).add(util.select().position(14, 1, 9)), Direction.DOWN);
 		scene.idle(10);
 		scene.overlay().showText(100)
 			.attachKeyFrame()
@@ -188,14 +188,14 @@ public class AcceleratorScenes {
 			.attachKeyFrame()
 			.colored(PonderPalette.GREEN)
 			.text("Beam and target add up: helium's 2 protons and bismuth's 83 make astatine, 85, about one atom a minute")
-			.pointAt(util.vector().blockSurface(util.grid().at(5, 2, 6), Direction.NORTH))
+			.pointAt(util.vector().blockSurface(util.grid().at(6, 2, 6), Direction.NORTH))
 			.placeNearTarget();
 		scene.idle(120);
 
 		// out of the front into a chest
-		scene.world().showSection(util.select().fromTo(6, 1, 0, 6, 2, 0), Direction.DOWN);
+		scene.world().showSection(util.select().fromTo(7, 1, 0, 7, 2, 0), Direction.DOWN);
 		scene.idle(15);
-		Vec3 chest = util.vector().topOf(util.grid().at(6, 2, 0));
+		Vec3 chest = util.vector().topOf(util.grid().at(7, 2, 0));
 		scene.overlay().showControls(chest, Pointing.DOWN, 50).withItem(ModAccelerator.TRAPS.get("astatine").asStack());
 		scene.idle(10);
 		scene.overlay().showText(90)
@@ -204,7 +204,7 @@ public class AcceleratorScenes {
 			.pointAt(chest.add(0, 0.3, 0))
 			.placeNearTarget();
 		scene.idle(100);
-		Vec3 top = util.vector().topOf(util.grid().at(7, 3, 7));
+		Vec3 top = util.vector().topOf(util.grid().at(8, 4, 8));
 		scene.overlay().showControls(top, Pointing.DOWN, 60).withItem(AllItems.GOGGLES.asStack());
 		scene.overlay().showText(90)
 			.attachKeyFrame()
@@ -216,7 +216,7 @@ public class AcceleratorScenes {
 			.attachKeyFrame()
 			.colored(PonderPalette.RED)
 			.text("While the beam runs, the Target Station is strongly radioactive: keep a few blocks off")
-			.pointAt(util.vector().blockSurface(util.grid().at(7, 2, 2), Direction.WEST))
+			.pointAt(util.vector().blockSurface(util.grid().at(8, 2, 2), Direction.WEST))
 			.placeNearTarget();
 		scene.idle(100);
 	}
@@ -224,13 +224,13 @@ public class AcceleratorScenes {
 	public static void beamline(SceneBuilder builder, SceneBuildingUtil util) {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 		scene.title("cyclotron_beamline", "Taking a Cyclotron's beam to its Target Station");
-		scene.configureBasePlate(0, 0, 11);
-		scene.scaleSceneView(0.7f);
+		scene.configureBasePlate(0, 0, 13);
+		scene.scaleSceneView(0.6f);
 		Scenery.showPlate(scene, util, "cyclotron/beamline");
 		scene.idle(5);
 
-		BlockPos port = util.grid().at(2, 2, 6), heart = util.grid().at(2, 3, 10);
-		scene.world().showSection(util.select().fromTo(0, 1, 6, 4, 5, 10), Direction.DOWN);
+		BlockPos port = util.grid().at(3, 2, 6), heart = util.grid().at(3, 3, 12);
+		scene.world().showSection(util.select().fromTo(0, 1, 6, 6, 6, 12), Direction.DOWN);
 		scene.idle(15);
 		scene.overlay().showText(80)
 			.attachKeyFrame()
@@ -240,21 +240,21 @@ public class AcceleratorScenes {
 		scene.idle(90);
 
 		// a straight run of pipe: the beam spreads and is lost
-		BlockPos middle = util.grid().at(2, 2, 4);
+		BlockPos middle = util.grid().at(3, 2, 4);
 		BlockState pipeZ = ModAccelerator.BEAM_PIPE.getDefaultState().setValue(BeamlineBlock.AXIS, Direction.Axis.Z);
 		scene.world().setBlock(middle, pipeZ, false);
-		scene.world().showSection(util.select().fromTo(2, 2, 3, 2, 2, 5), Direction.DOWN);
+		scene.world().showSection(util.select().fromTo(3, 2, 3, 3, 2, 5), Direction.DOWN);
 		scene.idle(15);
 		scene.overlay().showText(80)
 			.attachKeyFrame()
 			.text("Beam Pipes carry it on, level, to a Target Station's back")
-			.pointAt(util.vector().topOf(util.grid().at(2, 2, 4)))
+			.pointAt(util.vector().topOf(util.grid().at(3, 2, 4)))
 			.placeNearTarget();
 		scene.idle(90);
 		scene.overlay().showText(100)
 			.colored(PonderPalette.RED)
 			.text("But a beam spreads as it goes: more than 4 blocks on end without a Quadrupole Magnet, and it's lost against the pipe")
-			.pointAt(util.vector().topOf(util.grid().at(2, 2, 3)))
+			.pointAt(util.vector().topOf(util.grid().at(3, 2, 3)))
 			.placeNearTarget();
 		scene.idle(110);
 		scene.world().restoreBlocks(util.select().position(middle));
@@ -269,7 +269,7 @@ public class AcceleratorScenes {
 		scene.idle(100);
 
 		// a turn
-		BlockPos bend = util.grid().at(2, 2, 2);
+		BlockPos bend = util.grid().at(3, 2, 2);
 		scene.world().showSection(util.select().position(bend), Direction.DOWN);
 		scene.idle(10);
 		scene.overlay().showControls(util.vector().topOf(bend), Pointing.DOWN, 40).rightClick()
@@ -283,16 +283,16 @@ public class AcceleratorScenes {
 		scene.idle(110);
 
 		// on to the station
-		scene.world().showSection(util.select().fromTo(3, 2, 2, 6, 2, 2), Direction.DOWN);
+		scene.world().showSection(util.select().fromTo(4, 2, 2, 7, 2, 2), Direction.DOWN);
 		scene.idle(10);
-		scene.world().showSection(util.select().fromTo(7, 1, 1, 9, 2, 3), Direction.DOWN);
+		scene.world().showSection(util.select().fromTo(8, 1, 1, 10, 2, 3), Direction.DOWN);
 		scene.idle(10);
-		scene.world().showSection(util.select().fromTo(10, 1, 2, 10, 2, 2), Direction.DOWN);
+		scene.world().showSection(util.select().fromTo(11, 1, 2, 11, 2, 2), Direction.DOWN);
 		scene.idle(15);
 		scene.overlay().showText(100)
 			.attachKeyFrame()
 			.text("It can run up to 64 blocks, into the Target Station. Filled traps come out of the station's front")
-			.pointAt(util.vector().topOf(util.grid().at(10, 2, 2)))
+			.pointAt(util.vector().topOf(util.grid().at(11, 2, 2)))
 			.placeNearTarget();
 		scene.idle(110);
 		Vec3 top = util.vector().topOf(heart);
@@ -308,19 +308,19 @@ public class AcceleratorScenes {
 	public static void helium(SceneBuilder builder, SceneBuildingUtil util) {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 		scene.title("cyclotron_helium", "Keeping a Cyclotron's coils cool");
-		scene.configureBasePlate(0, 0, 9);
-		scene.scaleSceneView(0.75f);
+		scene.configureBasePlate(0, 0, 11);
+		scene.scaleSceneView(0.65f);
 		Scenery.showPlate(scene, util, "cyclotron/helium");
 		scene.idle(5);
 
 		BlockPos origin = util.grid().at(2, 1, 2);
-		Selection whole = util.select().fromTo(2, 1, 2, 6, 3, 6);
+		Selection whole = util.select().fromTo(2, 1, 2, 8, 4, 8);
 		// the cooling loop on the plate: a tank and a pump into the magnet, a pump out of it and a tank
-		BlockPos inPump = util.grid().at(1, 1, 3), outPump = util.grid().at(1, 1, 5);
-		BlockPos inTank = util.grid().at(0, 1, 3), outTank = util.grid().at(0, 1, 5);
-		Selection loop = util.select().fromTo(0, 1, 3, 1, 2, 3).add(util.select().fromTo(0, 1, 5, 1, 2, 5));
+		BlockPos inPump = util.grid().at(1, 1, 3), outPump = util.grid().at(1, 1, 7);
+		BlockPos inTank = util.grid().at(0, 1, 3), outTank = util.grid().at(0, 1, 7);
+		Selection loop = util.select().fromTo(0, 1, 3, 1, 2, 3).add(util.select().fromTo(0, 1, 7, 1, 2, 7));
 		Selection pumps = util.select().position(inPump).add(util.select().position(outPump));
-		Vec3 top = util.vector().topOf(util.grid().at(4, 3, 4));
+		Vec3 top = util.vector().topOf(util.grid().at(5, 4, 5));
 
 		// copper coils, cooled by water
 		scene.world().showSection(whole, Direction.DOWN);
@@ -353,7 +353,7 @@ public class AcceleratorScenes {
 		scene.overlay().showText(100)
 			.attachKeyFrame()
 			.text("Wound with Superconducting Magnet Coils, it bends the heavy beams too, calcium to zinc, and its coils draw no power")
-			.pointAt(util.vector().topOf(util.grid().at(3, 1, 4)))
+			.pointAt(util.vector().topOf(util.grid().at(4, 1, 5)))
 			.placeNearTarget();
 		scene.idle(110);
 		for (int y = 1; y < CyclotronLayout.MAGNET.height(); y++) {
@@ -382,7 +382,7 @@ public class AcceleratorScenes {
 			.pointAt(inTop)
 			.placeNearTarget();
 		scene.idle(20);
-		scene.world().modifyBlockEntityNBT(util.select().position(4, 3, 6), CyclotronBlockEntity.class, nbt -> {
+		scene.world().modifyBlockEntityNBT(util.select().position(5, 3, 8), CyclotronBlockEntity.class, nbt -> {
 			CompoundTag helium = new CompoundTag();
 			helium.putString("FluidName", "esoterra_core:liquid_helium");
 			helium.putInt("Amount", 800);

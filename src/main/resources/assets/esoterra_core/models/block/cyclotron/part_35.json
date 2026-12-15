@@ -5,6 +5,7 @@
   "textures": {
     "yoke": "esoterra_core:block/cyclotron/yoke",
     "yoke_top": "esoterra_core:block/cyclotron/yoke_top",
+    "yoke_tier": "esoterra_core:block/cyclotron/yoke_tier",
     "yoke_rim": "esoterra_core:block/cyclotron/yoke_rim",
     "yoke_under": "esoterra_core:block/cyclotron/yoke_under",
     "coil": "esoterra_core:block/cyclotron/coil",
@@ -15,225 +16,71 @@
   "elements": [
     {
       "from": [
-        6,
+        0,
         0,
         0
       ],
       "to": [
-        6,
-        4,
-        16
+        0,
+        8,
+        8.0
       ],
       "faces": {
         "west": {
-          "texture": "#coil",
+          "texture": "#yoke",
           "uv": [
-            3.0,
-            0.0,
             7.0,
+            0.0,
+            8.0,
             1.0
-          ]
-        }
-      }
-    },
-    {
-      "from": [
-        6,
-        12,
-        0
-      ],
-      "to": [
-        6,
-        16,
-        16
-      ],
-      "faces": {
-        "west": {
-          "texture": "#coil",
-          "uv": [
-            3.0,
-            1.5,
-            7.0,
-            2.5
-          ]
-        }
-      }
-    },
-    {
-      "from": [
-        12,
-        4,
-        0
-      ],
-      "to": [
-        12,
-        12,
-        16
-      ],
-      "faces": {
-        "west": {
-          "texture": "#chamber",
-          "uv": [
-            3.0,
-            0.0,
-            7.0,
-            2.0
-          ]
-        }
-      }
-    },
-    {
-      "from": [
-        0,
-        4,
-        0
-      ],
-      "to": [
-        16,
-        4,
-        16
-      ],
-      "faces": {
-        "up": {
-          "texture": "#coil_top",
-          "uv": [
-            0.0,
-            6.4,
-            3.2,
-            9.6
-          ]
-        }
-      }
-    },
-    {
-      "from": [
-        0,
-        12,
-        0
-      ],
-      "to": [
-        16,
-        12,
-        16
-      ],
-      "faces": {
-        "down": {
-          "texture": "#coil_top",
-          "uv": [
-            0.0,
-            9.6,
-            3.2,
-            6.4
-          ]
-        }
-      }
-    },
-    {
-      "from": [
-        2,
-        4,
-        4
-      ],
-      "to": [
-        12,
-        12,
-        12
-      ],
-      "faces": {
-        "up": {
-          "texture": "#chamber",
-          "uv": [
-            2.5,
-            4.0,
-            4.5,
-            6.5
-          ]
-        },
-        "down": {
-          "texture": "#chamber",
-          "uv": [
-            0.0,
-            4.0,
-            2.5,
-            6.0
-          ]
-        },
-        "north": {
-          "texture": "#chamber",
-          "uv": [
-            0.0,
-            4.0,
-            2.5,
-            6.0
-          ]
-        },
-        "south": {
-          "texture": "#chamber",
-          "uv": [
-            0.0,
-            4.0,
-            2.5,
-            6.0
-          ]
-        }
-      }
-    },
-    {
-      "from": [
-        0,
-        2,
-        2
-      ],
-      "to": [
-        2,
-        14,
-        14
-      ],
-      "faces": {
-        "west": {
-          "texture": "#chamber",
-          "uv": [
-            10.0,
-            0.0,
-            13.0,
-            3.0
           ],
           "cullface": "west"
-        },
-        "up": {
-          "texture": "#chamber",
-          "uv": [
-            13.0,
-            0.0,
-            16.0,
-            0.5
-          ]
-        },
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        0,
+        16
+      ],
+      "faces": {
         "down": {
-          "texture": "#chamber",
+          "texture": "#yoke_under",
           "uv": [
-            13.0,
             0.0,
-            16.0,
-            0.5
-          ]
-        },
-        "north": {
-          "texture": "#chamber",
+            13.7143,
+            2.2857,
+            11.4286
+          ],
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        8,
+        0
+      ],
+      "to": [
+        16,
+        8,
+        16
+      ],
+      "faces": {
+        "up": {
+          "texture": "#yoke_under",
           "uv": [
-            13.0,
-            0.5,
-            13.5,
-            3.5
-          ]
-        },
-        "south": {
-          "texture": "#chamber",
-          "uv": [
-            13.0,
-            0.5,
-            13.5,
-            3.5
+            0.0,
+            11.4286,
+            2.2857,
+            13.7143
           ]
         }
       }

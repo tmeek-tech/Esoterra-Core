@@ -4,8 +4,9 @@ the picks of cards 129 to 142 (project memory, element-goal-stage-11), and since
 (Taran: "make the cyclotron composed of several multiblock components instead of being one closed box"; cards 143 to
 153, project memory cyclotron-components-cards):
 
-  the magnet      (card 147; CyclotronLayout, CyclotronBlockEntity) eight-sided, five across and three tall: two plates
-                  of Create's industrial iron cut at the corners on four return posts, a ring of copper or
+  the magnet      (card 147; CyclotronLayout, CyclotronBlockEntity) eight-sided, seven across and four tall since 0.140.0
+                  (Taran's pick, "a bigger, open magnet"): two plates of Create's industrial iron cut at the corners
+                  on four return posts, the upper one stepped up to a cap over the pole, a ring of copper or
                   superconducting coils round each pole, and between them the dee chamber, its ports out to the yoke's
                   edge: the beam's in front, an RF cavity's each side, two pumps' at the back. Its heart, the middle of
                   the upper plate's back, has the magnet's terminals and does the whole cyclotron's sums
@@ -109,12 +110,12 @@ CRAFTED = ['beam_pipe', 'quadrupole_magnet', 'bending_magnet', 'turbomolecular_p
 # the formed multiblocks (0.135.0): each its heart's block and its parts' block, their parts' count, the heart's part,
 # the icon item it shows as (its blueprint's), and the textures its models draw
 FORMED = {
-    'cyclotron': (S.magnet, 75, 72, 'esoterra_core:block/cyclotron/yoke'),
+    'cyclotron': (S.magnet, 196, 143, 'esoterra_core:block/cyclotron/yoke'),
     'rf_cavity': (S.rf_cavity, 27, 7, 'minecraft:block/copper_block'),
     'ion_injector': (S.ion_injector, 2, 1, 'minecraft:block/copper_block'),
     'target_station': (S.target_station, 18, 16, 'esoterra_core:block/steel_casing'),
 }
-SHEETS = {'cyclotron': ['yoke', 'yoke_top', 'yoke_rim', 'yoke_under', 'coil', 'coil_top', 'chamber'],
+SHEETS = {'cyclotron': ['yoke', 'yoke_top', 'yoke_tier', 'yoke_rim', 'yoke_under', 'coil', 'coil_top', 'chamber'],
           'rf_cavity': ['cavity', 'cavity_cap', 'cavity_back', 'amplifier', 'chamber'],
           'ion_injector': ['injector'], 'target_station': ['station', 'station_parts'],
           'turbomolecular_pump': ['chamber', 'pump'], 'beam_pipe': ['beamline'], 'quadrupole_magnet': ['beamline'],
@@ -263,6 +264,12 @@ TRAP_DISPLAY = {
 
 # ------------------------------------------------------------------------------------------------ models
 
+def magnet_glows():
+    """The magnet's parts with something lit while its beam runs (CyclotronLayout.glows)."""
+    size = S.SIZE
+    return [x + size * z + size * size * y for x, y, z in S.magnet_glows()]
+
+
 def models():
     # the formed multiblocks: each part draws its own block's share; the magnet copper or superconducting, the RF
     # cavity's heart again with its valve's window lit
@@ -275,12 +282,20 @@ def models():
                 D.model(f'cyclotron/part_{part}_superconducting', {
                     'parent': f'esoterra_core:block/cyclotron/part_{part}',
                     'textures': {'coil': TEX + 'cryostat', 'coil_top': TEX + 'cryostat_top'}})
+    # the magnet's parts with something lit while its beam runs (its viewports and beam-on lamps), again lit
+    lit_magnet = S.magnet(lit=True)
+    for part in magnet_glows():
+        D.model(f'cyclotron/part_{part}_lit', {**BASE, 'textures': sheets('cyclotron', FORMED['cyclotron'][3]),
+                                               'elements': lit_magnet.parts[part]})
+        D.model(f'cyclotron/part_{part}_lit_superconducting', {
+            'parent': f'esoterra_core:block/cyclotron/part_{part}_lit',
+            'textures': {'coil': TEX + 'cryostat', 'coil_top': TEX + 'cryostat_top'}})
     lit = S.rf_cavity(lit=True).parts[FORMED['rf_cavity'][2]]
     D.model('rf_cavity/part_7_lit', {**BASE, 'textures': sheets('rf_cavity', FORMED['rf_cavity'][3]),
                                       'elements': lit})
     # what they show as in JEI, Ponder and the quests: the whole, shrunk to an item's size
-    for name, sc, k, centre, gui in (('cyclotron', False, 0.2, (40, 0, 40), 0.15),
-                                     ('superconducting_cyclotron', True, 0.2, (40, 0, 40), 0.15),
+    for name, sc, k, centre, gui in (('cyclotron', False, 0.15, (56, 0, 56), 0.15),
+                                     ('superconducting_cyclotron', True, 0.15, (56, 0, 56), 0.15),
                                      ('rf_cavity', False, 0.32, (24, 0, 24), 0.24),
                                      ('ion_injector', False, 0.5, (8, 0, 8), 0.42),
                                      ('target_station', False, 0.32, (24, 0, 24), 0.24)):
@@ -334,10 +349,16 @@ def blockstates():
     D.states('cyclotron', {'multipart': [
         {'when': {'facing': facing, 'superconducting': sc}, 'apply': apply(f'cyclotron/part_{heart}{sfx(sc)}', facing)}
         for facing in AF.FACING_Y for sc in ('false', 'true')]})
+    glows = magnet_glows()
+    lit = lambda part, on: '_lit' if on == 'true' else ''
     D.states('cyclotron_part', {'multipart': [
         {'when': {'part': str(part), 'facing': facing, 'superconducting': sc},
          'apply': apply(f'cyclotron/part_{part}{sfx(sc)}', facing)}
-        for part in range(FORMED['cyclotron'][1]) for facing in AF.FACING_Y for sc in ('false', 'true')]})
+        for part in range(FORMED['cyclotron'][1]) if part not in glows
+        for facing in AF.FACING_Y for sc in ('false', 'true')] + [
+        {'when': {'part': str(part), 'facing': facing, 'superconducting': sc, 'lit': on},
+         'apply': apply(f'cyclotron/part_{part}{lit(part, on)}{sfx(sc)}', facing)}
+        for part in glows for facing in AF.FACING_Y for sc in ('false', 'true') for on in ('false', 'true')]})
     for name in ('rf_cavity', 'ion_injector', 'target_station'):
         _, count, heart, _ = FORMED[name]
         if name == 'rf_cavity':
@@ -495,7 +516,7 @@ def turn(x, z, size, facing):
     return {'north': (x, z), 'east': (m - z, x), 'south': (m - x, m - z), 'west': (z, m - x)}[facing]
 
 
-SIZES = {'cyclotron': (5, 3), 'rf_cavity': (3, 3), 'ion_injector': (1, 2), 'target_station': (3, 2)}
+SIZES = {'cyclotron': (7, 4), 'rf_cavity': (3, 3), 'ion_injector': (1, 2), 'target_station': (3, 2)}
 
 
 def formed(b, name, origin, facing='north', **props):
@@ -533,53 +554,54 @@ def motor(b, pos, facing):
 
 def facility(b, superconducting=False):
     """
-    A whole cyclotron on a plate thirteen across, as cyclotron/intro shows it: the magnet facing north at (4, 1, 6) to
-    (8, 3, 10), its heart at (6, 3, 10); an RF cavity against each side, the west one at (1, 1, 7) to (3, 3, 9), its
-    amplifier at (1, 1, 8), and the east one at (9, 1, 7) to (11, 3, 9), its amplifier at (11, 1, 8); the ion injector
-    on top at (6, 4, 8) and (6, 5, 8); a turbomolecular pump on each back port at (5, 2, 11) and (7, 2, 11), each on a
-    block of industrial iron, turned by a creative motor behind it at z 12; the beamline, a beam pipe at (6, 2, 5) and a
-    quadrupole at (6, 2, 4), into the target station at (5, 1, 1) to (7, 2, 3), its heart at (6, 2, 3), and a chest
-    before its trap port at (6, 2, 0), on a block of industrial iron. A creative voltage source stands by each
-    amplifier's back, at (0, 1, 8) and (12, 1, 8), and one behind the magnet's heart at (6, 1, 11).
+    A whole cyclotron on a plate fifteen across, as cyclotron/intro shows it: the magnet facing north at (4, 1, 6) to
+    (10, 4, 12), its heart at (7, 3, 12); an RF cavity against each side, the west one at (1, 1, 8) to (3, 3, 10), its
+    amplifier at (1, 1, 9), and the east one at (11, 1, 8) to (13, 3, 10), its amplifier at (13, 1, 9); the ion
+    injector on top at (7, 5, 9) and (7, 6, 9); a turbomolecular pump on each back port at (6, 2, 13) and (8, 2, 13),
+    each on a block of industrial iron, turned by a creative motor behind it at z 14; the beamline, a beam pipe at
+    (7, 2, 5) and a quadrupole at (7, 2, 4), into the target station at (6, 1, 1) to (8, 2, 3), its heart at (7, 2, 3),
+    and a chest before its trap port at (7, 2, 0), on a block of industrial iron. A creative voltage source stands by
+    each amplifier's back, at (0, 1, 9) and (14, 1, 9), and one behind the magnet's heart at (7, 1, 13).
     """
     formed(b, 'cyclotron', (4, 1, 6), superconducting=superconducting)
-    formed(b, 'rf_cavity', (1, 1, 7), 'east')
-    formed(b, 'rf_cavity', (9, 1, 7), 'west')
-    formed(b, 'ion_injector', (6, 4, 8))
-    for x in (5, 7):
-        b[(x, 1, 11)] = ('create:industrial_iron_block', {})
-        pump(b, (x, 2, 11), 'north')
-        b[(x, 1, 12)] = ('create:industrial_iron_block', {})
-        motor(b, (x, 2, 12), 'north')
-    beamline(b, (6, 2, 5), 'beam_pipe', 'z')
-    beamline(b, (6, 2, 4), 'quadrupole_magnet', 'z')
-    formed(b, 'target_station', (5, 1, 1))
-    b[(6, 1, 0)] = ('create:industrial_iron_block', {})
-    b[(6, 2, 0)] = ('minecraft:chest', {'facing': 'north', 'type': 'single', 'waterlogged': 'false'},
+    formed(b, 'rf_cavity', (1, 1, 8), 'east')
+    formed(b, 'rf_cavity', (11, 1, 8), 'west')
+    formed(b, 'ion_injector', (7, 5, 9))
+    for x in (6, 8):
+        b[(x, 1, 13)] = ('create:industrial_iron_block', {})
+        pump(b, (x, 2, 13), 'north')
+        b[(x, 1, 14)] = ('create:industrial_iron_block', {})
+        motor(b, (x, 2, 14), 'north')
+    beamline(b, (7, 2, 5), 'beam_pipe', 'z')
+    beamline(b, (7, 2, 4), 'quadrupole_magnet', 'z')
+    formed(b, 'target_station', (6, 1, 1))
+    b[(7, 1, 0)] = ('create:industrial_iron_block', {})
+    b[(7, 2, 0)] = ('minecraft:chest', {'facing': 'north', 'type': 'single', 'waterlogged': 'false'},
                     {'id': ('string', 'minecraft:chest')})
-    b[(0, 1, 8)] = ('powergrid:creative_voltage_source', {'facing': 'east'})
-    b[(12, 1, 8)] = ('powergrid:creative_voltage_source', {'facing': 'west'})
-    b[(6, 1, 11)] = ('powergrid:creative_voltage_source', {'facing': 'north'})
+    b[(0, 1, 9)] = ('powergrid:creative_voltage_source', {'facing': 'east'})
+    b[(14, 1, 9)] = ('powergrid:creative_voltage_source', {'facing': 'west'})
+    b[(7, 1, 13)] = ('powergrid:creative_voltage_source', {'facing': 'north'})
 
 
 def ponder_schematics():
     """
-    cyclotron/intro (AcceleratorScenes.cyclotron): the whole cyclotron of facility() on a plate thirteen across, a lamp
-    post in its right corner as the camera sees it, at (0, 12).
+    cyclotron/intro (AcceleratorScenes.cyclotron): the whole cyclotron of facility() on a plate fifteen across, a lamp
+    post in its right corner as the camera sees it, at (0, 14).
 
-    cyclotron/beamline (AcceleratorScenes.beamline): on a plate eleven across, a copper magnet facing north at (0, 1, 6)
-    to (4, 3, 10) with its ion injector on top at (2, 4, 8); out of its front a beam pipe at (2, 2, 5), a quadrupole at
-    (2, 2, 4) and a beam pipe at (2, 2, 3), a bending magnet at (2, 2, 2) turning the beam east, then beam pipes at
-    (3, 2, 2) and (4, 2, 2), a quadrupole at (5, 2, 2) and a beam pipe at (6, 2, 2), into a target station facing east
-    at (7, 1, 1) to (9, 2, 3), its heart at (7, 2, 2); a chest at (10, 2, 2), before its trap port, on a block of
-    industrial iron. No lamp post: the right corner is the magnet's, and one in the front corner stood before the bend.
+    cyclotron/beamline (AcceleratorScenes.beamline): on a plate thirteen across, a copper magnet facing north at
+    (0, 1, 6) to (6, 4, 12) with its ion injector on top at (3, 5, 9); out of its front a beam pipe at (3, 2, 5), a
+    quadrupole at (3, 2, 4) and a beam pipe at (3, 2, 3), a bending magnet at (3, 2, 2) turning the beam east, then beam
+    pipes at (4, 2, 2) and (5, 2, 2), a quadrupole at (6, 2, 2) and a beam pipe at (7, 2, 2), into a target station
+    facing east at (8, 1, 1) to (10, 2, 3), its heart at (8, 2, 2); a chest at (11, 2, 2), before its trap port, on a
+    block of industrial iron. No lamp post: the right corner is the magnet's, and one in the front corner stood before
+    the bend.
 
-    cyclotron/helium (AcceleratorScenes.helium): on a plate nine across, a copper magnet facing north at (2, 1, 2) to
-    (6, 3, 6), its heart at (4, 3, 6); on its west side, toward the camera, its cooling loop on the plate: a tank of
-    water two high at (0, 1, 3) and a steel pump at (1, 1, 3) pumping east into the magnet, and a steel pump at (1, 1, 5)
-    pumping west out of it into a tank at (0, 1, 5) holding what comes back warm (the scene swaps the pumps for
-    aluminium ones and the tanks' water for liquid helium and helium, and the magnet for a superconducting one); a lamp
-    post in the right corner, at (0, 8).
+    cyclotron/helium (AcceleratorScenes.helium): on a plate eleven across, a copper magnet facing north at (2, 1, 2) to
+    (8, 4, 8), its heart at (5, 3, 8); on its west side, toward the camera, its cooling loop on the plate: a tank of
+    water two high at (0, 1, 3) and a steel pump at (1, 1, 3) pumping east into the magnet, and a steel pump at (1, 1, 7)
+    pumping west out of it into a tank at (0, 1, 7) holding what comes back warm, clear of the side port between them
+    (the scene swaps the pumps for aluminium ones and the tanks' water for liquid helium and helium, and the magnet for a
+    superconducting one); a lamp post in the right corner, at (0, 10).
 
     atom_trap/intro (AcceleratorScenes.trap): a plate five across with an empty trap standing at (1, 1, 2), a trap
     holding an atom of oganesson at (3, 1, 2), and one holding francium hanging at (1, 2, 4) from a creosote post lying
@@ -588,38 +610,38 @@ def ponder_schematics():
     scene shows them when it comes to them.
     """
     b = {}
-    G.plate(b, 13, 'plant')
+    G.plate(b, 15, 'plant')
     facility(b)
-    G.lamp_post(b, 0, 12)
-    G.save_structure('cyclotron/intro', (13, 6, 13), b)
+    G.lamp_post(b, 0, 14)
+    G.save_structure('cyclotron/intro', (15, 7, 15), b)
+
+    b = {}
+    G.plate(b, 13, 'plant')
+    formed(b, 'cyclotron', (0, 1, 6))
+    formed(b, 'ion_injector', (3, 5, 9))
+    for z, name in ((5, 'beam_pipe'), (4, 'quadrupole_magnet'), (3, 'beam_pipe')):
+        beamline(b, (3, 2, z), name, 'z')
+    b[(3, 2, 2)] = ('esoterra_core:bending_magnet', {'corner': 'east_south'})
+    for x, name in ((4, 'beam_pipe'), (5, 'beam_pipe'), (6, 'quadrupole_magnet'), (7, 'beam_pipe')):
+        beamline(b, (x, 2, 2), name, 'x')
+    formed(b, 'target_station', (8, 1, 1), 'east')
+    b[(11, 1, 2)] = ('create:industrial_iron_block', {})
+    b[(11, 2, 2)] = ('minecraft:chest', {'facing': 'east', 'type': 'single', 'waterlogged': 'false'},
+                     {'id': ('string', 'minecraft:chest')})
+    G.save_structure('cyclotron/beamline', (13, 7, 13), b)
 
     b = {}
     G.plate(b, 11, 'plant')
-    formed(b, 'cyclotron', (0, 1, 6))
-    formed(b, 'ion_injector', (2, 4, 8))
-    for z, name in ((5, 'beam_pipe'), (4, 'quadrupole_magnet'), (3, 'beam_pipe')):
-        beamline(b, (2, 2, z), name, 'z')
-    b[(2, 2, 2)] = ('esoterra_core:bending_magnet', {'corner': 'east_south'})
-    for x, name in ((3, 'beam_pipe'), (4, 'beam_pipe'), (5, 'quadrupole_magnet'), (6, 'beam_pipe')):
-        beamline(b, (x, 2, 2), name, 'x')
-    formed(b, 'target_station', (7, 1, 1), 'east')
-    b[(10, 1, 2)] = ('create:industrial_iron_block', {})
-    b[(10, 2, 2)] = ('minecraft:chest', {'facing': 'east', 'type': 'single', 'waterlogged': 'false'},
-                     {'id': ('string', 'minecraft:chest')})
-    G.save_structure('cyclotron/beamline', (11, 6, 11), b)
-
-    b = {}
-    G.plate(b, 9, 'plant')
     formed(b, 'cyclotron', (2, 1, 2))
-    for z, facing, fluid, amount in ((3, 'east', 'minecraft:water', 12000), (5, 'west', 'esoterra_core:warm_water', 4000)):
+    for z, facing, fluid, amount in ((3, 'east', 'minecraft:water', 12000), (7, 'west', 'esoterra_core:warm_water', 4000)):
         b[(1, 1, z)] = ('esoterra_core:steel_mechanical_pump', {'facing': facing, 'waterlogged': 'false'},
                         {'id': ('string', 'esoterra_core:steel_mechanical_pump')})
         for y in (1, 2):
             b[(0, y, z)] = ('create:fluid_tank', {'top': 'true' if y == 2 else 'false',
                                                   'bottom': 'true' if y == 1 else 'false', 'shape': 'window'},
                             G.tank_nbt((0, y, z), (0, 1, z), 1, 2, fluid, amount))
-    G.lamp_post(b, 0, 8)
-    G.save_structure('cyclotron/helium', (9, 4, 9), b)
+    G.lamp_post(b, 0, 10)
+    G.save_structure('cyclotron/helium', (11, 5, 11), b)
 
     b = {}
     G.plate(b, 5, 'plant')
@@ -744,7 +766,7 @@ def lang():
     # ---- the cyclotron: its magnet, and the parts standing round it
     cyc = 'cyclotron'
     tip(cyc, (
-        'Five across and three tall: _38 industrial iron_ blocks for its yoke and posts, _16 magnet coils_ and a _dee '
+        'Seven across and four tall: _95 industrial iron_ blocks for its yoke, posts and top, _16 magnet coils_ and a _dee '
         'chamber_ in the middle. The rest of the cyclotron stands round it: an _RF cavity_ against each side, an _ion '
         'injector_ on top, a _turbomolecular pump_ on each back port and a _beamline_ from its front to a _target '
         'station_.'), 'block')
@@ -919,8 +941,8 @@ def lang():
         'esoterra_core.jei.accelerating.feed': (
             "A nugget's worth of the beam's element, or a millibucket of its gas, makes two minutes of beam."),
         'esoterra_core.jei.info.cyclotron': (
-            'A cyclotron is five multiblocks working as one. Its magnet, 38 industrial iron blocks round 16 magnet '
-            'coils and a dee chamber, five across and three tall, has an RF cavity against each side (13 copper '
+            'A cyclotron is five multiblocks working as one. Its magnet, 95 industrial iron blocks round 16 magnet '
+            'coils and a dee chamber, seven across and four tall, has an RF cavity against each side (13 copper '
             'casings and an RF amplifier), an ion injector on its top (an ion source on a copper magnet coil), a '
             'turbomolecular pump on each back port turning at 256 RPM or faster, and a beamline from its front port to '
             'a target station (a target chamber on steel casings between lead and two copper magnet coils). Each forms '

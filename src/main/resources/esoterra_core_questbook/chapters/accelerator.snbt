@@ -60,7 +60,7 @@
 				"0714D312793D130E"
 			]
 			description: [
-				"Industrial Iron round the 16 coils, with the Dee Chamber in their middle, makes a cyclotron's magnet, five blocks square and three high. It forms as the last block goes in, and the rest of the cyclotron stands round it."
+				"Industrial Iron round the 16 coils, with the Dee Chamber in their middle, makes a cyclotron's magnet, seven blocks square and four high. It forms as the last block goes in, and the rest of the cyclotron stands round it."
 				""
 				"Copper coils draw 6 kW through the two terminals on its back, and warm as they work: pipe water through them and it comes back out warm. Left hot, they stop at 120 °C."
 				""
@@ -68,7 +68,7 @@
 			]
 			id: "1ABB544AA8CC386A"
 			rewards: [ ]
-			subtitle: "Five across, three high"
+			subtitle: "Seven across, four high"
 			tasks: [
 				{
 					icon: "esoterra_core:cyclotron"

@@ -6,7 +6,7 @@
         "superconducting": "false"
       },
       "apply": {
-        "model": "esoterra_core:block/cyclotron/part_72"
+        "model": "esoterra_core:block/cyclotron/part_143"
       }
     },
     {
@@ -15,7 +15,7 @@
         "superconducting": "true"
       },
       "apply": {
-        "model": "esoterra_core:block/cyclotron/part_72_superconducting"
+        "model": "esoterra_core:block/cyclotron/part_143_superconducting"
       }
     },
     {
@@ -24,7 +24,7 @@
         "superconducting": "false"
       },
       "apply": {
-        "model": "esoterra_core:block/cyclotron/part_72",
+        "model": "esoterra_core:block/cyclotron/part_143",
         "y": 90
       }
     },
@@ -34,7 +34,7 @@
         "superconducting": "true"
       },
       "apply": {
-        "model": "esoterra_core:block/cyclotron/part_72_superconducting",
+        "model": "esoterra_core:block/cyclotron/part_143_superconducting",
         "y": 90
       }
     },
@@ -44,7 +44,7 @@
         "superconducting": "false"
       },
       "apply": {
-        "model": "esoterra_core:block/cyclotron/part_72",
+        "model": "esoterra_core:block/cyclotron/part_143",
         "y": 180
       }
     },
@@ -54,7 +54,7 @@
         "superconducting": "true"
       },
       "apply": {
-        "model": "esoterra_core:block/cyclotron/part_72_superconducting",
+        "model": "esoterra_core:block/cyclotron/part_143_superconducting",
         "y": 180
       }
     },
@@ -64,7 +64,7 @@
         "superconducting": "false"
       },
       "apply": {
-        "model": "esoterra_core:block/cyclotron/part_72",
+        "model": "esoterra_core:block/cyclotron/part_143",
         "y": 270
       }
     },
@@ -74,7 +74,7 @@
         "superconducting": "true"
       },
       "apply": {
-        "model": "esoterra_core:block/cyclotron/part_72_superconducting",
+        "model": "esoterra_core:block/cyclotron/part_143_superconducting",
         "y": 270
       }
     }
