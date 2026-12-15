@@ -13755,3 +13755,47 @@ there (see TEST_REPORT).
     flats 0.21 with 10 colours (were 0.13 with 4).
 - Ponder scenes, GameTests (`AcceleratorTests`, `AssemblyTests`; the superconducting magnet's forming split into its
   own test), the lang, JEI text, FEATURES and the quest book follow the new size.
+
+## 186. Core's weakest textures redrawn by hand (0.146.0)
+
+From the task "Improve Core's weakest textures". Taran (2026-12-15): "Can you improve all of Esoterra: Core's weakest
+textures?", and then "The water cooler and heat sink are already good." The weakest were the three groups under
+"What most needs redoing" in `docs/VISUAL_STYLE.md`: machines left flat, textures still drawn from noise, and the light
+metals' blocks sharing one design. Built on dev e74a314b (0.145.0); texture-only, so not built or tested (Taran,
+2026-12-14: texture-only changes need neither).
+
+171 textures changed and nothing else: no model, blockstate, mcmeta or name. Each is a grid of letters in a
+`hand_drawn` palette now, but for the frost on the aluminium column, which lies by a field set by hand
+(`gen_air_art.FROST_COARSE`, `FROST_FINE` and `GRAIN`) in place of a random one.
+
+- **Machines that were flat** get Create's depth: an outer line, a bevel lit top and left, a dark gap, a panel in
+  bands and the working part. The Lead Pig is a round cast drum in bands with a trefoil on its lid; the Radiation
+  Counter a case with a handle and a needle dial (16 dial frames); the Polonium Heater, the Separation Cell, the Flow
+  Cell's plate, stack and terminals, the field magnets with their yoke, the Gas Lamp's brass, the Sintering Clamp's
+  bed, jaws and terminals, the Thermite Crucible's inside and the gasoline engine's block, sleeve, piston, belt,
+  flywheel, filler and muffler (the off-roader's baked texture follows). The Crystal Puller's susceptor, quartz and
+  carbon (cold and hot) too. In `tools/art_uranium.py`, `art_pile_uses.py`, `art_rare_earths.py`, `art_silicon.py`,
+  `art_refinery_uses.py`, `art_rare_earth_uses.py`, `art_hard_metals.py`, `art_refinery.py` and `gen_gasoline.py`.
+- **Faces still drawn from noise** (new `tools/art_faces.py`, saved by `gen_assets.save_faces`): the Electrolyser's
+  plate, Bakelite, poles and terminals, the carbon electrode block, the spark plug's shell, the radiator's tube, fins,
+  header and panel in its four stages, the Pressurizer's vessel side, top and bottom in all five looks, titanium plating
+  in its four tints, the retort stand, the frosted and frozen aluminium column and frosted expansion valve, and the
+  coil winder's wire. The frosted column keeps the unfrosted column's colours under its rime, so up to 45 colours.
+  The procedural functions they replace are gone from `gen_assets.py`, `gen_air_art.py` and
+  `gen_coiling.py`. The Water Cooler and the Heat Sink keep their faces, as Taran said.
+- **Items still drawn from noise** (new `tools/art_parts.py`): the saw blades (stone, golden, diamond, as blocks and
+  items), the four drill bits, the beta-alumina tube fired and unfired, the carbon electrode baked and unbaked, the
+  polyethylene bushing, the PVC pipe item (`pvc_pipe_item_texture` is gone), the unfinished lead-acid and
+  sodium-sulfur batteries, and the titanium, zirconium and hafnium sponges.
+- **Metal blocks** (new `tools/art_metal_blocks.py`; `tools/gen_metal_blocks.py` is gone): their old designs typed
+  as letters in each metal's palette from `art_metals`. Steel as tread plate and its four exposed looks rusting where
+  water would stand, aluminium brushed, bronze beaten, titanium lathe-faced with its three temper tints, and the brass
+  clockwork. The light metals each have their own (`tools/art_earths.py`): magnesium clouded with a dull film and
+  worn bright at its edges, calcium blooming white crusts, strontium yellowing in from two corners, and barium
+  tarnished dark with a short bright knife cut. The sulfur block is a crust of crystals (`gen_dyes_art.py`).
+- Numbers, over the 171: colours a texture down from 23 to 8 (median; at most 183 down to 61), pixels alone from 0.35
+  to 0.02 (median; at most 0.98 down to 0.30), sd/mean up from 0.15 to 0.22. Two are still over a quarter alone:
+  the frosted column's top (0.27, frost) and the Sintering Clamp's terminal (0.30, five colours).
+- Left as they were: the Crystal Puller's front, inside, glass, melt and boule; the Pressurizer's axis, front, sides,
+  top, needle and valve; the unfrosted aluminium column; the Radiation Counter's items; and the cyclotron, redrawn in
+  0.145.0.

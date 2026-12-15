@@ -329,7 +329,8 @@ static. Vanilla's furnace mouth goes down to luma 17; this mod's greys stop at 2
 
 ## What most needs redoing
 
-Measured on 0.135.0 (14 Dec 2026). Number 1 is redone in 0.137.0; the rest are each a thread's work, when Taran asks.
+Measured on 0.135.0 (14 Dec 2026). Number 1 is redone in 0.137.0, and numbers 2 to 4 in 0.146.0 (BUILD_NOTES section
+186), but for the few left as they were, named under each.
 
 **1. The element goal's minerals.** Seventeen of them are heaps of four sprites (leaf, flake, chunk and rhomb, in
 `gen_chem_items.CRYSTALS`) in nine layouts, four minerals sharing one (calaverite, celestine, spodumene, wolframite),
@@ -351,6 +352,11 @@ Crucible, the field magnets and the gasoline engine's block.
 
 ![Machines with big flat faces](visual-style/redo-flat-machines.png)
 
+Done in 0.146.0 (before on the left, after on the right). Left as they were: the Crystal Puller's front, inside,
+glass, melt and boule, and the Radiation Counter's items.
+
+![The flat machines redrawn](visual-style/machines-redrawn.png)
+
 **3. Still procedural.** 51 to 133 colours, a third to nine tenths of the pixels alone: the Electrolyser's plate,
 poles and terminals, the radiator, the water cooler, the Pressurizer's vessel, the heat sinks, titanium plating, the
 carbon electrodes, the frosted aluminium column; and among the items the saw blades, drill bits, the polyethylene
@@ -358,8 +364,19 @@ bushing and the beta-alumina tube. Of the 2,175 textures scanned, 155 are still 
 
 ![Textures still drawn by noise](visual-style/redo-noisy.png)
 
+Done in 0.146.0 for all of these but the water cooler and the heat sinks, which Taran said are already good (15 Dec
+2026). Over the 171 textures redrawn, the median colours fell from 23 to 8 and the median share of pixels alone from
+0.35 to 0.02. Two are still over a quarter alone: the frosted column's top (frost) and the Sintering Clamp's terminal.
+
+![The items once drawn by noise](visual-style/noisy-items-redrawn.png)
+
 **4. The light metals' blocks.** Barium, calcium, magnesium and strontium share one flat streaked design; each needs
 its own, as Taran asked of the metal blocks.
+
+Done in 0.146.0, with the worked metals' blocks (steel, aluminium, bronze, titanium, brass clockwork) and the sulfur
+block, which were still painted a pixel at a time.
+
+![The metal blocks redrawn](visual-style/metal-blocks-redrawn.png)
 
 Left alone on purpose: the 152 textures more than a fifth near-black are almost all dark materials that are right to be
 dark (blackstone and deepslate ores, dark oak, flint).
