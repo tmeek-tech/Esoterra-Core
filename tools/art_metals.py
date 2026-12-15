@@ -705,8 +705,8 @@ def bracket(look, kind):
 # Brass's parts, polished like a clock's works (Taran, 0.23.0) and never tarnished: no casing design of gen_casings'
 # but its own, as gen_assets painted it from 0.23.0 to 0.110.0, a smooth bevel round a plate with one fine groove inset
 # in it, the bushing a plain polished ring, and a fine chain. Typed in the same letters, a to l, each a place along the
-# polished brass's shine (BRASS_SHINE, gen_assets' own, which its clockwork is still painted in) from its shadow to its
-# glint. Brass has no clutches, gearshifts or brackets of these (its bracket is a clock bridge).
+# polished brass's shine (BRASS_SHINE, gen_assets' own) from its shadow to its glint. Brass has no clutches,
+# gearshifts or brackets of these (its bracket is a clock bridge).
 BRASS_SHINE = ('#4A2A08', '#7A4C12', '#A67022', '#CC9838', '#E6B852', '#F6D87E', '#FFF2C0')
 BRASS_T = {'a': 0.06, 'b': 0.2, 'c': 0.3, 'd': 0.38, 'e': 0.44, 'f': 0.5, 'g': 0.56, 'h': 0.62, 'i': 0.68,
            'j': 0.76, 'k': 0.86, 'l': 0.95}
