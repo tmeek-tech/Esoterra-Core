@@ -4165,37 +4165,19 @@ def shine(t):
     return along(BRASS_SHINE, t)
 
 
-def polish(x, y):
-    """Polished brass's soft fall of light across a face, brighter toward its upper left."""
-    return 0.06 * (1 - (x + y) / 15)
-
-
-def brass_clockwork_texture(seed):
-    """The polished brass of the clockwork shafts, cogs and brackets. Columns 0-2 are the arbor, lit on one side and
-    shaded on the other so the slender rod reads as round; 3-6 by 0-3 is a hub's face, a polished boss round the
-    arbor; 3-6 by 4-7 a hub's banded side; the rest is smooth polished brass for rims, spokes, teeth and bridges."""
-    rnd = random.Random(seed)
-    img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
-    for y in range(16):
-        for x in range(16):
-            img.putpixel((x, y), shine(0.6 + polish(x, y) + rnd.uniform(-0.015, 0.015)) + (255,))
-    for y in range(16):
-        for x, t in ((0, 0.92), (1, 0.64), (2, 0.32)):
-            img.putpixel((x, y), shine(t + rnd.uniform(-0.01, 0.01)) + (255,))
-    for y in range(4):
-        for x in range(3, 7):
-            img.putpixel((x, y), shine(0.34 if x in (3, 6) or y in (0, 3) else 0.78) + (255,))
-    for y in range(4, 8):
-        for x in range(3, 7):
-            img.putpixel((x, y), shine((0.3, 0.88, 0.66, 0.32)[y - 4]) + (255,))
-    return img
+def brass_clockwork_texture(seed=None):
+    """The polished brass of the clockwork shafts, cogs and brackets, drawn by hand (art_metal_blocks, 0.146.0):
+    columns 0-2 the arbor, 3-6 by 0-3 a hub's face, 3-6 by 4-7 a hub's banded side, the rest polished brass for rims,
+    spokes, teeth and bridges. seed is no longer used."""
+    import art_metal_blocks
+    return art_metal_blocks.image('block/brass_clockwork')
 
 
 # rough metal: base, dark, light. Iron and steel set grey, zinc a little green as Create's is, netherite near black
 
 
-# Each metal's block is drawn as that metal is worked (gen_metal_blocks): steel as tread plate, aluminium polished,
-# bronze beaten by hand and titanium faced on a lathe. (0.52.2 had drawn them from vanilla's and Create's storage blocks
+# Each metal's block is drawn as that metal is worked (art_metal_blocks, by hand since 0.146.0): steel as tread
+# plate, aluminium polished, bronze beaten by hand and titanium faced on a lathe. (0.52.2 had drawn them from vanilla's and Create's storage blocks
 # in the metals' colours; Taran asked for them to be unique.) Tin and lead have 0.52.2's drawings back, vanilla copper's
 # riveted plate and netherite's frame (its purple flecks left out) in their colours: Taran, on 0.61.1's rolled tin and
 # lead, "make lead and tin blocks be the 'until now' textures". (drawing, how much of its hue varies with it, None for
@@ -4205,15 +4187,13 @@ RESTYLED_METAL_BLOCKS = {'tin': ('minecraft:block/copper_block', None, 1.0),
 
 
 def metal_block_texture(metal):
-    """Block of a metal: its own drawing (gen_metal_blocks) in the metal's colours, or for tin and lead 0.52.2's
-    (RESTYLED_METAL_BLOCKS)."""
+    """Block of a metal: its own drawing (art_metal_blocks), or for tin and lead 0.52.2's (RESTYLED_METAL_BLOCKS)."""
     import gen_colours
-    import gen_metal_blocks
+    import art_metal_blocks
     if metal in RESTYLED_METAL_BLOCKS:
         drawing, hue, contrast = RESTYLED_METAL_BLOCKS[metal]
         return gen_colours.restyle(gen_colours.texture(drawing), PALETTES[metal][0], contrast, hue)
-    base, dark, light = PALETTES[metal][:3]
-    return gen_metal_blocks.texture(metal, base, dark, light)
+    return art_metal_blocks.image(f'block/{metal}_block')
 
 
 # The steel block's weathered stage, and the waxed twins of both stages. 0.65.0 added them after Taran asked to "add
@@ -4222,18 +4202,16 @@ def metal_block_texture(metal):
 # (gen_tinted_titanium_blocks).
 WEATHERED_METAL_BLOCKS = {'steel': ('exposed_steel_block', 'waxed_steel_block', 'waxed_exposed_steel_block')}
 # Each weathered block has four looks, picked at random per block as the ores' are (0.44.1). That way a floor or wall
-# of them doesn't repeat one block's rust as a grid. Each look has the same amount of rust, moved about (each look's
-# seed).
+# of them doesn't repeat one block's rust as a grid. Each look has the same amount of rust, moved about (art_metal_blocks
+# places it by hand; these were the procedural looks' seeds, and their count is the number of looks).
 WEATHERED_LOOKS = {'steel': (11, 3, 83, 13)}
 
 
 def weathered_metal_block_texture(metal, look=0):
     """The weathered stage of a steel block, in one of its looks. It is steel's tread plate in exposed steel's colours,
-    spotted with rust as exposed steel parts are (rust_patches). The rust gathers in the shadows under its bars."""
-    import gen_metal_blocks
-    seed = WEATHERED_LOOKS[metal][look]
-    base, dark, light = PALETTES['exposed_steel'][:3]
-    return rust_patches(gen_metal_blocks.texture('steel', base, dark, light), 'exposed_steel', seed, cover=0.22)
+    spotted with rust in the shadows under its bars and over the plate between them (art_metal_blocks)."""
+    import art_metal_blocks
+    return art_metal_blocks.image('block/exposed_steel_block' + (f'_{look}' if look else ''))
 
 
 def soft_patches(img, colour, seed, cover, strong, faint, cells=((5, 0.7), (2, 0.3))):
@@ -4275,7 +4253,7 @@ def gen_weathered_metal_blocks():
 # stages, each a different color". Beside heat, or fired in a Furnace, a block of titanium turns gold at Hot, purple at
 # Searing and blue at Blazing for good, as plating and parts do (TitaniumBlock, Tints). Each colour has four looks,
 # picked at random per block as the ores' are (0.44.1). The next colour's soft patches are moved about by each look's
-# seed.
+# seed (art_metal_blocks places them by hand; the count of these is the number of looks).
 TINTED_TITANIUM_LOOKS = (9, 4, 12, 20)
 
 
@@ -4284,15 +4262,11 @@ def tinted_titanium_blocks():
 
 
 def tinted_titanium_block_texture(prefix, look=0):
-    """A block of titanium in a temper colour, in one of its looks.
-
-    It is the lathe face drawn in that colour's palette, the one plating and parts take theirs from: two fifths of the
-    way from titanium's grey to the full colour. Soft patches of the next colour lie over a fifth of it, as real temper
-    colours run into each other."""
-    import gen_metal_blocks
-    base, dark, light, speck = PALETTES[prefix + 'titanium']
-    img = gen_metal_blocks.texture('titanium', base, dark, light)
-    return soft_patches(img, speck, TINTED_TITANIUM_LOOKS[look] * 31 + len(prefix), 0.22, 0.45, 0.22)
+    """A block of titanium in a temper colour, in one of its looks: the lathe face drawn in that colour's palette, the
+    one its parts take theirs from, with soft patches of the next colour over a fifth of it, as real temper colours
+    run into each other (art_metal_blocks)."""
+    import art_metal_blocks
+    return art_metal_blocks.image(f'block/{prefix}titanium_block' + (f'_{look}' if look else ''))
 
 
 def gen_tinted_titanium_blocks():

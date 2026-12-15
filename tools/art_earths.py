@@ -2,10 +2,10 @@
 blocks of magnesium, calcium, strontium and barium, each under its own tarnish (card 27's pick), and the sacrificial
 anodes of magnesium and zinc as they're eaten away. gen_earths.py writes their models, recipes and text.
 
-The four blocks are one drawing in four palettes, as a family is (hand_drawn's rule 8): a cast block framed by its
-edge, lit along its top and left and shaded along its bottom and right, its face filmed over by what the air lays on
-it, with a few darker pits, and scratched through in places to the bright metal. Magnesium's film is a dull grey;
-calcium's a pale, warm grey; strontium's yellowing; barium's a darker grey over metal with a faint gold cast.
+Each block is a cast block framed by its edge, lit along its top and left and shaded along its bottom and right, and
+since 0.146.0 each is drawn on its own, as the metal itself sits in air: magnesium under a dull grey film rubbed bright
+along its edges; calcium silver with white blooms of lime where the air has eaten into it; strontium yellowing as its
+tarnish creeps in from two corners; barium dark with tarnish, a fresh knife cut showing the bright metal under it.
 
 An anode's bar is cast metal, lit along its top rows and shaded along its bottom ones, with a few streaks where the
 mould's surface showed. As it's eaten it pits: white crusts of its corrosion (magnesium hydroxide on magnesium, white
@@ -19,41 +19,106 @@ OPTIONS = {}
 
 # ================================================================================================ the metal blocks
 
-# h the frame's lit top and left, d its shaded bottom and right; t the film of tarnish over the whole face, u a few
-# darker pits in it, and w scratches through it to the bright metal
-EARTH_BLOCK = rows_of('''
+# Each block is cast and framed by its edge, lit along its top and left (h) and shaded along its bottom and right (d),
+# and each wears its own tarnish, as the metals do in air.
+
+# Magnesium: a dull grey film (t) clouding over the bright metal, lighter (v) and darker (u) in soft patches, and the
+# metal rubbed bright along the block's edges (g, e) where hands and tools have worn the film off.
+MAGNESIUM = rows_of('''
     hhhhhhhhhhhhhhhd
-    httttttttttttttd
-    httwwttttttttttd
-    htttwwtttttuuttd
-    httttwwttttttttd
-    htuttttwwtttuttd
-    httttttttwtttttd
-    htttuutttttttttd
-    httttttttttwwttd
-    httttttuttttwwtd
-    httwttttttttttwd
-    httwwttttuttttud
-    htttwwttttttuttd
-    htttttttttttttud
-    httttuttttttuuud
+    hggggggggggggged
+    hgttttvvvtttuued
+    hgtvvvvvttttuued
+    hgtvvvtttttuuued
+    hgttttttuutttted
+    hgtttttuuuttvved
+    hguutttuuttvvved
+    hguuuttttttvvted
+    hguttvvvtttttted
+    hgtttvvvvttuuued
+    hgttvvvvtttuuued
+    hgtttvvttttuuted
+    hgtttttttttttted
+    heeeeeeeeeeeeeed
     dddddddddddddddd
 ''')
 
-EARTH_COLOURS = {
-    # a dull grey film over bright, slightly cool metal
-    'magnesium': {'h': '#E0E2E4', 'd': '#A0A4A8', 't': '#B8BABC', 'u': '#A8AAAC', 'w': '#E2E5E8'},
-    # a pale, warm grey bloom over silver
-    'calcium': {'h': '#E4E2DC', 'd': '#A8A69E', 't': '#D8D6CE', 'u': '#C8C6BE', 'w': '#F0EFEA'},
-    # yellowing as its film thickens
-    'strontium': {'h': '#E0DCCE', 'd': '#A29E8E', 't': '#D2CBAE', 'u': '#C2BB9E', 'w': '#EEEADC'},
-    # a darker grey film over metal with a faint gold cast
-    'barium': {'h': '#C8C4B8', 'd': '#86847C', 't': '#9E9C94', 'u': '#8E8C84', 'w': '#D6D2C6'},
+# Calcium: silver metal (m) blooming white (w) in crusty patches of lime, each lifted off the metal and shadowed (v)
+# along its lower right.
+CALCIUM = rows_of('''
+    hhhhhhhhhhhhhhhd
+    hmmmmmmmmwwwmmmd
+    hmwwmmmmwwwwvmmd
+    hwwwvmmmmwwvmmmd
+    hmwvmmmmmmvmmmmd
+    hmmmmmmmmmmmmwwd
+    hmmmmmwwwmmmwwwd
+    hmmmmwwwwvmmmwvd
+    hmmmmwwwvvmmmmmd
+    hmwwmmvvmmmmmmmd
+    hwwwwmmmmmmwwmmd
+    hwwwvmmmmmwwwwmd
+    hmvvmmmmmmmwwvmd
+    hmmmmmwwmmmmvmmd
+    hmmmmwwwvmmmmmmd
+    dddddddddddddddd
+''')
+
+# Strontium: yellowing as its film thickens, the tarnish creeping in from two corners where the air reached it first:
+# deep yellow (y) behind a paler front (u), wavering across the bright metal (m) that still shows between, with a lit
+# sheen (s) on it.
+STRONTIUM = rows_of('''
+    hhhhhhhhhhhhhhhd
+    hmmmmmmmuuuyyyyd
+    hmmmmmmuuyyyyyyd
+    hmssmmmmuuuyyyyd
+    hmsmmmmmmuuyyyyd
+    hmmmmmmmmmuuuyyd
+    hmmmmmmmmuuuyyyd
+    humummmmmmmuuuyd
+    huuuummmmmmmmuud
+    hyyuuummmmmmmuud
+    hyyyuummmmmmmmud
+    hyyyyuummmmmssmd
+    hyyyuuummmmmsmmd
+    hyyyyyuummmmmmmd
+    hyyyyyyuuummmmmd
+    dddddddddddddddd
+''')
+
+# Barium: tarnished dark grey (t, mottled u), soft enough to cut with a knife: a cut across it shows the bright metal
+# with its faint gold cast (w), lit along its upper edge (x) and stepping down into the tarnish in shadow (s).
+BARIUM = rows_of('''
+    hhhhhhhhhhhhhhhd
+    htttttttttxxwwsd
+    htttuuttttxwwwsd
+    httuuutttxwwwstd
+    htttuttttxwwwstd
+    htttttttxwwwsttd
+    httttttxwwwsttud
+    htttttxwwwstttud
+    httttxwwwsttttud
+    htttxwwwsttttttd
+    httxwwwsttuutttd
+    htxwwwsttuuutttd
+    htwwwstttuttttud
+    hxwwwsttttttttud
+    hwwwstttttttttud
+    dddddddddddddddd
+''')
+
+EARTH_BLOCKS = {
+    'magnesium': (MAGNESIUM, {'h': '#E4E6E8', 'g': '#D2D5D8', 'v': '#C4C6C8', 't': '#B8BABC', 'u': '#AAACAF',
+                              'e': '#A6A9AD', 'd': '#94989C'}),
+    'calcium': (CALCIUM, {'h': '#E8E6E0', 'w': '#F2F1EC', 'm': '#CFCDC5', 'v': '#BAB8B0', 'd': '#A8A69E'}),
+    'strontium': (STRONTIUM, {'h': '#E2DED0', 's': '#EEECE4', 'm': '#DCDAD0', 'u': '#D2CAA6', 'y': '#C2B784',
+                              'd': '#A29E8E'}),
+    'barium': (BARIUM, {'x': '#EAE4CE', 'w': '#D4CDB6', 'h': '#B8B4A8', 't': '#8E8C84', 'u': '#82807A',
+                        's': '#6E6C66', 'd': '#76746C'}),
 }
 
-
-for _metal, _palette in EARTH_COLOURS.items():
-    texture(f'block/{_metal}_block', lambda p=_palette: H.draw(EARTH_BLOCK, p))
+for _metal, (_rows, _palette) in EARTH_BLOCKS.items():
+    texture(f'block/{_metal}_block', lambda r=_rows, p=_palette: H.draw(r, p))
 
 # ================================================================================================ the anodes
 
