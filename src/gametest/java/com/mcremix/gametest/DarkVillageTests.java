@@ -16,12 +16,15 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.animal.Cat;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.LanternBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -135,6 +138,43 @@ public class DarkVillageTests {
 		Map<String, Integer> census = RuinTests.census(h, post);
 		h.assertTrue(RuinTests.count(census, "lantern") == 0, "the lamp post's lanterns shouldn't be lit: " + census);
 		h.succeed();
+	}
+
+	/**
+	 * A ruin keeps no bed, wool or carpet (moss carpet stays), and every door it keeps has rotted and hangs open: about
+	 * half the doors are gone, the rest rotted, never sound (0.150.0, Taran 2026-12-16).
+	 */
+	@GameTest(template = GT.PLATFORM)
+	public static void ruinsKeepNoClothAndOnlyRottedDoors(GameTestHelper h) {
+		BlockState[] cloth = { Blocks.RED_BED.defaultBlockState(), Blocks.WHITE_WOOL.defaultBlockState(),
+			Blocks.BLUE_CARPET.defaultBlockState() };
+		int gone = 0, rotted = 0;
+		for (int i = 0; i < 200; i++) {
+			BlockPos at = h.absolutePos(p(i % 20, 2, i / 20));
+			for (BlockState state : cloth) {
+				BlockState out = ruin(h, at, state);
+				h.assertTrue(out.isAir(), "a ruin's " + state + " should be gone: " + out);
+			}
+			h.assertTrue(ruin(h, at, Blocks.MOSS_CARPET.defaultBlockState()).is(Blocks.MOSS_CARPET),
+				"moss carpet is no cloth and should stay");
+			BlockState door = ruin(h, at, Blocks.SPRUCE_DOOR.defaultBlockState());
+			if (door.isAir()) {
+				gone++;
+				continue;
+			}
+			h.assertTrue(door.is(BuiltInRegistries.BLOCK.get(new ResourceLocation(McRemix.ID, "rotted_spruce_door")))
+				&& door.getValue(DoorBlock.OPEN), "a door a ruin keeps should be rotted and open: " + door);
+			rotted++;
+		}
+		h.assertTrue(gone > 70 && rotted > 70, "about half the doors should be gone and the rest rotted: " + gone + " gone, "
+			+ rotted + " rotted");
+		h.succeed();
+	}
+
+	/** What a ruin makes of one block outside its houses (which never burns), its rolls seeded by {@code at}. */
+	static BlockState ruin(GameTestHelper h, BlockPos at, BlockState state) {
+		StructureBlockInfo info = new StructureBlockInfo(at, state, null);
+		return RuinProcessor.OTHER.process(h.getLevel(), at, at, info, info, new StructurePlaceSettings(), null).state();
 	}
 
 	/** A village's cats are left out: its cat pieces place none. */
