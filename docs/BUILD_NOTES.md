@@ -13902,3 +13902,23 @@ carpet from villages, and make every door rotten or missing?" Built on dev 2f926
   carpet kept, every spruce door gone or rotted and open, both outcomes common); `RuinTests` now expects rotted doors
   and no beds.
 
+## 191. No flint on the surface in deserts (0.151.0)
+
+From the thread "Add placeable flint to shallow caves". Taran (2026-12-16): "Can you actually take the flint out of
+deserts on the surface?" The only flint on a desert's surface was WWOO's pebbles, the stone buttons 0.108.2 turned into
+loose flint. Built on dev 2a738a81 (0.150.0).
+
+- **Desert pebbles gone** (`LooseFlint.fromButton`, now given the spot's biome): a stone button pressed flat on a floor
+  in a biome tagged `forge:is_desert` goes down as air, so neither flint nor a button is left. Only `minecraft:desert`
+  uses WWOO's `decor/desert` pebbles. The badlands' pebbles (`decor/badlands`) and any outside deserts still become
+  flint; working (unpressed) buttons stay everywhere. Flint in desert caves is unchanged.
+- **Tests**: `LooseFlintTests.wwooStoneButtonsBecomeFlint` also checks a pebble in a desert comes back as air, a
+  working button there stays a button and a badlands pebble is still flint.
+- **Seen on a dev server** (`-Pcompanions`, seed 20261207, a fresh world): the WWOO desert at 3920, -112 that held 50
+  flint on the sand in 0.108.2 holds 1 piece at ground level (counted by `/flintcount` with depth 0 or less, probably
+  cave flint where a cave opens up; not looked at) and no stone buttons; 53 pieces in its caves.
+
+**Checked** on 2026-12-16: `./gradlew build`: `esoterra-core-1.20.1-0.151.0.jar`, 15,296,352 bytes, SHA-256
+`989172df…25783cd8`, in `builds` with its zip. GameTests 966 of 966 plain, 974 of 974 with `-Pcompanions`, 966 of
+966 with `-Pquests`.
+

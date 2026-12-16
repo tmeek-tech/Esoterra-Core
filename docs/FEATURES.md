@@ -14,7 +14,7 @@ wooden one, the hatchet on a log even bare-handed.
 used on it adds another, which break back into their flint at once. On stone a click knaps, so sneak to set it down
 there. In the overworld it lies loose on stone and gravel cave floors 4 to 32 blocks under the ground, thinning out
 below 16: four or five a chunk, one to every eight floor blocks near the top, often under water where the caves are
-flooded. With WWOO, the stone buttons it scatters as pebbles over deserts and badlands are flint instead.
+flooded. With WWOO, the stone buttons it scatters as pebbles over its badlands are flint instead; those in deserts are left out, so deserts have no flint on the surface.
 
 **Fire from sticks.** A campfire is two sticks on two logs, made right in the inventory grid with no coal, and it goes
 down unlit. Hold use on it with a stick: it smokes, and after three seconds of rubbing it catches and the stick is used

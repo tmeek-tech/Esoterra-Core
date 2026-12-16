@@ -344,9 +344,19 @@ public class LooseFlintTests {
 		h.assertTrue(h.getBlockState(at[1]) == working && h.getBlockState(at[2]) == onWall && h.getBlockState(at[3]) == oak,
 			"a button not pressed, one on a wall and an oak one should stay, are " + h.getBlockState(at[1]) + ", "
 				+ h.getBlockState(at[2]) + ", " + h.getBlockState(at[3]));
+		Registry<Biome> biomes = h.getLevel().registryAccess().registryOrThrow(Registries.BIOME);
+		Holder<Biome> plains = biomes.getHolderOrThrow(Biomes.PLAINS);
+		Holder<Biome> desert = biomes.getHolderOrThrow(Biomes.DESERT);
+		h.assertTrue(LooseFlint.fromButton(pressed, centre, desert) == Blocks.AIR.defaultBlockState(),
+			"a pebble in a desert should go down as nothing, is " + LooseFlint.fromButton(pressed, centre, desert));
+		h.assertTrue(LooseFlint.fromButton(working, centre, desert) == null,
+			"a working button in a desert should stay a button");
+		BlockState badlands = LooseFlint.fromButton(pressed, centre, biomes.getHolderOrThrow(Biomes.BADLANDS));
+		h.assertTrue(badlands != null && badlands.is(FlintTools.LOOSE_FLINT.get()),
+			"a pebble in the badlands should still become flint, is " + badlands);
 		int twos = 0;
 		for (int i = 0; i < 300; i++)
-			if (LooseFlint.fromButton(pressed, new BlockPos(i * 7, 64, i * 13)).getValue(LooseFlintBlock.PIECES) == 2)
+			if (LooseFlint.fromButton(pressed, new BlockPos(i * 7, 64, i * 13), plains).getValue(LooseFlintBlock.PIECES) == 2)
 				twos++;
 		h.assertTrue(twos > 60 && twos < 140, "about one in three should be two cubes, " + twos + " of 300");
 
@@ -357,7 +367,8 @@ public class LooseFlintTests {
 			RandomSource random = RandomSource.create(148);
 			for (int i = 0; i < 40; i++) {
 				BlockState button = ((SimpleBlockConfiguration) pebbles.config()).toPlace().getState(random, centre);
-				h.assertTrue(LooseFlint.fromButton(button, centre) != null, "WWOO's pebble " + button + " should become flint");
+				h.assertTrue(LooseFlint.fromButton(button, centre, plains) != null
+					&& LooseFlint.fromButton(button, centre, desert) != null, "WWOO's pebble " + button + " should be swapped");
 			}
 		}
 		for (BlockPos pos : at) {
