@@ -12,6 +12,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
+import java.util.function.Supplier;
 import java.util.function.Predicate;
 
 import com.mcremix.McRemix;
@@ -64,6 +65,8 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder(McRemix.ID)
 @PrefixGameTestTemplate(false)
 public class RuinTests {
+	static final Supplier<Block> ROTTED_OAK_DOOR = () -> BuiltInRegistries.BLOCK
+		.get(new ResourceLocation(McRemix.ID, "rotted_oak_door"));
 	static final String SMALL_HOUSE = "village/plains/houses/plains_small_house_1";
 	static final String LAMP = "village/plains/plains_lamp_1";
 	static final String PLAINS_STREET = "village/plains/streets/straight_01";
@@ -347,8 +350,9 @@ public class RuinTests {
 			.setValue(CarvedPumpkinBlock.FACING, Direction.EAST));
 		h.assertTrue(pumpkin.is(Blocks.CARVED_PUMPKIN) && pumpkin.getValue(CarvedPumpkinBlock.FACING) == Direction.EAST,
 			"a jack o'lanterns should be a carved pumpkin facing the same way: " + pumpkin);
-		// salvage is taken from whole pieces, not block by block (see aboutHalfTheSalvageIsGone)
-		for (Block kept : new Block[] { Blocks.OAK_PLANKS, Blocks.WHITE_BED, Blocks.CHEST, Blocks.BELL, Blocks.HAY_BLOCK,
+		// salvage is taken from whole pieces, not block by block (see aboutHalfTheSalvageIsGone); beds go block by block
+		// since 0.150.0 (DarkVillageTests)
+		for (Block kept : new Block[] { Blocks.OAK_PLANKS, Blocks.CHEST, Blocks.BELL, Blocks.HAY_BLOCK,
 			Blocks.COMPOSTER, Blocks.SMITHING_TABLE, Blocks.SANDSTONE, Blocks.DIRT_PATH })
 			h.assertTrue(ruin(h, other, piece, at, kept.defaultBlockState()).is(kept), kept + " should be left alone");
 
@@ -390,7 +394,8 @@ public class RuinTests {
 				BlockState upper = ruin(h, other, piece, pos.above(), door.setValue(DoorBlock.HALF, DoubleBlockHalf.UPPER));
 				if (lower.is(Blocks.CAVE_AIR) && upper.is(Blocks.CAVE_AIR))
 					doorsGone++;
-				else if (!lower.is(Blocks.OAK_DOOR) || !upper.is(Blocks.OAK_DOOR) || !lower.getValue(DoorBlock.OPEN)
+				// a door left has rotted (0.150.0)
+				else if (!lower.is(ROTTED_OAK_DOOR.get()) || !upper.is(ROTTED_OAK_DOOR.get()) || !lower.getValue(DoorBlock.OPEN)
 					|| !upper.getValue(DoorBlock.OPEN) || lower.getValue(DoorBlock.FACING) != Direction.NORTH)
 					doorsWhole = false;
 			}
@@ -403,7 +408,7 @@ public class RuinTests {
 		h.assertTrue(wheatAges.size() >= 6, "crops should come out at mixed ages: " + seen);
 		h.assertTrue(stairsKeepShape, "mossy stairs should keep their facing and half");
 		h.assertTrue(sameTwice, "the same block in the same place should always decay the same way");
-		h.assertTrue(doorsWhole, "a door's halves should go together, and a door left should hang open the same way");
+		h.assertTrue(doorsWhole, "a door's halves should go together, and a door left should be rotted and hang open the same way");
 		h.succeed();
 	}
 
@@ -466,8 +471,9 @@ public class RuinTests {
 		h.assertTrue(count(after, "wall_torch") == 0, "the ruined house should have no torches: " + after);
 		h.assertTrue(count(after, "mossy_cobblestone") > 0, "some of the ruined house's cobblestone should be mossy: " + after);
 		h.assertTrue(count(after, "glass_pane") <= 3, "panes can only go: " + after);
-		h.assertTrue(count(after, "oak_door") % 2 == 0 && count(after, "white_bed") % 2 == 0,
-			"doors and beds go whole or not at all: " + after);
+		h.assertTrue(count(after, "rotted_oak_door") % 2 == 0, "doors go whole or not at all: " + after);
+		h.assertTrue(count(after, "oak_door") == 0 && count(after, "white_bed") == 0,
+			"every door left should have rotted and every bed be gone (0.150.0): " + after);
 		BlockPos.betweenClosedStream(ruined).forEach(pos -> {
 			BlockState state = h.getLevel().getBlockState(pos);
 			if (state.is(Blocks.COBWEB))

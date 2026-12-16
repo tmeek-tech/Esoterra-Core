@@ -57,9 +57,9 @@ import net.minecraftforge.registries.ForgeRegistries;
  * Everywhere, stone has gone mossy and cracked, windows are broken (more of them in a worse house), every torch has burnt
  * out and campfires are cold, lanterns have been taken (the rest unlit, as every village's are), potted flowers have
  * died, cobwebs hang in the corners of rooms still roofed, about half the doors are gone and the rest hang open, and
- * about half the beds, chests, workstations and Furnaces are gone. With Immersive Weathering installed, about one house
- * in six burned down instead: its timber is charred, most of its roof has fallen in, and its glass, hay and wool are
- * gone. Added to every jigsaw piece whose template lives
+ * about half the chests, workstations and Furnaces are gone; every bed, wool block and carpet is gone, and every door
+ * left has rotted. With Immersive Weathering installed, about one house in six burned down instead: its timber is
+ * charred, most of its roof has fallen in, and its glass and hay are gone. Added to every jigsaw piece whose template lives
  * under {@code village/} (see {@link com.mcremix.mixin.SinglePoolElementMixin}), after the village's own processors.
  * <p>
  * Every choice is seeded by a world position (a block's; for a house's decay, the house's and its village's first
@@ -207,20 +207,36 @@ public class RuinProcessor extends StructureProcessor {
 		RandomSource random = settings.getRandom(info.pos());
 		BlockState ruined = door(state, info.pos());
 		if (ruined == state)
+			ruined = stripped(state);
+		if (ruined == state)
 			ruined = burnt(piece) ? burn(state, random) : ruin(state, info.pos(), random, piece, pivot);
 		if (ruined == state)
 			return info;
 		return new StructureBlockInfo(info.pos(), ruined, ruined.hasBlockEntity() ? info.nbt() : null);
 	}
 
-	/** About half the doors are gone, both halves of one together; the rest hang open. */
+	/**
+	 * About half the doors are gone, both halves of one together; the rest hang open, and every wooden one left has
+	 * rotted (Taran, 2026-12-16: "make every door rotten or missing"), burnt houses' too.
+	 */
 	private static BlockState door(BlockState state, BlockPos pos) {
 		if (!(state.getBlock() instanceof DoorBlock))
 			return state;
 		BlockPos lower = state.getValue(DoorBlock.HALF) == DoubleBlockHalf.LOWER ? pos : pos.below();
 		if (Collapse.roll(lower, DOOR).nextFloat() < DOOR_GONE)
 			return GONE;
-		return state.setValue(DoorBlock.OPEN, true);
+		BlockState rotted = RottedWood.rotted(state);
+		return (rotted != null ? rotted : state).setValue(DoorBlock.OPEN, true);
+	}
+
+	/**
+	 * Beds, wool and carpets are gone from every ruin (Taran, 2026-12-16): cloth doesn't outlast years of rain and
+	 * rats. Moss carpet is no cloth and stays.
+	 */
+	private static BlockState stripped(BlockState state) {
+		if (state.is(BlockTags.BEDS) || state.is(BlockTags.WOOL) || state.is(BlockTags.WOOL_CARPETS))
+			return GONE;
+		return state;
 	}
 
 	/** What time has done to one block. A window pane or torch that is gone becomes {@link #GONE}. */

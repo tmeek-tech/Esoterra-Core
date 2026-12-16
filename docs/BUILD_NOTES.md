@@ -13886,3 +13886,19 @@ when clicked either. With a helper, a task with one valid item that consumes not
 - **Build**: FTB Quests and FTB Library are compile-only now (never in the jar); FTB Quests stays optional.
 - **Checked** in a dev client joined to a dev server with `-Pquests`: the Crucible quest's task opens JEI's Furnace page
   firing the unfired crucible Hot; Escape returns to the quest.
+
+## 190. Ruins without beds, wool or carpet, every door left rotted (0.150.0)
+
+From the thread "Make villages darker and more primitive". Taran (2026-12-16): "Can you also remove beds, wool, and
+carpet from villages, and make every door rotten or missing?" Built on dev 2f9260a2 (0.149.0).
+
+- **Cloth gone** (`RuinProcessor.stripped`): every block tagged `minecraft:beds`, `minecraft:wool` or
+  `minecraft:wool_carpets` in a village piece becomes cave air, so no house has a bed, a woollen floor or a rug.
+  Moss carpet is not wool and stays. Beds used to go with about half the chests and workstations in the salvage roll.
+- **Doors rotted** (`RuinProcessor.door`): as before, about half the doors are gone, the rest hang open; those left are
+  now the rotted door of their wood (`RottedWood.rotted`, both halves alike). A door of a wood that has no rotted
+  variant stays as it was. Burnt houses' doors rot too.
+- **Tests**: `DarkVillageTests.ruinsKeepNoClothAndOnlyRottedDoors` (200 spots: beds, wool and carpet always gone, moss
+  carpet kept, every spruce door gone or rotted and open, both outcomes common); `RuinTests` now expects rotted doors
+  and no beds.
+
