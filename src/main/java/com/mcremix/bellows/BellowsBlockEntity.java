@@ -8,6 +8,7 @@ import com.mcremix.client.BellowsEffects;
 import com.mcremix.heat.BellowsTarget;
 import com.mcremix.heat.HeatLevel;
 import com.mcremix.heat.HeatSources;
+import com.mcremix.kiln.CampfireBurnout;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 
 import net.minecraft.ChatFormatting;
@@ -75,9 +76,11 @@ public class BellowsBlockEntity extends KineticBlockEntity {
 		if (device != null && device.takesAir())
 			device.blow(level.getGameTime());
 		if (frontState.getBlock() instanceof CampfireBlock && frontState.getValue(CampfireBlock.LIT)
-			&& level.getBlockEntity(front) instanceof CampfireBlockEntity campfire)
-			// an extra cooking step every tick: twice as fast
+			&& level.getBlockEntity(front) instanceof CampfireBlockEntity campfire) {
+			// an extra cooking step every tick: twice as fast, and it burns down twice as fast (0.155.0)
+			CampfireBurnout.blown(campfire);
 			CampfireBlockEntity.cookTick(level, front, frontState, campfire);
+		}
 	}
 
 	/** The heated device this bellows feeds: one right in front of it, or one standing on a fire in front of it. */

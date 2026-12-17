@@ -6,6 +6,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.mcremix.flint.LooseFlint;
+import com.mcremix.kiln.CampfireBurnout;
 import com.mcremix.lantern.Lanterns;
 import com.mcremix.ores.VanillaOres;
 
@@ -20,7 +21,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * puts the ore's rock in air or water ({@link VanillaOres}). A stone button pressed flat on a floor, WWOO's pebbles,
  * goes down as loose flint instead ({@link LooseFlint#fromButton}, 0.108.2), or as nothing in a desert (0.151.0). A
  * lantern or soul lantern goes down unlit ({@link Lanterns}, 0.144.0), whatever generates it: villages, Tectonic's
- * river lanterns, any other mod's.
+ * river lanterns, any other mod's. A campfire, soul or not, goes down cold ({@link CampfireBurnout}, 0.155.0).
  */
 @Mixin(WorldGenRegion.class)
 public abstract class WorldGenRegionMixin {
@@ -56,5 +57,14 @@ public abstract class WorldGenRegionMixin {
 		BlockState unlit = Lanterns.unlit(state);
 		if (unlit != state && Lanterns.enabled())
 			cir.setReturnValue(((WorldGenRegion) (Object) this).setBlock(pos, unlit, flags, recursionLeft));
+	}
+
+	@Inject(method = "setBlock(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;II)Z",
+		at = @At("HEAD"), cancellable = true)
+	private void esoterra_core$coldCampfires(BlockPos pos, BlockState state, int flags, int recursionLeft,
+		CallbackInfoReturnable<Boolean> cir) {
+		BlockState cold = CampfireBurnout.cold(state);
+		if (cold != state)
+			cir.setReturnValue(((WorldGenRegion) (Object) this).setBlock(pos, cold, flags, recursionLeft));
 	}
 }

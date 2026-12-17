@@ -13985,3 +13985,35 @@ the last stage, #151) merged first. Four cards (waxing, the stonecutter, the win
 **Checked** on 2026-12-17: `./gradlew build`: `esoterra-core-1.20.1-0.154.0.jar`, 15,330,710 bytes, SHA-256
 `1572fd41…299434fd`, in `builds` with its zip. GameTests 971 of 971 plain (on the merged tree), 979 of 979 with
 `-Pcompanions` and 971 of 971 with `-Pquests` (both before 0.153.0 merged in). Seen in a dev client joined to a dev server.
+
+## 194. Campfires that burn out, and go out while you sleep (0.155.0)
+
+From the thread "Make campfires burn out". Taran (2026-12-17): "Can you make campfires go out after about half a
+Minecraft day and sleeping puts out campfires?" Built on dev 38c54d44 (0.154.0). Four cards: generated campfires
+answered "Generate unlit"; topping up with logs, which campfires sleep puts out, and soul campfires built on Claude's
+picks.
+
+- **Burning out** (`kiln/CampfireBurnout`, `mixin/CampfireBlockEntityMixin`): a lit campfire, soul or not, burns
+  12,000 ticks (half a day) from its first lit tick, then goes out by itself with a soft fizz and a puff of smoke,
+  keeping the food on it. The clock is game time (`esoterra_core:lit_at` and `esoterra_core:burns_out_at` in the block
+  entity), so a campfire in a chunk left unloaded has burnt out when it next loads. Any unlit tick forgets the clock, so
+  whatever lights it next (a stick, flint and steel, a fire charge, a flaming arrow) starts a fresh half day.
+- **Logs** (`CampfireBlockMixin.addLog`): a log (`#minecraft:logs_that_burn`) used on a lit campfire, by hand or from
+  a Deployer, adds 6,000 ticks and is used up, up to a full day still to burn; past that it is kept. A log on a cold
+  campfire does nothing to it.
+- **Sleep**: a night slept through (Forge's `SleepFinishedTimeEvent`) records the game time in the overworld's saved
+  data (`esoterra_core_sleeps`); every campfire lit before it is out, in any dimension, loaded or not.
+- **Generated campfires** (`WorldGenRegionMixin`): a campfire a village or any other structure or feature sets down
+  while a chunk generates goes down cold, as its lanterns do (0.144.0).
+- **Bellows**: one blowing on a campfire burns it down twice as fast, as it cooks twice as fast; its goggles line says so.
+- **Jade** (`compat/jade/CampfireBurnTime`, a server data provider): a lit campfire shows "Burns for about N min more"
+  (real minutes), "(all the wood it will take)" once a log would be kept, and "Burning low: add a log" under a minute.
+- **Heat**: nothing else changed. Everything warmed by a campfire (crucibles, Furnaces, basins, boilers, the
+  sodium-sulfur battery) reads its `lit` state, so it cools when the campfire burns out. The quest book's campfire
+  and Warm quests and DESIGN.md say campfires need tending.
+- **Tests**: `CampfireBurnoutTests` (burning out with food kept and relighting, soul campfires, logs up to a full day,
+  sleep).
+
+**Checked** on 2026-12-17: `./gradlew build`: `esoterra-core-1.20.1-0.155.0.jar`, 15,340,714 bytes, SHA-256
+`f7ddeac2…a083feea`, in `builds` with its zip. GameTests 974 of 974 plain; seen in a dev client joined to a dev server
+with Jade.

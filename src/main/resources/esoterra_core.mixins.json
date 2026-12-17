@@ -26,6 +26,7 @@
     "BracketBlockItemMixin",
     "BracketedBlockEntityBehaviourAccessor",
     "BracketedBlockEntityBehaviourMixin",
+    "CampfireBlockEntityMixin",
     "CampfireBlockMixin",
     "CatSpawnerMixin",
     "CapManipulationBehaviourBaseMixin",
