@@ -29,6 +29,7 @@ import com.mcremix.silicon.CrystalPullingRecipe;
 import com.mcremix.thermite.ThermiteRecipe;
 import com.mcremix.uranium.CounterDial;
 import com.mcremix.uranium.Emanation;
+import com.mcremix.uranium.LeadPigBlock;
 import com.mcremix.uranium.LeadPigBlockEntity;
 import com.mcremix.uranium.RadiationCounterBlock;
 import com.mcremix.uranium.RadiationCounterBlockEntity;
@@ -50,6 +51,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
@@ -401,6 +403,38 @@ public class UraniumTests {
 			&& near(Radioactivity.of(drops.get(0)), 0.05), "broken, the pig should come away with the beads in it: "
 				+ drops);
 		h.succeed();
+	}
+
+	/**
+	 * A Lead Pig (cast as a pig since 0.152.0) is set down with its snout toward whoever set it down, and its outline
+	 * turns with it: the snout sticks out past the head on that side and not on the tail's.
+	 */
+	@GameTest(template = GT.PLATFORM)
+	public static void aLeadPigFacesWhoeverSetItDown(GameTestHelper h) {
+		BlockPos at = p(4, 2, 4);
+		TestPlayer player = GT.player(h, p(4, 2, 6));
+		player.setYRot(180); // looking north, at the pig
+		ItemStack stack = ModUranium.LEAD_PIG.asStack();
+		player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+		BlockHitResult hit = new BlockHitResult(h.absoluteVec(Vec3.atBottomCenterOf(at)), Direction.UP,
+			h.absolutePos(at.below()), false);
+		BlockState placed = ModUranium.LEAD_PIG.get().getStateForPlacement(
+			new net.minecraft.world.item.context.BlockPlaceContext(player, InteractionHand.MAIN_HAND, stack, hit));
+		h.assertTrue(placed != null && placed.getValue(LeadPigBlock.FACING) == Direction.SOUTH,
+			"a pig set down by a player looking north should face south, toward them: " + placed);
+		for (Direction facing : Direction.Plane.HORIZONTAL) {
+			var shape = ModUranium.LEAD_PIG.getDefaultState().setValue(LeadPigBlock.FACING, facing)
+				.getShape(h.getLevel(), h.absolutePos(at));
+			Vec3 snout = new Vec3(0.5 + facing.getStepX() * 0.4, 6.5 / 16, 0.5 + facing.getStepZ() * 0.4);
+			Vec3 tail = new Vec3(0.5 - facing.getStepX() * 0.47, 6.5 / 16, 0.5 - facing.getStepZ() * 0.47);
+			h.assertTrue(contains(shape, snout) && !contains(shape, tail),
+				"a pig facing " + facing + " should have its snout on that side and nothing past its tail");
+		}
+		h.succeed();
+	}
+
+	private static boolean contains(net.minecraft.world.phys.shapes.VoxelShape shape, Vec3 p) {
+		return shape.toAabbs().stream().anyMatch(b -> b.contains(p));
 	}
 
 	/** A survival player, not in the world, whom radiation can hurt. */

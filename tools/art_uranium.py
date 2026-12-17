@@ -360,77 +360,102 @@ for _r in range(READINGS):
 # black blades in a dark warm grey (K), so nothing goes near black.
 LEAD = {'G': '#B2B5C0', 'h': '#989CAC', 'l': '#84899B', 'm': '#717689', 's': '#5F6377', 'o': '#4F5368', 'd': '#43465B',
         'Y': '#D8B24C', 'y': '#B48E34', 'K': '#4A4440'}
-# The pot is cast round, so each side shows the same bands across it (dark edge, lit band left of the middle, the
-# body, the shaded band, the far edge), and the model's square body reads as a drum. Its sides show columns 4 to 11,
-# rows 7 to 15: the lid's shadow along the top, a raised band round the middle (lit along its top, shadow under it)
-# and its foot darker where it stands.
-PIG_BANDS = 'mlhlmmso'  # columns 4 to 11
-PIG_ROWS = {7: 1, 8: 0, 9: 0, 10: 0, 11: -1, 12: 0, 13: 1, 14: 0, 15: 1}  # a row's shade: up (lighter) or down
-PIG_ORDER = 'Ghlmsod'
+# Since 0.152.0 (Taran: "make the lead pig shaped like an actual Minecraft pig") the pot is cast as a pig, blocky as
+# the game's: four legs, a body whose back is the lid, a head with a snout. gen_uranium.pig_model draws it facing north
+# and lets each face take the texture's pixels where the game's own UVs would put them (a north or south face's columns
+# are x, an east or west face's z, rows 16 - y), so each drawing below is laid out in the model's own coordinates.
+# The surfaces are cast lead, quiet as a block face is: soft lighter patches where the mould ran, a shadow under each
+# step, nothing near black.
+
+# The body (y 3 to 8, rows 8 to 12) and the legs under it (y 0 to 3, rows 13 to 15): the lid's shadow along the top,
+# two soft patches on the flank, the belly a step darker, and the legs darkening to the feet.
+PIG_BODY = rows_of('''
+    mmmmmmmmmmmmmmmm
+    mmmmmmmmmmmmmmmm
+    mmmmmmmmmmmmmmmm
+    mmmmmmmmmmmmmmmm
+    mmmmmmmmmmmmmmmm
+    mmmmmmmmmmmmmmmm
+    mmmmmmmmmmmmmmmm
+    mmmmmmmmmmmmmmmm
+    ssssssssssssssss
+    mmmllllmmmmmmlll
+    mmmmmmmmmmmmmmmm
+    mmmmmmmmmmmmmmmm
+    ssmmmmssssmmmmss
+    llllllllllllllll
+    mmmmmmmmmmmmmmmm
+    oooooooooooooooo
+''')
+texture('block/lead_pig_body', lambda: H.draw(PIG_BODY, LEAD))
 
 
-def pig_side():
+# The back, which is the lid: its top (columns 4 to 11, rows 6 to 14) with an edge lit on the top and left and shaded on
+# the bottom and right, and the hazard trefoil painted round the knob; its sides (rows 4 and 5, lit along the top); the
+# knob's top (columns 7 and 8, rows 2 and 3, lit on its upper left) and sides (rows 0 and 1).
+# The trefoil (columns 5 to 10, rows 7 to 13): one blade toward the tail and two toward the head, the knob its hub.
+PIG_TREFOIL = rows_of('''
+    mKYYKm
+    KKYYKK
+    YYYYYY
+    YYYYYY
+    YYKKyy
+    mYKKym
+    mmKKmm
+''')
+
+
+def pig_lid():
     rows = []
     for y in range(16):
-        k = PIG_ROWS.get(y, 0)
         row = ''
         for x in range(16):
-            band = PIG_BANDS[(x - 4) % 8]
-            row += PIG_ORDER[max(1, min(len(PIG_ORDER) - 1, PIG_ORDER.index(band) + k))]
-        rows.append(row)
-    return rows
-
-
-texture('block/lead_pig_side', lambda: H.draw(pig_side(), LEAD))
-
-
-# The lid's top (columns and rows 3.5 to 12.5): its edge turned down, lit on the top and left and shaded on the bottom
-# and right, and on it the hazard trefoil painted round the knob (the knob is the trefoil's hub): three blades, one
-# pointing down and two up, on a yellow disc.
-def pig_top():
-    rows = []
-    for y in range(16):
-        row = ''
-        for x in range(16):
-            cx, cy = x + .5 - 8, y + .5 - 8
-            d = math.hypot(cx, cy)
-            if x in (3, 12) or y in (3, 12):
-                lit, shaded = x == 3 or y == 3, x == 12 or y == 12
-                row += 'h' if lit and not shaded else 's' if shaded and not lit else 'l'
-                continue
-            if x in (4, 11) or y in (4, 11):
-                row += 'l' if (x == 4 or y == 4) and not (x == 11 or y == 11) else 'm'
-                continue
-            if not (4 < x < 11 and 4 < y < 11):
-                row += 'm'
-                continue
-            angle = math.degrees(math.atan2(cy, cx)) % 360  # 90 is straight down
-            blade = any(abs((angle - a + 180) % 360 - 180) < 27 for a in (90, 210, 330))
-            if blade and 1.4 < d < 3.2:
-                row += 'K'
-            elif d < 3.5:
-                row += 'y' if cx + cy > 3.2 else 'Y'
+            if y < 6 or not 4 <= x <= 11 or y > 14:
+                row += 'l'
+            elif x == 4 or y == 6:
+                row += 'h' if not (x == 11 or y == 14) else 'l'
+            elif x == 11 or y == 14:
+                row += 's'
             else:
                 row += 'm'
         rows.append(row)
-    return rows
-
-
-texture('block/lead_pig_top', lambda: H.draw(pig_top(), LEAD))
-
-
-# The lid's edge (rows 0 and 1, lit along the top) and the knob: its sides the same rows, its top (columns 7 and 8,
-# rows 2 and 3) a dome lit on its upper left. The rest repeats the edge for the particles.
-def pig_lid():
-    lit = ''.join(PIG_ORDER[max(1, PIG_ORDER.index(PIG_BANDS[(x - 4) % 8]) - 1)] for x in range(16))
-    rows = [lit, ''.join(PIG_BANDS[(x - 4) % 8] for x in range(16))]
-    rows += [rows[1]] * 14
+    rows = H.lay(rows, PIG_TREFOIL, 5, 7)
+    rows[4] = 'h' * 16  # the sides' lit top row, over row 5
     rows[2] = rows[2][:7] + 'Gh' + rows[2][9:]
     rows[3] = rows[3][:7] + 'hl' + rows[3][9:]
     return rows
 
 
 texture('block/lead_pig_lid', lambda: H.draw(pig_lid(), LEAD))
-# Underneath: the lid's underside round the edge (columns and rows 3 and 12) and the pot's foot, in shade
-PIG_BOTTOM = H.lay(['s' * 16] * 16, ['o' * 10] + ['o' + 's' * 8 + 'o'] * 8 + ['o' * 10], 3, 3)
-texture('block/lead_pig_bottom', lambda: H.draw(PIG_BOTTOM, LEAD))
+
+
+# The head (x 5 to 11, y 4 to 10, z 2 to 6): its face (columns 5 to 10, rows 6 to 11) with two eyes just above the
+# snout at its corners, as the game's pig has them (a dark pupil outside, a glint inside, row 7), its brow lit; its
+# sides (columns 0 to 3) and top (rows 2 to 5) the plain cast, a shade under the jaw.
+PIG_HEAD = rows_of('''
+    mmmmmmmmmmmmmmmm
+    mmmmmmmmmmmmmmmm
+    mmmmmmmmmmmmmmmm
+    mmmmmmmmmmmmmmmm
+    mmmmmmmmmmmmmmmm
+    mmmmmmmmmmmmmmmm
+    llllllllllllllll
+    mmmmmdGmmGdmmmmm
+    mmmmmmmmmmmmmmmm
+    mmmmmmmmmmmmmmmm
+    mmmmmmmmmmmmmmmm
+    ssssssssssssssss
+    mmmmmmmmmmmmmmmm
+    mmmmmmmmmmmmmmmm
+    mmmmmmmmmmmmmmmm
+    mmmmmmmmmmmmmmmm
+''')
+texture('block/lead_pig_head', lambda: H.draw(PIG_HEAD, LEAD))
+
+# The snout (x 6 to 10, y 5 to 8, z 1 to 2): its end (columns 6 to 9, rows 8 to 10) lighter, standing out, with two
+# nostrils; its sides and top the same light lead.
+PIG_SNOUT = H.lay(['l' * 16] * 16, ['hhhh', 'slls', 'mmmm'], 6, 8)
+texture('block/lead_pig_snout', lambda: H.draw(PIG_SNOUT, LEAD))
+
+# Underneath, in shade: the belly and the soles of the feet
+texture('block/lead_pig_bottom', lambda: H.draw(['s' * 16] * 16, LEAD))

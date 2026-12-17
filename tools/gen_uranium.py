@@ -263,25 +263,43 @@ def counter_model(reading):
 
 def pig_model():
     """
-    A Lead Pig (LeadPigBlock): a squat pot of lead eight pixels across and nine high, a lid a pixel wider all round on
-    it, and a knob on the lid.
+    A Lead Pig (LeadPigBlock), cast as the game's pig since 0.152.0 and drawn facing north: four legs, a body eight
+    pixels wide and nine long whose back is the lid, with the knob on it, and a head with a snout. Each face takes its
+    texture's pixels where the game's own UVs would (art_uranium lays the drawings out to match), but for the few that
+    name their rows.
     """
-    side, lid, top, bottom = '#side', '#lid', '#top', '#bottom'
-    body = {'from': [4, 0, 4], 'to': [12, 9, 12], 'faces': {
-        d: face(side, [4, 7, 12, 16]) for d in ('north', 'south', 'west', 'east')}}
-    body['faces']['down'] = face(bottom, [4, 4, 12, 12], 'down')
-    cap = {'from': [3.5, 9, 3.5], 'to': [12.5, 11, 12.5], 'faces': {
-        d: face(lid, [3.5, 0, 12.5, 2]) for d in ('north', 'south', 'west', 'east')}}
-    cap['faces']['up'] = face(top, [3.5, 3.5, 12.5, 12.5])
-    cap['faces']['down'] = face(bottom, [3.5, 3.5, 12.5, 12.5])
-    knob = {'from': [7, 11, 7], 'to': [9, 12.5, 9], 'faces': {
-        d: face(lid, [7, 0, 9, 1.5]) for d in ('north', 'south', 'west', 'east')}}
-    knob['faces']['up'] = face(lid, [7, 2, 9, 4])
+    def uv(d, f, t):
+        (x0, y0, z0), (x1, y1, z1) = f, t
+        return {'north': [16 - x1, 16 - y1, 16 - x0, 16 - y0], 'south': [x0, 16 - y1, x1, 16 - y0],
+                'west': [z0, 16 - y1, z1, 16 - y0], 'east': [16 - z1, 16 - y1, 16 - z0, 16 - y0],
+                'up': [x0, z0, x1, z1], 'down': [x0, 16 - z1, x1, 16 - z0]}[d]
+
+    def part(f, t, faces):
+        """faces: direction -> texture, or (texture, uv)."""
+        out = {}
+        for d, tex in faces.items():
+            tex, u = tex if isinstance(tex, tuple) else (tex, uv(d, f, t))
+            out[d] = face(tex, u, 'down' if d == 'down' and f[1] == 0 else None)
+        return {'from': list(f), 'to': list(t), 'faces': out}
+
+    sides = ('north', 'south', 'west', 'east')
+    legs = [part((x, 0, z), (x + 2, 3, z + 2), dict({d: '#body' for d in sides}, down='#bottom'))
+            for x in (5, 9) for z in (7, 12)]
+    body = part((4, 3, 6), (12, 8, 15), dict({d: '#body' for d in sides}, down='#bottom'))
+    lid = part((4, 8, 6), (12, 10, 15), dict(
+        {d: ('#lid', [0, 4, 9 if d in ('west', 'east') else 8, 6]) for d in sides}, up='#lid'))
+    knob = part((7, 10, 9), (9, 11, 11), dict({d: ('#lid', [7, 0, 9, 1]) for d in sides}, up=('#lid', [7, 2, 9, 4])))
+    head = part((5, 4, 2), (11, 10, 6), {'north': '#head', 'west': ('#head', [0, 6, 4, 12]),
+                                          'east': ('#head', [0, 6, 4, 12]), 'up': '#head',
+                                          'down': ('#bottom', [5, 2, 11, 6])})
+    snout = part((6, 5, 1), (10, 8, 2), {'north': '#snout', 'west': '#snout', 'east': '#snout', 'up': '#snout',
+                                          'down': '#snout'})
     return {'parent': 'minecraft:block/block',
-            'textures': {'side': 'esoterra_core:block/lead_pig_side', 'lid': 'esoterra_core:block/lead_pig_lid',
-                         'top': 'esoterra_core:block/lead_pig_top', 'bottom': 'esoterra_core:block/lead_pig_bottom',
-                         'particle': 'esoterra_core:block/lead_pig_side'},
-            'elements': [body, cap, knob]}
+            'textures': {'body': 'esoterra_core:block/lead_pig_body', 'lid': 'esoterra_core:block/lead_pig_lid',
+                         'head': 'esoterra_core:block/lead_pig_head', 'snout': 'esoterra_core:block/lead_pig_snout',
+                         'bottom': 'esoterra_core:block/lead_pig_bottom',
+                         'particle': 'esoterra_core:block/lead_pig_body'},
+            'elements': legs + [body, lid, knob, head, snout]}
 
 
 def models():
@@ -308,7 +326,9 @@ def models():
                        'model': f'esoterra_core:item/radiation_counter_{r}'} for r in range(1, READINGS)]})
 
     D.model('lead_pig', pig_model())
-    D.states('lead_pig', {'variants': {'': {'model': 'esoterra_core:block/lead_pig'}}})
+    # turned to face the player who set it down, its snout toward them
+    D.states('lead_pig', {'variants': {f'facing={facing}': dict(model='esoterra_core:block/lead_pig', **turn)
+                                       for facing, turn in TURN.items()}})
     D.item_model('lead_pig', {'parent': 'esoterra_core:block/lead_pig'})
 
 
@@ -508,7 +528,7 @@ def ponder_schematics():
     b[(3, 1, 1)] = ('minecraft:redstone_lamp', {'lit': 'false'})
     b[(2, 1, 4)] = ('create:depot', {})
     b[(2, 1, 3)] = ('esoterra_core:lead_block', {})
-    b[(0, 1, 3)] = ('esoterra_core:lead_pig', {}, {'id': ('string', 'esoterra_core:lead_pig')})
+    b[(0, 1, 3)] = ('esoterra_core:lead_pig', {'facing': 'east'}, {'id': ('string', 'esoterra_core:lead_pig')})
     G.lamp_post(b, 4, 4)
     G.save_structure('radiation_counter/intro', (5, 4, 5), b)
 
