@@ -14,7 +14,7 @@
       "item": "minecraft:bricks"
     },
     "I": {
-      "item": "create:industrial_iron_block"
+      "tag": "esoterra_core:plate_steel"
     },
     "S": {
       "item": "create:shaft"

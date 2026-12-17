@@ -20,6 +20,12 @@
     "esoterra_core:waxed_steel_block",
     "esoterra_core:waxed_exposed_steel_block",
     "#forge:storage_blocks/iron",
-    "#forge:storage_blocks/steel"
+    "#forge:storage_blocks/steel",
+    "esoterra_core:waxed_plate_steel_stairs",
+    "esoterra_core:waxed_plate_steel_slab",
+    "esoterra_core:waxed_plate_steel",
+    "esoterra_core:waxed_weathered_plate_steel_stairs",
+    "esoterra_core:waxed_weathered_plate_steel_slab",
+    "esoterra_core:waxed_weathered_plate_steel"
   ]
 }

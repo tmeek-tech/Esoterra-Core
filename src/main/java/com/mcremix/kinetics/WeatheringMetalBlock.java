@@ -19,7 +19,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * </ul>
  * Since 0.68.0 titanium blocks tint with heat instead ({@link TitaniumBlock}).
  */
-public class WeatheringMetalBlock extends Block implements WeatheringCopper {
+public class WeatheringMetalBlock extends Block implements SteelWeathering {
 	private final WeatherState stage;
 
 	public WeatheringMetalBlock(Properties properties, WeatherState stage) {
@@ -43,7 +43,6 @@ public class WeatheringMetalBlock extends Block implements WeatheringCopper {
 	 */
 	@Override
 	public void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-		if (Weathering.isWet(state, level, pos) || Weathering.rustierAbove(level, pos, stage))
-			Weathering.weatherAlone(state, level, pos, random);
+		SteelWeathering.rustTick(state, level, pos, random, stage);
 	}
 }

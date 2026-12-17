@@ -13943,3 +13943,45 @@ Minecraft pig?" Built on dev 5fd33044 (0.151.0).
 **Checked** on 2026-12-17: `./gradlew build`: `esoterra-core-1.20.1-0.152.0.jar`, 15,298,993 bytes, SHA-256
 `2f618271…a17fc6570`, in `builds` with its zip. GameTests 967 of 967 plain. Looked at in `tools/look_preview.py`
 (every facing).
+
+## 193. Plate steel: Create's industrial iron made from steel, with slabs and stairs, rusting in the wet (0.153.0)
+
+From the thread "Turn industrial iron into plate steel". Taran (2026-12-17): "Can you rename block of industrial iron
+to plate steel, change its recipe so four blocks of steel crafts 8 plate steel, and make slab and stair variations of
+it? Make plate steel weather into block of weathered iron but rename it to weathered plate steel." Built on dev
+7d97a1d3 (0.152.0). Four cards (waxing, the stonecutter, the windows' names, walls) built on Claude's picks.
+
+- **Names** (`kinetics/PlateSteel.setup`, at common setup): Create's Block of Industrial Iron is **Plate Steel** and its
+  Block of Weathered Iron **Weathered Plate Steel**; their windows and panes are Plate Steel Window (Pane) and Weathered
+  Plate Steel Window (Pane). A lang file can't put another mod's names over Create's: Forge's mod resources hand out
+  one mod's `assets/create/lang/en_us.json` (whichever comes first), and a key in our own namespace's file loses or
+  wins by the order namespaces happen to be read. So the six blocks are given this mod's keys
+  (`block.esoterra_core.plate_steel` and so on) through `BlockAccessor`, which sets `Block.descriptionId`. Plate steel
+  and weathered plate steel have Create-style summaries (Shift).
+- **Recipes** (`tools/gen_plate_steel.py`): four Blocks of Steel (`forge:storage_blocks/steel`) craft eight plate
+  steel; a stonecutter cuts a Block of Steel into two. Create's `industrial_iron_block_from_ingots_iron_stonecutting`
+  and `weathered_iron_block_from_ingots_iron_stonecutting` are off, so weathered plate steel comes only from the rain
+  or Create's fan washing it (its own splashing recipe; slabs and stairs get one too). Every look (bright, weathered,
+  waxed, waxed weathered) crafts four stairs or six slabs and cuts into one stairs or two slabs. The Bessemer
+  converter's cradle takes `#esoterra_core:plate_steel` (any of the four full blocks).
+- **The new blocks** (`registry/ModPlateSteel`): `plate_steel_stairs`, `plate_steel_slab`, the weathered pair, and
+  waxed twins of all six shapes (`waxed_plate_steel`, `waxed_weathered_plate_steel` and their stairs and slabs),
+  ten in all, each copying Create's block's properties, drawn in Create's own textures (`industrial_iron_block` and
+  `_top`). Tagged stairs, slabs, `mineable/pickaxe` and `create:wrench_pickup`; the waxed ones also
+  `esoterra_core:iron_and_steel`, so an anode's protection runs through them.
+- **Rusting** as a Block of Steel rusts (0.65.0): only while wet or under rustier iron, one stage only, both in fast
+  weathering and with it off. `kinetics/SteelWeathering` is the interface Blocks of Steel (`WeatheringMetalBlock`) and
+  the new `WeatheringMetalSlab` and `WeatheringMetalStairs` share; Create's two plain blocks are answered for by
+  `PlateSteel` (`Weathering.stage`, `isSteelBlock`, a branch for slow weathering, and `BlockMixin` giving bright plate
+  steel random ticks). Through vanilla's copper maps (`CopperRegistries`) an axe scrapes it back, honeycomb and paraffin
+  wax seal it, and acid strips it. `PlateSteel` keeps its blocks only once set up: it is asked about every block while
+  vanilla caches its block states at start-up, long before Create's blocks exist.
+- **Multiblocks** (`Blueprint.standsFor`): the cyclotron's magnet (95 blocks) and the Arc Furnace's deck take plate
+  steel in any look, so a yoke rusted in the rain still forms; coming apart, they give back bright plate steel. The
+  Ponder, quest and doc text says plate steel.
+- **Tests**: `PlateSteelTests` (names, recipes, rusting with stairs' facing and slabs' half kept, waxing, scraping,
+  acid, an Arc Furnace on a mixed deck); `GearboxTests.gearboxRecipes` now checks the iron stonecutting is gone.
+
+**Checked** on 2026-12-17: `./gradlew build`: `esoterra-core-1.20.1-0.153.0.jar`, 15,331,011 bytes, SHA-256
+`0181bfc1…a21a6004`, in `builds` with its zip. GameTests 971 of 971 plain, 979 of 979 with `-Pcompanions`, 971 of 971
+with `-Pquests`. Seen in a dev client joined to a dev server.

@@ -1391,11 +1391,11 @@ def data():
     # (BlastFurnaceSection, HotBlastStove) and come apart into it, each formed block dropping what went into its place
     G.write_json(G.data('esoterra_core', 'loot_tables', 'blocks', 'bessemer_converter.json'),
                  G.loot_self('bessemer_converter'))
-    # the converter: a brick-lined steel pot on a shaft in an industrial iron cradle
+    # the converter: a brick-lined steel pot on a shaft in a plate steel cradle
     G.recipe('bessemer_converter', {
         'type': 'minecraft:crafting_shaped', 'category': 'misc', 'pattern': ['P P', 'PBP', 'ISI'],
         'key': {'P': {'tag': 'forge:plates/steel'}, 'B': G.item('minecraft:bricks'),
-                'I': G.item('create:industrial_iron_block'), 'S': G.item('create:shaft')},
+                'I': {'tag': 'esoterra_core:plate_steel'}, 'S': G.item('create:shaft')},
         'result': G.item('esoterra_core:bessemer_converter')})
 
     for name, items, iron in ORES:

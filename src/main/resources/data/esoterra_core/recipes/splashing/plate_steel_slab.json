@@ -1,0 +1,13 @@
+{
+  "type": "create:splashing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:plate_steel_slab"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:weathered_plate_steel_slab"
+    }
+  ]
+}

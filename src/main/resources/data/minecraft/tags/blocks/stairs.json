@@ -7,6 +7,10 @@
     "esoterra_core:anorthosite_brick_stairs",
     "esoterra_core:fire_brick_stairs",
     "esoterra_core:pegmatite_stairs",
-    "esoterra_core:polished_pegmatite_stairs"
+    "esoterra_core:polished_pegmatite_stairs",
+    "esoterra_core:plate_steel_stairs",
+    "esoterra_core:waxed_plate_steel_stairs",
+    "esoterra_core:weathered_plate_steel_stairs",
+    "esoterra_core:waxed_weathered_plate_steel_stairs"
   ]
 }

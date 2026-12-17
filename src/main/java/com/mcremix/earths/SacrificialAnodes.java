@@ -10,7 +10,6 @@ import com.mcremix.McRemix;
 import com.mcremix.fluids.FluidPartMaterial;
 import com.mcremix.kinetics.TieredKinetic;
 import com.mcremix.kinetics.Weathering;
-import com.mcremix.kinetics.WeatheringMetalBlock;
 import com.mcremix.machines.MachineBody;
 
 import net.minecraft.core.BlockPos;
@@ -72,8 +71,8 @@ public final class SacrificialAnodes {
 
 	/**
 	 * Iron or steel, which carries an anode's protection on: this mod's iron and steel parts, machines, pipes, pumps and
-	 * tanks and its steel blocks, waxed or not; Immersive Weathering's iron, which rusts in stages; and anything in
-	 * {@code esoterra_core:iron_and_steel}, such as vanilla's blocks of iron, iron bars and iron doors.
+	 * tanks, its steel blocks and plate steel, waxed or not; Immersive Weathering's iron, which rusts in stages; and
+	 * anything in {@code esoterra_core:iron_and_steel}, such as vanilla's blocks of iron, iron bars and iron doors.
 	 */
 	public static boolean conducts(BlockState state) {
 		Block block = state.getBlock();
@@ -83,7 +82,7 @@ public final class SacrificialAnodes {
 			return machine.material().rusts();
 		if (block instanceof FluidPartMaterial.Part part)
 			return part.material().rusts();
-		if (block instanceof WeatheringMetalBlock)
+		if (Weathering.isSteelBlock(block))
 			return true;
 		if (state.is(IRON_AND_STEEL))
 			return true;

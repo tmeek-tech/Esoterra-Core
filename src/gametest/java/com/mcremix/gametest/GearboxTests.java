@@ -397,9 +397,10 @@ public class GearboxTests {
 		Block createCog = AllBlocks.COGWHEEL.get();
 		expectCraft(h, AllBlocks.GEARBOX.get(), null, createCog, null, createCog, AllBlocks.ANDESITE_CASING.get(), createCog,
 			null, createCog, null);
-		h.assertTrue(h.getLevel().getRecipeManager()
+		// Create's industrial iron is plate steel since 0.153.0, made from steel (PlateSteelTests)
+		h.assertFalse(h.getLevel().getRecipeManager()
 			.byKey(new ResourceLocation("create", "industrial_iron_block_from_ingots_iron_stonecutting")).isPresent(),
-			"Create's industrial iron block should still be stonecut from iron");
+			"Create's industrial iron, plate steel now, should no longer be stonecut from iron");
 		// Iron Casing (Taran, 0.23.0): an iron sheet applied to a stripped log, as Create makes copper casing
 		Recipe<?> casing = h.getLevel().getRecipeManager()
 			.byKey(McRemix.asResource("item_application/iron_casing_from_log")).orElse(null);

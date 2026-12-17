@@ -195,7 +195,7 @@ public class TitaniumScenes {
 		scene.idle(7);
 		scene.overlay().showText(90)
 			.attachKeyFrame()
-			.text("It goes up a block at a time: an industrial iron deck, girder posts and gantry, and copper casing round where the vessel goes")
+			.text("It goes up a block at a time: a plate steel deck, girder posts and gantry, and copper casing round where the vessel goes")
 			.pointAt(front)
 			.placeNearTarget();
 		scene.idle(100);

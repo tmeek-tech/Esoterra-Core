@@ -72,6 +72,11 @@ public class Weathering {
 		if (shielded(state, level, pos, stage, random))
 			return true;
 		if (!RemixConfig.get(RemixConfig.FAST_WEATHERING)) {
+			// Create's plate steel is a plain block, with no random tick of its own to rust it (0.153.0)
+			if (PlateSteel.isCreates(state.getBlock())) {
+				SteelWeathering.rustTick(state, level, pos, random, (WeatherState) stage);
+				return true;
+			}
 			if (!Patina.has(state))
 				return false;
 			// an iron or steel machine rusts only while wet, or under rustier iron, as iron parts do
@@ -140,6 +145,9 @@ public class Weathering {
 	/** The copper or rust stage of a block that weathers into other blocks, or null. */
 	@Nullable
 	public static Enum<?> stage(Block block) {
+		WeatherState plate = PlateSteel.stage(block);
+		if (plate != null)
+			return plate;
 		if (block instanceof TieredKinetic part) {
 			KineticVariant v = part.variant();
 			return v.material().weathers && !v.waxed() ? v.stage() : null;
@@ -155,7 +163,7 @@ public class Weathering {
 	/**
 	 * Iron that only rusts while wet, or under rustier iron: this mod's iron and steel parts and machines, its iron
 	 * pipes, pumps and tanks, and Immersive Weathering's iron unless ironRustsWhenDry is on; and this mod's steel
-	 * blocks.
+	 * blocks and plate steel.
 	 */
 	public static boolean onlyWhenWet(Block block, Enum<?> stage) {
 		if (block instanceof TieredKinetic part)
@@ -164,7 +172,7 @@ public class Weathering {
 			return machine.material().onlyWeathersWhenWet;
 		if (block instanceof FluidPartMaterial.Part part)
 			return part.material().rusts();
-		if (block instanceof WeatheringMetalBlock)
+		if (isSteelBlock(block))
 			return true;
 		return !(stage instanceof WeatherState) && !RemixConfig.get(RemixConfig.IRON_RUSTS_WHEN_DRY);
 	}
@@ -180,7 +188,7 @@ public class Weathering {
 			return machine.material().rusts();
 		if (block instanceof FluidPartMaterial.Part part)
 			return part.material().rusts();
-		if (block instanceof WeatheringMetalBlock)
+		if (isSteelBlock(block))
 			return true;
 		return !(stage instanceof WeatherState);
 	}
@@ -197,8 +205,17 @@ public class Weathering {
 	}
 
 	/**
+	 * A block of steel that rusts as Blocks of Steel do, only to its first stage: Blocks of Steel, and plate steel, its
+	 * slabs and its stairs (0.153.0).
+	 */
+	public static boolean isSteelBlock(Block block) {
+		return block instanceof SteelWeathering || PlateSteel.isCreates(block);
+	}
+
+	/**
 	 * The furthest a block weathers, whatever its spot: steel's first stage of rust (Taran, 0.28.0), the one stage of a
-	 * steel block ({@link WeatheringMetalBlock}), and the last stage for everything else.
+	 * steel block ({@link WeatheringMetalBlock}) and of plate steel ({@link PlateSteel}), and the last stage for
+	 * everything else.
 	 */
 	public static WeatherState lastStage(Block block) {
 		if (block instanceof TieredKinetic part)
@@ -207,7 +224,7 @@ public class Weathering {
 			return machine.material().lastStage();
 		if (block instanceof FluidPartMaterial.Part part)
 			return part.material().lastStage();
-		if (block instanceof WeatheringMetalBlock)
+		if (isSteelBlock(block))
 			return WeatherState.EXPOSED;
 		return WeatherState.OXIDIZED;
 	}
