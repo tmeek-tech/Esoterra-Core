@@ -1,7 +1,19 @@
 {
   "variants": {
-    "": {
+    "facing=north": {
       "model": "esoterra_core:block/lead_pig"
+    },
+    "facing=south": {
+      "model": "esoterra_core:block/lead_pig",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "esoterra_core:block/lead_pig",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "esoterra_core:block/lead_pig",
+      "y": 270
     }
   }
 }

@@ -13922,3 +13922,24 @@ loose flint. Built on dev 2a738a81 (0.150.0).
 `989172df…25783cd8`, in `builds` with its zip. GameTests 966 of 966 plain, 974 of 974 with `-Pcompanions`, 966 of
 966 with `-Pquests`.
 
+## 192. The Lead Pig shaped like a pig (0.152.0)
+
+From the thread "Shape the lead pig like a pig". Taran (2026-12-17): "Can you make the lead pig shaped like an actual
+Minecraft pig?" Built on dev 5fd33044 (0.151.0).
+
+- **The model** (`gen_uranium.pig_model`): the game's pig, blocky, facing north: four 2 x 3 x 2 legs, a body 8 px wide
+  and 9 long, its back the lid (2 px, with the knob in the trefoil's middle), a 6 x 6 x 4 head and a 4 x 3 snout. No
+  ears or tail, as the game's pig has none. The lid's trefoil is hand-drawn now (`PIG_TREFOIL`), one blade toward the
+  tail and two toward the head.
+- **Textures** (`art_uranium.py`): `lead_pig_body`, `_lid`, `_head`, `_snout`, `_bottom`, each laid out where the
+  game's own UVs fall on its part. Eyes at the face's corners just above the snout, a dark pupil outside and a glint
+  inside, and nostrils at the ends of the snout's middle row, both where vanilla's `entity/pig/pig.png` has them.
+  `lead_pig_side` and `lead_pig_top` are gone.
+- **Facing** (`LeadPigBlock.FACING`): set down with its snout toward the player; turns with structure rotation and
+  mirror; the outline (`SHAPES`) is the legs, body and lid, knob, head and snout, turned with it. The radiation Ponder
+  scene's pig faces east, side on to the camera.
+- **Tests**: `UraniumTests.aLeadPigFacesWhoeverSetItDown`.
+
+**Checked** on 2026-12-17: `./gradlew build`: `esoterra-core-1.20.1-0.152.0.jar`, 15,298,993 bytes, SHA-256
+`2f618271…a17fc6570`, in `builds` with its zip. GameTests 967 of 967 plain. Looked at in `tools/look_preview.py`
+(every facing).
