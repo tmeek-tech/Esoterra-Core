@@ -30,7 +30,7 @@ Power Grid's heaters (heating coil, basin heater) count by their real temperatur
 
 Visual language: the furnace swaps to a lit model and glows brighter per level (light 9 / 12 / 14 / 15). Small flames lick out of the firebox at Warm, full flames at Hot and Searing, blue soul flames at Blazing; Searing and up spit lava sparks; chimney smoke thickens with heat. Each item in the chamber shows its own state: smoke while firing, drifting ash when the furnace is too cold for it. Engineer's Goggles show the exact level, fuel left, and what each slot is waiting for.
 
-Recipes declare a **minimum heat**; every level above the minimum halves the time, and a recipe can name a bonus heat that doubles its output. A low-heat device is still the right tool for low-heat jobs: wood is cheap and plentiful, and a campfire-heated furnace never needs fuel at all.
+Recipes declare a **minimum heat**; every level above the minimum halves the time, and a recipe can name a bonus heat that doubles its output. A low-heat device is still the right tool for low-heat jobs: wood is cheap and plentiful, and a campfire-heated furnace never needs fuel of its own, only a log on the campfire now and then (a campfire burns half a day, since 0.155.0).
 
 **Steam boilers.** A furnace heats a Create boiler standing on it, the way a blaze burner does, and its own fire maps onto Create's boiler heat:
 

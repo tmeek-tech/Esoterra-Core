@@ -231,8 +231,9 @@ c.q('ores', 1, 1, 'Real Ores', 'A few big bodies, not specks everywhere', [
 ], [check()], deps=['flint'], icon='esoterra_core:hematite')
 c.q('campfire', 2, -1, 'Food Goes on the Fire', "Vanilla's furnaces have gone cold", [
 	"Vanilla's furnace, smoker and blast furnace have gone cold: no menus, no smelting.",
-	"Cook on a campfire. It goes down unlit, so hold use on it with a stick and rub until it catches. Later, an "
-	"Encased Fan blowing through fire smokes food in bulk.",
+	"Cook on a campfire. It goes down unlit, so hold use on it with a stick and rub until it catches. It burns "
+	"half a day, and nobody tends it while you sleep: toss a log on to keep it going. Later, an Encased Fan blowing "
+	"through fire smokes food in bulk.",
 ], [item('minecraft:campfire')], deps=['flint'])
 c.q('furnace', 2, 0, 'The Furnace', 'No menu, and a cut-open front', [
 	"The furnace recipe now makes the Furnace, and it has no menu. Click things to fire into the upper chamber and "
@@ -249,7 +250,7 @@ c.q('charcoal', 3, 0, 'Warm: Charcoal', 'One scale for every fire', [
 	"Every fire sits on one scale: {Warm}, {Hot}, {Searing}, {Blazing}. Each recipe has a minimum, and every level "
 	"above it halves the time.",
 	"Wood burns {Warm}, as does a campfire or magma block under the Furnace: enough to char logs and bake clay into "
-	"bricks and terracotta. A Furnace on a campfire stays {Warm} forever, for free.",
+	"bricks and terracotta. A Furnace on a campfire stays {Warm} for free, as long as you keep the campfire fed.",
 ], [item('minecraft:charcoal')], deps=['furnace'])
 c.q('hot', 4, 0, 'Hot: Glass and Roasting', 'Charcoal and coal burn Hot', [
 	"Charcoal and coal burn {Hot}, as does fire or lava under the Furnace: enough for glass, smooth stone and bronze.",

@@ -93,7 +93,7 @@
 			description: [
 				"Vanilla's furnace, smoker and blast furnace have gone cold: no menus, no smelting."
 				""
-				"Cook on a campfire. It goes down unlit, so hold use on it with a stick and rub until it catches. Later, an Encased Fan blowing through fire smokes food in bulk."
+				"Cook on a campfire. It goes down unlit, so hold use on it with a stick and rub until it catches. It burns half a day, and nobody tends it while you sleep: toss a log on to keep it going. Later, an Encased Fan blowing through fire smokes food in bulk."
 			]
 			id: "2A24C5248E6A15BB"
 			rewards: [ ]
@@ -166,7 +166,7 @@
 			description: [
 				"Every fire sits on one scale: &eWarm&r, &6Hot&r, &cSearing&r, &bBlazing&r. Each recipe has a minimum, and every level above it halves the time."
 				""
-				"Wood burns &eWarm&r, as does a campfire or magma block under the Furnace: enough to char logs and bake clay into bricks and terracotta. A Furnace on a campfire stays &eWarm&r forever, for free."
+				"Wood burns &eWarm&r, as does a campfire or magma block under the Furnace: enough to char logs and bake clay into bricks and terracotta. A Furnace on a campfire stays &eWarm&r for free, as long as you keep the campfire fed."
 			]
 			id: "466E58C303880A27"
 			rewards: [ ]
