@@ -11,7 +11,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.WeatheringCopper.WeatherState;
 
 /**
- * Plate steel (0.153.0, Taran: "Can you rename block of industrial iron to plate steel, change its recipe so four
+ * Plate steel (0.154.0, Taran: "Can you rename block of industrial iron to plate steel, change its recipe so four
  * blocks of steel crafts 8 plate steel, and make slab and stair variations of it? Make plate steel weather into block
  * of weathered iron but rename it to weathered plate steel."): Create's Block of Industrial Iron and Block of Weathered
  * Iron, renamed, made from steel and rusting one into the other as a Block of Steel rusts, only while wet or under

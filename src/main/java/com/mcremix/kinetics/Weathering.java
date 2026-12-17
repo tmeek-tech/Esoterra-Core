@@ -72,7 +72,7 @@ public class Weathering {
 		if (shielded(state, level, pos, stage, random))
 			return true;
 		if (!RemixConfig.get(RemixConfig.FAST_WEATHERING)) {
-			// Create's plate steel is a plain block, with no random tick of its own to rust it (0.153.0)
+			// Create's plate steel is a plain block, with no random tick of its own to rust it (0.154.0)
 			if (PlateSteel.isCreates(state.getBlock())) {
 				SteelWeathering.rustTick(state, level, pos, random, (WeatherState) stage);
 				return true;
@@ -206,7 +206,7 @@ public class Weathering {
 
 	/**
 	 * A block of steel that rusts as Blocks of Steel do, only to its first stage: Blocks of Steel, and plate steel, its
-	 * slabs and its stairs (0.153.0).
+	 * slabs and its stairs (0.154.0).
 	 */
 	public static boolean isSteelBlock(Block block) {
 		return block instanceof SteelWeathering || PlateSteel.isCreates(block);

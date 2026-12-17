@@ -209,7 +209,7 @@ public final class Blueprint {
 
 	/**
 	 * The block a placed one counts as in a blueprint: itself, but for plate steel in any form, weathered or waxed,
-	 * which counts as Create's plate steel (0.153.0), so a yoke rusted in the rain still forms. A multiblock coming apart
+	 * which counts as Create's plate steel (0.154.0), so a yoke rusted in the rain still forms. A multiblock coming apart
 	 * gives back bright plate steel.
 	 */
 	public static Block standsFor(Block block) {

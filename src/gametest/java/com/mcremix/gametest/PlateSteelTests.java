@@ -40,7 +40,7 @@ import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
 /**
- * Plate steel (0.153.0, Taran: "Can you rename block of industrial iron to plate steel, change its recipe so four
+ * Plate steel (0.154.0, Taran: "Can you rename block of industrial iron to plate steel, change its recipe so four
  * blocks of steel crafts 8 plate steel, and make slab and stair variations of it? Make plate steel weather into block
  * of weathered iron but rename it to weathered plate steel."): BUILD_NOTES section 193.
  */

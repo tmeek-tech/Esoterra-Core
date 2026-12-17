@@ -15,7 +15,7 @@ import net.minecraft.world.level.block.state.BlockState;
 /**
  * Create's copper pipes, pumps and tanks get random ticks while they have further to weather, and so does steel that
  * rusted past its first stage before 0.28.0, waxed or not, until it is brought back to it ({@link Weathering}); and
- * Create's plate steel (its industrial iron), which rusts into weathered plate steel since 0.153.0.
+ * Create's plate steel (its industrial iron), which rusts into weathered plate steel since 0.154.0.
  */
 @Mixin(Block.class)
 public abstract class BlockMixin {

@@ -13943,12 +13943,13 @@ Minecraft pig?" Built on dev 5fd33044 (0.151.0).
 `2f618271…a17fc6570`, in `builds` with its zip. GameTests 967 of 967 plain. Looked at in `tools/look_preview.py`
 (every facing).
 
-## 193. Plate steel: Create's industrial iron made from steel, with slabs and stairs, rusting in the wet (0.153.0)
+## 193. Plate steel: Create's industrial iron made from steel, with slabs and stairs, rusting in the wet (0.154.0)
 
 From the thread "Turn industrial iron into plate steel". Taran (2026-12-17): "Can you rename block of industrial iron
 to plate steel, change its recipe so four blocks of steel crafts 8 plate steel, and make slab and stair variations of
 it? Make plate steel weather into block of weathered iron but rename it to weathered plate steel." Built on dev
-7d97a1d3 (0.152.0). Four cards (waxing, the stonecutter, the windows' names, walls) built on Claude's picks.
+7d97a1d3 (0.152.0) as 0.153.0, then renumbered and merged onto dev aaed38f0 when 0.153.0 (every block weathering to
+the last stage, #151) merged first. Four cards (waxing, the stonecutter, the windows' names, walls) built on Claude's picks.
 
 - **Names** (`kinetics/PlateSteel.setup`, at common setup): Create's Block of Industrial Iron is **Plate Steel** and its
   Block of Weathered Iron **Weathered Plate Steel**; their windows and panes are Plate Steel Window (Pane) and Weathered
@@ -13981,6 +13982,6 @@ it? Make plate steel weather into block of weathered iron but rename it to weath
 - **Tests**: `PlateSteelTests` (names, recipes, rusting with stairs' facing and slabs' half kept, waxing, scraping,
   acid, an Arc Furnace on a mixed deck); `GearboxTests.gearboxRecipes` now checks the iron stonecutting is gone.
 
-**Checked** on 2026-12-17: `./gradlew build`: `esoterra-core-1.20.1-0.153.0.jar`, 15,331,011 bytes, SHA-256
-`0181bfc1…a21a6004`, in `builds` with its zip. GameTests 971 of 971 plain, 979 of 979 with `-Pcompanions`, 971 of 971
-with `-Pquests`. Seen in a dev client joined to a dev server.
+**Checked** on 2026-12-17: `./gradlew build`: `esoterra-core-1.20.1-0.154.0.jar`, 15,330,710 bytes, SHA-256
+`1572fd41…299434fd`, in `builds` with its zip. GameTests 971 of 971 plain (on the merged tree), 979 of 979 with
+`-Pcompanions` and 971 of 971 with `-Pquests` (both before 0.153.0 merged in). Seen in a dev client joined to a dev server.

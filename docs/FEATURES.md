@@ -379,7 +379,7 @@ axe scrapes a block back and it weathers to the same stage again; honeycomb keep
 wet, in rain or water, so indoor machines stay free of friction and iron under a roof stays clean; but rust runs
 down, so dry iron under rustier iron rusts too, never past the block above it. A Block of Steel rusts too, only while
 wet and one stage, to Exposed Steel, spotted with rust; it has a waxed twin. **Plate Steel** (Create's Block of
-Industrial Iron, renamed since 0.153.0) rusts the same way into **Weathered Plate Steel** (Create's Block of Weathered
+Industrial Iron, renamed since 0.154.0) rusts the same way into **Weathered Plate Steel** (Create's Block of Weathered
 Iron), as do its slabs and stairs; four Blocks of Steel craft eight, a stonecutter cuts a Block of Steel into two and
 plate steel into slabs and stairs, and every form has a waxed twin. Create's iron windows made from it go by its name
 too. A Block of Titanium never weathers in the rain; heat colours it instead (see Titanium below). The pace and the

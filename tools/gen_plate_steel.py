@@ -1,5 +1,5 @@
 """
-Plate steel (0.153.0, Taran: "Can you rename block of industrial iron to plate steel, change its recipe so four blocks
+Plate steel (0.154.0, Taran: "Can you rename block of industrial iron to plate steel, change its recipe so four blocks
 of steel crafts 8 plate steel, and make slab and stair variations of it? Make plate steel weather into block of
 weathered iron but rename it to weathered plate steel."): Create's Block of Industrial Iron and Block of Weathered Iron
 are Plate Steel and Weathered Plate Steel (com.mcremix.kinetics.PlateSteel gives them this mod's lang keys), made from

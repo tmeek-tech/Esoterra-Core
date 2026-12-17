@@ -18,7 +18,7 @@ import net.minecraft.world.level.block.WeatheringCopper.WeatherState;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * Plate steel's slabs and stairs and its waxed twins (0.153.0, {@link PlateSteel}): the blocks themselves are Create's
+ * Plate steel's slabs and stairs and its waxed twins (0.154.0, {@link PlateSteel}): the blocks themselves are Create's
  * Block of Industrial Iron and Block of Weathered Iron, renamed. Each bright one rusts into its weathered one only while
  * wet or under rustier iron, and goes no further, as a Block of Steel does; an axe scrapes it back, and honeycomb or
  * paraffin wax seals either in a waxed twin that never changes. Everything is as hard as Create's blocks and sounds as
