@@ -7,6 +7,10 @@
     "minecraft:birch_forest",
     "minecraft:old_growth_birch_forest",
     {
+      "id": "#esoterra_depths:rock/granite",
+      "required": false
+    },
+    {
       "id": "#forge:is_mountain",
       "required": false
     },
