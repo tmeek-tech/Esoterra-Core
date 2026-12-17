@@ -712,7 +712,6 @@ unchanged: their own random ticks are what `fastWeathering = false` falls back t
 |---|---|---|
 | `fastWeathering` | true | Every copper and iron block weathers by these rules. Off: each block's own mod's rules, as in 0.8.0 |
 | `weatheringDays` | 0.5 (0.2 to 20) | Average days from fresh to the last stage: a chance of 3 / (days x 17.58) on each random tick, 0.341 by default, so a stage every 2.9 random ticks (about 3.3 minutes) |
-| `variedWeathering` | true | Each spot's final stage is `1 + RandomSource.create(Mth.getSeed(pos) ^ worldSeed).nextInt(3)`: exposed, weathered or oxidized/rusted, a third each, fixed for the spot. Off: all the way |
 | `ironRustsWhenDry` | false | Immersive Weathering's iron also rusts when dry, as copper oxidizes. Off: only while wet, as this mod's iron parts always do. Named `dryIronRusts` (default true) in 0.8.1; renamed in 0.8.2 so worlds that ran 0.8.1 get the new default instead of keeping the old value |
 
 "Wet" is unchanged from 0.1.0: waterlogged, rain on the block or the block above it, or water beside it. A door weathers
@@ -744,7 +743,7 @@ In game (by GameTest; see TEST_REPORT.md):
 - [x] With IW: its plate iron, cut iron slab, iron bars, trapdoor and doors rust to their final stage while wet, a
       door's upper half with its lower half, waterlogging kept; dry ones stay clean. With `ironRustsWhenDry` on, dry
       ones rust too, and a dry iron shaft still does not.
-- [x] `variedWeathering` off: copper goes all the way. `fastWeathering` off: vanilla's neighbour rule is back, dry
+- [x] Every spot weathers all the way (0.153.0; `variedWeathering` removed). `fastWeathering` off: vanilla's neighbour rule is back, dry
       iron parts still do not count as fresher copper, and wet iron parts rust all the way at the old pace.
 - [ ] A build in a played world over a day, in rain and in the dry (not done this round).
 

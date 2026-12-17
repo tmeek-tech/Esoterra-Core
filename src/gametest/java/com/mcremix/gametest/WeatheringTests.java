@@ -118,11 +118,7 @@ public class WeatheringTests {
 			1 / chance, chance, Weathering.chancePerRandomTick());
 		h.assertTrue(doneInADay >= floor.size() * 0.9f, "nine in ten blocks should reach their final stage within a day, "
 			+ doneInADay + " of " + floor.size() + " did");
-		h.assertTrue(stages[0] == 0 && stages[1] == 0,
-			"every block should weather at least to the second-to-last stage: " + Arrays.toString(stages));
-		for (int s = 2; s <= 3; s++)
-			h.assertTrue(stages[s] >= floor.size() * 0.35f && stages[s] <= floor.size() * 0.65f,
-				"about half the blocks should stop at each of the last two stages: " + Arrays.toString(stages));
+		h.assertTrue(stages[3] == floor.size(), "every block should weather to the last stage: " + Arrays.toString(stages));
 		h.assertTrue(Math.abs(chance / Weathering.chancePerRandomTick() - 1) < 0.15f,
 			"blocks should move on at the configured pace: " + chance + " a random tick, want " + Weathering.chancePerRandomTick());
 		h.assertTrue(Math.abs(Weathering.chancePerRandomTick() * 0.5 * Weathering.RANDOM_TICKS_PER_DAY - 3) < 0.01,
@@ -172,31 +168,14 @@ public class WeatheringTests {
 	}
 
 	/**
-	 * Final stages are spread evenly and without a pattern, half of all spots at weathered and half at the last stage,
-	 * none earlier (Taran, 0.23.0), and a block's stays put: at it, a block weathers no further, and scraped back with
+	 * Every spot weathers to the last stage (Taran, 0.153.0; from 0.23.0 to 0.152.0 half stopped at weathered), and it stays put: at it, a block weathers no further, and scraped back with
 	 * an axe it weathers to the same stage again.
 	 */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 100)
-	public static void finalStagesAreFixedAndEvenlyMixed(GameTestHelper h) {
-		int[] stages = new int[4];
-		int pairs = 0, alike = 0;
+	public static void everySpotWeathersAllTheWay(GameTestHelper h) {
 		for (int x = -16; x < 16; x++)
-			for (int y = 0; y < 16; y++)
-				for (int z = -16; z < 16; z++) {
-					int here = finalStage(h, p(x, y, z));
-					stages[here]++;
-					pairs++;
-					if (here == finalStage(h, p(x + 1, y, z)))
-						alike++;
-				}
-		McRemix.LOGGER.info("[gametest] final stages over {} spots: {}; {} of side-by-side pairs alike", pairs,
-			Arrays.toString(stages), (float) alike / pairs);
-		h.assertTrue(stages[0] == 0 && stages[1] == 0, "no spot should stop at fresh or exposed: " + Arrays.toString(stages));
-		for (int s = 2; s <= 3; s++)
-			h.assertTrue(stages[s] > pairs * 0.47f && stages[s] < pairs * 0.53f, "half the spots should stop at each of the last two stages: "
-				+ Arrays.toString(stages));
-		h.assertTrue(alike > pairs * 0.46f && alike < pairs * 0.54f,
-			"neighbours should be alike half the time, not in patches or stripes: " + (float) alike / pairs);
+			for (int z = -16; z < 16; z++)
+				h.assertTrue(finalStage(h, p(x, 2, z)) == 3, "every spot should weather to the last stage (Taran, 0.153.0)");
 
 		// find a spot that stops at weathered or oxidized, so there is a stage to scrape back
 		BlockPos pos = null;
@@ -344,29 +323,15 @@ public class WeatheringTests {
 
 	/**
 	 * Flips the live server config, so it runs in a batch of its own with time between the steps (see
-	 * {@link DrillTests#ironDrillBitsCanBeSwitchedOff}). With variedWeathering off everything goes all the way; with
+	 * {@link DrillTests#ironDrillBitsCanBeSwitchedOff}). With
 	 * fastWeathering off, copper waits for the copper around it again, as in vanilla (but not for dry iron parts, which
 	 * never rust), and wet iron parts, and dry ones under rusted iron, rust all the way at the old pace.
 	 */
 	@GameTest(template = GT.PLATFORM, batch = "weatheringConfig", timeoutTicks = 300)
 	public static void weatheringCanBeSwitchedBack(GameTestHelper h) {
-		boolean varied = RemixConfig.VARIED_WEATHERING.get(), fast = RemixConfig.FAST_WEATHERING.get();
+		boolean fast = RemixConfig.FAST_WEATHERING.get();
 		RandomSource random = RandomSource.create(13);
 		h.startSequence()
-			.thenExecute(() -> RemixConfig.VARIED_WEATHERING.set(false))
-			.thenIdle(40)
-			.thenExecute(() -> {
-				try {
-					for (int x = 1; x <= 14; x++) {
-						h.setBlock(p(x, 2, 2), Blocks.COPPER_BLOCK);
-						randomTicks(h, p(x, 2, 2), random, 200);
-						GT.assertIs(h, p(x, 2, 2), Blocks.OXIDIZED_COPPER);
-					}
-				} finally {
-					RemixConfig.VARIED_WEATHERING.set(varied);
-				}
-			})
-			.thenIdle(40)
 			.thenExecute(() -> RemixConfig.FAST_WEATHERING.set(false))
 			.thenIdle(40)
 			.thenExecute(() -> {
@@ -400,8 +365,8 @@ public class WeatheringTests {
 				}
 			})
 			.thenIdle(40)
-			.thenExecute(() -> h.assertTrue(RemixConfig.VARIED_WEATHERING.get() == varied && RemixConfig.FAST_WEATHERING.get() == fast,
-				"the weathering config should be back to " + varied + " and " + fast + " once the config file has reloaded"))
+			.thenExecute(() -> h.assertTrue(RemixConfig.FAST_WEATHERING.get() == fast,
+				"the weathering config should be back to " + fast + " once the config file has reloaded"))
 			.thenSucceed();
 	}
 }

@@ -17,7 +17,6 @@ public class RemixConfig {
 	public static final ForgeConfigSpec.BooleanValue RAISE_SPEED_CAP;
 	public static final ForgeConfigSpec.BooleanValue FAST_WEATHERING;
 	public static final ForgeConfigSpec.DoubleValue WEATHERING_DAYS;
-	public static final ForgeConfigSpec.BooleanValue VARIED_WEATHERING;
 	public static final ForgeConfigSpec.BooleanValue IRON_RUSTS_WHEN_DRY;
 	public static final ForgeConfigSpec.BooleanValue RUSTED_IRON_LEAKS;
 	public static final ForgeConfigSpec.DoubleValue KILN_SPEED;
@@ -74,10 +73,6 @@ public class RemixConfig {
 				"(a day is 20 minutes; iron that only rusts while wet counts only the time it is wet). Each stage takes a",
 				"third of it.")
 			.defineInRange("weatheringDays", 0.5, 0.2, 20.0);
-		VARIED_WEATHERING = b.comment("With fastWeathering on, each block stops at a stage of its own, weathered or fully oxidized or rusted,",
-				"picked at random for its spot, so builds weather into a mix. Off, everything weathers all the way. Wax a block",
-				"to keep it as it is.")
-			.define("variedWeathering", true);
 		IRON_RUSTS_WHEN_DRY = b.comment("With fastWeathering on, Immersive Weathering's iron (cut and plate iron, iron doors, trapdoors and bars) also",
 				"rusts when dry, as copper oxidizes. This mod's iron parts still need water, or rustier iron above them, so machines",
 				"indoors stay free of friction.")
