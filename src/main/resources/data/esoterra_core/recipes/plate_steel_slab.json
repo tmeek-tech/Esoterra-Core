@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "create:industrial_iron_block"
+    }
+  },
+  "result": {
+    "item": "esoterra_core:plate_steel_slab",
+    "count": 6
+  }
+}

@@ -85,9 +85,10 @@ public final class CyclotronLayout {
 	private static final int[] VIEWPORTS = { MAGNET.part(2, 1, 0), MAGNET.part(4, 1, 0) };
 
 	/**
-	 * What it is built from: Create's industrial iron for the yoke, poles and posts (95 blocks), sixteen magnet coils and
-	 * the dee chamber in the middle, with the gap round it, and round the top's three by three, left open. Copper coils bend the light beams; superconducting coils any beam, kept cold by
-	 * liquid helium. It fits any way round; whichever way it was built, it faces its builder, and its beam leaves out
+	 * What it is built from: plate steel (Create's industrial iron, in any form) for the yoke, poles and posts (95
+	 * blocks), sixteen magnet coils and the dee chamber in the middle, with the gap round it, and round the top's three
+	 * by three, left open. Copper coils bend the light beams; superconducting coils any beam, kept cold by liquid
+	 * helium. It fits any way round; whichever way it was built, it faces its builder, and its beam leaves out
 	 * of its front.
 	 */
 	public static final Blueprint COPPER = blueprint("cyclotron", false);

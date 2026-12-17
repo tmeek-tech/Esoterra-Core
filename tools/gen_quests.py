@@ -2027,7 +2027,7 @@ c.q('dee', 0.5, -2, 'The Dee Chamber', 'A kick every lap', [
 	"whole trick of the first cyclotron, in 1931, and it was 11 cm across.",
 ], [item('esoterra_core:dee_chamber')], deps=['electricity:vacuum', 'steel:steel'])
 c.q('cyclotron', 2, -2, 'The Cyclotron Magnet', 'Seven across, four high', [
-	"Industrial Iron round the 16 coils, with the Dee Chamber in their middle, makes a cyclotron's magnet, seven blocks "
+	"Plate Steel round the 16 coils, with the Dee Chamber in their middle, makes a cyclotron's magnet, seven blocks "
 	"square and four high. It forms as the last block goes in, and the rest of the cyclotron stands round it.",
 	"Copper coils draw 6 kW through the two terminals on its back, and warm as they work: pipe water through them and "
 	"it comes back out warm. Left hot, they stop at 120 °C.",

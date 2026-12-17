@@ -73,7 +73,7 @@ public class AcceleratorScenes {
 		scene.idle(15);
 		scene.overlay().showText(100)
 			.attachKeyFrame()
-			.text("A Cyclotron is five multiblocks in one. Its Magnet comes first: Industrial Iron round 16 Magnet Coils and a Dee Chamber")
+			.text("A Cyclotron is five multiblocks in one. Its Magnet comes first: Plate Steel round 16 Magnet Coils and a Dee Chamber")
 			.pointAt(util.vector().topOf(util.grid().at(7, 4, 9)))
 			.placeNearTarget();
 		scene.idle(110);

@@ -57,7 +57,7 @@ public final class ArcFurnaceLayout {
 
 	/**
 	 * What it is built from (0.63.0; since 0.70.0 of ordinary blocks only, Taran: "make them form when you place the
-	 * right blocks down"): an industrial iron deck, girder posts and gantry, copper casing round the vessel (its middle
+	 * right blocks down"): a plate steel deck, girder posts and gantry, copper casing round the vessel (its middle
 	 * left open), and Power Grid's Transformer Core on the gantry's back east corner, where its transformer stands. The
 	 * gantry and the transformer fit only one way round, so whichever way they were built, the furnace faces that way.
 	 */

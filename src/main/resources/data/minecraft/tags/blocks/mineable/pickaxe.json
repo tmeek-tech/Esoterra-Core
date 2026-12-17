@@ -835,6 +835,16 @@
     "esoterra_core:ion_injector_part",
     "esoterra_core:target_station",
     "esoterra_core:target_station_part",
-    "esoterra_core:atom_trap"
+    "esoterra_core:atom_trap",
+    "esoterra_core:plate_steel_stairs",
+    "esoterra_core:plate_steel_slab",
+    "esoterra_core:waxed_plate_steel_stairs",
+    "esoterra_core:waxed_plate_steel_slab",
+    "esoterra_core:waxed_plate_steel",
+    "esoterra_core:weathered_plate_steel_stairs",
+    "esoterra_core:weathered_plate_steel_slab",
+    "esoterra_core:waxed_weathered_plate_steel_stairs",
+    "esoterra_core:waxed_weathered_plate_steel_slab",
+    "esoterra_core:waxed_weathered_plate_steel"
   ]
 }

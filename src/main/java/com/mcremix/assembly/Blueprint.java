@@ -9,6 +9,8 @@ import java.util.function.Supplier;
 
 import javax.annotation.Nullable;
 
+import com.mcremix.kinetics.PlateSteel;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvents;
@@ -202,7 +204,16 @@ public final class Blueprint {
 			openParts = open.stream().mapToInt(Integer::intValue).toArray();
 			byBlock = map;
 		}
-		return byBlock.getOrDefault(block, new int[0]);
+		return byBlock.getOrDefault(standsFor(block), new int[0]);
+	}
+
+	/**
+	 * The block a placed one counts as in a blueprint: itself, but for plate steel in any form, weathered or waxed,
+	 * which counts as Create's plate steel (0.154.0), so a yoke rusted in the rain still forms. A multiblock coming apart
+	 * gives back bright plate steel.
+	 */
+	public static Block standsFor(Block block) {
+		return PlateSteel.isBlock(block) ? PlateSteel.bright() : block;
 	}
 
 	/** The cells left open. */
@@ -250,7 +261,7 @@ public final class Blueprint {
 			BlockState there = level.getBlockState(at);
 			Block shell = shell(part);
 			if (shell != null) {
-				if (!there.is(shell))
+				if (standsFor(there.getBlock()) != shell)
 					return Fit.INCOMPLETE;
 			} else if (!there.canBeReplaced())
 				return Fit.INCOMPLETE;
@@ -299,7 +310,7 @@ public final class Blueprint {
 			if (shell == null) {
 				if (!there.canBeReplaced())
 					needs.add(new Need(part, at, null, true));
-			} else if (there.is(shell))
+			} else if (standsFor(there.getBlock()) == shell)
 				built++;
 			else
 				needs.add(new Need(part, at, shell, !there.canBeReplaced()));

@@ -10462,6 +10462,10 @@ if __name__ == '__main__':
     # and every element's name
     import gen_elements
     gen_elements.run(sys.modules[__name__])
+    # plate steel (0.154.0): Create's industrial iron renamed, its slabs, stairs and waxed twins; after gen_earths,
+    # whose anode tag it adds to
+    import gen_plate_steel
+    gen_plate_steel.run(sys.modules[__name__])
     # last, once every schematic is written: which of their blocks are props (Scenery.showPlate)
     write_props()
     print('generated', len(VARIANTS), 'kinetic variants')

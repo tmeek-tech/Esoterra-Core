@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "esoterra_core:waxed_plate_steel"
+  },
+  "result": "esoterra_core:waxed_plate_steel_stairs",
+  "count": 1
+}

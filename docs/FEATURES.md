@@ -378,8 +378,11 @@ a mix, not one flat green. The copper on Water Coolers, Radiators and the Arc Fu
 axe scrapes a block back and it weathers to the same stage again; honeycomb keeps it as it is. Iron only rusts while
 wet, in rain or water, so indoor machines stay free of friction and iron under a roof stays clean; but rust runs
 down, so dry iron under rustier iron rusts too, never past the block above it. A Block of Steel rusts too, only while
-wet and one stage, to Exposed Steel, spotted with rust; it has a waxed twin. A Block of Titanium never weathers in the
-rain; heat colours it instead (see Titanium below). The pace and the
+wet and one stage, to Exposed Steel, spotted with rust; it has a waxed twin. **Plate Steel** (Create's Block of
+Industrial Iron, renamed since 0.154.0) rusts the same way into **Weathered Plate Steel** (Create's Block of Weathered
+Iron), as do its slabs and stairs; four Blocks of Steel craft eight, a stonecutter cuts a Block of Steel into two and
+plate steel into slabs and stairs, and every form has a waxed twin. Create's iron windows made from it go by its name
+too. A Block of Titanium never weathers in the rain; heat colours it instead (see Titanium below). The pace and the
 mix are in the server config, which can also switch all of this off.
 
 **Fluids and heat.** Every fluid has a heat on the furnace's scale, and every pipe, pump and tank a limit.
@@ -757,7 +760,7 @@ chlorine (sodium meeting water goes off with a bang and a burst of fire). Rutile
 **Rutile Briquettes**, and chlorine run over one in a Steel Furnace at Blazing gives **titanium tetrachloride**, which
 fumes into white smoke and acid mist if it escapes. Stirred with molten sodium in a steel vat it leaves **titanium
 sponge** and salt. The **Arc Furnace** melts it into **titanium ingots**. It's a Power Grid multiblock three blocks
-across and four tall, formed from ordinary blocks when the last goes in: an industrial iron deck, girder posts and
+across and four tall, formed from ordinary blocks when the last goes in: a plate steel deck, girder posts and
 gantry, copper casing round where the vessel goes and a Power Grid transformer core at the gantry's back corner.
 Formed, it is a vessel on rockers under a gantry of Create's girders, with three Carbon Electrodes hanging from copper
 arms. Its arc is a quarter-ohm load, 20 V for 1.6 kW, melting only from 400 W. Water piped into its jacket keeps it
@@ -920,7 +923,7 @@ molten metal in each.
 
 **The accelerator.** Astatine, francium and mendelevium to oganesson are made in a **Cyclotron**, five multiblocks
 that each form when their last block goes in and turn back into their blocks when one is broken. Its **Magnet**,
-eight-sided, seven across and four tall, is 95 blocks of Create's industrial iron round sixteen magnet coils and a Dee
+eight-sided, seven across and four tall, is 95 blocks of plate steel (weathered or waxed as well) round sixteen magnet coils and a Dee
 Chamber, its coils and chamber open to view between its plates and red lamps on its top that light with its
 viewports while the beam runs. Against each side lies an **RF Cavity**, thirteen copper casings with an RF Amplifier at its foot; on top
 stands the **Ion Injector**, an Ion Source on a magnet coil; on each back port a **Turbomolecular Pump** turns at 256

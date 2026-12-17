@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "create:block/industrial_iron_block_top",
+    "top": "create:block/industrial_iron_block_top",
+    "side": "create:block/industrial_iron_block"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "create:industrial_iron_block",
+    "create:weathered_iron_block",
+    "esoterra_core:waxed_plate_steel",
+    "esoterra_core:waxed_weathered_plate_steel"
+  ]
+}
