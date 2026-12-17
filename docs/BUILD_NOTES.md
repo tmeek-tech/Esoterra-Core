@@ -14017,3 +14017,24 @@ picks.
 **Checked** on 2026-12-17: `./gradlew build`: `esoterra-core-1.20.1-0.155.0.jar`, 15,340,714 bytes, SHA-256
 `f7ddeac2…a083feea`, in `builds` with its zip. GameTests 974 of 974 plain; seen in a dev client joined to a dev server
 with Jade.
+
+## 195. Tin and pegmatite under Esoterra: Depths' granite lands (0.156.0)
+
+From the Esoterra: Depths thread "Build the biome overhaul's groundwork", phase 1 of the biome overhaul that will replace
+William Wythers' Overhauled Overworld (WWOO) with Depths' own. Taran (2026-12-17): "Can you start stage 1 of the biome
+overhaul and have each stage following it start automatically once the previous stage is done?" Built on dev 2b8f92f0
+(0.155.0), beside Depths 0.39.8.
+
+- **Tin and pegmatite** (`tools/gen_ores.py` `BODY_BIOMES`, the biome tags `ore_bodies/tin` and `ore_bodies/pegmatite`):
+  the tin lodes' granite and the pegmatite dikes now also lie under every biome in `#esoterra_depths:rock/granite`
+  (optional), the lands Depths' overhaul gives granite near the ground, besides the hills, mountains, taigas and the two
+  birch forests by name. Depths 0.39.8 lists the birch forests and sunflower plains there (the same lands its Upper
+  Caves line with granite), so sunflower plains gain tin and pegmatite; the overhaul's later phases move granite with
+  their biome families, and Depths adds each sub-biome of a granite land to the tag by itself. The birch forests stay
+  by name, so a game without Depths (where the tag is empty) is as before.
+- Nothing else leans on WWOO's files: `LooseFlint.fromButton` still turns WWOO's pebbles into flint while WWOO is in the
+  pack, and Depths' overhaul will lay its own surface flint before WWOO leaves.
+
+**Checked** on 2026-12-17: `tools/gen_assets.py` rerun, only the two tags changed. `./gradlew build`:
+`esoterra-core-1.20.1-0.156.0.jar`, 15,340,757 bytes, SHA-256 `64994f02…1ea2824d`, zipped in project files'
+`progression-remix-builds`. GameTests 974 of 974 plain.
