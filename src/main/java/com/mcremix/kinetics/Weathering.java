@@ -295,9 +295,7 @@ public class Weathering {
 	 * again.
 	 */
 	public static int finalStage(ServerLevel level, BlockPos pos) {
-		if (!RemixConfig.get(RemixConfig.VARIED_WEATHERING))
-			return STAGES;
-		return STAGES - 1 + RandomSource.create(Mth.getSeed(pos) ^ level.getSeed()).nextInt(2);
+		return STAGES;
 	}
 
 	/** The chance to move on a stage at each random tick, so that weathering all the way takes {@code weatheringDays}. */
