@@ -1007,7 +1007,7 @@ public class OreTests {
 	 * While a chunk generates, nothing else places the ores the real minerals replace (Taran, 2026-11-28): a feature,
 	 * fossil or structure setting vanilla's iron, copper, gold, coal, lapis or diamond ore, a raw iron or copper block or
 	 * Create's zinc leaves the rock that was there, or puts the ore's own rock in air, and a disk of diamond ore over
-	 * deepslate and a pool, like WWOO's cave disks, places none and fills the pool with deepslate. Redstone, emerald, the
+	 * deepslate and a pool, as a mod's cave disk may be, places none and fills the pool with deepslate. Redstone, emerald, the
 	 * Nether's ores and the real minerals are placed as before, and the Nether keeps them all.
 	 */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 200)
@@ -1086,7 +1086,7 @@ public class OreTests {
 
 	/**
 	 * An ore feature, which writes straight into the chunk's sections, places none of the ores the real minerals replace
-	 * (WWOO's windswept iron and coal veins), and still places redstone.
+	 * (another mod's iron and coal veins), and still places redstone.
 	 */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 200)
 	public static void oreVeinsOfTheReplacedOresPlaceNothing(GameTestHelper h) {

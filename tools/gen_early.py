@@ -19,9 +19,9 @@ the code takes them out of JEI, the creative tabs, mobs' hands and trades (flint
 gen_assets' ponder_lang's, from FlintScenes.java.
 
 Loose flint (0.108.0, Taran's ask of 2026-12-07; one or two dark grey cubes a block since 0.108.2, Taran's word): flint
-is placeable (flint/LooseFlintBlock, placed by flint/LooseFlint), lies loose on stone and gravel cave floors near the
-surface (flint/LooseFlintFeature), and takes the place of WWOO's stone buttons (flint/LooseFlint.fromButton). Its
-texture, two models, blockstate, loot table, ground tag, name and world generation are written here.
+is placeable (flint/LooseFlintBlock, placed by flint/LooseFlint) and lies loose on stone and gravel cave floors near the
+surface (flint/LooseFlintFeature). Its texture, two models, blockstate, loot table, ground tag, name and world generation
+are written here. (Esoterra: Depths lays the same block on its badlands and shingle beaches itself.)
 """
 from PIL import Image
 

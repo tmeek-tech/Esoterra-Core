@@ -6,7 +6,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
 import java.util.List;
 
 import com.google.gson.JsonArray;
@@ -17,7 +16,6 @@ import com.google.gson.JsonParser;
 import com.mcremix.McRemix;
 import com.mcremix.flint.FlintTools;
 import com.mcremix.flint.Knapping;
-import com.mcremix.flint.LooseFlint;
 import com.mcremix.flint.LooseFlintBlock;
 import com.mcremix.flint.LooseFlintFeature;
 import com.mcremix.registry.ModFeatures;
@@ -32,27 +30,18 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.level.WorldGenRegion;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.ButtonBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.AttachFace;
-import net.minecraft.world.level.chunk.ChunkAccess;
-import net.minecraft.world.level.chunk.ChunkStatus;
 import net.minecraft.world.level.levelgen.GenerationStep;
-import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
-import net.minecraft.world.level.levelgen.feature.configurations.SimpleBlockConfiguration;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -62,10 +51,9 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
 /**
  * Section 146 of BUILD_NOTES (0.108.0; Taran, 2026-12-07: "Can you make flint placeable and have it generate in caves
  * close to the surface?"), 147 (0.108.1, a flat flake) and 148 (0.108.2; Taran, 2026-12-08: "make flint place in groups
- * of 1-2 but as dark grey cubes", "only generate on top of stone or gravel and replace stone buttons with WWOO
- * installed"): flint set down as loose flint, one or two cubes a block, knapping kept on stone unless the player sneaks,
- * loose flint breaking back into its flint, flint lying on stone and gravel cave floors near the ground, and WWOO's
- * stone buttons becoming flint.
+ * of 1-2 but as dark grey cubes", "only generate on top of stone or gravel"): flint set down as loose flint, one or two
+ * cubes a block, knapping kept on stone unless the player sneaks, loose flint breaking back into its flint, and flint
+ * lying on stone and gravel cave floors near the ground.
  */
 @GameTestHolder(McRemix.ID)
 @PrefixGameTestTemplate(false)
@@ -305,76 +293,6 @@ public class LooseFlintTests {
 		for (Holder<PlacedFeature> f : biomes.getOrThrow(Biomes.NETHER_WASTES).getGenerationSettings().features().stream()
 			.flatMap(HolderSet::stream).toList())
 			h.assertFalse(f.is(key), "the Nether should lay none");
-		h.succeed();
-	}
-
-	/**
-	 * A stone button pressed flat on a floor, as WWOO scatters over its deserts and badlands, goes down as loose flint
-	 * when a chunk generates (0.108.2), turned as the button was; a button that isn't pressed, as in a structure's door,
-	 * stays a button, and so does one on a wall or of another stone. Checked through a real worldgen region over the
-	 * test's chunks, which runs the {@code WorldGenRegion} mixin; with WWOO loaded, every button its pebble feature can
-	 * place is checked to be one that becomes flint.
-	 */
-	@GameTest(template = GT.PLATFORM)
-	public static void wwooStoneButtonsBecomeFlint(GameTestHelper h) {
-		BlockState pressed = Blocks.STONE_BUTTON.defaultBlockState().setValue(ButtonBlock.FACE, AttachFace.FLOOR)
-			.setValue(ButtonBlock.FACING, Direction.EAST).setValue(ButtonBlock.POWERED, true);
-		BlockState working = pressed.setValue(ButtonBlock.POWERED, false);
-		BlockState onWall = pressed.setValue(ButtonBlock.FACE, AttachFace.WALL);
-		BlockState oak = Blocks.OAK_BUTTON.defaultBlockState().setValue(ButtonBlock.FACE, AttachFace.FLOOR)
-			.setValue(ButtonBlock.POWERED, true);
-
-		BlockPos centre = h.absolutePos(p(4, 2, 4));
-		ChunkPos mid = new ChunkPos(centre);
-		List<ChunkAccess> chunks = new ArrayList<>();
-		for (int dz = -1; dz <= 1; dz++)
-			for (int dx = -1; dx <= 1; dx++)
-				chunks.add(h.getLevel().getChunk(mid.x + dx, mid.z + dz));
-		WorldGenRegion region = new WorldGenRegion(h.getLevel(), chunks, ChunkStatus.FEATURES, 1);
-
-		BlockPos[] at = { p(2, 2, 2), p(4, 2, 2), p(6, 2, 2), p(2, 2, 4) };
-		BlockState[] set = { pressed, working, onWall, oak };
-		for (int i = 0; i < at.length; i++) {
-			h.setBlock(at[i].below(), Blocks.SAND);
-			region.setBlock(h.absolutePos(at[i]), set[i], Block.UPDATE_CLIENTS);
-		}
-		BlockState flint = h.getBlockState(at[0]);
-		h.assertTrue(flint.is(FlintTools.LOOSE_FLINT.get()) && flint.getValue(LooseFlintBlock.FACING) == Direction.EAST,
-			"a pressed stone button on the floor should go down as flint facing east, is " + flint);
-		h.assertTrue(h.getBlockState(at[1]) == working && h.getBlockState(at[2]) == onWall && h.getBlockState(at[3]) == oak,
-			"a button not pressed, one on a wall and an oak one should stay, are " + h.getBlockState(at[1]) + ", "
-				+ h.getBlockState(at[2]) + ", " + h.getBlockState(at[3]));
-		Registry<Biome> biomes = h.getLevel().registryAccess().registryOrThrow(Registries.BIOME);
-		Holder<Biome> plains = biomes.getHolderOrThrow(Biomes.PLAINS);
-		Holder<Biome> desert = biomes.getHolderOrThrow(Biomes.DESERT);
-		h.assertTrue(LooseFlint.fromButton(pressed, centre, desert) == Blocks.AIR.defaultBlockState(),
-			"a pebble in a desert should go down as nothing, is " + LooseFlint.fromButton(pressed, centre, desert));
-		h.assertTrue(LooseFlint.fromButton(working, centre, desert) == null,
-			"a working button in a desert should stay a button");
-		BlockState badlands = LooseFlint.fromButton(pressed, centre, biomes.getHolderOrThrow(Biomes.BADLANDS));
-		h.assertTrue(badlands != null && badlands.is(FlintTools.LOOSE_FLINT.get()),
-			"a pebble in the badlands should still become flint, is " + badlands);
-		int twos = 0;
-		for (int i = 0; i < 300; i++)
-			if (LooseFlint.fromButton(pressed, new BlockPos(i * 7, 64, i * 13), plains).getValue(LooseFlintBlock.PIECES) == 2)
-				twos++;
-		h.assertTrue(twos > 60 && twos < 140, "about one in three should be two cubes, " + twos + " of 300");
-
-		ConfiguredFeature<?, ?> pebbles = h.getLevel().registryAccess().registryOrThrow(Registries.CONFIGURED_FEATURE)
-			.get(new ResourceLocation("wythers", "decor/stone_buttons"));
-		if (pebbles != null) {
-			h.assertTrue(pebbles.config() instanceof SimpleBlockConfiguration, "WWOO's pebbles should be one block each");
-			RandomSource random = RandomSource.create(148);
-			for (int i = 0; i < 40; i++) {
-				BlockState button = ((SimpleBlockConfiguration) pebbles.config()).toPlace().getState(random, centre);
-				h.assertTrue(LooseFlint.fromButton(button, centre, plains) != null
-					&& LooseFlint.fromButton(button, centre, desert) != null, "WWOO's pebble " + button + " should be swapped");
-			}
-		}
-		for (BlockPos pos : at) {
-			h.setBlock(pos, Blocks.AIR);
-			h.setBlock(pos.below(), Blocks.AIR);
-		}
 		h.succeed();
 	}
 }

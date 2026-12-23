@@ -14038,3 +14038,27 @@ overhaul and have each stage following it start automatically once the previous 
 **Checked** on 2026-12-17: `tools/gen_assets.py` rerun, only the two tags changed. `./gradlew build`:
 `esoterra-core-1.20.1-0.156.0.jar`, 15,340,757 bytes, SHA-256 `64994f02…1ea2824d`, zipped in project files'
 `progression-remix-builds`. GameTests 974 of 974 plain.
+
+## 196. WWOO's stone buttons no longer swapped for flint (0.157.0)
+
+From the Esoterra: Depths thread "Build the biome overhaul's coasts and oceans", phase 6 of the biome overhaul, the last:
+Depths' own biomes now cover the whole overworld, and William Wythers' Overhauled Overworld (WWOO) is to leave the pack.
+Taran (2026-12-23): "can you please start the rest of the phases automatically?" Built on dev 38dc26c9 (0.156.0), beside
+Depths 0.45.2, which takes out its own workarounds for WWOO.
+
+- **Taken out: the stone-button swap** (`LooseFlint.fromButton`, the `WorldGenRegionMixin` hook that called it, the test
+  `wwooStoneButtonsBecomeFlint`; section 148, 191). It turned the stone buttons WWOO presses on its deserts and badlands
+  into loose flint, none in deserts. Depths' own dry lands took WWOO's pebbles out in Depths 0.42.0 and lay this mod's
+  loose flint on the badlands themselves, and Shingle Beaches have it since 0.45.0, so the swap has had nothing to do in
+  the pack since then, with WWOO installed or without. A pack with WWOO and Core but without Depths would see WWOO's
+  pebbles as stone buttons again.
+- **Kept, as neither is only for WWOO:** vanilla's ores stay out whatever places them (`VanillaOres`; Taran, 2026-11-28),
+  and water is cold in every snowy biome whatever its climate (`esoterra_core:cold_water` with `#forge:is_snowy`; Taran:
+  any snowy biome) besides wherever it is cold enough to snow at that height, which already follows the snow line up a
+  mountain. Only their comments changed.
+- **`-Pcompanions`** no longer loads WWOO, to match the pack it stands for. `/flintcount` no longer counts stone buttons.
+- README.md, FEATURES.md, DESIGN.md and DEVELOPING.md say what lies where now.
+
+**Checked** on 2026-12-23: `tools/gen_assets.py` rerun, no asset or data changed. `./gradlew build`:
+`esoterra-core-1.20.1-0.157.0.jar`, 15,339,614 bytes, SHA-256 `169a15b7…af1b4dd00`, zipped in project files'
+`progression-remix-builds`. GameTests 973 of 973 plain; `CompanionTests` 11 of 11 with `-Pcompanions`.

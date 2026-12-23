@@ -13,7 +13,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.ChunkPos;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.chunk.LevelChunkSection;
@@ -42,8 +41,8 @@ public class FlintCount {
 		ServerLevel level = source.getLevel();
 		ChunkPos centre = new ChunkPos(BlockPos.containing(source.getPosition()));
 		int chunks = 0, withFlint = 0, blocks = 0, pieces = 0, floors = 0, outside = 0, wet = 0;
-		// on the ground (WWOO's pebbles, since 0.108.2), and stone buttons left
-		int onGround = 0, buttons = 0;
+		// on the ground, where Esoterra: Depths lays it on badlands and shingle
+		int onGround = 0;
 		// pieces, and cave floors, 4-8, 9-16, 17-24 and 25-32 blocks under the ground
 		int[] byDepth = new int[4], floorsByDepth = new int[4];
 		// the nearest few lying dry 4 to 16 down, to go and look at
@@ -72,16 +71,13 @@ public class FlintCount {
 				LevelChunkSection[] sections = chunk.getSections();
 				for (int i = 0; i < sections.length; i++) {
 					LevelChunkSection section = sections[i];
-					if (section.hasOnlyAir()
-						|| !section.maybeHas(s -> s.is(FlintTools.LOOSE_FLINT.get()) || s.is(Blocks.STONE_BUTTON)))
+					if (section.hasOnlyAir() || !section.maybeHas(s -> s.is(FlintTools.LOOSE_FLINT.get())))
 						continue;
 					int baseY = chunk.getSectionYFromSectionIndex(i) * 16;
 					for (int x = 0; x < 16; x++)
 						for (int y = 0; y < 16; y++)
 							for (int z = 0; z < 16; z++) {
 								BlockState state = section.getBlockState(x, y, z);
-								if (state.is(Blocks.STONE_BUTTON))
-									buttons++;
 								if (!state.is(FlintTools.LOOSE_FLINT.get()))
 									continue;
 								any = true;
@@ -117,7 +113,7 @@ public class FlintCount {
 			bins);
 		StringBuilder where = new StringBuilder("; nearest dry 4-16 down:");
 		near.values().stream().limit(8).forEach(p -> where.append(' ').append(p.toShortString().replace(", ", ",")));
-		String report = counts + String.format("; %d pieces on the ground, %d stone buttons", onGround, buttons) + where;
+		String report = counts + String.format("; %d pieces on the ground", onGround) + where;
 		McRemix.LOGGER.info(report);
 		source.sendSuccess(() -> Component.literal(report), false);
 		return pieces;

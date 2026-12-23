@@ -153,12 +153,12 @@ Gameplay settings are per world, in `saves/<world>/serverconfig/esoterra_core-se
 ## Compatibility
 
 - **[Esoterra: Depths](https://github.com/tmeek-tech/Esoterra-Depths)** (Exploration Remix until its 0.36.6), its
-  companion mod, extends the underground to y -784. Its deep layers hold the biggest ore bodies, its Upper Caves more
-  tin lodes, its Seep Beds fill with this mod's crude oil, and a Chimney Spider Spine from it lights an argon tube's
-  whole line in its colour.
+  companion mod, extends the underground to y -784 and gives the overworld biomes of its own. Its deep layers hold the
+  biggest ore bodies, its Upper Caves more tin lodes, tin and pegmatite follow its granite lands, this mod's flint lies
+  on its badlands and shingle beaches, its Seep Beds fill with this mod's crude oil, and a Chimney Spider Spine from it
+  lights an argon tube's whole line in its colour.
 - **Immersive Weathering**: its iron weathers too, and some ruined houses have burned down to charred shells.
 - **Better Combat**: the flint knife fights as a dagger.
-- **William Wythers' Overhauled Overworld** works alongside it.
 - **Embeddium and Oculus**: Ponder's fire and fluids still move.
 - Vanilla's and Create's ores are taken out whichever mod's world generation would place them.
 - Enchanting and experience are left as vanilla's for now.

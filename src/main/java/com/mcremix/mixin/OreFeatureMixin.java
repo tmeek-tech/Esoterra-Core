@@ -15,8 +15,7 @@ import net.minecraft.world.level.levelgen.feature.OreFeature;
 
 /**
  * An ore feature writes straight into the chunk's sections, past the region's setBlock, so another mod's vein of one
- * of the ores the real minerals replace (WWOO's windswept iron and coal, its diamonds in basalt) is stopped here: the
- * rock it would have taken stays ({@link VanillaOres}).
+ * of the ores the real minerals replace is stopped here: the rock it would have taken stays ({@link VanillaOres}).
  */
 @Mixin(OreFeature.class)
 public abstract class OreFeatureMixin {

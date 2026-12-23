@@ -41,8 +41,7 @@ import net.minecraftforge.fml.common.Mod;
  * cold enough to snow cold water (Taran's call: any snowy biome, its lakes and springs as well as its frozen rivers).
  * The sea is any biome in the {@code esoterra_core:salt_water} tag, the oceans and beaches, frozen ones too; cold water comes
  * wherever the biome is cold enough to snow at that height, and from any biome in {@code esoterra_core:cold_water}, which
- * holds every biome tagged {@code forge:is_snowy}, since a worldgen mod can make it rain in a snowy biome (WWOO does, in
- * patches of snowy plains and all over ice spikes).
+ * holds every biome tagged {@code forge:is_snowy}, since another mod or a data pack can make it rain in a snowy biome.
  */
 @Mod.EventBusSubscriber(modid = McRemix.ID)
 public class WildWater {

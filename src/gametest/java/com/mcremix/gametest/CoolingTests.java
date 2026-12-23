@@ -284,8 +284,8 @@ public class CoolingTests {
 
 	/**
 	 * Water taken wherever it snows is cold (Taran's call): a bucket dipped in a frozen river or in a pond on snowy
-	 * plains comes up full of cold water, even where a worldgen mod has it rain there (WWOO does, in patches); one dipped
-	 * in a frozen ocean comes up salt, as the sea always does. Out of the snowy biomes it is cold only as high as it
+	 * plains comes up full of cold water, even where another mod has it rain there; one dipped in a frozen ocean comes up
+	 * salt, as the sea always does. Out of the snowy biomes it is cold only as high as it
 	 * snows: windswept gravelly hills are too warm a little over y 80 and snowing far above it.
 	 */
 	@GameTest(template = GT.PLATFORM)

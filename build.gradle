@@ -153,13 +153,12 @@ dependencies {
     modCompileOnly 'maven.modrinth:jade:xJQHCmWJ'
 
     // ./gradlew runGameTestServer -Pcompanions (or runClient -Pcompanions) also loads the mods this one is played
-    // alongside, by Modrinth version id: Immersive Weathering 2.0.5 with Moonlight 2.16.36, WWOO 2.0.0,
-    // Better Combat 1.9.0 with playerAnimator 1.0.2-rc1 and Cloth Config 11.1.136, and since 0.87.0 Jade 11.13.3
+    // alongside, by Modrinth version id: Immersive Weathering 2.0.5 with Moonlight 2.16.36, Better Combat 1.9.0 with
+    // playerAnimator 1.0.2-rc1 and Cloth Config 11.1.136, and since 0.87.0 Jade 11.13.3 (WWOO 2.0.0 until 0.157.0)
     if (project.hasProperty('companions')) {
         modRuntimeOnly 'maven.modrinth:jade:xJQHCmWJ'
         modRuntimeOnly 'maven.modrinth:immersive-weathering:Fl2lADP9'
         modRuntimeOnly 'maven.modrinth:moonlight:hzhhCbQ3'
-        modRuntimeOnly 'maven.modrinth:wwoo:cNiETBJi'
         modRuntimeOnly 'maven.modrinth:better-combat:rnhiaw3t'
         modRuntimeOnly 'maven.modrinth:playeranimator:xe2EVE6q'
         modRuntimeOnly 'maven.modrinth:cloth-config:t8TXrZvZ'

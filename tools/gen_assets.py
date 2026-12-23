@@ -5340,8 +5340,7 @@ def gen_fluid_data():
     # where water taken by bucket, pump or hose pulley is salt water, and where it is cold water (WildWater)
     write_json(data('esoterra_core', 'tags', 'worldgen', 'biome', 'salt_water.json'),
                tag(['#minecraft:is_ocean', '#minecraft:is_beach']))
-    # every snowy biome, whatever its climate says: WWOO gives snowy plains, taigas and beaches patches where it rains,
-    # and ice spikes, groves and frozen rivers rain all over
+    # every snowy biome (Taran's call), whatever climate another mod or a data pack gives it
     write_json(data('esoterra_core', 'tags', 'worldgen', 'biome', 'cold_water.json'),
                tag(['#forge:is_snowy', 'minecraft:frozen_river']))
 
