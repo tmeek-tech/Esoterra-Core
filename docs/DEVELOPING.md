@@ -20,8 +20,8 @@ Needs JDK 17 (Gradle downloads one through the foojay toolchain resolver if none
 ./gradlew build          # the jar, build/libs/esoterra-core-1.20.1-<version>.jar
 ./gradlew runClient      # dev client with Create, Ponder, Flywheel, Power Grid and JEI
 ./gradlew runServer
-./gradlew runGameTestServer   # the GameTests in src/gametest; -Pcompanions also loads IW, WWOO and
-                              # Better Combat (runClient takes -Pcompanions too)
+./gradlew runGameTestServer   # the GameTests in src/gametest; -Pcompanions also loads IW, Better Combat
+                              # and Jade (runClient takes -Pcompanions too)
 ./gradlew runClient -Pquests  # also loads FTB Quests, to see the quest book (/ftbquests open_book)
 ./gradlew runClient -PjoinServer=localhost -PponderAudit=check,shots,quit
                               # with runServer up: plays every Ponder scene, checks its blocks and text keys,

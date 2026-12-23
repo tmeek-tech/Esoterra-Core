@@ -1715,7 +1715,7 @@ BODY_BIOMES = {
     'lapis': ['#minecraft:is_mountain', '#minecraft:is_hill', 'minecraft:meadow', 'minecraft:cherry_grove',
               {'id': '#forge:is_mountain', 'required': False}, {'id': '#forge:is_peak', 'required': False},
               {'id': '#forge:is_slope', 'required': False}],
-    # tin's granite: hills, mountains and the cold uplands, and the birch forests WWOO lays granite under (0.45.0); from
+    # tin's granite: hills, mountains and the cold uplands, and the birch forests (0.45.0, as WWOO had them); from
     # 0.156.0 also every land Esoterra: Depths' biome overhaul gives granite near the ground (#esoterra_depths:rock/granite:
     # the birch forests and sunflower plains, their sub-biomes, and wherever the overhaul's families put granite later).
     # The birch forests stay by name for a game without Depths
