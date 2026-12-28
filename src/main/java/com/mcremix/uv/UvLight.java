@@ -23,6 +23,11 @@ public final class UvLight {
 	public static final double VIOLET_REACH = 12;
 	/** Half the beam's angle, in degrees: at full strength within the first, nothing past the second. */
 	public static final double INNER = 13, OUTER = 34;
+	/**
+	 * How far a small light that shines all round it makes a mineral glow, a mushroom's say (0.161.0,
+	 * {@code #esoterra_core:gives_ultraviolet}), and how far one carried in a hand does.
+	 */
+	public static final double ROUND_REACH = 6, CARRIED_REACH = 5;
 	/** The light a lamp set down gives the blocks round it: enough to find it by, too little to dim a glow. */
 	public static final int BLOCK_LIGHT = 3;
 
@@ -49,6 +54,11 @@ public final class UvLight {
 	 */
 	public static float glow(double distance) {
 		return 1 - smooth((distance - REACH * 0.65) / (REACH * 0.35));
+	}
+
+	/** How strongly a mineral {@code distance} blocks from a small light that shines all round it glows, if that goes {@code reach} blocks. */
+	public static float round(double distance, double reach) {
+		return 1 - smooth((distance - reach * 0.45) / (reach * 0.55));
 	}
 
 	/** How brightly the lamp's violet light shows on rock {@code distance} blocks off: fast fading, as light does. */

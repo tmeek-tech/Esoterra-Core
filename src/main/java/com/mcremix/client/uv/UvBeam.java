@@ -15,6 +15,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 
 import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
+import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import net.createmod.catnip.render.SuperRenderTypeBuffer;
 import net.createmod.ponder.api.level.PonderLevel;
 import net.minecraft.client.Minecraft;
@@ -49,6 +50,9 @@ import net.minecraftforge.client.model.data.ModelDataManager;
  * A scan is done once a tick at most, and the light on each corner worked out each frame from where the lamp is and points
  * by then, so a beam sweeps smoothly. A glow that outlasts the light, as Franklin's willemite's does, fades over a second
  * or two once the beam has moved on.
+ * <p>
+ * Small lights that shine all round them, a grove of mushrooms say, are lit the same way but together ({@link #scanRound}):
+ * each corner by whichever of them lights it best, worked out as it is found, since they stay where they are.
  */
 final class UvBeam {
 	/** Mercury vapour's own light, what of it can be seen: violet. */
@@ -106,6 +110,8 @@ final class UvBeam {
 		float violet = VIOLET;
 		/** Whether the light gets to each corner, as of the last scan and the one before. */
 		final float[] seen = new float[4], was = new float[4];
+		/** For round lights, whose {@code seen} is how strongly each corner glows: the violet on each, and as of the scan before. */
+		final float[] wash = new float[4], washed = new float[4];
 		/** How much of the light round about lets it show, and the glow it keeps after the lamp has gone. */
 		float shows = 1, kept, keptBefore;
 	}
@@ -165,6 +171,110 @@ final class UvBeam {
 		lit.values().removeIf(block -> block.scan != scans && !linger(level, block));
 	}
 
+	/** How many of the lights nearest a face are tried for it. */
+	private static final int TRIED = 4;
+	/** How bright a round light's violet is on the rock beside it, next to a lamp's. */
+	private static final float ROUND_VIOLET = 0.55f;
+
+	/**
+	 * Finds what small lights that shine all round them light between them. Each face takes the light of the one that lights
+	 * it best, so that where a dozen stand together it is no brighter than by one, and is lit all over or not at all.
+	 *
+	 * @param own how many of the lights, from the first, are this scan's: it lights only the blocks nearest one of those, and
+	 *            the rest are its neighbours', which light their own, so that no block is lit twice over
+	 */
+	void scanRound(Level level, List<Vec3> lights, int own, double reach, float power) {
+		scans++;
+		int around = Mth.ceil(reach);
+		LongOpenHashSet met = new LongOpenHashSet();
+		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+		for (Vec3 light : lights.subList(0, own)) {
+			BlockPos at = BlockPos.containing(light);
+			for (int y = -around; y <= around; y++)
+				for (int z = -around; z <= around; z++)
+					for (int x = -around; x <= around; x++) {
+						if (x * x + y * y + z * z > (reach + 0.9) * (reach + 0.9) || !met.add(pos.setWithOffset(at, x, y, z).asLong()))
+							continue;
+						BlockState state = level.getBlockState(pos);
+						if (state.isAir() || state.getRenderShape() != RenderShape.MODEL)
+							continue;
+						int open = open(level, pos, state);
+						if (open == 0 && state.isSolidRender(level, pos) || own < lights.size() && !nearest(lights, own, pos))
+							continue;
+						long key = pos.asLong();
+						Lit block = lit.get(key);
+						if (block == null || block.state != state || block.open != open || scans - block.built >= REBUILD)
+							lit.put(key, block = build(level, pos.immutable(), state, open, block));
+						block.scan = scans;
+						for (Face face : block.faces)
+							shineRound(level, block, face, lights, reach, power);
+					}
+		}
+		lit.values().removeIf(block -> block.scan != scans && !linger(level, block));
+	}
+
+	/** Whether the light nearest a block is one of the first few. */
+	private static boolean nearest(List<Vec3> lights, int own, BlockPos pos) {
+		double x = pos.getX() + 0.5, y = pos.getY() + 0.5, z = pos.getZ() + 0.5, least = Double.MAX_VALUE;
+		int best = 0;
+		for (int i = 0; i < lights.size(); i++) {
+			Vec3 light = lights.get(i);
+			double far = light.distanceToSqr(x, y, z);
+			// of two as near, the same one whichever scan asks
+			if (far < least || far == least && first(light, lights.get(best))) {
+				least = far;
+				best = i;
+			}
+		}
+		return best < own;
+	}
+
+	private static boolean first(Vec3 a, Vec3 b) {
+		return a.x != b.x ? a.x < b.x : a.z != b.z ? a.z < b.z : a.y < b.y;
+	}
+
+	private void shineRound(Level level, Lit block, Face face, List<Vec3> lights, double reach, float power) {
+		System.arraycopy(face.seen, 0, face.was, 0, 4);
+		System.arraycopy(face.wash, 0, face.washed, 0, 4);
+		Arrays.fill(face.seen, 0);
+		Arrays.fill(face.wash, 0);
+		double mx = (face.x[0] + face.x[1] + face.x[2] + face.x[3]) / 4, my = (face.y[0] + face.y[1] + face.y[2] + face.y[3]) / 4,
+			mz = (face.z[0] + face.z[1] + face.z[2] + face.z[3]) / 4;
+		double x = block.pos.getX() + mx, y = block.pos.getY() + my, z = block.pos.getZ() + mz;
+		// the nearest few of the lights it faces, nearest first
+		Vec3[] near = new Vec3[TRIED];
+		double[] off = new double[TRIED];
+		Arrays.fill(off, reach * reach);
+		for (Vec3 light : lights) {
+			double far = light.distanceToSqr(x, y, z);
+			if (far >= off[TRIED - 1] || face.nx * (light.x - x) + face.ny * (light.y - y) + face.nz * (light.z - z) <= 0)
+				continue;
+			int at = TRIED - 1;
+			for (; at > 0 && off[at - 1] > far; at--) {
+				off[at] = off[at - 1];
+				near[at] = near[at - 1];
+			}
+			off[at] = far;
+			near[at] = light;
+		}
+		for (Vec3 light : near) {
+			if (light == null || !reaches(level, block.pos, face, mx, my, mz, mx, my, mz, light))
+				continue;
+			for (int i = 0; i < 4; i++) {
+				double dx = light.x - block.pos.getX() - face.x[i], dy = light.y - block.pos.getY() - face.y[i], dz = light.z - block.pos.getZ() - face.z[i];
+				double far = Math.max(0.05, Math.sqrt(dx * dx + dy * dy + dz * dz));
+				float square = (float) Math.max(0, (face.nx * dx + face.ny * dy + face.nz * dz) / far);
+				face.seen[i] = Math.max(face.seen[i], power * UvLight.round(far, reach) * Math.min(1, 0.6f + 0.6f * square));
+				face.wash[i] = Math.max(face.wash[i], power * ROUND_VIOLET * UvLight.violet(far * UvLight.VIOLET_REACH / reach) * (0.25f + 0.75f * square));
+			}
+		}
+		float bright = block.state.isSolidRender(level, block.pos) ? 0 : brightness(level, block.pos);
+		if (face.side != null)
+			bright = Math.max(bright, brightness(level, next.setWithOffset(block.pos, face.side)));
+		face.shows = UvLight.shows(bright);
+		keep(face, (face.seen[0] + face.seen[1] + face.seen[2] + face.seen[3]) / 4);
+	}
+
 	/** Finds every face of a Ponder scene's blocks that shows, for {@link #darken}. */
 	void scanAll(Level level, BoundingBox scene) {
 		scans++;
@@ -188,6 +298,7 @@ final class UvBeam {
 		for (Lit block : lit.values())
 			for (Face face : block.faces) {
 				System.arraycopy(face.seen, 0, face.was, 0, 4);
+				System.arraycopy(face.wash, 0, face.washed, 0, 4);
 				face.keptBefore = face.kept;
 			}
 	}
@@ -253,6 +364,8 @@ final class UvBeam {
 				Face old = last.faces.get(i), face = block.faces.get(i);
 				System.arraycopy(old.seen, 0, face.seen, 0, 4);
 				System.arraycopy(old.was, 0, face.was, 0, 4);
+				System.arraycopy(old.wash, 0, face.wash, 0, 4);
+				System.arraycopy(old.washed, 0, face.washed, 0, 4);
 				face.kept = old.kept;
 				face.keptBefore = old.keptBefore;
 			}
@@ -403,7 +516,7 @@ final class UvBeam {
 		boolean glows = false;
 		for (Face face : block.faces) {
 			for (int i = 0; i < 4; i++)
-				face.was[i] = face.seen[i] = 0;
+				face.was[i] = face.seen[i] = face.wash[i] = face.washed[i] = 0;
 			keep(face, 0);
 			glows |= face.kept > 0 || face.keptBefore > 0;
 		}
@@ -438,6 +551,38 @@ final class UvBeam {
 				if (!facing && kept <= 0)
 					continue;
 				draw(out, pose, face, ox, oy, oz, lx, ly, lz, dir, facing ? power : 0, kept, partialTick);
+			}
+		}
+	}
+
+	/** Lays the light {@link #scanRound} found over the blocks, {@code much} of it, part of the way from what the scan before it found. */
+	void drawRound(PoseStack ms, MultiBufferSource buffers, RenderType type, Vec3 origin, float much, float partialTick) {
+		if (lit.isEmpty())
+			return;
+		VertexConsumer out = last(buffers, type);
+		Matrix4f pose = ms.last().pose();
+		for (Lit block : lit.values()) {
+			float ox = (float) (block.pos.getX() - origin.x), oy = (float) (block.pos.getY() - origin.y),
+				oz = (float) (block.pos.getZ() - origin.z);
+			for (Face face : block.faces) {
+				float shows = face.shows * much, kept = Mth.lerp(partialTick, face.keptBefore, face.kept) * shows, most = 0, mostGlow = 0, mostAfter = 0;
+				for (int j = 0; j <= 1; j++)
+					for (int i = 0; i <= 1; i++) {
+						int at = j * 2 + i;
+						violet[at] = Mth.lerp(partialTick, at(face.washed, i, j), at(face.wash, i, j)) * shows * face.violet;
+						glow[at] = Mth.lerp(partialTick, at(face.was, i, j), at(face.seen, i, j)) * shows;
+						after[at] = Math.max(0, kept - glow[at]);
+						most = Math.max(most, violet[at]);
+						mostGlow = Math.max(mostGlow, glow[at]);
+						mostAfter = Math.max(mostAfter, after[at]);
+					}
+				if (most > 0.004f)
+					pieces(out, pose, face, face.u, face.v, violet, 1, ox, oy, oz, RED * (face.tint >> 16 & 255) / 255,
+						GREEN * (face.tint >> 8 & 255) / 255, BLUE * (face.tint & 255) / 255);
+				if (mostGlow > 0.004f && face.glowU != null)
+					pieces(out, pose, face, face.glowU, face.glowV, glow, 1, ox, oy, oz, 1, 1, 1);
+				if (mostAfter > 0.004f && face.lingersU != null)
+					pieces(out, pose, face, face.lingersU, face.lingersV, after, 1, ox, oy, oz, 1, 1, 1);
 			}
 		}
 	}
@@ -546,6 +691,19 @@ final class UvBeam {
 					return true;
 			}
 		}
+		return false;
+	}
+
+	/** Whether the round lights of the last {@link #scanRound} make a block glow. */
+	boolean showsGlowRound(BlockPos pos) {
+		Lit block = lit.get(pos.asLong());
+		if (block == null)
+			return false;
+		for (Face face : block.faces)
+			if (face.glowU != null)
+				for (float seen : face.seen)
+					if (seen * face.shows > 0.1f)
+						return true;
 		return false;
 	}
 }
