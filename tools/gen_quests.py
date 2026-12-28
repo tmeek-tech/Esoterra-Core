@@ -1651,9 +1651,9 @@ c.caves('pegmatite', title='The Kunzite Halls', subtitle='Crystals as thick as t
 	"one spodumene from a South Dakota mine was over twelve metres long.",
 ], tasks=[item('esoterra_depths:kunzite_crystal')])
 c.q('grotto', 0, 1, 'The Lepidolite Grotto', 'Lilac to the ceiling', [
-	"The pale granite round a Kunzite Hall, marked like old writing, is a pegmatite's rind. Some have a smaller cave in "
-	"them, walled in lilac mica that peels into sheets thinner than paper: lepidolite, which holds lithium, and rubidium "
-	"in the place of a little of its potassium.",
+	"The pale granite round a Kunzite Hall, marked like old writing, is a pegmatite's rind. Close beside nearly every "
+	"hall is a smaller cave, walled in lilac mica that peels into sheets thinner than paper: lepidolite, which holds "
+	"lithium, and rubidium in the place of a little of its potassium.",
 	"The glassy white at its heart is pollucite, nearly a third caesium. It was the last of the melt to set, and got "
 	"whatever fitted in no other crystal.",
 ], [item('esoterra_depths:lepidolite'), item('esoterra_depths:pollucite')], deps=['pegmatite'], caves_only=True)

@@ -10,6 +10,7 @@ import com.mcremix.McRemix;
 import com.mcremix.air.Liquefying;
 import com.mcremix.compat.Leftovers;
 import com.mcremix.config.RemixConfig;
+import com.mcremix.decor.TubeColour;
 import com.mcremix.electrolysis.VatMixerBlock;
 import com.mcremix.fluids.DiazoSalts;
 import com.mcremix.fluids.Chemical;
@@ -19,6 +20,7 @@ import com.mcremix.kiln.SteelFurnaceFuels;
 import com.mcremix.kiln.FiringRecipe;
 import com.mcremix.kinetics.WoodSpecies;
 import com.mcremix.machines.MachineKind;
+import com.mcremix.ores.ElementCaves;
 import com.mcremix.ores.HiddenOreBlock;
 import com.mcremix.ores.Host;
 import com.mcremix.ores.Mineral;
@@ -64,17 +66,22 @@ import mezz.jei.api.constants.RecipeTypes;
 import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.forge.ForgeTypes;
 import mezz.jei.api.helpers.IGuiHelper;
+import mezz.jei.api.ingredients.subtypes.IIngredientSubtypeInterpreter;
+import mezz.jei.api.ingredients.subtypes.UidContext;
 import mezz.jei.api.recipe.IRecipeManager;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
+import mezz.jei.api.registration.ISubtypeRegistration;
 import mezz.jei.api.runtime.IIngredientManager;
 import mezz.jei.api.runtime.IJeiRuntime;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.core.RegistryAccess;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -115,9 +122,34 @@ public class RemixJeiPlugin implements IModPlugin {
 		Map.entry("block_cutting", MachineKind.SAW),
 		Map.entry("deploying", MachineKind.DEPLOYER));
 
+	/** The property of Esoterra: Depths' plants that says their colour. */
+	private static final String NEON = "neon";
+
 	@Override
 	public ResourceLocation getPluginUid() {
 		return McRemix.asResource("jei");
+	}
+
+	/**
+	 * Esoterra: Depths' neon plants and its lurkers' spines come in four colours that only a stack's tag tells apart. JEI
+	 * passes over tags unless asked, and listed the first colour of each alone (0.161.0). Recipes still take any of them.
+	 */
+	@Override
+	public void registerItemSubtypes(ISubtypeRegistration registration) {
+		for (Item item : ForgeRegistries.ITEMS) {
+			ResourceLocation id = ForgeRegistries.ITEMS.getKey(item);
+			boolean plant = id.getNamespace().equals(ElementCaves.DEPTHS) && item instanceof BlockItem block
+				&& block.getBlock().getStateDefinition().getProperty(NEON) != null;
+			if (plant || id.equals(TubeColour.SPINE))
+				registration.registerSubtypeInterpreter(item, (stack, context) -> context == UidContext.Recipe ? IIngredientSubtypeInterpreter.NONE
+					: colour(stack));
+		}
+	}
+
+	private static String colour(ItemStack stack) {
+		TubeColour spine = TubeColour.ofSpine(stack);
+		CompoundTag placed = stack.getTagElement(BlockItem.BLOCK_STATE_TAG);
+		return spine != null ? spine.getSerializedName() : placed == null ? IIngredientSubtypeInterpreter.NONE : placed.getString(NEON);
 	}
 
 	@Override

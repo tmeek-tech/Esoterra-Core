@@ -7,6 +7,7 @@ import java.util.List;
 import javax.annotation.Nullable;
 
 import org.joml.Matrix4f;
+import org.joml.Vector3f;
 
 import com.mcremix.ores.HiddenOreBlock;
 import com.mcremix.registry.ModTags;
@@ -559,16 +560,24 @@ final class UvBeam {
 		}
 	}
 
-	/** Lays the light {@link #scanRound} found over the blocks, {@code much} of it, part of the way from what the scan before it found. */
-	void drawRound(PoseStack ms, MultiBufferSource buffers, RenderType type, Vec3 origin, float much, float partialTick) {
+	/**
+	 * Lays the light {@link #scanRound} found over the blocks, {@code much} of it, part of the way from what the scan before
+	 * it found.
+	 *
+	 * @param eye where it is looked at from, which is the pose's origin
+	 */
+	void drawRound(PoseStack ms, MultiBufferSource buffers, RenderType type, Vec3 eye, float much, float partialTick) {
 		if (lit.isEmpty())
 			return;
 		VertexConsumer out = last(buffers, type);
 		Matrix4f pose = ms.last().pose();
 		for (Lit block : lit.values()) {
-			float ox = (float) (block.pos.getX() - origin.x), oy = (float) (block.pos.getY() - origin.y),
-				oz = (float) (block.pos.getZ() - origin.z);
+			float ox = (float) (block.pos.getX() - eye.x), oy = (float) (block.pos.getY() - eye.y),
+				oz = (float) (block.pos.getZ() - eye.z);
 			for (Face face : block.faces) {
+				// turned away from the eye, it would be worked out only to be left out
+				if (face.nx * (ox + face.x[0]) + face.ny * (oy + face.y[0]) + face.nz * (oz + face.z[0]) >= 0)
+					continue;
 				float shows = face.shows * much, kept = Mth.lerp(partialTick, face.keptBefore, face.kept) * shows, most = 0, mostGlow = 0, mostAfter = 0;
 				for (int j = 0; j <= 1; j++)
 					for (int i = 0; i <= 1; i++) {
@@ -610,6 +619,8 @@ final class UvBeam {
 
 	/** Scratch for a face's grid of points: how strongly the violet, the glow and what of it lingers show at each. */
 	private final float[] violet = new float[25], glow = new float[25], after = new float[25];
+	/** Scratch for where one of them is. */
+	private final Vector3f corner = new Vector3f();
 
 	private void draw(VertexConsumer out, Matrix4f pose, Face face, float ox, float oy, float oz, float lx, float ly,
 		float lz, Vec3 dir, float power, float kept, float partialTick) {
@@ -654,7 +665,7 @@ final class UvBeam {
 			pieces(out, pose, face, face.lingersU, face.lingersV, after, n, ox, oy, oz, 1, 1, 1);
 	}
 
-	private static void pieces(VertexConsumer out, Matrix4f pose, Face face, float[] u, float[] v, float[] strength, int n,
+	private void pieces(VertexConsumer out, Matrix4f pose, Face face, float[] u, float[] v, float[] strength, int n,
 		float ox, float oy, float oz, float r, float g, float b) {
 		for (int j = 0; j < n; j++)
 			for (int i = 0; i < n; i++)
@@ -662,13 +673,10 @@ final class UvBeam {
 					// round the piece the way the face's own corners go: 0, 1, 2, 3 at (0,0), (0,1), (1,1), (1,0)
 					int pi = i + (c >> 1), pj = j + ((c + 1) >> 1 & 1);
 					float s = pi / (float) n, t = pj / (float) n;
-					out.vertex(pose, ox + at(face.x, s, t), oy + at(face.y, s, t), oz + at(face.z, s, t))
-						.color(r, g, b, Math.min(1, strength[pj * (n + 1) + pi]))
-						.uv(at(u, s, t), at(v, s, t))
-						.overlayCoords(OverlayTexture.NO_OVERLAY)
-						.uv2(LightTexture.FULL_BRIGHT)
-						.normal(face.nx, face.ny, face.nz)
-						.endVertex();
+					pose.transformPosition(ox + at(face.x, s, t), oy + at(face.y, s, t), oz + at(face.z, s, t), corner);
+					// all in one call, which the game writes several times as fast as a part at a time
+					out.vertex(corner.x, corner.y, corner.z, r, g, b, Math.min(1, strength[pj * (n + 1) + pi]), at(u, s, t), at(v, s, t),
+						OverlayTexture.NO_OVERLAY, LightTexture.FULL_BRIGHT, face.nx, face.ny, face.nz);
 				}
 	}
 

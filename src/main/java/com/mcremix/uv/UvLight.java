@@ -25,9 +25,9 @@ public final class UvLight {
 	public static final double INNER = 13, OUTER = 34;
 	/**
 	 * How far a small light that shines all round it makes a mineral glow, a mushroom's say (0.161.0,
-	 * {@code #esoterra_core:gives_ultraviolet}), and how far one carried in a hand does.
+	 * {@code #esoterra_core:gives_ultraviolet}).
 	 */
-	public static final double ROUND_REACH = 6, CARRIED_REACH = 5;
+	public static final double ROUND_REACH = 7;
 	/** The light a lamp set down gives the blocks round it: enough to find it by, too little to dim a glow. */
 	public static final int BLOCK_LIGHT = 3;
 

@@ -21,7 +21,7 @@ chapters/rare_earths.snbt
 chapters/steel.snbt
 data.snbt
 # where Esoterra: Depths' caves of single elements are, these in the place of those of the same names
-with_element_caves 0f04507741640eab
+with_element_caves a6c5b3fc87249c4f
 with_element_caves/chapters/acids.snbt
 with_element_caves/chapters/electricity.snbt
 with_element_caves/chapters/hard_metals.snbt

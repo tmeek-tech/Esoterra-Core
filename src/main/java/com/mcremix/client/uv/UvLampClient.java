@@ -121,7 +121,7 @@ public final class UvLampClient {
 					held.on ? power(mc.level.getGameTime() - held.since + partialTick) : 0, partialTick);
 			});
 		}
-		UvBlooms.draw(event.getPoseStack(), buffers, event.getCamera().getPosition(), event.getPartialTick());
+		UvBlooms.draw(event.getPoseStack(), buffers, event.getFrustum(), event.getCamera().getPosition(), event.getPartialTick());
 		// the lamps set down, drawn with the block entities, wait in the same buffer
 		buffers.endBatch(UvRenderTypes.LIGHT);
 	}

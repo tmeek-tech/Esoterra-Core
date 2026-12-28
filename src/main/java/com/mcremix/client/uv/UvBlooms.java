@@ -17,6 +17,7 @@ import it.unimi.dsi.fastutil.objects.ObjectIterator;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
 import net.minecraft.util.Mth;
@@ -27,6 +28,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkStatus;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.chunk.LevelChunkSection;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -42,8 +44,8 @@ final class UvBlooms {
 	private static final int LOOK_AGAIN = 60;
 	/** How far off their light starts to fade from sight, and has gone. */
 	private static final double FADES = 34, GONE = 46;
-	/** How strongly one in a hand shines: what a mushroom gives off is little to go prospecting by. */
-	private static final float CARRIED = 0.75f;
+	/** How strongly one in a hand shines, next to one that stands. */
+	private static final float CARRIED = 0.85f;
 
 	private static final Long2ObjectMap<Grove> GROVES = new Long2ObjectOpenHashMap<>();
 	private static final Map<UUID, Carried> CARRIED_BY = new HashMap<>();
@@ -53,6 +55,8 @@ final class UvBlooms {
 		List<Vec3> lights = List.of();
 		final UvBeam beam = new UvBeam();
 		Vec3 middle = Vec3.ZERO;
+		/** What all of them together can light. */
+		AABB reaches = new AABB(BlockPos.ZERO);
 		/** The game time it was last looked round at, and whether it has to be again. */
 		long looked;
 		boolean stale;
@@ -122,11 +126,18 @@ final class UvBlooms {
 
 	private static List<Vec3> shining(LevelChunkSection section, SectionPos at) {
 		List<Vec3> lights = new ArrayList<>();
+		// most blocks are the same as the one before
+		BlockState last = null;
+		boolean shines = false;
 		for (int y = 0; y < 16; y++)
 			for (int z = 0; z < 16; z++)
-				for (int x = 0; x < 16; x++)
-					if (shines(section.getBlockState(x, y, z)))
+				for (int x = 0; x < 16; x++) {
+					BlockState state = section.getBlockState(x, y, z);
+					if (state != last)
+						shines = shines(last = state);
+					if (shines)
 						lights.add(new Vec3(at.minBlockX() + x + 0.5, at.minBlockY() + y + 0.5, at.minBlockZ() + z + 0.5));
+				}
 		return lights;
 	}
 
@@ -143,9 +154,13 @@ final class UvBlooms {
 		grove.stale = true;
 		if (!lights.isEmpty()) {
 			Vec3 sum = Vec3.ZERO;
-			for (Vec3 light : lights)
+			AABB all = new AABB(lights.get(0), lights.get(0));
+			for (Vec3 light : lights) {
 				sum = sum.add(light);
+				all = all.minmax(new AABB(light, light));
+			}
 			grove.middle = sum.scale(1.0 / lights.size());
+			grove.reaches = all.inflate(UvLight.ROUND_REACH + 2);
 		}
 		// what stands across the section's edge shares the blocks between
 		around(key, near -> near.stale = true);
@@ -187,7 +202,7 @@ final class UvBlooms {
 			Carried carried = CARRIED_BY.computeIfAbsent(player.getUUID(), id -> new Carried());
 			carried.on = true;
 			carried.at = player.getEyePosition().add(0, -0.35, 0);
-			carried.beam.scanRound(level, List.of(carried.at), 1, UvLight.CARRIED_REACH, CARRIED);
+			carried.beam.scanRound(level, List.of(carried.at), 1, UvLight.ROUND_REACH, CARRIED);
 		}
 		for (Iterator<Carried> it = CARRIED_BY.values().iterator(); it.hasNext();) {
 			Carried carried = it.next();
@@ -203,10 +218,10 @@ final class UvBlooms {
 		return stack.getItem() instanceof BlockItem item && shines(item.getBlock().defaultBlockState());
 	}
 
-	static void draw(PoseStack ms, MultiBufferSource buffers, Vec3 eye, float partialTick) {
+	static void draw(PoseStack ms, MultiBufferSource buffers, Frustum view, Vec3 eye, float partialTick) {
 		for (Grove grove : GROVES.values()) {
 			float much = seenFrom(grove, eye);
-			if (much > 0)
+			if (much > 0 && view.isVisible(grove.reaches))
 				grove.beam.drawRound(ms, buffers, UvRenderTypes.LIGHT, eye, much, 1);
 		}
 		for (Carried carried : CARRIED_BY.values())
@@ -237,7 +252,7 @@ final class UvBlooms {
 					most = Math.max(most, strength(level, light, at, UvLight.ROUND_REACH, 1, most));
 		for (Carried carried : CARRIED_BY.values())
 			if (carried.on)
-				most = Math.max(most, strength(level, carried.at, at, UvLight.CARRIED_REACH, CARRIED, most));
+				most = Math.max(most, strength(level, carried.at, at, UvLight.ROUND_REACH, CARRIED, most));
 		return most;
 	}
 
