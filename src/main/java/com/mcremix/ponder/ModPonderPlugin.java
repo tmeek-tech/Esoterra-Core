@@ -42,6 +42,7 @@ import com.mcremix.registry.ModAccelerator;
 import com.mcremix.registry.ModPile;
 import com.mcremix.registry.ModPileUses;
 import com.mcremix.registry.ModUranium;
+import com.mcremix.registry.ModUv;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.infrastructure.ponder.AllCreatePonderTags;
@@ -202,6 +203,10 @@ public class ModPonderPlugin implements PonderPlugin {
 			.addStoryBoard("radiation_counter/intro", RadiationScenes::intro, AllCreatePonderTags.REDSTONE);
 		entries.forComponents(ModUranium.PROTACTINIUM_CHARGE, ModUranium.ACTINIUM_CHARGE)
 			.addStoryBoard("thermite/intro", ThermiteScenes::intro, HEAT);
+		// (0.158.0) the UV Lamp, and the minerals only it finds
+		entries.forComponents(ModUv.UV_LAMP, ModUv.AUTUNITE_CRUST, ModUv.AUTUNITE, ModUv.SCHEELITE, ModUv.POWELLITE,
+				ModUv.WILLEMITE)
+			.addStoryBoard("uv_lamp/intro", UvScenes::intro, AllCreatePonderTags.REDSTONE);
 		// (0.132.0) the graphite pile: built, fed, started, held back and boiling, and a fire put out (0.139.0: built five
 		// a side, and a bigger one held back by its rods, a scene of its own); and the charges of
 		// stage 10's metals, fired in the Thermite Crucible as the rare earths' are

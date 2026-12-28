@@ -14,6 +14,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 
 import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
+import net.createmod.catnip.render.SuperRenderTypeBuffer;
 import net.createmod.ponder.api.level.PonderLevel;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -388,7 +389,9 @@ final class UvBeam {
 	void draw(PoseStack ms, MultiBufferSource buffers, Vec3 origin, Vec3 from, Vec3 dir, float power, float partialTick) {
 		if (lit.isEmpty())
 			return;
-		VertexConsumer out = buffers.getBuffer(UvRenderTypes.LIGHT);
+		// over the blocks it lights: Ponder draws those after its block entities, unless they ask to go last
+		VertexConsumer out = buffers instanceof SuperRenderTypeBuffer ponder ? ponder.getLateBuffer(UvRenderTypes.LIGHT)
+			: buffers.getBuffer(UvRenderTypes.LIGHT);
 		Matrix4f pose = ms.last().pose();
 		for (Lit block : lit.values()) {
 			// where the block is from the pose's origin, and from the lamp

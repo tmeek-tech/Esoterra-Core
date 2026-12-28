@@ -19,6 +19,7 @@ import com.mcremix.kiln.SteelFurnaceFuels;
 import com.mcremix.kiln.FiringRecipe;
 import com.mcremix.kinetics.WoodSpecies;
 import com.mcremix.machines.MachineKind;
+import com.mcremix.ores.HiddenOreBlock;
 import com.mcremix.ores.Host;
 import com.mcremix.ores.Mineral;
 import com.mcremix.assembly.Blueprint;
@@ -39,7 +40,9 @@ import com.mcremix.registry.ModMachines;
 import com.mcremix.registry.ModOldMetals;
 import com.mcremix.platinum.PalladiumMembrane;
 import com.mcremix.registry.ModHardMetals;
+import com.mcremix.registry.ModPegmatites;
 import com.mcremix.registry.ModPlatinum;
+import com.mcremix.registry.ModPowerGrid;
 import com.mcremix.registry.ModPile;
 import com.mcremix.registry.ModPileUses;
 import com.mcremix.registry.ModRefinery;
@@ -47,6 +50,7 @@ import com.mcremix.registry.ModRareEarths;
 import com.mcremix.registry.ModRecipes;
 import com.mcremix.registry.ModSilicon;
 import com.mcremix.registry.ModUranium;
+import com.mcremix.registry.ModUv;
 import com.mcremix.registry.ModWoodBlocks;
 import com.mcremix.sawing.SawBlades;
 import com.simibubi.create.AllBlocks;
@@ -238,6 +242,17 @@ public class RemixJeiPlugin implements IModPlugin {
 					uraniumOres.add(new ItemStack(ore));
 			}
 		registration.addItemStackInfo(uraniumOres, Component.translatable("esoterra_core.jei.info.cave_radon"));
+		// the UV Lamp (0.158.0): what glows under it, and which ores show only by it
+		registration.addItemStackInfo(List.of(ModUv.UV_LAMP.asStack(), ModUv.AUTUNITE_CRUST.asStack(),
+			ModUv.AUTUNITE.asStack(), ModUv.SCHEELITE.asStack(), ModUv.POWELLITE.asStack(), ModUv.WILLEMITE.asStack(),
+			ModPegmatites.SPODUMENE.asStack(), ModRareEarths.ZIRCON.asStack(), ModSilicon.FLUORITE.asStack(),
+			ModPowerGrid.PHOSPHOR.asStack(), new ItemStack(Items.DIAMOND), new ItemStack(Items.CALCITE)),
+			Component.translatable("esoterra_core.jei.info.uv_glow"));
+		List<ItemStack> hiddenOres = new ArrayList<>(List.of(ModUv.SCHEELITE.asStack(), ModUv.POWELLITE.asStack()));
+		for (Block block : ForgeRegistries.BLOCKS)
+			if (block instanceof HiddenOreBlock)
+				hiddenOres.add(new ItemStack(block));
+		registration.addItemStackInfo(hiddenOres, Component.translatable("esoterra_core.jei.info.hidden_ores"));
 		registration.addItemStackInfo(List.of(ModFluids.chemical(Chemical.RADIUM_SOLUTION).bucket().asStack()),
 			Component.translatable("esoterra_core.jei.info.radium_solution"));
 		registration.addIngredientInfo(List.of(Chemical.RADIUM_SOLUTION.stack(1000)), ForgeTypes.FLUID_STACK,

@@ -455,7 +455,7 @@ def recipes():
     fluid = lambda name, amount: {'fluid': f'esoterra_core:{name}', 'amount': amount}
 
     # ---- the lamp: a pillar of quartz melted in the arc and drawn into tubes, clear to ultraviolet as window glass is
-    # not; one sealed hot with an iron electrode in each end and a drop of mercury, as Cooper Hewitt's lamps had
+    # not; one sealed hot with an iron electrode in each end and a drop of mercury
     G.recipe('arc_furnace/quartz_tube', {
         'type': 'esoterra_core:arc_furnace', 'energy': 16000, 'ingredients': [item('minecraft:quartz_pillar')],
         'results': [item('esoterra_core:quartz_tube', 2)]})

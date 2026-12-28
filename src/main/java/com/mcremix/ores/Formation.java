@@ -256,8 +256,8 @@ enum Formation {
 	POWELLITE(new Spec(Shape.LENS, Pattern.STOCKWORK, Mineral.POWELLITE).accessory(Mineral.SCHEELITE, 0.1).cell(128)
 		.chance(0.55).y(-56, 40).stack(2).below(1).size(9, 15, 8, 13, 9, 15).fill(0.35)),
 	/**
-	 * Willemite: green zinc ore through a lens of white marble, as at Franklin, New Jersey, whose mine is where the two
-	 * were first seen glowing, the ore green and the marble red. Under the mountains and hills that hold lapis's marble.
+	 * Willemite: green zinc ore through a lens of white marble, as at Franklin, New Jersey, whose ore glows green under
+	 * ultraviolet and whose marble glows red. Under the mountains and hills that hold lapis's marble.
 	 */
 	WILLEMITE(new Spec(Shape.LENS, Pattern.SPECKS, Mineral.WILLEMITE).in(OwnRock.MARBLE).cell(256)
 		.biomes("willemite", 0.4, 0.15).y(-40, 48).below(1).size(10, 18, 5, 9, 8, 14).fill(0.36));
