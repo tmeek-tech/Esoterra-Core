@@ -800,6 +800,7 @@ def gen_textures():
     import art_pile  # noqa: F401  (graphite, the fuel channel's bores, the control rods, the slugs, targets and sources, stage 10's metals, 0.132.0)
     import art_pile_uses  # noqa: F401  (the polonium heater, 0.133.0; the RTG and its parts went in 0.139.0)
     import art_uv  # noqa: F401  (the UV Lamp, its tubes and autunite's crust, 0.158.0)
+    import art_meteorites  # noqa: F401  (the moon's meteorites, their loose pieces and impact glass, 0.160.0)
     import hand_drawn
     # the woods' shafts, casings, gearboxes, clutches, gearshifts and brackets are still painted (Taran, 9 Dec 2026, of
     # redrawing them: "I think they already look good"). Every metal's kinetic parts are drawn by hand: copper's since
@@ -10436,6 +10437,11 @@ if __name__ == '__main__':
     # molybdenite and wolframite, and before gen_elements, whose tags take its items
     import gen_hard_metals
     gen_hard_metals.run(sys.modules[__name__])
+    # the moon's iron meteorites (0.160.0), and the osmium and iridium in them; after gen_hard_metals, whose nickel
+    # carbonyl their nickel goes off as, and gen_platinum, whose hydrogen steps their oxides go through, and before
+    # gen_elements
+    import gen_meteorites
+    gen_meteorites.run(sys.modules[__name__])
     # the pegmatites (0.128.0): lithium from spodumene by the Electrolyser, rubidium and caesium crystallised as alums
     # and boiled out of their chlorides by calcium, and the lithium battery; after gen_hard_metals, whose cobalt oxide,
     # fluorine and nickel sheet it takes, and before gen_elements, whose tags take its items

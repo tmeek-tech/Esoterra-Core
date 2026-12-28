@@ -645,7 +645,8 @@ SEPARATOR_COILS = (((14, 17, 19), (17, 29, 29)), ((31, 17, 19), (34, 29, 29)))
 SEPARATOR_BRIDGE = ((14, 27, 18), (34, 30, 30))
 SEPARATOR_TUBE = ((20, 20, 16), (28, 28, 32))
 TRAP_PORT = ((17, 16, 2), (31, 26, 16))
-WHEEL_MOTOR = ((31, 25, 37), (35, 30, 43))
+# its end lies on the lead beside it, a pixel over the bricks' top (level with it until 0.160.0, and the two flickered)
+WHEEL_MOTOR = ((31, 26, 37), (35, 31, 43))
 
 
 def target_station():

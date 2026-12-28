@@ -110,7 +110,8 @@ The full guide, with every block, rule and number, is in
 - **The off-roader.** A lifted four-by-four built where it stands from a chassis, four wheels, the gasoline engine and
   a body, driven with real physics.
 - **The rocket and the moon.** Stack a rocket from sections, fill it with kerosene and liquid oxygen, and fly to the
-  moon: low gravity, no air to breathe, and helium-3 in the regolith for a fusion heater.
+  moon: low gravity, no air to breathe, helium-3 in the regolith for a fusion heater, and torn iron meteorites in the
+  craters, the only place to find osmium and iridium.
 
 ### The world
 

@@ -3,6 +3,7 @@ package com.mcremix.kiln;
 import com.mcremix.fluids.Chemical;
 import com.mcremix.fluids.ArsenicFumeCloud;
 import com.mcremix.fluids.MercuryVapourCloud;
+import com.mcremix.fluids.OsmiumTetroxideCloud;
 import com.mcremix.fluids.SeleniumDioxideCloud;
 import com.mcremix.fluids.SulfurDioxideCloud;
 import java.util.List;
@@ -583,9 +584,10 @@ public class KilnBlockEntity extends SmartBlockEntity implements IHaveGoggleInfo
 	/**
 	 * Keeps what an item gave off as it fired. Whatever does not fit, because the tank is full or holds something
 	 * else, burns away at the chimney, or, if it is CO2 or sulfur dioxide, goes up it, the sulfur dioxide as its choking
-	 * cloud; mercury vapour and arsenic fumes go up it as their poison clouds (0.121.0). CO2 kept in the tank gives way to anything else
-	 * given off: it goes up the chimney and the new byproduct is kept, so lime fired earlier never stops tar being
-	 * collected. The Steel Furnace gives off a fluid job's third fluid here too (0.71.0).
+	 * cloud; mercury vapour and arsenic fumes go up it as their poison clouds (0.121.0), and osmium tetroxide as the one
+	 * that blinds (0.160.0). CO2 kept in the tank gives way to anything else given off: it goes up the chimney and the
+	 * new byproduct is kept, so lime fired earlier never stops tar being collected. The Steel Furnace gives off a fluid
+	 * job's third fluid here too (0.71.0).
 	 */
 	protected void giveOff(FluidStack given) {
 		FluidStack held = byproducts.getFluid();
@@ -603,11 +605,11 @@ public class KilnBlockEntity extends SmartBlockEntity implements IHaveGoggleInfo
 		// nor does sulfur dioxide, burnt already: it goes up the chimney and sinks round the Furnace, choking; nor do
 		// roasting cinnabar's mercury vapour and arsenopyrite's white arsenic (0.121.0), which sink round it, poisoning,
 		// nor acid sludge's selenium dioxide (0.124.0), nor roasting molybdenite's fumes (0.127.0), sulfur dioxide with
-		// a little rhenium oxide in it
+		// a little rhenium oxide in it, nor the osmium tetroxide off a meteorite's residue (0.160.0), which blinds
 		Chemical chemical = Chemical.of(given.getFluid());
 		if (chemical == Chemical.SULFUR_DIOXIDE || chemical == Chemical.MERCURY_VAPOUR
 			|| chemical == Chemical.ARSENIC_FUMES || chemical == Chemical.SELENIUM_DIOXIDE
-			|| chemical == Chemical.MOLYBDENITE_FUMES) {
+			|| chemical == Chemical.MOLYBDENITE_FUMES || chemical == Chemical.OSMIUM_TETROXIDE) {
 			if (level instanceof ServerLevel server) {
 				Vec3 chimney = chimney(Vec3.atCenterOf(worldPosition),
 					Vec3.atLowerCornerOf(getBlockState().getValue(KilnBlock.FACING).getNormal()));
@@ -618,6 +620,8 @@ public class KilnBlockEntity extends SmartBlockEntity implements IHaveGoggleInfo
 					MercuryVapourCloud.release(server, chimney, lost);
 				else if (chemical == Chemical.SELENIUM_DIOXIDE)
 					SeleniumDioxideCloud.release(server, chimney, lost);
+				else if (chemical == Chemical.OSMIUM_TETROXIDE)
+					OsmiumTetroxideCloud.release(server, chimney, lost);
 				else
 					ArsenicFumeCloud.release(server, chimney, lost);
 			}

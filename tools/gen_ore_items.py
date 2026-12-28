@@ -24,7 +24,11 @@ SPECIMENS.
 0.158.0 draws the four minerals the UV Lamp brings, whose letters gen_uv.py also goes by for which of their pixels
 glow: scheelite as a tall cream dipyramid out of dark skarn, powellite as flat straw-yellow ones on the lead-grey
 molybdenite they grow from, willemite as Franklin's green and black grains in white marble, and autunite as a fan of
-square yellow-green plates."""
+square yellow-green plates.
+
+0.160.0 draws the metal of the moon's meteorites, meteoritic iron, as what an impact leaves of one: a piece torn off
+along its crystals, a broad lit face over a dark one with a bright line where they meet, points and notches all round,
+and at its broken edge the bronze of troilite, the iron sulfide such irons carry in nodules."""
 import math
 
 from PIL import Image
@@ -56,6 +60,7 @@ SHADE = {
     'magnetite': {'flat': 'WBCDbcd'},
     'malachite': {'flat': 'Wabcdefghi'},
     'armalcolite': {'flat': 'TDG'},
+    'meteoritic_iron': {'flat': 'TLMR', 'keep': 'nN'},
     # the element goal's minerals (0.137.0)
     'barite': {'flat': 'Tt'},
     'celestine': {'flat': 'Tt'},
@@ -327,6 +332,27 @@ ART = {
         '......RRRR......',
         '................',
     ), {'R': '#6A6B72', 'T': '#A08868', 'D': '#3A3330', 'G': '#E2CA9C'}),
+    # a shard of an iron meteorite (0.160.0), torn along its crystals: flat faces lit (T), half lit (L), turned away (M)
+    # and in shade (R), a bright line (W) where the first two meet, and a nodule of troilite (n, N) at its broken edge
+    'meteoritic_iron': ((
+        '................',
+        '..........WL....',
+        '........TTTLR...',
+        '......TTTTWLR...',
+        '....TTTTTWLLRR..',
+        '..WTTTTTWLLLRR..',
+        '...TTTTWLLLRR...',
+        '....TTLLLLMR....',
+        '...LLLLLLMMRR...',
+        '..LLLLLLMMMMRR..',
+        '.LLLMMMMMMMnnNR.',
+        '...MMMMMMRnnN...',
+        '..MMMRRMRRRN....',
+        '...MR..RRR......',
+        '........R.......',
+        '................',
+    ), {'W': '#ECEAE2', 'T': '#B2B4B2', 'L': '#868B8F', 'M': '#61666D', 'R': '#444951', 'n': '#A08C68',
+        'N': '#7A6644'}),
     # The element goal's minerals (0.137.0), each its own specimen as docs/VISUAL_STYLE.md's table under Items
     # draws it; gen_chem_items.texture() hands these names here.
     # a cockscomb of barite: heavy white tabular blades fanned edge to edge, a honey cast on some

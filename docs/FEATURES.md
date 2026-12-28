@@ -121,22 +121,21 @@ three gold nuggets, and air blown through the liquor brings down **tellurium**. 
 ingot each; gallium, cadmium, indium and thallium cast as ingots, nuggets and blocks.
 
 **The platinum metals.** The platinum nugget washed out of red sand is now a **Crude Platinum Nugget**: platinum with a
-little of five other metals in it, which **aqua regia** (250 mB of nitric acid stirred with 750 of hydrochloric) parts
-into all six. A nugget stirred into a quarter bucket of aqua regia in a heated basin gives **platinum liquor**, and one
+little of three others in it, which **aqua regia** (250 mB of nitric acid stirred with 750 of hydrochloric) parts from
+one another. A nugget stirred into a quarter bucket of aqua regia in a heated basin gives **platinum liquor**, and one
 nugget in four a **black residue** besides. **Ammonium chloride** stirred into the liquor brings down a yellow
 **platinum salt** and leaves **palladium liquor**; fired Hot, with a pipe on the Furnace for its chlorine, the salt
 leaves a **platinum sponge**. A bucket of palladium liquor and 100 mB of ammonia in a vat bring down a **palladium
 salt**, which fired Hot leaves a **palladium sponge** and gives 25 mB of its ammonia back, and leave **rhodium liquor**,
 which boiled down in a heated basin gives a dark red **rhodium salt**. The residue fused with soda ash and saltpetre in
-a heated basin is a **fused residue**; stirred in a vat with 250 mB of water and 50 of chlorine it gives off 25 mB each
-of **osmium tetroxide** and **ruthenium tetroxide**, which the vat keeps, and leaves **iridium oxide**. In a Steel
-Furnace at Hot, 100 mB of hydrogen run over a rhodium salt or an iridium oxide in its chamber leaves a **rhodium** or
-**iridium sponge** (and hydrogen chloride or water), and run with a tetroxide it leaves **osmium** or **ruthenium
+a heated basin is a **fused residue**; stirred in a vat with 250 mB of water and 50 of chlorine it gives off 25 mB of
+**ruthenium tetroxide**, which the vat keeps. In a Steel Furnace at Hot, 100 mB of hydrogen run over a rhodium salt in
+its chamber leaves a **rhodium sponge** (and hydrogen chloride), and run with the tetroxide it leaves **ruthenium
 powder**: hydrogen piped in goes to work on a salt or oxide lying in the chamber, and otherwise waits for trichlorosilane
 or a tetroxide. Nine platinum or palladium sponges hot-pressed in a heated basin weld into an ingot; both come as ingots
-and blocks, and a palladium sponge pressed flat is a **palladium foil**. Let loose, osmium tetroxide is a sinking vapour
-that blinds whatever breathes it for eight seconds and poisons it a little, and ruthenium tetroxide weakens and sickens:
-pipe the vat's gases off.
+and blocks, and a palladium sponge pressed flat is a **palladium foil**. Let loose, ruthenium tetroxide weakens and
+sickens: pipe the vat's gases off. The last two platinum metals, **osmium** and **iridium**, come only from meteorites on
+the moon (below).
 
 **The hard metals.** **Pentlandite**, a bronze nickel ore, lies in pods at the base of the deep layered rock (y -62 to
 -44), and **chromite** in thin black seams over it (y -60 to -24); with Esoterra: Depths both lie low in its Basalt
@@ -868,6 +867,16 @@ oxygen or air (900 seconds of breath); nothing burns but a Steel Furnace fed oxy
 at the hearts of its ilmenite beds crushes straight to rutile, and its regolith fired Blazing gives off helium-3,
 which a **Fusion Heater** under a boiler burns for as much heat as two superheated blaze burners. Going home is the
 same again, on fuel brought out.
+
+**The moon's meteorites.** About a third of the middling craters and half of the big ones still hold the **Iron Meteorite**
+that dug them: slabs of torn metal up to 7 blocks tall, at the foot of the peak if there is one, in a patch of dark
+**Impact Glass** that shows from the rim, with loose pieces all round. The lump takes an iron pickaxe and breaks into
+**Meteoritic Iron**, up to four pieces a block, each an ingot's worth of iron melted; the loose pieces come up by hand and
+can be set back down. Four pieces stirred in a vat with 100 mB of carbon monoxide give 33 iron nuggets, 25 mB of nickel
+carbonyl and a **Meteorite Residue**. Fired Hot, that gives off 25 mB of **osmium tetroxide** and leaves **iridium oxide**,
+and 100 mB of hydrogen in a Steel Furnace at Hot turns the one to **osmium powder** and the other to **iridium sponge**.
+Neither metal comes from anywhere else. Pipe the Furnace's gas off: let loose, even one residue's worth of osmium tetroxide
+blinds whoever stands within a couple of blocks for eight seconds and poisons them a little, and more spreads further.
 
 **The off-roader.** A lifted four-by-four of the mod's own on tyres two blocks tall, built where it stands: set a
 **Chassis** down on open ground, then click on four **Wheels**, a **Gasoline Engine** (the block itself, before the body covers it; its V6

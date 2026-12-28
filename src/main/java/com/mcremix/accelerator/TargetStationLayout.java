@@ -26,7 +26,7 @@ public final class TargetStationLayout {
 		.solid(2, 16, 18, 14, 30, 30).solid(34, 16, 18, 46, 30, 30).solid(14, 17, 19, 34, 29, 29)
 		.solid(14, 27, 18, 34, 30, 30)
 		// the target chamber and the wheel's motor at the back, the trap port at the front
-		.solid(17, 16, 32, 31, 31, 48).solid(31, 25, 37, 35, 30, 43).solid(17, 16, 2, 31, 26, 16);
+		.solid(17, 16, 32, 31, 31, 48).solid(31, 26, 37, 35, 31, 43).solid(17, 16, 2, 31, 26, 16);
 	public static final int PARTS = STATION.parts();
 	/** The heart: the target chamber, the back middle of the top layer, where the beam comes in. */
 	public static final int HEART = STATION.part(1, 1, 2);

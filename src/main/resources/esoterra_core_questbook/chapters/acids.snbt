@@ -370,9 +370,9 @@
 				"281D3C0BF60C95A1"
 			]
 			description: [
-				"The black residue is three metals no acid touches. Fuse it in a heated basin with soda ash and saltpetre, which soda ash and nitric acid make, then stir it into water under chlorine in a vat: osmium and ruthenium boil off as their tetroxides, and iridium stays behind as its oxide. Hydrogen in a &6Hot&r Steel Furnace takes the oxygen out of all three."
+				"The black residue holds ruthenium, which no acid touches. Fuse it in a heated basin with soda ash and saltpetre, which soda ash and nitric acid make, then stir it into water under chlorine in a vat: it boils off as its golden tetroxide. Hydrogen in a &6Hot&r Steel Furnace takes the oxygen back out."
 				""
-				"Osmium is the densest metal there is, named from the Greek for smell after its tetroxide's reek. Keep that in pipes: let loose, it blinds for a while."
+				"In 2001 IBM laid it three atoms thick inside hard disks, to fit more onto them, and nicknamed it pixie dust."
 			]
 			id: "6A03E75692A92ED8"
 			rewards: [ ]
@@ -380,21 +380,11 @@
 			tasks: [
 				{
 					id: "6800A12A8BEB0968"
-					item: "esoterra_core:osmium_powder"
-					type: "item"
-				}
-				{
-					id: "5CCC924987D9CBBE"
 					item: "esoterra_core:ruthenium_powder"
 					type: "item"
 				}
-				{
-					id: "2B2AFC31BD8B1285"
-					item: "esoterra_core:iridium_sponge"
-					type: "item"
-				}
 			]
-			title: "Osmium, Iridium and Ruthenium"
+			title: "Ruthenium"
 			x: -3.5d
 			y: -3.5d
 		}

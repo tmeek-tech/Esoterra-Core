@@ -12,7 +12,9 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.WorldGenRegion;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.NoiseColumn;
 import net.minecraft.world.level.StructureManager;
@@ -33,8 +35,9 @@ import net.minecraft.resources.ResourceLocation;
  * The moon's ground ({@link MoonTerrain}'s shape) laid down in blocks: regolith a block or three deep over anorthosite
  * in the highlands, dark regolith over smooth basalt on the plains with beds of ilmenite a few blocks down (armalcolite
  * at their hearts since 0.54.0), bright
- * regolith in and round the plains' young craters, boulders round crater rims, ice under the deepest crater floors and
- * bedrock at the bottom. No caves, no structures, no water and nothing that lives.
+ * regolith in and round the plains' young craters, boulders round crater rims, iron meteorites in some of the craters
+ * they dug ({@link Meteorite}, 0.160.0), ice under the deepest crater floors and bedrock at the bottom. No caves, no
+ * structures, no water and nothing that lives.
  */
 public class MoonChunkGenerator extends ChunkGenerator {
 	public static final Codec<MoonChunkGenerator> CODEC = RecordCodecBuilder.create(i -> i
@@ -91,7 +94,7 @@ public class MoonChunkGenerator extends ChunkGenerator {
 		}), Util.backgroundExecutor());
 	}
 
-	/** The rock of a whole chunk, column by column, then the boulders on it. */
+	/** The rock of a whole chunk, column by column, then the boulders and the meteorites on it. */
 	void fill(MoonTerrain terrain, ChunkAccess chunk) {
 		int x0 = chunk.getPos().getMinBlockX(), z0 = chunk.getPos().getMinBlockZ();
 		List<MoonTerrain.Crater> craters = terrain.craters(x0 - 4, z0 - 4, x0 + 19, z0 + 19);
@@ -100,10 +103,12 @@ public class MoonChunkGenerator extends ChunkGenerator {
 		int top = chunk.getMaxBuildHeight() - 1;
 		BlockState[] column = new BlockState[chunk.getHeight()];
 		int minY = chunk.getMinBuildHeight();
+		int[] heights = new int[256];
 		for (int lx = 0; lx < 16; lx++)
 			for (int lz = 0; lz < 16; lz++) {
 				int x = x0 + lx, z = z0 + lz;
 				int height = column(terrain, x, z, craters, column, minY);
+				heights[lx << 4 | lz] = height;
 				for (int y = minY; y <= Math.min(height, top); y++) {
 					BlockState state = column[y - minY];
 					if (state == null || state.isAir())
@@ -116,6 +121,8 @@ public class MoonChunkGenerator extends ChunkGenerator {
 			}
 		for (MoonTerrain.Boulder boulder : terrain.boulders(craters, x0, z0, x0 + 15, z0 + 15))
 			boulder(chunk, boulder, x0, z0, ocean, surface);
+		for (Meteorite meteorite : terrain.meteorites(craters, x0, z0, x0 + 15, z0 + 15))
+			meteorite(chunk, meteorite, heights, x0, z0, ocean, surface);
 	}
 
 	/**
@@ -179,6 +186,61 @@ public class MoonChunkGenerator extends ChunkGenerator {
 					surface.update(x - x0, topY, z - z0, rock);
 				}
 			}
+	}
+
+	/**
+	 * A meteorite's part in this chunk (0.160.0): the glass it melted the ground round it to, its lump, and the pieces
+	 * lying loose. The lump is cut to half blocks where it stands in the open; in the ground a block is all metal or
+	 * none, so there are no gaps down there. A piece lies on the ground only where nothing else does.
+	 */
+	private void meteorite(ChunkAccess chunk, Meteorite meteorite, int[] heights, int x0, int z0, Heightmap ocean,
+		Heightmap surface) {
+		BlockState glass = ModMoon.IMPACT_GLASS.getDefaultState();
+		IronMeteoriteBlock metal = ModMoon.IRON_METEORITE.get();
+		int out = meteorite.lumpReach(), around = (int) Math.ceil(meteorite.reach);
+		int mx = (int) Math.floor(meteorite.x), my = (int) Math.floor(meteorite.y), mz = (int) Math.floor(meteorite.z);
+		int bottom = Math.max(chunk.getMinBuildHeight(), my - out), top = Math.min(chunk.getMaxBuildHeight() - 1, my + out);
+		if (meteorite.hasLump())
+			for (int x = Math.max(x0, mx - around); x <= Math.min(x0 + 15, mx + around); x++)
+				for (int z = Math.max(z0, mz - around); z <= Math.min(z0 + 15, mz + around); z++) {
+					int lx = x - x0, lz = z - z0, ground = heights[lx << 4 | lz];
+					for (int depth = meteorite.melted(x, z) - 1; depth >= 0; depth--) {
+						// not the ice, nor the metal of a meteorite that lay here before
+						BlockState there = get(chunk, lx, ground - depth, lz);
+						if (!there.is(BlockTags.ICE) && !there.is(metal))
+							set(chunk, lx, ground - depth, lz, glass);
+					}
+					if (Math.abs(x - mx) > out || Math.abs(z - mz) > out)
+						continue;
+					for (int y = bottom; y <= top; y++) {
+						int corners = meteorite.corners(x, y, z);
+						if (corners != 0 && !get(chunk, lx, y, lz).isAir())
+							corners = Integer.bitCount(corners) >= 3 ? IronMeteoriteBlock.WHOLE : 0;
+						if (corners == 0)
+							continue;
+						BlockState state = metal.withCorners(corners);
+						set(chunk, lx, y, lz, state);
+						ocean.update(lx, y, lz, state);
+						surface.update(lx, y, lz, state);
+					}
+				}
+		for (Meteorite.Piece piece : meteorite.pieces()) {
+			int lx = piece.x() - x0, lz = piece.z() - z0;
+			if (lx < 0 || lx > 15 || lz < 0 || lz > 15)
+				continue;
+			int y = heights[lx << 4 | lz] + 1;
+			if (y >= chunk.getMaxBuildHeight() || !get(chunk, lx, y, lz).isAir())
+				continue;
+			BlockState pieces = ModMoon.METEORITIC_IRON.getDefaultState()
+				.setValue(MeteoriticIronBlock.PIECES, piece.count())
+				.setValue(MeteoriticIronBlock.FACING, Direction.from2DDataValue(piece.turns()));
+			set(chunk, lx, y, lz, pieces);
+			surface.update(lx, y, lz, pieces);
+		}
+	}
+
+	private static BlockState get(ChunkAccess chunk, int lx, int y, int lz) {
+		return chunk.getSection(chunk.getSectionIndex(y)).getBlockState(lx, y & 15, lz);
 	}
 
 	private static void set(ChunkAccess chunk, int lx, int y, int lz, BlockState state) {
