@@ -1,6 +1,7 @@
 package com.mcremix.client.uv;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 import javax.annotation.Nullable;
@@ -20,6 +21,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
@@ -33,6 +35,7 @@ import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.client.model.data.ModelData;
 import net.minecraftforge.client.model.data.ModelDataManager;
@@ -44,16 +47,15 @@ import net.minecraftforge.client.model.data.ModelDataManager;
  * brightness, whatever the light round about, the pixels of it that glow ({@link UvGlow}).
  * <p>
  * A scan is done once a tick at most, and the light on each corner worked out each frame from where the lamp is and points
- * by then, so a beam sweeps smoothly. A glow that outlasts the light ({@link #LINGERS}) fades over a second or two once
- * the beam has moved on.
+ * by then, so a beam sweeps smoothly. A glow that outlasts the light, as Franklin's willemite's does, fades over a second
+ * or two once the beam has moved on.
  */
 final class UvBeam {
 	/** Mercury vapour's own light, what of it can be seen: violet. */
 	private static final float RED = 0.46f, GREEN = 0.30f, BLUE = 1f;
 	/** How bright that is where it is brightest, and how much of that is lost on a face that glows all over. */
-	private static final float VIOLET = 0.62f, DROWNED = 0.75f;
-	/** A mineral whose glow outlasts the light, as Franklin's willemite does, and how much of it is left each tick. */
-	private static final String LINGERS = "willemite";
+	private static final float VIOLET = 1.3f, DROWNED = 0.85f;
+	/** How much of a glow that outlasts the light is left each tick, and how little of it is none. */
 	private static final float LEFT_EACH_TICK = 0.93f, GONE = 0.02f;
 	/** How far off a face, and in from its corners, the light is tried for: a corner in a corner of a room is still lit. */
 	private static final double LIFT = 0.06, INSET = 0.12;
@@ -86,16 +88,20 @@ final class UvBeam {
 		}
 	}
 
-	/** One face of a block's model: its corners about the block, where they fall in its texture, and in its glow's. */
+	/**
+	 * One face of a block's model: its corners about the block, and where they fall in its texture, in the picture of its
+	 * glow and in that of what of the glow lingers.
+	 */
 	private static final class Face {
 		final float[] x = new float[4], y = new float[4], z = new float[4], u = new float[4], v = new float[4];
 		@Nullable
-		float[] glowU, glowV;
+		float[] glowU, glowV, lingersU, lingersV;
 		float nx, ny, nz;
 		@Nullable
 		Direction side;
 		int tint = 0xFFFFFF;
-		boolean big, lingers;
+		/** Whether it is most of a block across, and whether its model has it shine by itself. */
+		boolean big, shines;
 		/** How much of the lamp's violet shows on it: little on what glows all over, which drowns it. */
 		float violet = VIOLET;
 		/** Whether the light gets to each corner, as of the last scan and the one before. */
@@ -157,6 +163,18 @@ final class UvBeam {
 					look(level, block, from, dir, atTheEye);
 				}
 		lit.values().removeIf(block -> block.scan != scans && !linger(level, block));
+	}
+
+	/** Finds every face of a Ponder scene's blocks that shows, for {@link #darken}. */
+	void scanAll(Level level, BoundingBox scene) {
+		scans++;
+		lit.clear();
+		for (BlockPos pos : BlockPos.betweenClosed(scene.minX(), scene.minY(), scene.minZ(), scene.maxX(), scene.maxY(),
+			scene.maxZ())) {
+			BlockState state = level.getBlockState(pos);
+			if (state.getRenderShape() == RenderShape.MODEL)
+				lit.put(pos.asLong(), build(level, pos.immutable(), state, open(level, pos, state), null));
+		}
 	}
 
 	/** The lamp is out: what still glows goes on fading. */
@@ -267,24 +285,38 @@ final class UvBeam {
 		face.nz = nz / length;
 		face.big = length > 0.5f;
 		face.side = quad.getDirection();
+		face.shines = data[6] != 0;
 		UvGlow.Glow glow = state.getBlock() instanceof HiddenOreBlock ore ? UvGlow.hidden(ore, seed, face.side)
 			: UvGlow.of(quad);
 		if (glow != null) {
 			TextureAtlasSprite plain = glow.plain() == null ? quad.getSprite() : glow.plain();
-			face.glowU = new float[4];
-			face.glowV = new float[4];
-			for (int i = 0; i < 4; i++) {
-				face.glowU[i] = glow.u(plain, face.u[i]);
-				face.glowV[i] = glow.v(plain, face.v[i]);
+			face.glowU = across(plain, glow.picture(), face.u);
+			face.glowV = down(plain, glow.picture(), face.v);
+			if (glow.lingers() != null) {
+				face.lingersU = across(plain, glow.lingers(), face.u);
+				face.lingersV = down(plain, glow.lingers(), face.v);
 			}
 			face.violet = VIOLET * (1 - DROWNED * glow.covers());
-			face.lingers = glow.picture().contents().name().getPath().contains(LINGERS);
 		}
 		if (quad.isTinted()) {
 			int tint = Minecraft.getInstance().getBlockColors().getColor(state, level, pos, quad.getTintIndex());
 			face.tint = tint == -1 ? 0xFFFFFF : tint;
 		}
 		return face;
+	}
+
+	private static float[] across(TextureAtlasSprite from, TextureAtlasSprite to, float[] u) {
+		float[] moved = new float[4];
+		for (int i = 0; i < 4; i++)
+			moved[i] = UvGlow.u(from, to, u[i]);
+		return moved;
+	}
+
+	private static float[] down(TextureAtlasSprite from, TextureAtlasSprite to, float[] v) {
+		float[] moved = new float[4];
+		for (int i = 0; i < 4; i++)
+			moved[i] = UvGlow.v(from, to, v[i]);
+		return moved;
 	}
 
 	/** Finds which corners of a block's faces the light gets to, and how bright it already is there. */
@@ -331,7 +363,7 @@ final class UvBeam {
 			if (face.side != null)
 				bright = Math.max(bright, brightness(level, next.setWithOffset(block.pos, face.side)));
 			face.shows = UvLight.shows(bright);
-			if (face.lingers) {
+			if (face.lingersU != null) {
 				double dx = px + mx, dy = py + my, dz = pz + mz, far = Math.sqrt(dx * dx + dy * dy + dz * dz);
 				float shine = UvLight.cone((dx * dir.x + dy * dir.y + dz * dir.z) / far) * UvLight.glow(far);
 				keep(face, shine * (face.seen[0] + face.seen[1] + face.seen[2] + face.seen[3]) / 4);
@@ -359,7 +391,7 @@ final class UvBeam {
 	/** What a glow that outlasts the light has left: as much as the light gives it now, or a little less than before. */
 	private static void keep(Face face, float shine) {
 		face.keptBefore = face.kept;
-		if (!face.lingers)
+		if (face.lingersU == null)
 			return;
 		face.kept = Math.max(shine, face.kept * LEFT_EACH_TICK);
 		if (face.kept < GONE)
@@ -383,15 +415,16 @@ final class UvBeam {
 	/**
 	 * Lays the light of a lamp now at {@code from}, shining along {@code dir}, over what the last scan found.
 	 *
+	 * @param type   {@link UvRenderTypes#LIGHT}, or {@link UvRenderTypes#DARK} in a scene that {@link #darken} has made
+	 *               dark, to go into the same buffer after it
 	 * @param origin where in the world the pose has its origin
 	 * @param power  how strongly the lamp burns, 0 to 1
 	 */
-	void draw(PoseStack ms, MultiBufferSource buffers, Vec3 origin, Vec3 from, Vec3 dir, float power, float partialTick) {
+	void draw(PoseStack ms, MultiBufferSource buffers, RenderType type, Vec3 origin, Vec3 from, Vec3 dir, float power,
+		float partialTick) {
 		if (lit.isEmpty())
 			return;
-		// over the blocks it lights: Ponder draws those after its block entities, unless they ask to go last
-		VertexConsumer out = buffers instanceof SuperRenderTypeBuffer ponder ? ponder.getLateBuffer(UvRenderTypes.LIGHT)
-			: buffers.getBuffer(UvRenderTypes.LIGHT);
+		VertexConsumer out = last(buffers, type);
 		Matrix4f pose = ms.last().pose();
 		for (Lit block : lit.values()) {
 			// where the block is from the pose's origin, and from the lamp
@@ -409,8 +442,25 @@ final class UvBeam {
 		}
 	}
 
-	/** Scratch for a face's grid of points: how strongly the violet and the glow show at each. */
-	private final float[] violet = new float[25], glow = new float[25];
+	/** Lays the dark over what {@link #scanAll} found, but for the faces that shine by themselves. */
+	void darken(PoseStack ms, MultiBufferSource buffers, Vec3 origin, float dark) {
+		VertexConsumer out = last(buffers, UvRenderTypes.DARK);
+		Matrix4f pose = ms.last().pose();
+		Arrays.fill(violet, 0, 4, dark);
+		for (Lit block : lit.values())
+			for (Face face : block.faces)
+				if (!face.shines)
+					pieces(out, pose, face, face.u, face.v, violet, 1, (float) (block.pos.getX() - origin.x),
+						(float) (block.pos.getY() - origin.y), (float) (block.pos.getZ() - origin.z), 0, 0, 0);
+	}
+
+	/** Where to draw over the blocks: Ponder draws those after its block entities, but for what asks to go last. */
+	private static VertexConsumer last(MultiBufferSource buffers, RenderType type) {
+		return buffers instanceof SuperRenderTypeBuffer ponder ? ponder.getLateBuffer(type) : buffers.getBuffer(type);
+	}
+
+	/** Scratch for a face's grid of points: how strongly the violet, the glow and what of it lingers show at each. */
+	private final float[] violet = new float[25], glow = new float[25], after = new float[25];
 
 	private void draw(VertexConsumer out, Matrix4f pose, Face face, float ox, float oy, float oz, float lx, float ly,
 		float lz, Vec3 dir, float power, float kept, float partialTick) {
@@ -421,32 +471,38 @@ final class UvBeam {
 		}
 		// a big face close by is drawn in pieces, so the beam's round edge is round on it
 		int n = !face.big ? 1 : near < 9 ? 4 : near < 64 ? 2 : 1;
-		float most = 0, mostGlow = 0;
+		float most = 0, mostGlow = 0, mostAfter = 0;
 		for (int j = 0; j <= n; j++)
 			for (int i = 0; i <= n; i++) {
 				float s = i / (float) n, t = j / (float) n;
 				float dx = lx + at(face.x, s, t), dy = ly + at(face.y, s, t), dz = lz + at(face.z, s, t);
 				float seen = Mth.lerp(partialTick, at(face.was, s, t), at(face.seen, s, t));
 				float far = Mth.sqrt(dx * dx + dy * dy + dz * dz);
-				float strength = 0, shine = kept;
+				float strength = 0, shine = 0;
 				if (power > 0 && seen > 0 && far < UvLight.REACH) {
 					far = Math.max(far, 0.05f);
 					float cone = UvLight.cone((dx * dir.x + dy * dir.y + dz * dir.z) / far) * seen * power * face.shows;
 					// how squarely the light meets it
 					float square = -(face.nx * dx + face.ny * dy + face.nz * dz) / far;
 					strength = cone * UvLight.violet(far) * (0.25f + 0.75f * square) * face.violet;
-					shine = Math.max(shine, cone * UvLight.glow(far) * Math.min(1, 0.6f + 0.6f * square));
+					shine = cone * UvLight.glow(far) * Math.min(1, 0.6f + 0.6f * square);
 				}
 				violet[j * (n + 1) + i] = strength;
 				glow[j * (n + 1) + i] = shine;
+				// as much more as makes up what the light has left behind
+				float left = Math.max(0, kept - shine);
+				after[j * (n + 1) + i] = left;
 				most = Math.max(most, strength);
 				mostGlow = Math.max(mostGlow, shine);
+				mostAfter = Math.max(mostAfter, left);
 			}
 		if (most > 0.004f)
 			pieces(out, pose, face, face.u, face.v, violet, n, ox, oy, oz, RED * (face.tint >> 16 & 255) / 255,
 				GREEN * (face.tint >> 8 & 255) / 255, BLUE * (face.tint & 255) / 255);
 		if (mostGlow > 0.004f && face.glowU != null)
 			pieces(out, pose, face, face.glowU, face.glowV, glow, n, ox, oy, oz, 1, 1, 1);
+		if (mostAfter > 0.004f && face.lingersU != null)
+			pieces(out, pose, face, face.lingersU, face.lingersV, after, n, ox, oy, oz, 1, 1, 1);
 	}
 
 	private static void pieces(VertexConsumer out, Matrix4f pose, Face face, float[] u, float[] v, float[] strength, int n,

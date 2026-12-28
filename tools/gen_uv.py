@@ -129,9 +129,12 @@ def by_letter(name, colour, strength):
     return out
 
 
-def save_glow(img, texture):
-    """Beside {@code texture}, <namespace>:<path>, at block/uv/<namespace>/<path>, where UvGlow looks."""
-    G.save_png(img, G.asset('textures', 'block', 'uv', *texture.replace(':', '/').split('/')) + '.png')
+def save_glow(img, texture, *kind):
+    """
+    Beside {@code texture}, <namespace>:<path>, at block/uv/<namespace>/<path>, where UvGlow looks; or, as {@code lingers},
+    what of it goes on glowing a while once the light is gone, at block/uv/lingers/<namespace>/<path>.
+    """
+    G.save_png(img, G.asset('textures', 'block', 'uv', *kind, *texture.replace(':', '/').split('/')) + '.png')
 
 
 def calcite(img, dark=()):
@@ -169,7 +172,9 @@ def glows():
             for face, texture in ore(mineral, 'calcite', k):
                 img = calcite(face.img, face.taken)
                 if mineral == 'willemite':
-                    img.alpha_composite(grains(face.taken - face.dark, WILLEMITE, halo=0))
+                    green = grains(face.taken - face.dark, WILLEMITE, halo=0)
+                    img.alpha_composite(green)
+                    save_glow(green, texture, 'lingers')
                 save_glow(img, texture)
         # half of spodumene's looks glow, a quarter of the diamonds, and a zircon or two among the pebbles of tin
         if k in (0, 2):
@@ -219,21 +224,46 @@ def glows():
               'minecraft:item/diamond')
 
 
+# grains a few pixels across, no two sides of one alike
+GRAINS = {
+    8: (((0, 0), (1, 0), (2, 0), (0, 1), (1, 1), (2, 1), (1, 2), (2, 2)),),
+    5: (((0, 0), (1, 0), (0, 1), (1, 1), (2, 1)), ((1, 0), (0, 1), (1, 1), (0, 2), (1, 2))),
+    4: (((0, 0), (1, 0), (0, 1), (1, 1)), ((0, 0), (1, 0), (1, 1), (2, 1))),
+    3: (((0, 0), (1, 0), (0, 1)), ((0, 0), (0, 1), (1, 1))),
+    2: (((0, 0), (1, 0)), ((0, 0), (0, 1)), ((0, 0), (1, 1))),
+    1: (((0, 0),),),
+}
+
+
+def grain(rng, size):
+    """A grain of about this many pixels, turned some way."""
+    cells = rng.choice(GRAINS[size])
+    for _ in range(rng.randrange(4)):
+        cells = [(-y, x) for x, y in cells]
+    return cells
+
+
+def strew(face, rng, sizes):
+    for size in sizes:
+        cells = grain(rng, size)
+        for cell in O.place(face, rng, lambda x, y: {(x + dx, y + dy) for dx, dy in cells}, margin=0) or ():
+            face.put(*cell, (255, 255, 255))
+
+
 def scheelite_grains(k):
-    """Scheelite as skarn holds it: grains scattered through the rock, and in two looks of the four a thread of them."""
+    """Scheelite as skarn holds it: grains strewn through the rock, and in two looks of the four a broken thread too."""
     rng = random.Random(7420 + 31 * k)
     face = O.Face(Image.new('RGBA', (16, 16)))
     if k in (1, 3):
-        for cell in O.walk(rng, 0, rng.randint(3, 6) + 4 * (k // 2), 14, 1, rng.choice((0, 1)) if k == 1 else -1):
-            if 0 <= cell[1] < 16 and cell[0] < 16 and rng.random() < 0.78:
-                face.put(*cell, (255, 255, 255))
-    for r in (1.7, 1.3, 1.3, 1.0, 1.0)[k % 2:]:
-        cells = O.place(face, rng, lambda x, y: O.disc(x + rng.choice((0, 0.5)), y + rng.choice((0, 0.5)), r), margin=0)
-        for cell in cells or ():
-            face.put(*cell, (255, 255, 255))
-    for _ in range(4):
-        for cell in O.place(face, rng, lambda x, y: {(x, y)}, margin=0) or ():
-            face.put(*cell, (255, 255, 255))
+        # from one side to the other, or from the foot to the top, wandering as it goes
+        at = rng.randint(4, 7) + 4 * (k // 3)
+        for along in range(16):
+            at = min(14, max(1, at + rng.choice((-1, 0, 0, 1))))
+            if (along + k) % 6 != 5:
+                face.put(*((along, at) if k == 1 else (at, along)), (255, 255, 255))
+        strew(face, rng, (5, 4, 3, 2, 2, 1, 1, 1))
+    else:
+        strew(face, rng, (8, 5, 4, 4, 3, 2, 2, 1, 1, 1, 1))
     return face.taken
 
 
@@ -241,17 +271,13 @@ def powellite_flakes(k):
     """Powellite as it takes the place of molybdenite: thin flakes, lying together one way or the other."""
     rng = random.Random(9042 + 31 * k)
     face = O.Face(Image.new('RGBA', (16, 16)))
-    lie = ((1, 0), (1, -1), (0, 1), (1, 1))[k]
-    for length in (4, 3, 3, 3, 2, 2):
-        thick = rng.random() < 0.55
-        cells = O.place(face, rng, lambda x, y: {
-            (x + lie[0] * i + (0 if lie[1] == 0 else j), y + lie[1] * i + (j if lie[1] == 0 else 0))
-            for i in range(length) for j in range(2 if thick else 1)}, margin=0)
-        for cell in cells or ():
+    dx, dy = ((1, 0.5), (1, -1), (-0.5, 1), (1, 1))[k]
+    for length, thick in ((5, 2), (4, 2), (4, 1), (3, 2), (3, 1), (3, 1)):
+        flake = {(round(i * dx), round(i * dy) + j) if abs(dx) == 1 else (round(i * dx) + j, round(i * dy))
+                 for i in range(length) for j in range(thick)}
+        for cell in O.place(face, rng, lambda x, y: {(x + fx, y + fy) for fx, fy in flake}, margin=0) or ():
             face.put(*cell, (255, 255, 255))
-    for _ in range(4):
-        for cell in O.place(face, rng, lambda x, y: {(x, y)}, margin=0) or ():
-            face.put(*cell, (255, 255, 255))
+    strew(face, rng, (1, 1, 1, 1))
     return face.taken
 
 
@@ -375,8 +401,8 @@ def lamp_model(at, lit):
 LAMP_DISPLAY = {
     'thirdperson_righthand': {'rotation': [90, 0, 0], 'translation': [0, 1.5, 2.5], 'scale': [0.55, 0.55, 0.55]},
     'thirdperson_lefthand': {'rotation': [90, 0, 0], 'translation': [0, 1.5, 2.5], 'scale': [0.55, 0.55, 0.55]},
-    'firstperson_righthand': {'rotation': [0, 8, 0], 'translation': [0, 2.5, 0], 'scale': [0.55, 0.55, 0.55]},
-    'firstperson_lefthand': {'rotation': [0, 8, 0], 'translation': [0, 2.5, 0], 'scale': [0.55, 0.55, 0.55]},
+    'firstperson_righthand': {'rotation': [0, 14, 0], 'translation': [1.5, 4.6, -1.5], 'scale': [0.42, 0.42, 0.42]},
+    'firstperson_lefthand': {'rotation': [0, 14, 0], 'translation': [1.5, 4.6, -1.5], 'scale': [0.42, 0.42, 0.42]},
     'ground': {'rotation': [0, 0, 0], 'translation': [0, 3, 0], 'scale': [0.4, 0.4, 0.4]},
     'fixed': {'rotation': [0, 180, 0], 'translation': [0, 2, 0], 'scale': [0.75, 0.75, 0.75]},
     'gui': {'rotation': [22, 205, 0], 'translation': [0, 1.6, 0], 'scale': [0.86, 0.86, 0.86]},
@@ -384,6 +410,8 @@ LAMP_DISPLAY = {
 
 
 def models():
+    # drawn with the ores' minerals, though no ore block drops it
+    G.save_png(I.texture('autunite'), G.asset('textures', 'item', 'autunite.png'))
     for name in ITEMS:
         D.item_model(name, {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'esoterra_core:item/{name}'}})
 
@@ -497,9 +525,9 @@ def recipes():
 def ponder_schematics():
     """
     uv_lamp/intro (UvScenes.intro): on a cave floor five across, a UV Lamp at (2,1,0) shining south at a wall of
-    deepslate along z 4, three high, that hides scheelite at (2,2,4) and (1,3,4) and powellite at (1,1,4), with willemite
-    in marble at its right end and a crust of autunite at (0,2,3) and (0,1,3); and a pane of glass at (2,1,2) that the
-    scene shows only when it says so.
+    deepslate along z 4, three high, that hides scheelite at (2,2,4) and powellite at (2,1,4), with willemite in marble
+    at its left end and a crust of autunite over (1,1,4), (1,2,4) and (0,1,4) at its right; and a block of glass at
+    (2,1,2) that the scene shows only when it says so. The beam is whole over the two middle rows and gone past them.
     """
     b = {}
     G.plate(b, 5, 'cave')
@@ -512,10 +540,10 @@ def ponder_schematics():
     for pos in ((3, 1, 4), (4, 1, 4), (3, 2, 4), (4, 3, 4)):
         b[pos] = marble
     b[(4, 2, 4)] = b[(3, 1, 4)] = rock('calcite_willemite_ore')
-    b[(2, 2, 4)] = b[(1, 3, 4)] = rock('deepslate_scheelite_ore')
-    b[(1, 1, 4)] = rock('deepslate_powellite_ore')
+    b[(2, 2, 4)] = rock('deepslate_scheelite_ore')
+    b[(2, 1, 4)] = rock('deepslate_powellite_ore')
     crust = ('esoterra_core:autunite_crust', dict({side: 'false' for side in SIDES}, south='true', waterlogged='false'))
-    b[(0, 1, 3)] = b[(0, 2, 3)] = crust
+    b[(1, 1, 3)] = b[(1, 2, 3)] = b[(0, 1, 3)] = crust
     b[(2, 1, 0)] = ('esoterra_core:uv_lamp', {'facing': 'south', 'lit': 'false', 'powered': 'false', 'standing': 'true'},
                     {'id': ('string', 'esoterra_core:uv_lamp')})
     b[(2, 1, 2)] = ('minecraft:glass', {})

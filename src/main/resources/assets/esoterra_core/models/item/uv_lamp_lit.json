@@ -38,35 +38,35 @@
     "firstperson_righthand": {
       "rotation": [
         0,
-        8,
+        14,
         0
       ],
       "translation": [
-        0,
-        2.5,
-        0
+        1.5,
+        4.6,
+        -1.5
       ],
       "scale": [
-        0.55,
-        0.55,
-        0.55
+        0.42,
+        0.42,
+        0.42
       ]
     },
     "firstperson_lefthand": {
       "rotation": [
         0,
-        8,
+        14,
         0
       ],
       "translation": [
-        0,
-        2.5,
-        0
+        1.5,
+        4.6,
+        -1.5
       ],
       "scale": [
-        0.55,
-        0.55,
-        0.55
+        0.42,
+        0.42,
+        0.42
       ]
     },
     "ground": {

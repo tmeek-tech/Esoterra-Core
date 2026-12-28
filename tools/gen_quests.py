@@ -876,6 +876,19 @@ c.q('arc', 3, 1, 'The Arc Furnace', 'An arc over a cooled hearth', [
 	"@Ponder: the Arc Furnace.",
 ], [look_tag('#esoterra_core:arc_furnace', 'Build an Arc Furnace', 'esoterra_core:arc_furnace')],
 	deps=['transformer', 'electrolysis:electrolyser'], was='titanium')
+# (0.158.0) the UV Lamp (gen_uv): its tube is quartz out of the Arc Furnace, sealed as Power Grid's bulbs are. What it
+# finds is The Hard Metals' and Radioactivity's
+c.q('mercury_tube', 1, 2, 'The Mercury Tube', 'A light you can\'t see', [
+	"The Arc Furnace melts a pillar of quartz into tubes. Seal one with a drop of mercury and a current through it "
+	"boils the mercury to a vapour that shines in ultraviolet. Window glass would keep that in, and quartz lets it out.",
+	"It's hard on germs, too: Marseille was cleaning its drinking water with ultraviolet by 1910.",
+], [item('esoterra_core:mercury_vapour_tube')], deps=['arc', 'vacuum', 'glass_lab:mercury'])
+c.q('uv_lamp', 1, 3, 'The UV Lamp', 'Rocks that glow', [
+	"Some minerals soak up ultraviolet and give it back as light you can see: zircon orange, willemite green with the "
+	"calcite round it red, one diamond in four blue. Carry the lamp down a dark cave and look.",
+	"Daylight and torches drown a glow, and anything solid stops the light, glass too.",
+	"@Ponder: the UV Lamp.",
+], [item('esoterra_core:uv_lamp')], deps=['mercury_tube', 'glass_lab:bakelite', 'aluminium:aluminium'])
 # silicon (0.98.0 moved it here from Titanium: it's what Power Grid's chips are made on)
 c.q('crude_silicon', 2, 2, 'Crude Silicon', 'Quartz, robbed of its oxygen', [
 	"A press binds quartz and coke with pitch into a briquette, and in the Arc Furnace the coke takes the quartz's "
@@ -1436,7 +1449,8 @@ c.q('membrane', 0, -3, 'The Palladium Membrane', 'Only hydrogen gets through', [
 # ---------------------------------------------------------------- 10. The Hard Metals
 # (0.127.0) the element goal's sixth stage (gen_hard_metals): the metals that harden steel and stand the heat, and what
 # they make, in a chapter of their own. Molybdenum along the top with its rhenium over it, sintered into the bars that
-# open tungsten and, with the Mond process's nickel beside it, the Tungsten Heater; nickel opens nichrome (with
+# open tungsten (and, since 0.158.0, the ores of both that hide) and, with the Mond process's nickel beside it, the
+# Tungsten Heater; nickel opens nichrome (with
 # chromium under the Mond process) and fluorine, split in nickel; manganese and the cobalt its leaching leaves along the
 # bottom
 c = Chapter('hard_metals', 'The Hard Metals', 'Metals that harden steel and stand the heat',
@@ -1468,6 +1482,15 @@ c.q('tungsten', 2, -1, 'Tungsten', 'Too hot to melt', [
 	"drawn into wire.",
 ], [item('esoterra_core:tungsten_bar')],
 	deps=['sintering', 'hearth:tin_lead', 'glass_lab:caustic', 'acids:hydrochloric'])
+# (0.158.0) the ores that only a UV Lamp shows (gen_uv): a second source of both metals, whose oxides go on as the
+# first ones' do
+c.q('hidden_ores', 3, -1, 'Hidden in Plain Stone', 'Tungsten and molybdenum, by the lampful', [
+	"Both metals have an ore of their own, in wide thin sheets through stone and deepslate, and you've likely walked "
+	"past plenty: scheelite and powellite look exactly like the rock round them. Under a UV Lamp in a dark cave, "
+	"scheelite glows blue-white and powellite yellow.",
+	"Hot hydrochloric acid takes either straight to its oxide, to fire under hydrogen as before. Prospectors once told "
+	"scheelite from quartz only by its weight, and since the 1930s they've hunted it at night with ultraviolet lamps.",
+], [item('esoterra_core:scheelite'), item('esoterra_core:powellite')], deps=['tungsten', 'electricity:uv_lamp'])
 c.q('mond', 0, 0, 'The Mond Process', 'Nickel that leaves as a gas', [
 	"Pentlandite lies in bronze pods at the very bottom of the Basalt Galleries, or of the deepslate in a world without "
 	"them. Fire it {Hot}, with a pipe on the Furnace for the sulfur dioxide, and hydrogen in a {Hot} Steel Furnace turns "
@@ -1769,6 +1792,14 @@ c.q('uraninite', 0, 0, 'Uraninite', 'Pitchblende', [
 	"without them, and takes an iron pickaxe. Carnotite lies in canary-yellow beds a few blocks under badlands.",
 	"Both are radioactive, and so is nearly everything made from them.",
 ], [item('esoterra_core:uraninite')], deps=['hearth:ores'])
+# (0.158.0) what the UV Lamp shows of uranium (gen_uv)
+c.q('autunite', -1, 0, 'Autunite', 'Follow the green', [
+	"Water seeping through a uraninite vein carries a little of its uranium off and leaves it on the cave walls near by "
+	"as autunite, a crust of yellow-green scales. Hardly any mineral glows brighter: under a UV Lamp it blazes green "
+	"from across a cave, and the vein is a few blocks behind it.",
+	"Glowing uranium salts are how radioactivity was found, in 1896, by a physicist trying whether minerals that glow "
+	"give off X-rays: his fogged a wrapped photographic plate even in a dark drawer.",
+], [item('esoterra_core:autunite')], deps=['uraninite', 'electricity:uv_lamp'], optional=True)
 c.q('radiation', 0, -1, 'Radiation', 'It builds up', [
 	"Radiation builds up in whoever is near it, slowly, as a green haze closing in over your sight, and settles again "
 	"by half every minute and a half. Once the haze is full it hurts, through any armour, until you get away.",

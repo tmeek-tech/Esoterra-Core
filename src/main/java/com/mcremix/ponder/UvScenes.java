@@ -16,10 +16,10 @@ import net.minecraft.world.level.block.Blocks;
 
 /**
  * Ponder scene for the UV Lamp (0.158.0): a cave wall of plain deepslate with a little white marble in it, a lamp set
- * down before it and switched on, and what was in the wall all along: scheelite, powellite, willemite and a crust of
- * autunite, each glowing in its own colour, and the marble red. Then a pane of glass shown to stop the light, and the
- * switch. The schematic is tools/gen_uv.py's uv_lamp/intro. The lamp draws its own light ({@code client.uv.UvLampRenderer}),
- * as in the dark.
+ * down before it, the scene gone dark and the lamp switched on, and what was in the wall all along: scheelite, powellite,
+ * willemite and a crust of autunite, each glowing in its own colour, and the marble red. Then glass shown to stop the
+ * light, and the switch. The schematic is tools/gen_uv.py's uv_lamp/intro. The lamp draws its own light, and the dark
+ * round it ({@code client.uv.UvLampRenderer}).
  */
 public class UvScenes {
 	public static void intro(SceneBuilder builder, SceneBuildingUtil util) {
@@ -27,27 +27,34 @@ public class UvScenes {
 		scene.title("uv_lamp", "Finding ores with ultraviolet");
 		scene.configureBasePlate(0, 0, 5);
 		BlockPos lamp = util.grid().at(2, 1, 0), glass = util.grid().at(2, 1, 2);
-		BlockPos scheelite = util.grid().at(2, 2, 4), powellite = util.grid().at(1, 1, 4);
-		BlockPos willemite = util.grid().at(3, 1, 4), crust = util.grid().at(0, 2, 3);
-		// a block not shown yet would stop the light all the same
+		BlockPos scheelite = util.grid().at(2, 2, 4), powellite = util.grid().at(2, 1, 4);
+		BlockPos willemite = util.grid().at(3, 1, 4), crust = util.grid().at(1, 1, 3);
 		scene.world().setBlock(glass, Blocks.AIR.defaultBlockState(), false);
 		Scenery.showPlate(scene, util, "uv_lamp/intro");
 		scene.idle(5);
 
-		Selection wall = util.select().fromTo(0, 1, 4, 4, 3, 4);
+		// and the place in front of it that the glass comes into
+		Selection wall = util.select().fromTo(0, 1, 4, 4, 3, 4).add(util.select().position(glass));
 		scene.world().showSection(wall, Direction.DOWN);
 		scene.idle(5);
-		scene.world().showSection(util.select().fromTo(0, 1, 3, 0, 2, 3), Direction.SOUTH);
+		scene.world().showSection(util.select().fromTo(0, 1, 3, 1, 2, 3), Direction.SOUTH);
 		scene.idle(15);
 		scene.overlay().showText(80)
 			.attachKeyFrame()
-			.text("Not every ore looks like one. This wall holds three metals, and two of them are hiding")
+			.text("Not every ore looks like one. This wall holds four metals, and two of them are hiding")
 			.pointAt(util.vector().blockSurface(scheelite, Direction.NORTH))
 			.placeNearTarget();
 		scene.idle(90);
 
 		scene.world().showSection(util.select().position(lamp), Direction.DOWN);
 		scene.idle(15);
+		scene.world().modifyBlockEntity(lamp, UvLampBlockEntity.class, be -> be.sceneDark = true);
+		scene.overlay().showText(70)
+			.attachKeyFrame()
+			.text("Go looking in the dark: daylight and torches drown a glow")
+			.pointAt(util.vector().blockSurface(scheelite, Direction.NORTH))
+			.placeNearTarget();
+		scene.idle(80);
 		scene.overlay().showControls(util.vector().topOf(lamp), Pointing.DOWN, 30).rightClick();
 		scene.idle(10);
 		light(scene, lamp, true);
@@ -83,19 +90,16 @@ public class UvScenes {
 			.placeNearTarget();
 		scene.idle(100);
 
-		scene.world().restoreBlocks(util.select().position(glass));
-		scene.world().showSection(util.select().position(glass), Direction.DOWN);
-		scene.idle(15);
+		scene.world().setBlock(glass, Blocks.GLASS.defaultBlockState(), true);
+		scene.idle(10);
 		scene.overlay().showText(80)
 			.attachKeyFrame()
 			.text("Anything solid stops ultraviolet, even glass")
 			.pointAt(util.vector().blockSurface(glass, Direction.WEST))
 			.placeNearTarget();
 		scene.idle(90);
-		scene.world().hideSection(util.select().position(glass), Direction.UP);
-		scene.idle(15);
-		scene.world().setBlock(glass, Blocks.AIR.defaultBlockState(), false);
-		scene.idle(10);
+		scene.world().setBlock(glass, Blocks.AIR.defaultBlockState(), true);
+		scene.idle(20);
 
 		scene.overlay().showText(100)
 			.attachKeyFrame()
@@ -103,11 +107,6 @@ public class UvScenes {
 			.pointAt(util.vector().centerOf(lamp))
 			.placeNearTarget();
 		scene.idle(110);
-		scene.overlay().showText(80)
-			.text("Daylight and torches drown the glow, so go looking in the dark")
-			.pointAt(util.vector().blockSurface(scheelite, Direction.NORTH))
-			.placeNearTarget();
-		scene.idle(90);
 		scene.markAsFinished();
 	}
 

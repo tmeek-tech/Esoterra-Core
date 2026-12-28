@@ -14,7 +14,6 @@ import com.tterrag.registrate.util.entry.ItemEntry;
 
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
@@ -60,7 +59,6 @@ public class ModUv {
 
 	public static final BlockEntry<UvLampBlock> UV_LAMP = REGISTRATE
 		.block("uv_lamp", UvLampBlock::new)
-		.initialProperties(() -> Blocks.IRON_BLOCK)
 		.properties(p -> p.mapColor(MapColor.METAL).sound(SoundType.LANTERN).strength(1.5f).noOcclusion()
 			.lightLevel(state -> state.getValue(UvLampBlock.LIT) ? UvLight.BLOCK_LIGHT : 0))
 		.addLayer(() -> RenderType::cutout)

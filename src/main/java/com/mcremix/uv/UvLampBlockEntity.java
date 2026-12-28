@@ -15,6 +15,9 @@ import net.minecraft.world.phys.Vec3;
  * drawn with it, in the world and in Ponder alike (client/uv/UvLampRenderer).
  */
 public class UvLampBlockEntity extends BlockEntity {
+	/** Set by the lamp's Ponder scene, whose blocks are lit all over: draw them as in the dark. */
+	public boolean sceneDark;
+
 	public UvLampBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
 		super(type, pos, state);
 	}

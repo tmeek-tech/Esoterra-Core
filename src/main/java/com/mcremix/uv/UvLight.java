@@ -20,7 +20,7 @@ public final class UvLight {
 	/** How far from the lamp a mineral still glows, in blocks. */
 	public static final double REACH = 16;
 	/** How far the lamp's own faint violet light still shows on the rock, in blocks. */
-	public static final double VIOLET_REACH = 11;
+	public static final double VIOLET_REACH = 12;
 	/** Half the beam's angle, in degrees: at full strength within the first, nothing past the second. */
 	public static final double INNER = 13, OUTER = 34;
 	/** The light a lamp set down gives the blocks round it: enough to find it by, too little to dim a glow. */
@@ -48,14 +48,14 @@ public final class UvLight {
 	 * that sets it off, so it holds up to most of the reach and then fades.
 	 */
 	public static float glow(double distance) {
-		return 1 - smooth((distance - REACH * 0.55) / (REACH * 0.45));
+		return 1 - smooth((distance - REACH * 0.65) / (REACH * 0.35));
 	}
 
 	/** How brightly the lamp's violet light shows on rock {@code distance} blocks off: fast fading, as light does. */
 	public static float violet(double distance) {
 		if (distance >= VIOLET_REACH)
 			return 0;
-		double near = distance / 4.5, far = distance / VIOLET_REACH;
+		double near = distance / 6.5, far = distance / VIOLET_REACH;
 		return (float) ((1 - far * far) / (1 + near * near));
 	}
 

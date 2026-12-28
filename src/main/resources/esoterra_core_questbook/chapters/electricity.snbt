@@ -335,6 +335,58 @@
 		{
 			dependencies: [
 				"488876A9C1DE16B0"
+				"3DF657EDB3006F1C"
+				"7C46F89CFDFCEB48"
+			]
+			description: [
+				"The Arc Furnace melts a pillar of quartz into tubes. Seal one with a drop of mercury and a current through it boils the mercury to a vapour that shines in ultraviolet. Window glass would keep that in, and quartz lets it out."
+				""
+				"It's hard on germs, too: Marseille was cleaning its drinking water with ultraviolet by 1910."
+			]
+			id: "1B6FD16BB9CABBB0"
+			rewards: [ ]
+			subtitle: "A light you can't see"
+			tasks: [
+				{
+					id: "2D0460284BBB30DB"
+					item: "esoterra_core:mercury_vapour_tube"
+					type: "item"
+				}
+			]
+			title: "The Mercury Tube"
+			x: 1.75d
+			y: 3.5d
+		}
+		{
+			dependencies: [
+				"1B6FD16BB9CABBB0"
+				"29CC8F5AB0429C0C"
+				"028B0660FD4BDF35"
+			]
+			description: [
+				"Some minerals soak up ultraviolet and give it back as light you can see: zircon orange, willemite green with the calcite round it red, one diamond in four blue. Carry the lamp down a dark cave and look."
+				""
+				"Daylight and torches drown a glow, and anything solid stops the light, glass too."
+				""
+				"&7Ponder: the UV Lamp.&r"
+			]
+			id: "2409E2E5BD3975D3"
+			rewards: [ ]
+			subtitle: "Rocks that glow"
+			tasks: [
+				{
+					id: "60A19901B94F7C77"
+					item: "esoterra_core:uv_lamp"
+					type: "item"
+				}
+			]
+			title: "The UV Lamp"
+			x: 1.75d
+			y: 5.25d
+		}
+		{
+			dependencies: [
+				"488876A9C1DE16B0"
 			]
 			description: [
 				"A press binds quartz and coke with pitch into a briquette, and in the Arc Furnace the coke takes the quartz's oxygen. What's left is silicon, 98% pure, which is far too dirty for a chip."

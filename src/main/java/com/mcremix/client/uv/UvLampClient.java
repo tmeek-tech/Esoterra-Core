@@ -115,7 +115,7 @@ public final class UvLampClient {
 				boolean eye = atTheEye(mc, player);
 				Vec3 from = eye ? camera.getPosition() : player.getEyePosition(partialTick);
 				Vec3 dir = eye ? new Vec3(camera.getLookVector()) : player.getViewVector(partialTick);
-				held.beam.draw(ms, buffers, camera.getPosition(), from, dir,
+				held.beam.draw(ms, buffers, UvRenderTypes.LIGHT, camera.getPosition(), from, dir,
 					held.on ? power(mc.level.getGameTime() - held.since + partialTick) : 0, partialTick);
 			});
 		}

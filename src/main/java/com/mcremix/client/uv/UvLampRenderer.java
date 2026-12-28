@@ -3,14 +3,18 @@ package com.mcremix.client.uv;
 import java.util.Map;
 import java.util.WeakHashMap;
 
+import javax.annotation.Nullable;
+
 import com.mcremix.uv.UvLampBlockEntity;
 import com.mcremix.uv.UvLight;
 import com.mojang.blaze3d.vertex.PoseStack;
 
+import net.createmod.ponder.api.level.PonderLevel;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.core.BlockPos;
+import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
@@ -23,6 +27,8 @@ import net.minecraft.world.phys.Vec3;
 public class UvLampRenderer implements BlockEntityRenderer<UvLampBlockEntity> {
 	/** Ticks between looks for something new in the beam. */
 	private static final int LOOK_AGAIN = 10;
+	/** How dark a Ponder scene goes, and over how many ticks. */
+	private static final float DARK = 0.72f, DUSK = 15;
 
 	private static final Map<UvLampBlockEntity, Shining> SHINING = new WeakHashMap<>();
 
@@ -32,6 +38,10 @@ public class UvLampRenderer implements BlockEntityRenderer<UvLampBlockEntity> {
 		/** When it was switched on and last looked round, by the clock it is drawn by. */
 		float since = Float.NEGATIVE_INFINITY, looked = Float.NEGATIVE_INFINITY;
 		boolean on;
+		/** In a Ponder scene shown as in the dark: all of it, and since when. */
+		@Nullable
+		UvBeam scene;
+		float dark;
 	}
 
 	public UvLampRenderer(BlockEntityRendererProvider.Context context) {}
@@ -42,7 +52,7 @@ public class UvLampRenderer implements BlockEntityRenderer<UvLampBlockEntity> {
 		Level level = be.getLevel();
 		boolean on = be.isLit();
 		Shining shining = SHINING.get(be);
-		if (level == null || !on && shining == null)
+		if (level == null || !on && shining == null && !be.sceneDark)
 			return;
 		float now = net.createmod.catnip.animation.AnimationTickHolder.getRenderTime(level);
 		if (shining == null) {
@@ -55,6 +65,8 @@ public class UvLampRenderer implements BlockEntityRenderer<UvLampBlockEntity> {
 			shining.on = on;
 			shining.since = now;
 		}
+		if (be.sceneDark && level instanceof PonderLevel ponder)
+			darken(shining, ponder, now, Vec3.atLowerCornerOf(be.getBlockPos()), ms, buffers);
 		Vec3 from = be.lens(), dir = be.beam();
 		boolean turned = shining.state != be.getBlockState();
 		shining.state = be.getBlockState();
@@ -67,12 +79,25 @@ public class UvLampRenderer implements BlockEntityRenderer<UvLampBlockEntity> {
 			shining.looked = now;
 			shining.beam.fade(level);
 			if (shining.beam.isEmpty()) {
-				SHINING.remove(be);
+				if (!be.sceneDark)
+					SHINING.remove(be);
 				return;
 			}
 		}
-		shining.beam.draw(ms, buffers, Vec3.atLowerCornerOf(be.getBlockPos()), from, dir,
-			on ? UvLampClient.power(now - shining.since) : 0, 1);
+		// a dark scene's light goes with the dark: another type would have the dark drawn first, under the blocks
+		shining.beam.draw(ms, buffers, shining.scene == null ? UvRenderTypes.LIGHT : UvRenderTypes.DARK,
+			Vec3.atLowerCornerOf(be.getBlockPos()), from, dir, on ? UvLampClient.power(now - shining.since) : 0, 1);
+	}
+
+	private static void darken(Shining shining, PonderLevel level, float now, Vec3 origin, PoseStack ms,
+		MultiBufferSource buffers) {
+		if (shining.scene == null) {
+			shining.scene = new UvBeam();
+			shining.dark = now;
+		}
+		// as it is now: a scene adds blocks and takes them away
+		shining.scene.scanAll(level, level.getBounds());
+		shining.scene.darken(ms, buffers, origin, DARK * Mth.clamp((now - shining.dark) / DUSK, 0, 1));
 	}
 
 	/** Whether any lamp set down is lit. */

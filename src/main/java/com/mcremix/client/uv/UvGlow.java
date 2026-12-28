@@ -32,7 +32,8 @@ import net.minecraftforge.fml.common.Mod;
  * Which textures glow under ultraviolet, and what of them does (0.158.0). A texture glows if it has a picture beside it
  * at {@code esoterra_core:block/uv/<its namespace>/<its path>}: the light it gives off, over the same pixels, clear where
  * it stays dark. So calcite's is {@code block/uv/minecraft/block/calcite}, and a resource pack can make any block or item
- * glow by adding one. An ore that looks like plain rock ({@link HiddenOreBlock}) shares the rock's own texture, so its
+ * glow by adding one. What of it goes on glowing a while once the light is gone has a second picture, at
+ * {@code block/uv/lingers/<its namespace>/<its path>}. An ore that looks like plain rock ({@link HiddenOreBlock}) shares the rock's own texture, so its
  * glow goes by its mineral instead: {@code block/uv/hidden/<mineral>_0} to {@code _3}, or, in a rock that glows itself,
  * {@code block/uv/hidden/<rock>_<mineral>_0} to {@code _3}.
  */
@@ -40,7 +41,7 @@ import net.minecraftforge.fml.common.Mod;
 public final class UvGlow {
 	/** How many pictures of its glow each hidden ore's mineral has, one picked for each face of each block. */
 	public static final int HIDDEN_LOOKS = 4;
-	private static final String FOLDER = "block/uv/", HIDDEN = "hidden/";
+	private static final String FOLDER = "block/uv/", HIDDEN = "hidden/", LINGERS = "lingers/";
 
 	private static Map<TextureAtlasSprite, Glow> glows = Map.of();
 	private static Map<String, Glow[]> hidden = Map.of();
@@ -52,26 +53,29 @@ public final class UvGlow {
 	 *
 	 * @param plain   the texture, or null for a hidden ore's, which is drawn in whichever its rock is
 	 * @param picture the light, over the same pixels
+	 * @param lingers what of it goes on for a while once the lamp has moved on, or null if it all goes out at once
 	 * @param covers  how much of the texture gives it off, 0 to 1
 	 */
-	public record Glow(@Nullable TextureAtlasSprite plain, TextureAtlasSprite picture, float covers) {
-		private static Glow of(@Nullable TextureAtlasSprite plain, TextureAtlasSprite picture) {
+	public record Glow(@Nullable TextureAtlasSprite plain, TextureAtlasSprite picture,
+		@Nullable TextureAtlasSprite lingers, float covers) {
+		private static Glow of(@Nullable TextureAtlasSprite plain, TextureAtlasSprite picture,
+			@Nullable TextureAtlasSprite lingers) {
 			NativeImage image = picture.contents().getOriginalImage();
 			long light = 0;
 			for (int y = 0; y < image.getHeight(); y++)
 				for (int x = 0; x < image.getWidth(); x++)
 					light += image.getPixelRGBA(x, y) >>> 24;
-			return new Glow(plain, picture, light / 255f / (image.getWidth() * image.getHeight()));
+			return new Glow(plain, picture, lingers, light / 255f / (image.getWidth() * image.getHeight()));
 		}
+	}
 
-		/** Where in the light's picture a point at {@code u} across the sheet falls, from where it is in {@code from}. */
-		float u(TextureAtlasSprite from, float u) {
-			return picture.getU0() + (u - from.getU0()) / (from.getU1() - from.getU0()) * (picture.getU1() - picture.getU0());
-		}
+	/** Where in one picture a point at {@code u} across the sheet falls, from where it is in another. */
+	static float u(TextureAtlasSprite from, TextureAtlasSprite to, float u) {
+		return to.getU0() + (u - from.getU0()) / (from.getU1() - from.getU0()) * (to.getU1() - to.getU0());
+	}
 
-		float v(TextureAtlasSprite from, float v) {
-			return picture.getV0() + (v - from.getV0()) / (from.getV1() - from.getV0()) * (picture.getV1() - picture.getV0());
-		}
+	static float v(TextureAtlasSprite from, TextureAtlasSprite to, float v) {
+		return to.getV0() + (v - from.getV0()) / (from.getV1() - from.getV0()) * (to.getV1() - to.getV0());
 	}
 
 	private UvGlow() {}
@@ -88,19 +92,23 @@ public final class UvGlow {
 			if (!name.getNamespace().equals(McRemix.ID) || !name.getPath().startsWith(FOLDER))
 				continue;
 			String path = name.getPath().substring(FOLDER.length());
+			if (path.startsWith(LINGERS))
+				continue;
 			TextureAtlasSprite picture = atlas.getSprite(name);
 			if (path.startsWith(HIDDEN)) {
 				int look = path.lastIndexOf('_');
 				ores.computeIfAbsent(path.substring(HIDDEN.length(), look), m -> new Glow[HIDDEN_LOOKS])[
-					Integer.parseInt(path.substring(look + 1))] = Glow.of(null, picture);
+					Integer.parseInt(path.substring(look + 1))] = Glow.of(null, picture, null);
 				continue;
 			}
 			int slash = path.indexOf('/');
 			TextureAtlasSprite plain = atlas
 				.getSprite(new ResourceLocation(path.substring(0, slash), path.substring(slash + 1)));
 			// one for a texture of a mod that isn't there glows on nothing
-			if (plain != missing)
-				found.put(plain, Glow.of(plain, picture));
+			if (plain == missing)
+				continue;
+			TextureAtlasSprite lingers = atlas.getSprite(new ResourceLocation(McRemix.ID, FOLDER + LINGERS + path));
+			found.put(plain, Glow.of(plain, picture, lingers == missing ? null : lingers));
 		}
 		glows = found;
 		hidden = ores;

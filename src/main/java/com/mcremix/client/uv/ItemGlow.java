@@ -116,8 +116,8 @@ public final class ItemGlow {
 		int size = data.length / 4;
 		TextureAtlasSprite plain = glow.plain() == null ? quad.getSprite() : glow.plain();
 		for (int i = 0; i < 4; i++) {
-			data[i * size + 4] = Float.floatToRawIntBits(glow.u(plain, Float.intBitsToFloat(data[i * size + 4])));
-			data[i * size + 5] = Float.floatToRawIntBits(glow.v(plain, Float.intBitsToFloat(data[i * size + 5])));
+			data[i * size + 4] = Float.floatToRawIntBits(UvGlow.u(plain, glow.picture(), Float.intBitsToFloat(data[i * size + 4])));
+			data[i * size + 5] = Float.floatToRawIntBits(UvGlow.v(plain, glow.picture(), Float.intBitsToFloat(data[i * size + 5])));
 		}
 		return new BakedQuad(data, -1, quad.getDirection(), glow.picture(), quad.isShade());
 	}
