@@ -35,6 +35,31 @@
 		{
 			dependencies: [
 				"70CBA879DFF9AAAD"
+				"2409E2E5BD3975D3"
+			]
+			description: [
+				"Water seeping through a uraninite vein carries a little of its uranium off and leaves it on the cave walls near by as autunite, a crust of yellow-green scales. Hardly any mineral glows brighter: under a UV Lamp it blazes green from across a cave, and the vein is a few blocks behind it."
+				""
+				"Glowing uranium salts are how radioactivity was found, in 1896, by a physicist trying whether minerals that glow give off X-rays: his fogged a wrapped photographic plate even in a dark drawer."
+			]
+			id: "6CCD949C240C891D"
+			optional: true
+			rewards: [ ]
+			subtitle: "Follow the green"
+			tasks: [
+				{
+					id: "66C8BB5E66EDF158"
+					item: "esoterra_core:autunite"
+					type: "item"
+				}
+			]
+			title: "Autunite"
+			x: -1.75d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"70CBA879DFF9AAAD"
 			]
 			description: [
 				"Radiation builds up in whoever is near it, slowly, as a green haze closing in over your sight, and settles again by half every minute and a half. Once the haze is full it hurts, through any armour, until you get away."

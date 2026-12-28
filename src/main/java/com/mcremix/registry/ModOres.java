@@ -5,6 +5,7 @@ import static com.mcremix.McRemix.REGISTRATE;
 import java.util.EnumMap;
 import java.util.Map;
 
+import com.mcremix.ores.HiddenOreBlock;
 import com.mcremix.ores.Host;
 import com.mcremix.ores.Mineral;
 import com.tterrag.registrate.util.entry.BlockEntry;
@@ -45,6 +46,8 @@ public class ModOres {
 	 * Coal, lapis, diamond and nether quartz ores give experience when mined for their mineral, as vanilla's do.
 	 */
 	private static BlockEntry<? extends Block> oreBlock(Mineral mineral, Host host) {
+		if (mineral.hidden())
+			return hiddenOre(mineral, host);
 		UniformInt xp = mineral.xpMax() > 0 ? UniformInt.of(mineral.xpMin(), mineral.xpMax()) : null;
 		return REGISTRATE.block(mineral.blockId(host), p -> host.pillar() ? new RotatedPillarBlock(p)
 				: xp != null ? new DropExperienceBlock(p, xp) : new Block(p))
@@ -59,6 +62,22 @@ public class ModOres {
 			.simpleItem()
 			.register();
 	}
+
+	/**
+	 * An ore that passes for its rock ({@link HiddenOreBlock}, 0.158.0): exactly as hard, or how long it took to dig would
+	 * give it away. Create builds its stones on vanilla's, softer.
+	 */
+	private static BlockEntry<HiddenOreBlock> hiddenOre(Mineral mineral, Host host) {
+		return REGISTRATE.block(mineral.blockId(host), p -> new HiddenOreBlock(p, mineral, host))
+			.initialProperties(host.like::get)
+			.properties(p -> (host.mapColor == null ? p : p.mapColor(host.mapColor).destroyTime(CREATE_STONE_HARDNESS))
+				.requiresCorrectToolForDrops())
+			.simpleItem()
+			.register();
+	}
+
+	/** How hard Create's limestone, asurine and veridium are to dig (its AllPaletteStoneTypes). */
+	private static final float CREATE_STONE_HARDNESS = 1.25f;
 
 	/** Aluminium's ore: red-brown laterite full of round grains, a blanket just under the ground of the tropics. */
 	public static final BlockEntry<Block> BAUXITE_ORE = REGISTRATE.block("bauxite_ore", Block::new)

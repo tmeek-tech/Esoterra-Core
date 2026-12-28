@@ -1,0 +1,96 @@
+{
+  "variants": {
+    "facing=north,lit=false,standing=false": {
+      "model": "esoterra_core:block/uv_lamp_wall"
+    },
+    "facing=north,lit=false,standing=true": {
+      "model": "esoterra_core:block/uv_lamp"
+    },
+    "facing=north,lit=true,standing=false": {
+      "model": "esoterra_core:block/uv_lamp_wall_lit"
+    },
+    "facing=north,lit=true,standing=true": {
+      "model": "esoterra_core:block/uv_lamp_lit"
+    },
+    "facing=east,lit=false,standing=false": {
+      "model": "esoterra_core:block/uv_lamp_wall",
+      "y": 90
+    },
+    "facing=east,lit=false,standing=true": {
+      "model": "esoterra_core:block/uv_lamp",
+      "y": 90
+    },
+    "facing=east,lit=true,standing=false": {
+      "model": "esoterra_core:block/uv_lamp_wall_lit",
+      "y": 90
+    },
+    "facing=east,lit=true,standing=true": {
+      "model": "esoterra_core:block/uv_lamp_lit",
+      "y": 90
+    },
+    "facing=south,lit=false,standing=false": {
+      "model": "esoterra_core:block/uv_lamp_wall",
+      "y": 180
+    },
+    "facing=south,lit=false,standing=true": {
+      "model": "esoterra_core:block/uv_lamp",
+      "y": 180
+    },
+    "facing=south,lit=true,standing=false": {
+      "model": "esoterra_core:block/uv_lamp_wall_lit",
+      "y": 180
+    },
+    "facing=south,lit=true,standing=true": {
+      "model": "esoterra_core:block/uv_lamp_lit",
+      "y": 180
+    },
+    "facing=west,lit=false,standing=false": {
+      "model": "esoterra_core:block/uv_lamp_wall",
+      "y": 270
+    },
+    "facing=west,lit=false,standing=true": {
+      "model": "esoterra_core:block/uv_lamp",
+      "y": 270
+    },
+    "facing=west,lit=true,standing=false": {
+      "model": "esoterra_core:block/uv_lamp_wall_lit",
+      "y": 270
+    },
+    "facing=west,lit=true,standing=true": {
+      "model": "esoterra_core:block/uv_lamp_lit",
+      "y": 270
+    },
+    "facing=down,lit=false,standing=false": {
+      "model": "esoterra_core:block/uv_lamp_wall",
+      "x": 90
+    },
+    "facing=down,lit=false,standing=true": {
+      "model": "esoterra_core:block/uv_lamp_wall",
+      "x": 90
+    },
+    "facing=down,lit=true,standing=false": {
+      "model": "esoterra_core:block/uv_lamp_wall_lit",
+      "x": 90
+    },
+    "facing=down,lit=true,standing=true": {
+      "model": "esoterra_core:block/uv_lamp_wall_lit",
+      "x": 90
+    },
+    "facing=up,lit=false,standing=false": {
+      "model": "esoterra_core:block/uv_lamp_wall",
+      "x": 270
+    },
+    "facing=up,lit=false,standing=true": {
+      "model": "esoterra_core:block/uv_lamp_wall",
+      "x": 270
+    },
+    "facing=up,lit=true,standing=false": {
+      "model": "esoterra_core:block/uv_lamp_wall_lit",
+      "x": 270
+    },
+    "facing=up,lit=true,standing=true": {
+      "model": "esoterra_core:block/uv_lamp_wall_lit",
+      "x": 270
+    }
+  }
+}

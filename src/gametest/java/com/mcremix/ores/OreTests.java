@@ -26,6 +26,7 @@ import com.mcremix.registry.ModOldMetals;
 import com.mcremix.registry.ModOres;
 import com.mcremix.registry.ModOven;
 import com.mcremix.registry.ModSilicon;
+import com.mcremix.registry.ModUv;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.AllRecipeTypes;
 import com.simibubi.create.content.processing.recipe.ProcessingRecipe;
@@ -200,7 +201,8 @@ public class OreTests {
 			new Dig(ModOres.ore(Mineral.DIAMOND, Host.KIMBERLITE), flint, null, 0, 0),
 			new Dig(ModOres.ore(Mineral.DIAMOND, Host.KIMBERLITE), new ItemStack(Items.IRON_PICKAXE), Items.DIAMOND, 1,
 				1),
-			new Dig(ModOres.KIMBERLITE.get(), flint, ModOres.KIMBERLITE.get().asItem(), 1, 1))) {
+			new Dig(ModOres.KIMBERLITE.get(), flint, ModOres.KIMBERLITE.get().asItem(), 1, 1),
+			new Dig(ModOres.ore(Mineral.WILLEMITE, Host.CALCITE), flint, ModUv.WILLEMITE.get(), 1, 1))) {
 			h.setBlock(pos, dig.ore());
 			// what a vein now and then gives beside its ore (gangue) is left out here
 			List<ItemStack> drops = GT.breakWith(h, pos, dig.tool().copy()).stream().filter(drop -> !gangue(drop))
@@ -834,6 +836,23 @@ public class OreTests {
 	}
 
 	/**
+	 * What a body crossing a chunk of stone may leave there: an ore in stone, the fire clay a coal seam lies on (0.113.0),
+	 * and the marble of a lens with what lies in it.
+	 */
+	private static Set<BlockState> whatStoneBecomes() {
+		Set<BlockState> all = new HashSet<>();
+		for (Mineral mineral : Mineral.values())
+			for (Host host : List.of(Host.STONE, Host.CALCITE)) {
+				BlockState ore = Rocks.ore(mineral, host);
+				if (ore != null)
+					all.add(ore);
+			}
+		all.add(ModOven.FIRE_CLAY.getDefaultState());
+		all.add(Blocks.CALCITE.defaultBlockState());
+		return all;
+	}
+
+	/**
 	 * Drawing a chunk far from the tests turns only rock into ore: a magnetite lens planned there takes its stone, the
 	 * glass through it stays glass, and a vanilla copper ore in granite becomes chalcopyrite in granite.
 	 */
@@ -864,14 +883,7 @@ public class OreTests {
 
 		OreBodies.draw(level, chunk);
 
-		Set<BlockState> stoneOres = new HashSet<>();
-		for (Mineral mineral : Mineral.values()) {
-			BlockState ore = Rocks.ore(mineral, Host.STONE);
-			if (ore != null)
-				stoneOres.add(ore);
-		}
-		// and the fire clay a coal seam lies on, should one cross the chunk (0.113.0)
-		stoneOres.add(ModOven.FIRE_CLAY.getDefaultState());
+		Set<BlockState> stoneOres = whatStoneBecomes();
 		BlockState magnetite = Rocks.ore(Mineral.MAGNETITE, Host.STONE);
 		int found = 0;
 		for (int x = x0; x < x0 + 16; x++)
@@ -927,13 +939,7 @@ public class OreTests {
 
 		BlockState kimberlite = ModOres.KIMBERLITE.getDefaultState();
 		BlockState diamond = Rocks.ore(Mineral.DIAMOND, Host.KIMBERLITE);
-		Set<BlockState> stoneOres = new HashSet<>();
-		for (Mineral mineral : Mineral.values()) {
-			BlockState ore = Rocks.ore(mineral, Host.STONE);
-			if (ore != null)
-				stoneOres.add(ore);
-		}
-		stoneOres.add(ModOven.FIRE_CLAY.getDefaultState());
+		Set<BlockState> stoneOres = whatStoneBecomes();
 		int rock = 0, gems = 0, geode = 0;
 		for (int x = x0; x < x0 + 16; x++)
 			for (int z = z0; z < z0 + 16; z++)

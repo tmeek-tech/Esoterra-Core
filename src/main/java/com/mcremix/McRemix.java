@@ -74,6 +74,7 @@ import com.mcremix.fluids.TintNetwork;
 import com.mcremix.radiation.RadiationNetwork;
 import com.mcremix.rocket.RocketSectionBlock;
 import com.mcremix.registry.ModStructureProcessors;
+import com.mcremix.registry.ModUv;
 import com.mcremix.registry.ModWoodBlocks;
 import com.mojang.logging.LogUtils;
 import com.simibubi.create.foundation.data.CreateRegistrate;
@@ -142,6 +143,7 @@ public class McRemix {
 		ModPile.register();
 		ModPileUses.register();
 		ModAccelerator.register();
+		ModUv.register();
 		BronzeTools.register();
 		ModMoon.register(modBus);
 		ModRocket.register(modBus);

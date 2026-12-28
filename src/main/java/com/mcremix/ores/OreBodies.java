@@ -3,6 +3,7 @@ package com.mcremix.ores;
 import java.util.IdentityHashMap;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicReferenceArray;
+import java.util.function.Consumer;
 
 import com.mcremix.ores.Formation.Mode;
 import com.mcremix.ores.Formation.Spec;
@@ -26,8 +27,9 @@ import net.minecraftforge.registries.ForgeRegistries;
 
 /**
  * Draws a chunk's part of every ore body that reaches it, kimberlite pipes first ({@link Formation#DRAW_ORDER}), then
- * the things that are not bodies: pyrite's scattered cubes, native sulfur's crusts on the rock round deep lava, and the
- * vanilla ores that something else still made, turned into the real minerals (Taran's card: replace them). A chunk writes only its own blocks, and everything it
+ * the things that are not bodies: pyrite's scattered cubes, native sulfur's crusts on the rock round deep lava, the
+ * vanilla ores that something else still made, turned into the real minerals (Taran's card: replace them), and autunite
+ * on the cave walls round uranium's veins ({@link AutuniteCrusts}). A chunk writes only its own blocks, and everything it
  * draws comes from the world's seed and the rock it holds, so a body centred in another chunk comes out the same
  * whichever chunk generates first.
  */
@@ -52,23 +54,31 @@ public final class OreBodies {
 		int minY = level.getMinBuildHeight(), maxY = level.getMaxBuildHeight() - 1;
 		Ground ground = new Ground(level, x0, z0);
 		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
-		for (Formation formation : Formation.DRAW_ORDER) {
-			Spec s = formation.spec;
-			if (!drawnIn(s, minY, maxY))
-				continue;
-			int i0 = Math.floorDiv(x0 - formation.reach, s.cell), i1 = Math.floorDiv(x0 + 15 + formation.reach, s.cell);
-			int k0 = Math.floorDiv(z0 - formation.reach, s.cell), k1 = Math.floorDiv(z0 + 15 + formation.reach, s.cell);
-			for (int i = i0; i <= i1; i++)
-				for (int k = k0; k <= k1; k++)
-					for (int j = 0; j < s.stack; j++) {
-						Body body = body(formation, level, seed, i, j, k);
-						if (body != null && body.maxX >= x0 && body.minX <= x0 + 15 && body.maxZ >= z0
-							&& body.minZ <= z0 + 15)
-							draw(level, access, body, ground, pos, x0, z0, minY, maxY);
-					}
-		}
+		for (Formation formation : Formation.DRAW_ORDER)
+			bodies(formation, level, seed, x0, z0, 0, body -> draw(level, access, body, ground, pos, x0, z0, minY, maxY));
 		pyrite(level, access, seed, chunk, pos, minY, maxY);
 		sections(level, access, seed, x0, z0, pos);
+		// last, on the walls as they are now
+		AutuniteCrusts.draw(level, access, seed, x0, z0);
+	}
+
+	/** Every body of a formation that comes within {@code margin} blocks of the chunk at ({@code x0}, {@code z0}). */
+	static void bodies(Formation formation, WorldGenLevel level, long seed, int x0, int z0, int margin,
+		Consumer<Body> each) {
+		Spec s = formation.spec;
+		if (!drawnIn(s, level.getMinBuildHeight(), level.getMaxBuildHeight() - 1))
+			return;
+		int reach = formation.reach + margin;
+		int i0 = Math.floorDiv(x0 - reach, s.cell), i1 = Math.floorDiv(x0 + 15 + reach, s.cell);
+		int k0 = Math.floorDiv(z0 - reach, s.cell), k1 = Math.floorDiv(z0 + 15 + reach, s.cell);
+		for (int i = i0; i <= i1; i++)
+			for (int k = k0; k <= k1; k++)
+				for (int j = 0; j < s.stack; j++) {
+					Body body = body(formation, level, seed, i, j, k);
+					if (body != null && body.maxX + margin >= x0 && body.minX - margin <= x0 + 15
+						&& body.maxZ + margin >= z0 && body.minZ - margin <= z0 + 15)
+						each.accept(body);
+				}
 	}
 
 	/**

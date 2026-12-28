@@ -46,6 +46,9 @@ The full guide, with every block, rule and number, is in
   quartz veins, cassiterite, galena and sphalerite, bauxite, rock salt, coal seams that fray out at their edges, lapis
   in marble and diamonds in kimberlite pipes. Each ore is drawn in every rock it turns up in, and nothing on the
   surface gives a body away.
+- **Ores that hide.** Scheelite and powellite, tungsten's and molybdenum's, look exactly like plain stone until a UV Lamp
+  shines on them. Down a dark cave the lamp turns up blue-white, yellow and blazing green in the walls, and calcite glows
+  red, each as the real mineral does.
 - **Iron the old way.** Iron ore won't smelt. Fire it into a bloom and hammer it on a stone anvil, pack it with coke
   into blister steel, and later run a Blast Furnace, built section by section with Hot Blast Stoves and a Bessemer
   Converter, for steel in bulk.
@@ -122,7 +125,7 @@ The full guide, with every block, rule and number, is in
 
 - **Ponder** scenes for every new machine and rule: hold W over an item.
 - **JEI** tabs for every new kind of recipe, with the heat and time each needs.
-- **A quest book.** With FTB Quests installed, the mod puts its own book in `config/ftbquests/quests`: 433 quests in
+- **A quest book.** With FTB Quests installed, the mod puts its own book in `config/ftbquests/quests`: 437 quests in
   18 chapters, each saying what to make and why it works, never how to build it.
 - **Every element.** The book's last chapter is the periodic table: hold any pure form of an element and its square
   ticks itself off. Gases are sealed in glass ampoules by a Pressurizer. Elements no road reaches yet are faint squares,

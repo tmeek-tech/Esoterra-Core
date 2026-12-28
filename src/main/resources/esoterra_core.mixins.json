@@ -110,6 +110,7 @@
     "FluidTypeAccessor",
     "GantryCarriageRendererMixin",
     "GantryCarriageVisualMixin",
+    "ItemRendererMixin",
     "KineticBlockEntityRendererMixin",
     "LlamaDecorLayerMixin",
     "MultiPlayerGameModeMixin",

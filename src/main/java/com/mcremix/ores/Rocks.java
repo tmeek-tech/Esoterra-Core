@@ -47,6 +47,14 @@ public final class Rocks {
 		return ores().get(mineral).get(host);
 	}
 
+	/** Whether a block is {@code mineral}'s ore, in any rock. */
+	public static boolean isOre(Mineral mineral, BlockState state) {
+		for (BlockState ore : ores().get(mineral).values())
+			if (state.is(ore.getBlock()))
+				return true;
+		return false;
+	}
+
 	private static Map<Block, Host> hosts() {
 		Map<Block, Host> map = hosts;
 		if (map == null) {

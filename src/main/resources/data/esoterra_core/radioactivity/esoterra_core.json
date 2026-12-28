@@ -4,6 +4,8 @@
     "esoterra_core:carnotite": 0.0004,
     "#esoterra_core:ores/uraninite": 0.002,
     "#esoterra_core:ores/carnotite": 0.001,
+    "esoterra_core:autunite": 0.0004,
+    "esoterra_core:autunite_crust": 0.0004,
     "esoterra_core:uranium_leach_residue": 0.0015,
     "esoterra_core:yellowcake": 0.0006,
     "esoterra_core:uranium_dioxide": 0.0006,
@@ -37,6 +39,7 @@
   "blocks": {
     "#esoterra_core:ores/uraninite": 0.002,
     "#esoterra_core:ores/carnotite": 0.001,
+    "esoterra_core:autunite_crust": 0.0004,
     "#forge:storage_blocks/uranium": 0.0054
   },
   "fluids": {

@@ -1,0 +1,26 @@
+{
+  "type": "esoterra_core:vacuum_sealing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:quartz_tube"
+    },
+    {
+      "tag": "forge:wires/iron"
+    },
+    {
+      "tag": "forge:wires/iron"
+    },
+    {
+      "fluid": "esoterra_core:mercury",
+      "amount": 10
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:mercury_vapour_tube"
+    }
+  ],
+  "min_speed": 256,
+  "heat": "hot",
+  "processingTime": 100
+}

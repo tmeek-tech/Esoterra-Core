@@ -54,6 +54,12 @@ import java.util.List;
  * Blue Reaches with Esoterra: Depths; and carnotite, the canary-yellow crust of the Colorado Plateau, in beds through
  * the sandstone and terracotta under badlands. Both are radioactive, and bare in a cave they fill its still air with
  * radon ({@link com.mcremix.radiation.Radiation#SEEPS_RADON}).
+ *
+ * <p>Since 0.158.0 (the UV Lamp; Taran, 2026-12-28) three that glow under ultraviolet. Scheelite, calcium tungstate, and
+ * powellite, calcium molybdate, are pale grains nobody notices by torchlight, so their ores are drawn as the plain rock
+ * they are in ({@link #hidden}, {@link HiddenOreBlock}) and only a lamp finds them: scheelite glows blue-white and
+ * powellite yellow, which is how prospectors have hunted them, at night, since the 1930s. Willemite, zinc's silicate,
+ * grows in marble as at Franklin, New Jersey, and glows green beside the marble's red.
  */
 public enum Mineral {
 	BOG_IRON("bog_iron", Tier.SHOVEL, "esoterra_core:bog_iron", 1, 1, MUD, CLAY, DIRT, GRAVEL),
@@ -102,7 +108,12 @@ public enum Mineral {
 	POLLUCITE("pollucite", Tier.IRON, "esoterra_core:pollucite", 1, 1, PEGMATITE),
 	URANINITE("uraninite", Tier.IRON, "esoterra_core:uraninite", 1, 1, STONE, DEEPSLATE, TUFF, GRANITE, ASURINE),
 	CARNOTITE("carnotite", Tier.STONE, "esoterra_core:carnotite", 1, 2, SANDSTONE, RED_SANDSTONE, TERRACOTTA,
-		WHITE_TERRACOTTA, ORANGE_TERRACOTTA, YELLOW_TERRACOTTA, RED_TERRACOTTA, BROWN_TERRACOTTA, LIGHT_GRAY_TERRACOTTA);
+		WHITE_TERRACOTTA, ORANGE_TERRACOTTA, YELLOW_TERRACOTTA, RED_TERRACOTTA, BROWN_TERRACOTTA, LIGHT_GRAY_TERRACOTTA),
+	SCHEELITE("scheelite", Tier.NONE, "esoterra_core:scheelite", 1, 1, STONE, DEEPSLATE, TUFF, GRANITE, DIORITE, ANDESITE,
+		LIMESTONE, CALCITE, ASURINE),
+	POWELLITE("powellite", Tier.NONE, "esoterra_core:powellite", 1, 1, STONE, DEEPSLATE, TUFF, GRANITE, DIORITE, ANDESITE,
+		LIMESTONE, VERIDIUM, ASURINE),
+	WILLEMITE("willemite", Tier.STONE, "esoterra_core:willemite", 1, 1, CALCITE);
 
 	/** What it takes to mine one for its drops: a shovel, a flint (stone-tier) pickaxe, an iron one, or any pickaxe. */
 	public enum Tier { NONE, SHOVEL, STONE, IRON }
@@ -130,6 +141,11 @@ public enum Mineral {
 
 	public boolean occursIn(Host host) {
 		return hosts.contains(host);
+	}
+
+	/** Whether its ores can't be told from the rock they are in but by ultraviolet ({@link HiddenOreBlock}). */
+	public boolean hidden() {
+		return this == SCHEELITE || this == POWELLITE;
 	}
 
 	/**

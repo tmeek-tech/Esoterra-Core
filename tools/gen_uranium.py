@@ -98,6 +98,9 @@ ITEMS = {
     'esoterra_core:carnotite': 0.0004,
     '#esoterra_core:ores/uraninite': 0.002,
     '#esoterra_core:ores/carnotite': 0.001,
+    # (0.158.0) autunite, in tablets and in the crust they come off (gen_uv)
+    'esoterra_core:autunite': 0.0004,
+    'esoterra_core:autunite_crust': 0.0004,
     'esoterra_core:uranium_leach_residue': 0.0015,
     'esoterra_core:yellowcake': 0.0006,
     'esoterra_core:uranium_dioxide': 0.0006,
@@ -132,6 +135,7 @@ ITEMS = {
 BLOCKS = {
     '#esoterra_core:ores/uraninite': 0.002,
     '#esoterra_core:ores/carnotite': 0.001,
+    'esoterra_core:autunite_crust': 0.0004,
     '#forge:storage_blocks/uranium': 0.0054,
 }
 FLUIDS = {
@@ -664,7 +668,7 @@ def lang():
     radioactive = {}
     for name, activity in ITEMS.items():
         if not name.startswith('#'):
-            radioactive[f'item.{name.replace(":", ".")}'] = activity
+            radioactive[f'{"block" if name in BLOCKS else "item"}.{name.replace(":", ".")}'] = activity
     radioactive['item.esoterra_core.uranium_ingot'] = ITEMS['#forge:ingots/uranium']
     radioactive['item.esoterra_core.uranium_nugget'] = ITEMS['#forge:nuggets/uranium']
     radioactive['block.esoterra_core.uranium_block'] = ITEMS['#forge:storage_blocks/uranium']

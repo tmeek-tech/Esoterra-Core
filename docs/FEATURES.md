@@ -186,6 +186,30 @@ glass bottle at Hot as a **rubidium** or **caesium ampoule**. Poured out, both c
 few seconds, setting alight what stands in them; in water rubidium goes off harder than potassium, breaking nothing,
 and caesium as hard as TNT, breaking blocks as TNT does. Let loose, their vapours burn off in their flames' colours.
 
+**The UV Lamp.** A pillar of quartz melts in the Arc Furnace into two **Quartz Tubes**, and a Pressurizer seals one Hot,
+with two iron wires and 10 mB of mercury, into a **Mercury Vapour Tube**. Its light is ultraviolet, which fused quartz
+lets out and window glass stops. Four aluminium sheets, a copper coil, Bakelite and a lever round the tube make the
+**UV Lamp**. Using it switches it on or off, and it shines wherever its holder looks, from either hand; sneak to set it
+down on a floor, a wall or a ceiling, where a bare hand or redstone switches it and a wrench turns it or lays it on its
+back. It needs no power. What shows of the light itself is a faint violet, out to twelve blocks, and what glows in it
+does so out to sixteen: autunite the brightest green, scheelite blue-white, powellite yellow, willemite green and the
+calcite round it red (Create's cut calcite too), zircon orange, fluorite violet, half of all spodumene ore orange-pink and
+one diamond ore in four blue. The ores of iron, copper, tin, lead, chromium, nickel and gold stay dark. Minerals glow in
+the rock, dropped, in item frames, on belts and depots, and in the other hand, and willemite goes on glowing for a second
+or two once the lamp has moved. Daylight and torches drown a glow, down to a tenth of it at noon, and anything solid stops
+the light, glass too, though water, plants and torches let it by.
+
+**Ores that hide.** **Scheelite** (tungsten) and **powellite** (molybdenum) look exactly like the rock they are in, dig as
+fast and sound the same, and Jade calls them by the rock's name: only a UV Lamp shows them. They lie scattered through
+many big, thin pods of stone, deepslate and most other rock from y 56 (powellite 40) down to -56, 14 and 11 ore blocks a
+chunk, so a few hundred blocks of dark cave walked with the lamp on turns some up. Any pickaxe mines them, and one mined
+unawares still drops its mineral. Hydrochloric acid in a heated basin takes either straight to **tungsten** or
+**molybdenum oxide**, leaving calcium chloride. **Willemite**, a zinc ore, lies in lenses of white calcite under hills and
+mountains, melts Searing into an ingot's worth of zinc, and mills into phosphor. **Autunite** crusts the walls of caves
+within six blocks of a uraninite vein in yellow-green scales, which come off by hand, one autunite a side, and 250 mB of
+cold sulfuric acid takes one to 125 mB of uranium liquor, as it does carnotite. Each of these is a second source: whatever
+gave the metal before still does.
+
 **No ore from plain stone.** Create's crushing wheels and millstone get nothing out of tuff, diorite, andesite, granite
 or calcite, nor out of Create's ore stones (asurine, crimsite, ochrum and veridium) or the cut and polished blocks made
 from them: no nuggets, crushed ore, quartz, red sand or bone meal.

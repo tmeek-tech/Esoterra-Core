@@ -1,0 +1,18 @@
+{
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "esoterra_core:willemite"
+    }
+  ],
+  "processingTime": 200,
+  "results": [
+    {
+      "item": "esoterra_core:phosphor"
+    },
+    {
+      "item": "esoterra_core:phosphor",
+      "chance": 0.5
+    }
+  ]
+}

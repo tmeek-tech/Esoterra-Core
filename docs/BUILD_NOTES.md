@@ -14062,3 +14062,82 @@ Depths 0.45.2, which takes out its own workarounds for WWOO.
 **Checked** on 2026-12-23: `tools/gen_assets.py` rerun, no asset or data changed. `./gradlew build`:
 `esoterra-core-1.20.1-0.157.0.jar`, 15,339,614 bytes, SHA-256 `169a15b7…af1b4dd00`, zipped in project files'
 `progression-remix-builds`. GameTests 973 of 973 plain; `CompanionTests` 11 of 11 with `-Pcompanions`.
+
+## 197. The UV Lamp, minerals that glow in it and ores that hide in plain stone (0.158.0)
+
+From the thread "Add UV lamp and glowing minerals", the first part of a plan to make each element more memorable. Taran
+(2026-12-28): "Is there any way to make each element more memorable? I was also thinking it would be fun to add a UV
+light to the game if any of the minerals fluoresce", and "Yes please to all of those" to Claude's plan. Built on dev
+3d80a382 (0.157.0). Five cards, all open, built on Claude's picks: no power, only a switch; tungsten and molybdenum's
+new ores hide; one mined by accident drops its mineral anyway; torches and daylight wash the glow out; autunite is a
+crust on cave walls.
+
+- **The lamp** (`registry/ModUv`, `uv/UvLampItem`, `UvLampBlock`, `UvLampBlockEntity`): using it switches it, sneaking
+  sets it down. On a floor it stands on its feet shining the way whoever set it down faces, on a wall or a ceiling it
+  hangs by its handle; a bare hand switches it, a redstone signal lights it and its end puts it out, and a wrench turns
+  it from above and lays it on its back from a side. It strikes as a mercury lamp does, a flash and a stutter, over 12
+  ticks. Any hand breaks it and it drops itself. It gives block light 3 set down, and none in hand.
+- **Its parts** (`tools/gen_uv.py` `recipes`): a Quartz Pillar in the Arc Furnace gives two **Quartz Tubes** (16 kJ); a
+  Pressurizer seals one Hot with two iron wires and 10 mB of mercury into a **Mercury Vapour Tube**; four aluminium
+  sheets, a copper coil, Bakelite, a lever and the tube make the lamp.
+- **How its light goes** (`uv/UvLight`, shared by the client and the tests): a beam at full strength within 13 degrees
+  of its middle and nothing past 34; minerals glow to 16 blocks, the lamp's own violet shows to 12. Whatever has a solid
+  shape stops it, glass too; water, plants and torches let it by. A glow keeps `1 - 0.9 x brightness` of itself.
+- **How it is drawn** (`client/uv/UvBeam`): once a tick a lamp finds the block faces its beam reaches, by each block's
+  own model as it is drawn in place, and each frame lays the light over them, added to what is there: the texture in
+  faint violet, and over that the texture's *glow*, at full brightness. No block light, no change to the chunks, so it
+  goes with Embeddium. In first person the light comes from the eye, so no shadow shows; from anywhere else each corner
+  of a face is tried. The violet is turned down on a face that glows all over: with it, red calcite close by looked pink.
+- **What glows** (`client/uv/UvGlow`, `tools/gen_uv.py` `glows`): any texture with a picture of its light beside it at
+  `block/uv/<namespace>/<path>`, found as the textures are stitched. So far autunite, scheelite, powellite, willemite,
+  calcite with Create's cut blocks and every ore in it, two spodumene looks of four, one diamond look of four, zircons
+  among stream tin, and the items of those with heavy sand, fluorite and phosphor. Willemite's has a second picture
+  under `lingers`: it goes on glowing a second or two after the lamp has moved. A resource pack can add its own.
+- **Items glow too** (`client/uv/ItemGlow`, `mixin/ItemRendererMixin`): dropped, framed, on belts and depots, and in the
+  other hand. Nothing glows in a menu.
+- **Ores that hide** (`ores/HiddenOreBlock`, `Mineral.hidden`): **scheelite** and **powellite** are drawn with their
+  rock's own models, picked as the rock's are, with its hardness and sound, and their item shows the ore as the lamp
+  does. Jade gives them the rock's name until a lamp shows them (`compat/jade/HiddenOreLooks`). `Formation.SCHEELITE`
+  and `POWELLITE` are wide, thin pods from y 56 (40) to -56 under any land; `Spec.fill` now thins a stockwork.
+- **Willemite** (`Formation.WILLEMITE`): lenses of calcite under hills and mountains, y 48 to -40, with black
+  franklinite among the green. It melts Searing into 90 mB of zinc and mills into phosphor.
+- **Autunite** (`ores/AutuniteCrusts`, `uv/MineralCrustBlock`): a crust like glow lichen's, on up to six sides of a
+  space, in patches on the cave walls within 6 blocks of a uraninite vein, drawn after the ores. One autunite a side by
+  hand, or the crust itself with Silk Touch. It is as radioactive as carnotite.
+- **Second sources**: hot hydrochloric acid takes scheelite and powellite straight to their metals' oxides with calcium
+  chloride; cold sulfuric acid takes autunite to 125 mB of uranium liquor. No element's first source moved.
+- **Counted** in a plain world of seed 20261228, 1,024 chunks: scheelite 14.3 and powellite 11.3 ore blocks a chunk
+  (hematite 10.8, magnetite 11.0, coal 91.5), 903 of them showing in caves at 123 places, a hidden ore in view from 5.4%
+  of the cave floor below y 45. The first try, fewer and richer pods, showed 0.39 a chunk instead of 0.88, so there are
+  now more and thinner ones. In 1,024 chunks of mountains: 1,454 willemite, and 434 crusts round about 1,600 uraninite.
+- **What it costs** (Java Flight Recorder, 22 s of sweeping a cave, Embeddium, one lamp): 0.64 ms a tick to find the
+  faces and 0.3 ms a frame to draw them, on a cloud machine with no graphics card.
+- **Text**: tooltips, two JEI pages (what glows, where the hidden ores lie), four quests (The Mercury Tube, The UV Lamp,
+  Hidden in Plain Stone, Autunite) and a Ponder scene that goes dark before the lamp comes on (`ponder/UvScenes`,
+  `UvBeam.darken`). Ponder draws its block entities before its blocks, and two kinds of drawing in its last buffer flush
+  each other, so in a dark scene the light goes through the dark's own render type (`UvRenderTypes.DARK`).
+- **Tests**: `UvTests` (8): the switch and setting down, redstone and the wrench, what stops the light, hidden ores
+  passing for their rock, the crust, the lamp's recipes, what the finds go on to, and every glow lying over its texture.
+
+**The real minerals**, checked before building: autunite's green is the uranyl ion's, among the brightest there is
+([Fluorescent Mineral Database](https://uvminerals.org/fmdb/specimen/1491/),
+[Deposits](https://depositsmag.com/2016/06/10/collecting-fluorescent-minerals/)); scheelite blue-white under shortwave,
+yellower with molybdenum, and hunted by lamp at night ([Wikipedia](https://en.wikipedia.org/wiki/Scheelite), [US Bureau
+of Mines IC
+6873](https://onemine.org/documents/ic-6873-a-note-on-the-use-of-ultraviolet-lamps-in-mines-for-rapid-detection-of-scheelite-in-ores-by-fluorescence-introduction),
+1935); powellite yellow, named in 1891 for John Wesley Powell ([Wikipedia](https://en.wikipedia.org/wiki/Powellite),
+[Webmineral](https://webmineral.com/data/Powellite.shtml)), who led the first boats known to run the Grand Canyon,
+one-armed since Shiloh ([USGS](https://www.usgs.gov/staff-profiles/john-wesley-powell)); Franklin's willemite green, its
+calcite red and its franklinite dark ([Rock &
+Gem](https://pocketmags.com/rock-and-gem-magazine/aug-2020/articles/willemite)); fluorescence was named after fluorite
+in 1852 ([Etymonline](https://www.etymonline.com/word/fluorescence)); fused quartz lets a low-pressure mercury arc's
+253.7 nm out and ordinary glass does not ([Taylor &
+Francis](https://www.taylorfrancis.com/books/9780429143199/chapters/10.1201/9781420032178-5)); Marseille disinfected
+water with it in 1910 ([WaterWorld](https://www.waterworld.com/home/article/14070941/illuminating-technologies));
+Becquerel's glowing uranium salts, 1896 ([APS
+News](https://www.aps.org/publications/apsnews/200803/physicshistory.cfm)). About 25 to 35% of diamonds fluoresce,
+nearly all of them blue ([GIA](https://4cs.gia.edu/en-us/blog/understanding-diamond-fluorescence/)).
+
+**Checked** on 2026-12-28: `./gradlew build`: `esoterra-core-1.20.1-0.158.0.jar`, 15,553,581 bytes, SHA-256
+`42c2bea7…7b7a957f`, in `builds` with its zip. GameTests 981 of 981 plain and with `-Pquests`, 989 of 989 with
+`-Pcompanions`; seen in a dev client joined to a dev server, in natural caves, with Embeddium and Jade.
