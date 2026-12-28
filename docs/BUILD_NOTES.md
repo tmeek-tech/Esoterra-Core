@@ -14313,8 +14313,9 @@ and a mushroom held in the hand is a weak UV light too.
   activity by state, autunite, radon and ultraviolet by tag, and what leaves the tabs. `QuestBookTests` reads both books: every id
   the same quest, every item and block named there, the right book for the game. `LooseFlintTests` asks that no flint lies on
   dirt, clay, moss, sand, ore or planks.
-- **Known gaps**: this mod's own ores of these minerals stay in chunks made before, and still work. A shader pack draws none
-  of the ultraviolet's effects of its own, as with the lamp.
+- **Known gaps**: this mod's own ores of these minerals stay in chunks made before, and still work. With Depths installed and
+  its deep world switched off in its settings (`world.enabled`) there are no caves, and these elements have no source. A shader
+  pack draws none of the ultraviolet's effects of its own, as with the lamp.
 
 **The real things**, checked before building: kunzite found at Pala, California, in 1902 and named for George F. Kunz, pink
 from manganese ([Smithsonian](https://naturalhistory.si.edu/node/14161),
