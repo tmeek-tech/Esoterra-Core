@@ -8,6 +8,7 @@ import java.util.UUID;
 import com.mcremix.McRemix;
 import com.mcremix.registry.ModUv;
 import com.mcremix.uv.UvLampItem;
+import com.mcremix.uv.UvLight;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 import net.minecraft.client.Camera;
@@ -19,6 +20,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
@@ -119,6 +121,43 @@ public final class UvLampClient {
 		}
 		// the lamps set down, drawn with the block entities, wait in the same buffer
 		buffers.endBatch(UvRenderTypes.LIGHT);
+	}
+
+	/** Whether any lamp near is lit, held or set down. */
+	static boolean anyLit() {
+		for (Held held : HELD.values())
+			if (held.on)
+				return true;
+		return UvLampRenderer.anyLit();
+	}
+
+	/** How strongly the lamp a player holds lights what is in their other hand. */
+	static float inHand(Player player) {
+		Held held = HELD.get(player.getUUID());
+		return held == null || !held.on ? 0 : power(player.level().getGameTime() - held.since);
+	}
+
+	/** How strongly something at a point in the world glows, 0 to 1, by whichever lamp shines on it best. */
+	static float strengthAt(ClientLevel level, Vec3 at) {
+		float most = UvLampRenderer.strengthAt(level, at);
+		for (Map.Entry<UUID, Held> entry : HELD.entrySet()) {
+			Player player = entry.getValue().on ? level.getPlayerByUUID(entry.getKey()) : null;
+			if (player != null)
+				most = Math.max(most, strength(level, player.getEyePosition(), player.getViewVector(1), at)
+					* power(level.getGameTime() - entry.getValue().since));
+		}
+		BlockPos pos = BlockPos.containing(at);
+		return most <= 0 ? 0 : most * UvLight.shows(UvBeam.brightness(level, pos));
+	}
+
+	/** How strongly a lamp at {@code from}, shining along {@code dir}, makes something at a point glow, in the dark. */
+	static float strength(Level level, Vec3 from, Vec3 dir, Vec3 at) {
+		Vec3 to = at.subtract(from);
+		double far = to.length();
+		if (far < 0.05 || far > UvLight.REACH)
+			return 0;
+		float shine = UvLight.cone(to.dot(dir) / far) * UvLight.glow(far);
+		return shine > 0 && UvLight.clear(level, from, at, BlockPos.containing(at)) ? shine : 0;
 	}
 
 	/** Whether a lamp somebody near holds, or one set down, makes a block glow now. */

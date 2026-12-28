@@ -75,6 +75,25 @@ public class UvLampRenderer implements BlockEntityRenderer<UvLampBlockEntity> {
 			on ? UvLampClient.power(now - shining.since) : 0, 1);
 	}
 
+	/** Whether any lamp set down is lit. */
+	static boolean anyLit() {
+		for (Shining shining : SHINING.values())
+			if (shining.on)
+				return true;
+		return false;
+	}
+
+	/** How strongly the best placed of the lamps set down makes something at a point glow, in the dark. */
+	static float strengthAt(Level level, Vec3 at) {
+		float most = 0;
+		for (Map.Entry<UvLampBlockEntity, Shining> lamp : SHINING.entrySet()) {
+			UvLampBlockEntity be = lamp.getKey();
+			if (lamp.getValue().on && !be.isRemoved() && be.getLevel() == level)
+				most = Math.max(most, UvLampClient.strength(level, be.lens(), be.beam(), at));
+		}
+		return most;
+	}
+
 	/** Whether a lamp set down makes a block glow now. */
 	static boolean showsGlow(Level level, BlockPos pos) {
 		for (Map.Entry<UvLampBlockEntity, Shining> lamp : SHINING.entrySet()) {

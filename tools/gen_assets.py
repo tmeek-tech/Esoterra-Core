@@ -799,6 +799,7 @@ def gen_textures():
     import art_uranium  # noqa: F401  (uranium's block and derby, radium's bead, the buttons, the Radiation Counter and the Lead Pig, 0.131.0)
     import art_pile  # noqa: F401  (graphite, the fuel channel's bores, the control rods, the slugs, targets and sources, stage 10's metals, 0.132.0)
     import art_pile_uses  # noqa: F401  (the polonium heater, 0.133.0; the RTG and its parts went in 0.139.0)
+    import art_uv  # noqa: F401  (the UV Lamp, its tubes and autunite's crust, 0.158.0)
     import hand_drawn
     # the woods' shafts, casings, gearboxes, clutches, gearshifts and brackets are still painted (Taran, 9 Dec 2026, of
     # redrawing them: "I think they already look good"). Every metal's kinetic parts are drawn by hand: copper's since
@@ -8139,7 +8140,7 @@ def gen_formulas():
     f = formula('zinc_oxide', 'ZnO', mr('zinc_oxide'))
     f.bond(f.atom('Zn', 0, 0, charge='2+'), f.atom('O', 1.8, 0, charge='2-'), 0)
 
-    f = formula('willemite', 'Zn2SiO4', mr('phosphor'))
+    f = formula('willemite', 'Zn2SiO4', mr('phosphor', 'willemite'))
     f.atom('Zn', 0, 0, charge='2+', count='2')
     si = f.atom('Si', 3.4, 0)
     f.bracket([si] + [f.branch(si, 'O', angle, 1.1) for angle in (0, 90, 180, 270)], sup='4-')
@@ -9106,6 +9107,16 @@ def gen_formulas():
     f.atom('K', 0, 0, charge='+', count='2')
     f.atom('UO2', 2.4, 0, charge='2+', count='2')
     f.atom('VO4', 5.4, 0, charge='3-', count='2')
+    # (0.158.0) autunite, its uranium the uranyl ion too, and the hidden ores: a tungstate and a molybdate of calcium
+    f = formula('autunite', 'Ca(UO2)2(PO4)2', mr('autunite', 'autunite_crust'))
+    f.atom('Ca', 0, 0, charge='2+')
+    f.atom('UO2', 2.2, 0, charge='2+', count='2')
+    f.atom('PO4', 5.2, 0, charge='3-', count='2')
+    for name, metal in (('scheelite', 'W'), ('powellite', 'Mo')):
+        f = formula(name, f'Ca{metal}O4', mr(name))
+        f.atom('Ca', 0, 0, charge='2+')
+        m = f.atom(metal, 2.8, 0)
+        f.bracket([m] + [f.branch(m, 'O', angle, 1.1) for angle in (0, 90, 180, 270)], sup='2-')
     f = formula('sodium_diuranate', 'Na2U2O7', mr('yellowcake'))
     f.atom('Na', 0, 0, charge='+', count='2')
     f.atom('U2O7', 2.6, 0, charge='2-')
@@ -10468,6 +10479,10 @@ if __name__ == '__main__':
     # whose anode tag it adds to
     import gen_plate_steel
     gen_plate_steel.run(sys.modules[__name__])
+    # the UV Lamp and what glows under it (0.158.0): a picture of its glow beside each texture that has one, after the ores
+    # and the minerals' items, whose drawings it lights up
+    import gen_uv
+    gen_uv.run(sys.modules[__name__])
     # last, once every schematic is written: which of their blocks are props (Scenery.showPlate)
     write_props()
     print('generated', len(VARIANTS), 'kinetic variants')

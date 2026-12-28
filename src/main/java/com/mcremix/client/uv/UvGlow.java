@@ -10,6 +10,8 @@ import javax.annotation.Nullable;
 import com.mcremix.McRemix;
 import com.mcremix.ores.HiddenOreBlock;
 
+import com.mojang.blaze3d.platform.NativeImage;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.texture.TextureAtlas;
@@ -31,7 +33,8 @@ import net.minecraftforge.fml.common.Mod;
  * at {@code esoterra_core:block/uv/<its namespace>/<its path>}: the light it gives off, over the same pixels, clear where
  * it stays dark. So calcite's is {@code block/uv/minecraft/block/calcite}, and a resource pack can make any block or item
  * glow by adding one. An ore that looks like plain rock ({@link HiddenOreBlock}) shares the rock's own texture, so its
- * glow goes by its mineral instead: {@code block/uv/hidden/<mineral>_0} to {@code _3}.
+ * glow goes by its mineral instead: {@code block/uv/hidden/<mineral>_0} to {@code _3}, or, in a rock that glows itself,
+ * {@code block/uv/hidden/<rock>_<mineral>_0} to {@code _3}.
  */
 @Mod.EventBusSubscriber(modid = McRemix.ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class UvGlow {
@@ -39,10 +42,37 @@ public final class UvGlow {
 	public static final int HIDDEN_LOOKS = 4;
 	private static final String FOLDER = "block/uv/", HIDDEN = "hidden/";
 
-	private static Map<TextureAtlasSprite, TextureAtlasSprite> glows = Map.of();
-	private static Map<String, TextureAtlasSprite[]> hidden = Map.of();
+	private static Map<TextureAtlasSprite, Glow> glows = Map.of();
+	private static Map<String, Glow[]> hidden = Map.of();
 	/** Whether each block has anything that glows, found out as each is first asked about. */
 	private static final Map<BlockState, Boolean> GLOWS = new IdentityHashMap<>();
+
+	/**
+	 * The light a texture gives off.
+	 *
+	 * @param plain   the texture, or null for a hidden ore's, which is drawn in whichever its rock is
+	 * @param picture the light, over the same pixels
+	 * @param covers  how much of the texture gives it off, 0 to 1
+	 */
+	public record Glow(@Nullable TextureAtlasSprite plain, TextureAtlasSprite picture, float covers) {
+		private static Glow of(@Nullable TextureAtlasSprite plain, TextureAtlasSprite picture) {
+			NativeImage image = picture.contents().getOriginalImage();
+			long light = 0;
+			for (int y = 0; y < image.getHeight(); y++)
+				for (int x = 0; x < image.getWidth(); x++)
+					light += image.getPixelRGBA(x, y) >>> 24;
+			return new Glow(plain, picture, light / 255f / (image.getWidth() * image.getHeight()));
+		}
+
+		/** Where in the light's picture a point at {@code u} across the sheet falls, from where it is in {@code from}. */
+		float u(TextureAtlasSprite from, float u) {
+			return picture.getU0() + (u - from.getU0()) / (from.getU1() - from.getU0()) * (picture.getU1() - picture.getU0());
+		}
+
+		float v(TextureAtlasSprite from, float v) {
+			return picture.getV0() + (v - from.getV0()) / (from.getV1() - from.getV0()) * (picture.getV1() - picture.getV0());
+		}
+	}
 
 	private UvGlow() {}
 
@@ -51,18 +81,18 @@ public final class UvGlow {
 		TextureAtlas atlas = event.getAtlas();
 		if (!atlas.location().equals(TextureAtlas.LOCATION_BLOCKS))
 			return;
-		Map<TextureAtlasSprite, TextureAtlasSprite> found = new IdentityHashMap<>();
-		Map<String, TextureAtlasSprite[]> ores = new HashMap<>();
+		Map<TextureAtlasSprite, Glow> found = new IdentityHashMap<>();
+		Map<String, Glow[]> ores = new HashMap<>();
 		TextureAtlasSprite missing = atlas.getSprite(new ResourceLocation(McRemix.ID, "block/uv/no_such_texture"));
 		for (ResourceLocation name : atlas.getTextureLocations()) {
 			if (!name.getNamespace().equals(McRemix.ID) || !name.getPath().startsWith(FOLDER))
 				continue;
 			String path = name.getPath().substring(FOLDER.length());
-			TextureAtlasSprite glow = atlas.getSprite(name);
+			TextureAtlasSprite picture = atlas.getSprite(name);
 			if (path.startsWith(HIDDEN)) {
 				int look = path.lastIndexOf('_');
-				ores.computeIfAbsent(path.substring(HIDDEN.length(), look), m -> new TextureAtlasSprite[HIDDEN_LOOKS])[
-					Integer.parseInt(path.substring(look + 1))] = glow;
+				ores.computeIfAbsent(path.substring(HIDDEN.length(), look), m -> new Glow[HIDDEN_LOOKS])[
+					Integer.parseInt(path.substring(look + 1))] = Glow.of(null, picture);
 				continue;
 			}
 			int slash = path.indexOf('/');
@@ -70,23 +100,54 @@ public final class UvGlow {
 				.getSprite(new ResourceLocation(path.substring(0, slash), path.substring(slash + 1)));
 			// one for a texture of a mod that isn't there glows on nothing
 			if (plain != missing)
-				found.put(plain, glow);
+				found.put(plain, Glow.of(plain, picture));
 		}
 		glows = found;
 		hidden = ores;
 		GLOWS.clear();
+		ItemGlow.forget();
 	}
 
 	/** What a texture gives off under the lamp, or null if it stays dark. */
 	@Nullable
-	public static TextureAtlasSprite of(TextureAtlasSprite plain) {
+	public static Glow of(TextureAtlasSprite plain) {
 		return glows.get(plain);
+	}
+
+	/**
+	 * What a face gives off, or null if it stays dark: by the texture its middle falls in, which is not always the one it
+	 * names, as Create's connected textures are drawn from a sheet of their own.
+	 */
+	@Nullable
+	static Glow of(BakedQuad quad) {
+		if (glows.isEmpty())
+			return null;
+		TextureAtlasSprite named = quad.getSprite();
+		int[] data = quad.getVertices();
+		int size = data.length / 4;
+		float u = 0, v = 0;
+		for (int i = 0; i < 4; i++) {
+			u += Float.intBitsToFloat(data[i * size + 4]) / 4;
+			v += Float.intBitsToFloat(data[i * size + 5]) / 4;
+		}
+		if (within(named, u, v))
+			return glows.get(named);
+		for (Glow glow : glows.values())
+			if (within(glow.plain, u, v))
+				return glow;
+		return null;
+	}
+
+	private static boolean within(TextureAtlasSprite sprite, float u, float v) {
+		return u >= sprite.getU0() && u <= sprite.getU1() && v >= sprite.getV0() && v <= sprite.getV1();
 	}
 
 	/** What a hidden ore gives off on one of its faces: its look picked by where the block is, as a rock's is. */
 	@Nullable
-	static TextureAtlasSprite hidden(HiddenOreBlock ore, long seed, @Nullable Direction side) {
-		TextureAtlasSprite[] looks = hidden.get(ore.mineral.id);
+	static Glow hidden(HiddenOreBlock ore, long seed, @Nullable Direction side) {
+		Glow[] looks = hidden.get(ore.host.id + "_" + ore.mineral.id);
+		if (looks == null)
+			looks = hidden.get(ore.mineral.id);
 		if (looks == null)
 			return null;
 		long mixed = (seed + (side == null ? 6 : side.ordinal()) * 0x9E3779B97F4A7C15L) * 0xBF58476D1CE4E5B9L;
@@ -112,7 +173,7 @@ public final class UvGlow {
 				List<BakedQuad> quads = model.getQuads(state, side == 6 ? null : Direction.from3DDataValue(side), random,
 					ModelData.EMPTY, null);
 				for (BakedQuad quad : quads)
-					if (glows.containsKey(quad.getSprite()))
+					if (of(quad) != null)
 						return true;
 			}
 		}

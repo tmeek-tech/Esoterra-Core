@@ -1,7 +1,8 @@
 {
   "formula": "Zn2SiO4",
   "items": [
-    "esoterra_core:phosphor"
+    "esoterra_core:phosphor",
+    "esoterra_core:willemite"
   ],
   "atoms": [
     {

@@ -43,8 +43,9 @@ LAMP_BACK = rows_of('''
     llllllllllllllll
 ''')
 texture('block/uv_lamp_back', lambda: H.draw(LAMP_BACK, ALUMINIUM))
-# lit, the tube's light in the louvres' slots
-texture('block/uv_lamp_back_lit', lambda: H.draw(LAMP_BACK, dict(ALUMINIUM, k='#8C74DC')))
+# lit, the tube's light in the louvres' slots, laid over its back at full light
+texture('block/uv_lamp_louvres', lambda: H.draw([''.join(c if c == 'k' else '.' for c in row) for row in LAMP_BACK],
+                                                {'k': '#8C74DC'}))
 
 # An end of it (columns 5 to 10, rows 7 to 14): an extrusion's end, ribbed across, its edge lit on the top and left
 LAMP_SIDE = rows_of('''
@@ -67,8 +68,7 @@ LAMP_SIDE = rows_of('''
 ''')
 texture('block/uv_lamp_side', lambda: H.draw(LAMP_SIDE, ALUMINIUM))
 
-# Its top (columns 2 to 13, rows 5 to 10, row 5 over its open front): cooling ribs running its length, the handle's
-# shadow (s) behind its bar and the switch's black plate (n) at the right front
+# Its top and underside (columns 2 to 13, rows 5 to 10, row 5 over its open front): cooling ribs running its length
 LAMP_TOP = rows_of('''
     llllllllllllllll
     llllllllllllllll
@@ -79,8 +79,8 @@ LAMP_TOP = rows_of('''
     llhddddddddddmll
     llhWWWWWWWWWWmll
     llhddddddddddmll
-    llhhhhhssssssmll
-    llmddddddddddsll
+    llhhhhhhhhhhhmll
+    llmdddddddddddll
     llllllllllllllll
     llllllllllllllll
     llllllllllllllll
@@ -109,75 +109,58 @@ LAMP_RIM = rows_of('''
     llllllllllllllll
 ''')
 texture('block/uv_lamp_rim', lambda: H.draw(LAMP_RIM, ALUMINIUM))
+# lit, the tube's light on it
+texture('block/uv_lamp_rim_lit', lambda: H.draw(LAMP_RIM, dict(ALUMINIUM, W='#F2EAFF', h='#DACEF8', m='#BEAEEC',
+                                                               d='#A08EDA', k='#6249A8')))
 
 # ================================================================================================ its working part
 
 # The trough behind the tube, polished: rows 0 to 4 its upper wall from the front edge back, rows 5 and 6 the strip at
-# its back, rows 7 to 11 its lower wall from the back to the front, rows 12 to 15 its ends. Unlit it shows the room in
-# soft bands; lit, the tube in it, brightest at the back and dimming toward the front edges
+# its back, rows 7 to 11 its lower wall from the back to the front, and rows 3 to 10 again down its ends. Unlit it shows
+# the room in soft bands; lit, the tube in it, brightest at the back and dimming toward the front edges
 TROUGH = ['dddddddddddddddd', 'ssssssssssssssss', 'dddddddddddddddd', 'mmmmmmmmmmmmmmmm', 'llllllllllllllll',
           'hhhhhhhhhhhhhhhh', 'WWWWWWWWWWWWWWWW', 'llllllllllllllll', 'hhhhhhhhhhhhhhhh', 'llllllllllllllll',
-          'mmmmmmmmmmmmmmmm', 'dddddddddddddddd', 'mmmmmmmmmmmmmmmm', 'dddddddddddddddd', 'ssssssssssssssss',
+          'mmmmmmmmmmmmmmmm', 'dddddddddddddddd', 'dddddddddddddddd', 'dddddddddddddddd', 'dddddddddddddddd',
           'dddddddddddddddd']
 texture('block/uv_lamp_trough', lambda: H.draw(TROUGH, ALUMINIUM))
 VIOLET = {'W': '#E4D8FF', 'h': '#C8B4FF', 'l': '#A98EFA', 'm': '#8C70E4', 'd': '#7459C4', 's': '#6249A8'}
 LIT_TROUGH = ['ssssssssssssssss', 'dddddddddddddddd', 'mmmmmmmmmmmmmmmm', 'llllllllllllllll', 'hhhhhhhhhhhhhhhh',
               'WWWWWWWWWWWWWWWW', 'WWWWWWWWWWWWWWWW', 'hhhhhhhhhhhhhhhh', 'llllllllllllllll', 'mmmmmmmmmmmmmmmm',
-              'dddddddddddddddd', 'ssssssssssssssss', 'hhhhhhhhhhhhhhhh', 'llllllllllllllll', 'mmmmmmmmmmmmmmmm',
-              'dddddddddddddddd']
+              'dddddddddddddddd', 'ssssssssssssssss', 'ssssssssssssssss', 'ssssssssssssssss', 'ssssssssssssssss',
+              'ssssssssssssssss']
 texture('block/uv_lamp_trough_lit', lambda: H.draw(LIT_TROUGH, VIOLET))
 
-# The tube (columns 4 to 11, rows 0 to 2 its faces, lit along the top row): clear quartz, an electrode's coil (e) at each
-# end and a bead of mercury (q, Q its glint) lying in it. Rows 4 to 7, the porcelain sockets it sits in (P p)
+# The tube, two pixels thick (columns 4 to 11: rows 0 and 1 its front, rows 2 and 3 its top): clear quartz, an
+# electrode's coil (e) at each end and a bead of mercury (q, Q its glint) lying in it. Rows 4 to 6, the porcelain sockets
+# it sits in (P, p their lower edge)
 TUBE = rows_of('''
-    ggggwwwwwwwwgggg
-    ggggegggQqgegggg
-    ggggegbbbbbegggg
-    gggggggggggggggg
+    ggggewwwwwwegggg
+    ggggebbQqbbegggg
+    ggggewwwwwwegggg
+    ggggeggggggegggg
     PPPPPPPPPPPPPPPP
     PPPPPPPPPPPPPPPP
     pppppppppppppppp
-    pppppppppppppppp
-    gggggggggggggggg
-    gggggggggggggggg
-    gggggggggggggggg
-    gggggggggggggggg
-    gggggggggggggggg
-    gggggggggggggggg
-    gggggggggggggggg
-    gggggggggggggggg
-''')
+''') + ['g' * 16] * 9
 PORCELAIN = {'P': '#F0EEE8', 'p': '#D2CEC6'}
 texture('block/uv_lamp_tube', lambda: H.draw(TUBE, dict(PORCELAIN, w='#F6FAFC', g='#DCE4EA', b='#B8C4CE',
-                                                         e='#84898F', q='#A4AAB4', Q='#FFFFFF')))
-# lit: the arc from end to end, near white down its middle
+                                                         e='#84898F', q='#9AA0AA', Q='#FFFFFF')))
+# lit: the arc from end to end, near white down its middle, and its light on the sockets
 LIT_TUBE = rows_of('''
-    vvvvuuuuuuuuvvvv
-    vvvvuwwwwwwuvvvv
-    vvvvuuuuuuuuvvvv
-    vvvvvvvvvvvvvvvv
+    uuuuvuwwwwuvuuuu
+    uuuuvuwwwwuvuuuu
+    uuuuvuwwwwuvuuuu
+    uuuuvuwwwwuvuuuu
     PPPPPPPPPPPPPPPP
     PPPPPPPPPPPPPPPP
     pppppppppppppppp
-    pppppppppppppppp
-    vvvvvvvvvvvvvvvv
-    vvvvvvvvvvvvvvvv
-    vvvvvvvvvvvvvvvv
-    vvvvvvvvvvvvvvvv
-    vvvvvvvvvvvvvvvv
-    vvvvvvvvvvvvvvvv
-    vvvvvvvvvvvvvvvv
-    vvvvvvvvvvvvvvvv
-''')
+''') + ['u' * 16] * 9
 texture('block/uv_lamp_tube_lit', lambda: H.draw(LIT_TUBE, {
     'w': '#FFFFFF', 'u': '#EEE4FF', 'v': '#CDB8FF', 'P': '#DCD0F8', 'p': '#B4A2E4'}))
 
-# The handle, black Bakelite, moulded smooth: rows 0 to 5 its sides, lit along their top edge (H); rows 6 and 7 its top;
-# rows 8 and 9 the feet's rubber; rows 12 to 15 the wall bracket's plate
-HANDLE = ['HHHHHHHHHHHHHHHH', 'BBBBBBBBBBBBBBBB', 'bbbbbbbbbbbbbbbb', 'bbbbbbbbbbbbbbbb', 'bbbbbbbbbbbbbbbb',
-          'nnnnnnnnnnnnnnnn', 'HHHHHHHHHHHHHHHH', 'BBBBBBBBBBBBBBBB', 'BBBBBBBBBBBBBBBB', 'nnnnnnnnnnnnnnnn',
-          'nnnnnnnnnnnnnnnn', 'nnnnnnnnnnnnnnnn', 'HHHHHHHHHHHHHHHH', 'BBBBBBBBBBBBBBBB', 'BBBBBBBBBBBBBBBB',
-          'bbbbbbbbbbbbbbbb']
+# The handle, its feet, its switch and the plate it is held to a wall by, black Bakelite moulded smooth: row 0 a top, row
+# 1 a side, rows 2 and 3 a post's sides, rows 4 to 7 an underside
+HANDLE = ['H' * 16, 'B' * 16, 'B' * 16, 'b' * 16] + ['n' * 16] * 4 + ['b' * 16] * 8
 texture('block/uv_lamp_handle', lambda: H.draw(HANDLE, BAKELITE))
 
 # ================================================================================================ its parts in hand

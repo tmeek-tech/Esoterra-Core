@@ -14,6 +14,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 
 import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
+import net.createmod.ponder.api.level.PonderLevel;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.LightTexture;
@@ -48,8 +49,8 @@ import net.minecraftforge.client.model.data.ModelDataManager;
 final class UvBeam {
 	/** Mercury vapour's own light, what of it can be seen: violet. */
 	private static final float RED = 0.46f, GREEN = 0.30f, BLUE = 1f;
-	/** How bright that is where it is brightest. */
-	private static final float VIOLET = 0.62f;
+	/** How bright that is where it is brightest, and how much of that is lost on a face that glows all over. */
+	private static final float VIOLET = 0.62f, DROWNED = 0.75f;
 	/** A mineral whose glow outlasts the light, as Franklin's willemite does, and how much of it is left each tick. */
 	private static final String LINGERS = "willemite";
 	private static final float LEFT_EACH_TICK = 0.93f, GONE = 0.02f;
@@ -94,6 +95,8 @@ final class UvBeam {
 		Direction side;
 		int tint = 0xFFFFFF;
 		boolean big, lingers;
+		/** How much of the lamp's violet shows on it: little on what glows all over, which drowns it. */
+		float violet = VIOLET;
 		/** Whether the light gets to each corner, as of the last scan and the one before. */
 		final float[] seen = new float[4], was = new float[4];
 		/** How much of the light round about lets it show, and the glow it keeps after the lamp has gone. */
@@ -263,18 +266,18 @@ final class UvBeam {
 		face.nz = nz / length;
 		face.big = length > 0.5f;
 		face.side = quad.getDirection();
-		TextureAtlasSprite plain = quad.getSprite();
-		TextureAtlasSprite glow = state.getBlock() instanceof HiddenOreBlock ore ? UvGlow.hidden(ore, seed, face.side)
-			: UvGlow.of(plain);
+		UvGlow.Glow glow = state.getBlock() instanceof HiddenOreBlock ore ? UvGlow.hidden(ore, seed, face.side)
+			: UvGlow.of(quad);
 		if (glow != null) {
+			TextureAtlasSprite plain = glow.plain() == null ? quad.getSprite() : glow.plain();
 			face.glowU = new float[4];
 			face.glowV = new float[4];
-			float wide = plain.getU1() - plain.getU0(), high = plain.getV1() - plain.getV0();
 			for (int i = 0; i < 4; i++) {
-				face.glowU[i] = glow.getU0() + (face.u[i] - plain.getU0()) / wide * (glow.getU1() - glow.getU0());
-				face.glowV[i] = glow.getV0() + (face.v[i] - plain.getV0()) / high * (glow.getV1() - glow.getV0());
+				face.glowU[i] = glow.u(plain, face.u[i]);
+				face.glowV[i] = glow.v(plain, face.v[i]);
 			}
-			face.lingers = glow.contents().name().getPath().contains(LINGERS);
+			face.violet = VIOLET * (1 - DROWNED * glow.covers());
+			face.lingers = glow.picture().contents().name().getPath().contains(LINGERS);
 		}
 		if (quad.isTinted()) {
 			int tint = Minecraft.getInstance().getBlockColors().getColor(state, level, pos, quad.getTintIndex());
@@ -343,6 +346,9 @@ final class UvBeam {
 
 	/** How bright it is at a block, by lamps or by the sky as it is now, 0 to 1, as the game draws it. */
 	static float brightness(Level level, BlockPos pos) {
+		// Ponder's scenes are lit all over, whatever they are of: a lamp's is shown as in the dark
+		if (level instanceof PonderLevel)
+			return 0;
 		float lamps = LightTexture.getBrightness(level.dimensionType(), level.getBrightness(LightLayer.BLOCK, pos));
 		float day = level instanceof ClientLevel client ? client.getSkyDarken(1) * 0.95f + 0.05f : 1;
 		float sky = LightTexture.getBrightness(level.dimensionType(), level.getBrightness(LightLayer.SKY, pos)) * day;
@@ -425,7 +431,7 @@ final class UvBeam {
 					float cone = UvLight.cone((dx * dir.x + dy * dir.y + dz * dir.z) / far) * seen * power * face.shows;
 					// how squarely the light meets it
 					float square = -(face.nx * dx + face.ny * dy + face.nz * dz) / far;
-					strength = cone * UvLight.violet(far) * (0.25f + 0.75f * square) * VIOLET;
+					strength = cone * UvLight.violet(far) * (0.25f + 0.75f * square) * face.violet;
 					shine = Math.max(shine, cone * UvLight.glow(far) * Math.min(1, 0.6f + 0.6f * square));
 				}
 				violet[j * (n + 1) + i] = strength;

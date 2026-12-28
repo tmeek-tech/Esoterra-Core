@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:scheelite_ore",
+    "esoterra_core:deepslate_scheelite_ore",
+    "esoterra_core:tuff_scheelite_ore",
+    "esoterra_core:granite_scheelite_ore",
+    "esoterra_core:diorite_scheelite_ore",
+    "esoterra_core:andesite_scheelite_ore",
+    "esoterra_core:limestone_scheelite_ore",
+    "esoterra_core:calcite_scheelite_ore",
+    "esoterra_core:asurine_scheelite_ore"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "type": "esoterra_core:arc_furnace",
+  "energy": 16000,
+  "ingredients": [
+    {
+      "item": "minecraft:quartz_pillar"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:quartz_tube",
+      "count": 2
+    }
+  ]
+}

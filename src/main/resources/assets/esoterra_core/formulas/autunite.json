@@ -1,0 +1,29 @@
+{
+  "formula": "Ca(UO2)2(PO4)2",
+  "items": [
+    "esoterra_core:autunite",
+    "esoterra_core:autunite_crust"
+  ],
+  "atoms": [
+    {
+      "l": "Ca",
+      "x": 0,
+      "y": 0,
+      "q": "2+"
+    },
+    {
+      "l": "UO2",
+      "x": 2.2,
+      "y": 0,
+      "q": "2+",
+      "n": "2"
+    },
+    {
+      "l": "PO4",
+      "x": 5.2,
+      "y": 0,
+      "q": "3-",
+      "n": "2"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:powellite_ore",
+    "esoterra_core:deepslate_powellite_ore",
+    "esoterra_core:tuff_powellite_ore",
+    "esoterra_core:granite_powellite_ore",
+    "esoterra_core:diorite_powellite_ore",
+    "esoterra_core:andesite_powellite_ore",
+    "esoterra_core:limestone_powellite_ore",
+    "esoterra_core:veridium_powellite_ore",
+    "esoterra_core:asurine_powellite_ore"
+  ]
+}

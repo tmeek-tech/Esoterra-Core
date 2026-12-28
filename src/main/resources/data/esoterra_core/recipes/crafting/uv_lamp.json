@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " BL",
+    "ACA",
+    "ATA"
+  ],
+  "key": {
+    "B": {
+      "item": "esoterra_core:bakelite"
+    },
+    "L": {
+      "item": "minecraft:lever"
+    },
+    "A": {
+      "tag": "forge:plates/aluminum"
+    },
+    "C": {
+      "item": "powergrid:copper_coil"
+    },
+    "T": {
+      "item": "esoterra_core:mercury_vapour_tube"
+    }
+  },
+  "result": {
+    "item": "esoterra_core:uv_lamp"
+  }
+}
