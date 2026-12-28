@@ -1891,7 +1891,7 @@ c.q('uraninite', 0, 0, 'Uraninite', 'Pitchblende', [
 	"Both are radioactive, and so is nearly everything made from them.",
 ], [item('esoterra_core:uraninite')], deps=['hearth:ores'])
 c.caves('uraninite', title='Pitchblende', subtitle="Uranium's ore, and most of what comes of it", desc=[
-	"The Blue Reaches' Pitchblende Hollows are lined with it, black and heavy, in lumps like boiling pitch, crusted orange "
+	"The Deep Gardens' Pitchblende Hollows are lined with it, black and heavy, in lumps like boiling pitch, crusted orange "
 	"and yellow where water has got in. Carnotite lies closer to home, in canary-yellow beds a few blocks under badlands, "
 	"but the radium and the rest come only out of pitchblende.",
 	"Both are radioactive, and so is nearly everything made from them.",

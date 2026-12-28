@@ -14332,3 +14332,21 @@ others 2004).
 alone and 1005 of 1005 with Depths and the companions, four of them only once mended; both quest books by `QuestBookTests` with
 `-Pquests`; the caves, the mushrooms, the tooltips, the JEI pages and the quests seen in a dev client joined to a dev server,
 without shaders; both jars started together on a real Forge server, where a uranium hollow grew with its reactor.
+
+## 201. The uranium hollows of Esoterra: Depths, moved to its Deep Gardens (0.162.0)
+
+From the thread "Add element cave biomes to Depths". Taran (2026-12-28): "Can you please move the Pitchblende Hollow to the Deep
+Gardens?" The move itself is Depths' 0.48.0 (its `docs/REFERENCE.md`, "Caves of the elements"): the hollow, its pool and the
+reactor in it lie among the vents now, y -375 to -465, and are gone from the Blue Reaches (y -81 to -272). Built on dev 9de88cb0
+(0.161.0).
+
+- **Here** only words change: the uranium quest of the caves' quest book says the Deep Gardens' Pitchblende Hollows. No block,
+  recipe, tag or quest id does, so either version works beside either Depths; an older one only puts the quest a layer off.
+- **What follows from it**: uranium, radium and all that comes out of them lie a layer deeper, past the gates out of the Blue
+  Reaches. Carnotite under the badlands is still the uranium near home. Autunite, radon and the ores' radioactivity go by what
+  a block is and came along by themselves.
+
+**Checked** on 2026-12-28: `./gradlew build`: `esoterra-core-1.20.1-0.162.0.jar`, 15,840,565 bytes, SHA-256
+`2d1bc531…4106fa25`, in `builds` with its zip, and Depths' `esoterra-depths-1.20.1-0.48.0.jar` beside it. `QuestBookTests`,
+`ElementCavesTests` and `UvTests` 18 of 18 with Depths and without; three hollows in the Deep Gardens seen in a dev client
+joined to a dev server, asleep and awake, without shaders.
