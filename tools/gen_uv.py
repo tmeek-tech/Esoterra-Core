@@ -582,10 +582,10 @@ def lang():
         'esoterra_core.jei.info.uv_glow': (
             'What glows under a UV Lamp, seen best in the dark: scheelite blue-white, powellite yellow, willemite green '
             'and the calcite round it red, autunite the brightest green of all, zircon orange, fluorite violet, half of '
-            'all spodumene orange-pink, and one diamond in four blue. The ores of iron, copper, tin, lead, chromium, '
-            'nickel and gold stay dark. The light goes sixteen blocks and stops at anything solid, glass too.'),
+            'all spodumene ore orange-pink, and one diamond ore in four blue. The ores of iron, copper, tin, lead, '
+            'chromium, nickel and gold stay dark. The light goes sixteen blocks and stops at anything solid, glass too.'),
         'esoterra_core.jei.info.hidden_ores': (
-            'Scheelite and powellite, the ores of tungsten and molybdenum, lie in wide thin sheets through stone and '
+            'Scheelite and powellite, the ores of tungsten and molybdenum, lie scattered through big pods of stone and '
             'deepslate from y 56 down to y -56, and look exactly like the rock round them. Walk a dark cave with a UV Lamp '
             'on: scheelite glows blue-white and powellite yellow.'),
     }

@@ -246,15 +246,15 @@ enum Formation {
 	// ---------------------------------------------------------- the ores only a UV Lamp shows (0.158.0)
 	/**
 	 * Scheelite: a loose web of thin veinlets through a big pod of rock, as it lies in the tungsten skarns of Sangdong and
-	 * King Island, a little powellite with it. Its ore is drawn as the rock it is in ({@link HiddenOreBlock}), so the pods
-	 * are wide and thin rather than small and rich: a cave wall through one shows a lamp a scatter of blue-white, thicker
-	 * toward its heart. All through the Upper Caves, under any land.
+	 * King Island, a little powellite with it. Its ore is drawn as the rock it is in ({@link HiddenOreBlock}) and only shows
+	 * where a lamp shines on a cave's wall, so there are many pods, wide and thin rather than small and rich: a wall through
+	 * one shows a scatter of blue-white, thicker toward its heart. All through the Upper Caves, under any land.
 	 */
-	SCHEELITE(new Spec(Shape.LENS, Pattern.STOCKWORK, Mineral.SCHEELITE).accessory(Mineral.POWELLITE, 0.1).cell(112)
-		.chance(0.6).y(-56, 56).stack(2).below(1).size(9, 15, 8, 13, 9, 15).fill(0.35)),
+	SCHEELITE(new Spec(Shape.LENS, Pattern.STOCKWORK, Mineral.SCHEELITE).accessory(Mineral.POWELLITE, 0.1).cell(72)
+		.chance(0.8).y(-56, 56).stack(2).below(1).size(9, 15, 8, 13, 9, 15).fill(0.14)),
 	/** Powellite the same way, a little rarer and no higher than the hills, with a little scheelite: the two mix freely. */
-	POWELLITE(new Spec(Shape.LENS, Pattern.STOCKWORK, Mineral.POWELLITE).accessory(Mineral.SCHEELITE, 0.1).cell(128)
-		.chance(0.55).y(-56, 40).stack(2).below(1).size(9, 15, 8, 13, 9, 15).fill(0.35)),
+	POWELLITE(new Spec(Shape.LENS, Pattern.STOCKWORK, Mineral.POWELLITE).accessory(Mineral.SCHEELITE, 0.1).cell(80)
+		.chance(0.75).y(-56, 40).stack(2).below(1).size(9, 15, 8, 13, 9, 15).fill(0.14)),
 	/**
 	 * Willemite: green zinc ore through a lens of white marble, as at Franklin, New Jersey, whose ore glows green under
 	 * ultraviolet and whose marble glows red. Under the mountains and hills that hold lapis's marble.

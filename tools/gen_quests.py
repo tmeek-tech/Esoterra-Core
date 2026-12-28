@@ -885,7 +885,7 @@ c.q('mercury_tube', 1, 2, 'The Mercury Tube', 'A light you can\'t see', [
 ], [item('esoterra_core:mercury_vapour_tube')], deps=['arc', 'vacuum', 'glass_lab:mercury'])
 c.q('uv_lamp', 1, 3, 'The UV Lamp', 'Rocks that glow', [
 	"Some minerals soak up ultraviolet and give it back as light you can see: zircon orange, willemite green with the "
-	"calcite round it red, one diamond in four blue. Carry the lamp down a dark cave and look.",
+	"calcite round it red, one diamond ore in four blue. Carry the lamp down a dark cave and look.",
 	"Daylight and torches drown a glow, and anything solid stops the light, glass too.",
 	"@Ponder: the UV Lamp.",
 ], [item('esoterra_core:uv_lamp')], deps=['mercury_tube', 'glass_lab:bakelite', 'aluminium:aluminium'])
@@ -1485,9 +1485,9 @@ c.q('tungsten', 2, -1, 'Tungsten', 'Too hot to melt', [
 # (0.158.0) the ores that only a UV Lamp shows (gen_uv): a second source of both metals, whose oxides go on as the
 # first ones' do
 c.q('hidden_ores', 3, -1, 'Hidden in Plain Stone', 'Tungsten and molybdenum, by the lampful', [
-	"Both metals have an ore of their own, in wide thin sheets through stone and deepslate, and you've likely walked "
-	"past plenty: scheelite and powellite look exactly like the rock round them. Under a UV Lamp in a dark cave, "
-	"scheelite glows blue-white and powellite yellow.",
+	"Both metals have an ore of their own, scattered through stone and deepslate, and you've likely walked past plenty: "
+	"scheelite and powellite look exactly like the rock round them. Under a UV Lamp in a dark cave, scheelite glows "
+	"blue-white and powellite yellow.",
 	"Hot hydrochloric acid takes either straight to its oxide, to fire under hydrogen as before. Prospectors once told "
 	"scheelite from quartz only by its weight, and since the 1930s they've hunted it at night with ultraviolet lamps.",
 ], [item('esoterra_core:scheelite'), item('esoterra_core:powellite')], deps=['tungsten', 'electricity:uv_lamp'])

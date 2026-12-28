@@ -33,15 +33,17 @@ import net.minecraftforge.fml.common.Mod;
  * at {@code esoterra_core:block/uv/<its namespace>/<its path>}: the light it gives off, over the same pixels, clear where
  * it stays dark. So calcite's is {@code block/uv/minecraft/block/calcite}, and a resource pack can make any block or item
  * glow by adding one. What of it goes on glowing a while once the light is gone has a second picture, at
- * {@code block/uv/lingers/<its namespace>/<its path>}. An ore that looks like plain rock ({@link HiddenOreBlock}) shares the rock's own texture, so its
- * glow goes by its mineral instead: {@code block/uv/hidden/<mineral>_0} to {@code _3}, or, in a rock that glows itself,
- * {@code block/uv/hidden/<rock>_<mineral>_0} to {@code _3}.
+ * {@code block/uv/lingers/<its namespace>/<its path>}. An ore that looks like plain rock ({@link HiddenOreBlock}) shares
+ * the rock's own texture, so its glow goes by its mineral instead: {@code block/uv/hidden/<mineral>_0} to {@code _3}, or,
+ * in a rock that glows itself, {@code block/uv/hidden/<rock>_<mineral>_0} to {@code _3}.
  */
 @Mod.EventBusSubscriber(modid = McRemix.ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class UvGlow {
 	/** How many pictures of its glow each hidden ore's mineral has, one picked for each face of each block. */
 	public static final int HIDDEN_LOOKS = 4;
 	private static final String FOLDER = "block/uv/", HIDDEN = "hidden/", LINGERS = "lingers/";
+	/** The least alpha of a pixel that counts as glowing, for how much of a texture does. */
+	private static final int FAINT = 40;
 
 	private static Map<TextureAtlasSprite, Glow> glows = Map.of();
 	private static Map<String, Glow[]> hidden = Map.of();
@@ -54,18 +56,19 @@ public final class UvGlow {
 	 * @param plain   the texture, or null for a hidden ore's, which is drawn in whichever its rock is
 	 * @param picture the light, over the same pixels
 	 * @param lingers what of it goes on for a while once the lamp has moved on, or null if it all goes out at once
-	 * @param covers  how much of the texture gives it off, 0 to 1
+	 * @param covers  how much of the texture gives any off, however faint, 0 to 1
 	 */
 	public record Glow(@Nullable TextureAtlasSprite plain, TextureAtlasSprite picture,
 		@Nullable TextureAtlasSprite lingers, float covers) {
 		private static Glow of(@Nullable TextureAtlasSprite plain, TextureAtlasSprite picture,
 			@Nullable TextureAtlasSprite lingers) {
 			NativeImage image = picture.contents().getOriginalImage();
-			long light = 0;
+			int glowing = 0;
 			for (int y = 0; y < image.getHeight(); y++)
 				for (int x = 0; x < image.getWidth(); x++)
-					light += image.getPixelRGBA(x, y) >>> 24;
-			return new Glow(plain, picture, lingers, light / 255f / (image.getWidth() * image.getHeight()));
+					if (image.getPixelRGBA(x, y) >>> 24 >= FAINT)
+						glowing++;
+			return new Glow(plain, picture, lingers, glowing / (float) (image.getWidth() * image.getHeight()));
 		}
 	}
 

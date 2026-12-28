@@ -1898,8 +1898,9 @@ SUMMARIES = {
                     'beds under its _dark plains_. _Crush_ it for _rutile_.'),
     'scheelite': ("Tungsten's other ore, so pale that miners walk past it: prospectors hunt it at night with a _UV Lamp_, "
                   'which turns it _blue-white_. _Hydrochloric acid_ in a heated basin leaves its _tungsten oxide_.'),
-    'powellite': ("Molybdenum's hidden ore, _yellow_ under a _UV Lamp_, named for the one-armed major who first took "
-                  'boats down the Grand Canyon. _Hydrochloric acid_ in a heated basin leaves its _molybdenum oxide_.'),
+    'powellite': ("Molybdenum's hidden ore, _yellow_ under a _UV Lamp_, named for the one-armed major who led the first "
+                  'boats known to run the Grand Canyon. _Hydrochloric acid_ in a heated basin leaves its _molybdenum '
+                  'oxide_.'),
     'willemite': ("Zinc's ore from white _marble_ under _hills_ and _mountains_: under a _UV Lamp_ it glows _green_, and "
                   'the marble round it _red_. _Melt_ it _Searing_ in a crucible, or _mill_ it into _phosphor_.'),
 }
