@@ -69,6 +69,13 @@ bronze"): no mineral fires into an ingot. Each melts in the crucible at its meta
 that was hotter (cassiterite and litharge Hot, copper matte and zinc calcine Searing), and the metal is poured; what was
 roasted first (chalcopyrite, sphalerite, galena) still roasts in the Furnace. A hand crank of stone tips a crucible, so
 copper and tin are poured, and bronze packed from them, before there is iron.
+
+0.158.0 (the UV Lamp; Taran, 2026-12-28: "it would be fun to add a UV light to the game if any of the minerals
+fluoresce"): scheelite and powellite, tungsten's and molybdenum's calcium salts, in ores drawn as the plain rock they are
+in (HIDDEN): their blockstates are the rock's own, so each block of ore picks the same look its rock would there, and
+what a lamp shows on them is a picture of the glow alone (gen_uv.py). In a slot an ore is drawn as the lamp shows it, or
+it could not be told from a stone there either. And willemite, green zinc ore in marble with black franklinite, as at
+Franklin, New Jersey.
 """
 import json
 import math
@@ -123,9 +130,18 @@ def read_minerals():
     return minerals
 
 
+def read_hidden():
+    """The minerals whose ores are drawn as their rock (Mineral.hidden())."""
+    src = open(os.path.join(JAVA, 'Mineral.java')).read()
+    body = src[src.index('public boolean hidden()'):]
+    return [name.lower() for name in re.findall(r'this == ([A-Z_]+)', body[:body.index('}')])]
+
+
 HOSTS = read_hosts()
 MINERALS = read_minerals()
-assert len(HOSTS) == 34 and len(MINERALS) == 26, (len(HOSTS), len(MINERALS))
+HIDDEN = read_hidden()
+assert len(HOSTS) == 34 and len(MINERALS) == 29, (len(HOSTS), len(MINERALS))
+assert len(HIDDEN) == 2 and set(HIDDEN) <= set(MINERALS), HIDDEN
 
 
 def block_id(mineral, host):
@@ -139,7 +155,7 @@ def ore_blocks(mineral=None):
 # the minerals that are items of their own (sulfur's is the sulfur works' item)
 ITEMS = ['bog_iron', 'hematite', 'magnetite', 'malachite', 'chalcopyrite', 'copper_matte', 'native_copper',
          'sphalerite', 'zinc_calcine', 'gold_quartz', 'ilmenite', 'pyrite', 'cassiterite', 'galena', 'litharge',
-         'armalcolite']
+         'armalcolite', 'scheelite', 'powellite', 'willemite']
 OWN_ROCKS = ['bauxite_ore', 'rock_salt', 'kimberlite', 'pegmatite']
 # how many looks each ore block and own rock has, one picked at random for each block
 VARIANTS = 4
@@ -246,6 +262,10 @@ PAL = {
     'uraninite': [(50, 49, 54), (66, 65, 72), (88, 88, 96), (132, 132, 140)],
     'gummite': [(198, 140, 46), (228, 178, 66)],
     'carnotite': [(180, 150, 40), (214, 186, 54), (236, 214, 88), (248, 236, 150)],
+    # willemite (0.158.0), the honey and apple green of Franklin's, and the black franklinite that grows with it (a dark
+    # grey, lit on its upper left, never black)
+    'willemite': [(108, 116, 52), (146, 156, 76), (182, 192, 104), (220, 226, 158)],
+    'franklinite': [(40, 38, 42), (58, 56, 62), (88, 86, 96), (142, 142, 156)],
 }
 
 
@@ -1063,6 +1083,34 @@ def draw_carnotite(face, rng, host):
             face.put(x, y, pal[2])
 
 
+def draw_willemite(face, rng, host):
+    """Willemite (0.158.0) in Franklin's marble: honey-green grains, rounded, a greasy glint on each, and between them
+    small black octahedra of franklinite. face.dark keeps the franklinite's pixels, which stay dark under a UV Lamp."""
+    pal, iron = PAL['willemite'], PAL['franklinite']
+    for _ in range(rng.randint(3, 4)):
+        r = rng.choice((1.2, 1.5, 1.8))
+        lean = rng.choice((-0.9, 0.9))
+        cells = place(face, rng, lambda x, y: disc(x + 0.5, y + 0.5, r) | disc(x + 0.5 + lean, y + 1.3, r * 0.8))
+        if cells:
+            face.grain(cells, pal, base=2, glint=min(cells, key=lambda c: (c[0] + c[1], c[1])), shadow=0.84)
+    face.dark = set()
+    for _ in range(rng.randint(3, 4)):
+        cells = place(face, rng, lambda x, y: diamond(x, y, 1) if rng.random() < 0.6 else {(x, y), (x + 1, y), (x, y + 1),
+                                                                                           (x + 1, y + 1)})
+        if not cells:
+            continue
+        cx = sum(c[0] for c in cells) / len(cells)
+        cy = sum(c[1] for c in cells) / len(cells)
+        for (x, y) in cells:
+            d = x - cx + y - cy
+            face.put(x, y, iron[2] if d < 0 else iron[0] if d > 0 else iron[1])
+        top = min(cells, key=lambda c: (c[1], c[0]))
+        face.put(top[0], top[1], iron[3])
+        face.dark |= cells
+        for (x, y) in cells:
+            face.shade_rock(x + 1, y + 1, 0.8)
+
+
 DRAW = {'bog_iron': draw_bog_iron, 'hematite': draw_hematite, 'magnetite': draw_magnetite,
         'malachite': draw_malachite, 'chalcopyrite': draw_chalcopyrite, 'native_copper': draw_native_copper,
         'sphalerite': draw_sphalerite, 'gold_quartz': draw_gold_quartz, 'ilmenite': draw_ilmenite,
@@ -1070,7 +1118,8 @@ DRAW = {'bog_iron': draw_bog_iron, 'hematite': draw_hematite, 'magnetite': draw_
         'cassiterite': draw_cassiterite, 'galena': draw_galena, 'armalcolite': draw_armalcolite,
         'nether_quartz': draw_nether_quartz, 'cinnabar': draw_cinnabar, 'chromite': draw_chromite,
         'pentlandite': draw_pentlandite, 'spodumene': draw_spodumene, 'lepidolite': draw_lepidolite,
-        'pollucite': draw_pollucite, 'uraninite': draw_uraninite, 'carnotite': draw_carnotite}
+        'pollucite': draw_pollucite, 'uraninite': draw_uraninite, 'carnotite': draw_carnotite,
+        'willemite': draw_willemite}
 
 
 def ore_faces(mineral, host, k=0):
@@ -1085,6 +1134,11 @@ def ore_faces(mineral, host, k=0):
 def ore_face(mineral, host, face_name, img, k=0):
     if mineral == 'nether_quartz' and NETHER_QUARTZ_LOOK == 'vanilla':
         return lifted_nether_quartz(img, k)
+    return ore_drawing(mineral, host, face_name, img, k).img
+
+
+def ore_drawing(mineral, host, face_name, img, k=0):
+    """An ore's face as it is drawn, with the pixels of it that are mineral (Face.taken), which gen_uv.py makes glow."""
     # the same pattern in every rock, as vanilla's stone and deepslate ores share theirs; each face of a block its own,
     # and each look its own
     seed = sum(ord(ch) * (i + 1) for i, ch in enumerate(mineral)) * 31 + {'all': 0, 'side': 1, 'end': 2, 'top': 2,
@@ -1099,7 +1153,7 @@ def ore_face(mineral, host, face_name, img, k=0):
         return face
     first = draw(seed)
     if k == 0:
-        return first.img
+        return first
     # the other looks show as much mineral as the first, in other places: of a few patterns, the first within an
     # eighth of it, else the nearest (the drawings pick how many grains and how big, and some find no room for one)
     best = None
@@ -1110,7 +1164,7 @@ def ore_face(mineral, host, face_name, img, k=0):
             best = (off, face)
         if off <= 0.125:
             break
-    return best[1].img
+    return best[1]
 
 
 def recolour(img, pal, rng=None, jitter=0):
@@ -1293,6 +1347,8 @@ def item_texture(name):
 def textures():
     for k in range(VARIANTS):
         for mineral, (_, _, _, _, hosts) in MINERALS.items():
+            if mineral in HIDDEN:
+                continue
             for host in hosts:
                 for face_name, img in ore_faces(mineral, host, k).items():
                     suffix = '' if face_name == 'all' else '_' + face_name
@@ -1305,12 +1361,27 @@ def textures():
         G.save_png(item_texture(name), G.asset('textures', 'item', name + '.png'))
 
 
+def rock_looks(host):
+    """The models a rock's own blockstate shows it in (a pillar's standing up), the one it picks at each place picked the
+    same way by any block with the same list."""
+    ns, name = HOSTS[host][0].split(':')
+    jar = {'minecraft': C.MC, 'create': C.CREATE}[ns]
+    variants = json.loads(jar.read(f'assets/{ns}/blockstates/{name}.json').decode('utf-8'))['variants']
+    return variants[''] if '' in variants else variants['axis=y']
+
+
 def models():
     """A model for each look of each ore block and own rock, and a blockstate that picks one of them at random for each
-    block (the item shows the first)."""
+    block (the item shows the first). A hidden ore's are its rock's own, and its item is drawn as a UV Lamp shows it
+    (gen_uv.lit_ore)."""
     for mineral, (_, _, _, _, hosts) in MINERALS.items():
         for host in hosts:
             name = block_id(mineral, host)
+            if mineral in HIDDEN:
+                D.states(name, {'variants': {'': rock_looks(host)}})
+                D.item_model(name, {'parent': 'minecraft:block/cube_all',
+                                    'textures': {'all': f'esoterra_core:block/ore/{name}_lit'}})
+                continue
             look = HOSTS[host][1]
             column = look in ('COLUMN', 'PILLAR') or 'end' in ore_faces(mineral, host)
             looks = []
@@ -1437,7 +1508,7 @@ METAL = {'bog_iron': 'iron', 'hematite': 'iron', 'magnetite': 'iron', 'malachite
          'diamond': 'diamond', 'cassiterite': 'tin', 'galena': 'lead', 'armalcolite': 'titanium',
          'nether_quartz': 'quartz', 'cinnabar': 'cinnabar', 'chromite': 'chromium', 'pentlandite': 'nickel',
          'spodumene': 'lithium', 'lepidolite': 'rubidium', 'pollucite': 'caesium', 'uraninite': 'uranium',
-         'carnotite': 'uranium'}
+         'carnotite': 'uranium', 'scheelite': 'tungsten', 'powellite': 'molybdenum', 'willemite': 'zinc'}
 # the minerals that are raw ore as vanilla's raw iron, copper and gold are: Create crushes them, the crucible melts them.
 # Not cassiterite: tin melts Warm, but its ore gives it up only Hot, so it has a melting of its own (recipes)
 RAW = {'bog_iron': 'iron', 'hematite': 'iron', 'magnetite': 'iron', 'malachite': 'copper', 'native_copper': 'copper',
@@ -1732,6 +1803,10 @@ BODY_BIOMES = {
                   {'id': '#forge:is_peak', 'required': False}, {'id': '#forge:is_slope', 'required': False}],
     # (0.131.0) carnotite's beds, as on the Colorado Plateau's red canyon country: under badlands
     'carnotite': ['#minecraft:is_badlands'],
+    # (0.158.0) willemite's marble, where lapis's is
+    'willemite': ['#minecraft:is_mountain', '#minecraft:is_hill', 'minecraft:meadow', 'minecraft:cherry_grove',
+                  {'id': '#forge:is_mountain', 'required': False}, {'id': '#forge:is_peak', 'required': False},
+                  {'id': '#forge:is_slope', 'required': False}],
 }
 
 # vanilla's iron, copper and gold ores in the overworld, and Create's zinc: the real minerals replace them (Taran's card)
@@ -1785,7 +1860,8 @@ MINERAL_NAMES = {'bog_iron': 'Bog Iron', 'hematite': 'Hematite', 'magnetite': 'M
                  'galena': 'Galena', 'armalcolite': 'Armalcolite', 'nether_quartz': 'Nether Quartz',
                  'cinnabar': 'Cinnabar', 'chromite': 'Chromite', 'pentlandite': 'Pentlandite',
                  'spodumene': 'Spodumene', 'lepidolite': 'Lepidolite', 'pollucite': 'Pollucite',
-                 'uraninite': 'Uraninite', 'carnotite': 'Carnotite'}
+                 'uraninite': 'Uraninite', 'carnotite': 'Carnotite', 'scheelite': 'Scheelite',
+                 'powellite': 'Powellite', 'willemite': 'Willemite'}
 # what an ore block of a mineral is called after the rock's name: a block of a coal seam is a coal seam
 ORE_NOUN = {'coal': 'Coal Seam'}
 

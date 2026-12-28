@@ -309,8 +309,8 @@ final class Body {
 					return bare;
 			}
 			case STOCKWORK -> {
-				boolean veinlet = Math.abs(Hash.noise(seed ^ WEB, x, y, z, 5)) < 0.06 + 0.08 * (1 - d);
-				if (!veinlet && grain >= 0.1 * (1 - d))
+				boolean veinlet = Math.abs(Hash.noise(seed ^ WEB, x, y, z, 5)) < (0.06 + 0.08 * (1 - d)) * s.fill;
+				if (!veinlet && grain >= 0.1 * (1 - d) * s.fill)
 					return bare;
 				if (s.halo != null && d > 0.7)
 					what = HALO;
@@ -340,6 +340,17 @@ final class Body {
 				return what == MAIN ? CAP : NONE;
 		}
 		return what;
+	}
+
+	/**
+	 * Whether a block is within {@code blocks} of a vein's sheet, in it or beside it, for what grows on the rock round one
+	 * ({@link AutuniteCrusts}).
+	 */
+	boolean near(int x, int y, int z, double blocks) {
+		double dx = x + 0.5 - cx, dz = z + 0.5 - cz, dv = y + 0.5 - cv;
+		double u = dx * cos + dz * sin, w = -dx * sin + dz * cos;
+		double across = w * sinDip + dv * cosDip, down = w * cosDip - dv * sinDip;
+		return Math.abs(across) <= c + blocks && sq(u / (a + blocks)) + sq(down / (b + blocks)) <= 1;
 	}
 
 	/** The block {@code what} makes of {@code old}, or null where {@code old} is not a rock it occurs in. */

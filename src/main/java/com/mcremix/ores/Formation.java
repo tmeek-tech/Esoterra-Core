@@ -241,7 +241,26 @@ enum Formation {
 	 * surface (no hints).
 	 */
 	CARNOTITE(new Spec(Shape.BED, Pattern.SPECKS, Mineral.CARNOTITE).cell(176).biomes("carnotite", 0.7, 0)
-		.depth(4, 22).size(14, 24, 1, 2, 10, 18).undulate(2).dip(6).fill(0.45));
+		.depth(4, 22).size(14, 24, 1, 2, 10, 18).undulate(2).dip(6).fill(0.45)),
+
+	// ---------------------------------------------------------- the ores only a UV Lamp shows (0.158.0)
+	/**
+	 * Scheelite: a loose web of thin veinlets through a big pod of rock, as it lies in the tungsten skarns of Sangdong and
+	 * King Island, a little powellite with it. Its ore is drawn as the rock it is in ({@link HiddenOreBlock}), so the pods
+	 * are wide and thin rather than small and rich: a cave wall through one shows a lamp a scatter of blue-white, thicker
+	 * toward its heart. All through the Upper Caves, under any land.
+	 */
+	SCHEELITE(new Spec(Shape.LENS, Pattern.STOCKWORK, Mineral.SCHEELITE).accessory(Mineral.POWELLITE, 0.1).cell(112)
+		.chance(0.6).y(-56, 56).stack(2).below(1).size(9, 15, 8, 13, 9, 15).fill(0.35)),
+	/** Powellite the same way, a little rarer and no higher than the hills, with a little scheelite: the two mix freely. */
+	POWELLITE(new Spec(Shape.LENS, Pattern.STOCKWORK, Mineral.POWELLITE).accessory(Mineral.SCHEELITE, 0.1).cell(128)
+		.chance(0.55).y(-56, 40).stack(2).below(1).size(9, 15, 8, 13, 9, 15).fill(0.35)),
+	/**
+	 * Willemite: green zinc ore through a lens of white marble, as at Franklin, New Jersey, whose mine is where the two
+	 * were first seen glowing, the ore green and the marble red. Under the mountains and hills that hold lapis's marble.
+	 */
+	WILLEMITE(new Spec(Shape.LENS, Pattern.SPECKS, Mineral.WILLEMITE).in(OwnRock.MARBLE).cell(256)
+		.biomes("willemite", 0.4, 0.15).y(-40, 48).below(1).size(10, 18, 5, 9, 8, 14).fill(0.36));
 
 	/**
 	 * The order bodies are drawn in: the kimberlite pipes first, then the marble lenses, then the rest. A body only
@@ -278,7 +297,7 @@ enum Formation {
 		SPECKS,
 		/** Layers of ore with layers of rock between, a block each. */
 		BANDS,
-		/** A web of veinlets with grains between them, thinning out to the edge. */
+		/** A web of veinlets with grains between them, thinning out to the edge; {@link Spec#fill} thins it all over. */
 		STOCKWORK,
 		/** Branching sheets, as native copper grows. */
 		DENDRITIC,

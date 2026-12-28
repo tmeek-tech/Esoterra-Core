@@ -19,7 +19,12 @@ its ore.
 of its real habit"). Until then gen_chem_items drew seventeen of them as heaps of four shared sprites and native bismuth
 as a heap of grains: the recoloured copies Taran had turned down for the ores. Each is now one specimen of its real
 habit (blades, prisms, cubes, a mica book, grains of heavy sand) with the host rock or tarnish beside it, in
-SPECIMENS."""
+SPECIMENS.
+
+0.158.0 draws the four minerals the UV Lamp brings, whose letters gen_uv.py also goes by for which of their pixels
+glow: scheelite as a tall cream dipyramid out of dark skarn, powellite as flat straw-yellow ones on the lead-grey
+molybdenite they grow from, willemite as Franklin's green and black grains in white marble, and autunite as a fan of
+square yellow-green plates."""
 import math
 
 from PIL import Image
@@ -70,6 +75,11 @@ SHADE = {
     'xenotime': {'flat': 'TLR'},
     'columbite': {'flat': 'TLR'},
     'iodine': {'flat': 'TU'},
+    # the UV Lamp's minerals (0.158.0)
+    'scheelite': {'flat': 'TLRD'},
+    'powellite': {'flat': 'TLRDtlrd'},
+    'willemite': {},
+    'autunite': {'flat': 'Tab'},
 }
 
 ART = {
@@ -665,6 +675,88 @@ ART = {
         '................',
         '................',
     ), {'W': '#D8D0EC', 'U': '#62587A', 'T': '#5A5266', 'V': '#3A3446', 'g': '#DCE8EC', 'G': '#B0C4CC'}),
+    # a fat dipyramid of scheelite, cream with a greasy glint, out of a lump of dark skarn with garnet in it (0.158.0)
+    'scheelite': ((
+        '................',
+        '.........W......',
+        '........WTR.....',
+        '.......TTTRR....',
+        '......TTTTRRR...',
+        '.....TTTTTRRRR..',
+        '....TTTTTTRRRRR.',
+        '....LLLLLLDDDDD.',
+        '.sssLLLLLLDDDD..',
+        'ssgssLLLLLDDDss.',
+        'sssssssLLLDDssS.',
+        '.ssSssgssLDsssS.',
+        '.SsssssssssgSS..',
+        '..SSSSsSSSSSS...',
+        '................',
+        '................',
+    ), {'W': '#FFFFFF', 'T': '#F4EBD2', 'L': '#D6C8A4', 'R': '#C4B48E', 'D': '#9E8E6C', 's': '#686A5C',
+        'S': '#4C4E44', 'g': '#A05A48'}),
+    # two flat straw-yellow dipyramids of powellite, on the lead-grey flakes of the molybdenite they grew from (0.158.0)
+    'powellite': ((
+        '................',
+        '................',
+        '.....W..........',
+        '....WTR.........',
+        '...TTTRR........',
+        '..TTTTRRR.......',
+        '.TTTTTRRRR......',
+        '.LLLLLDDDD.w....',
+        '..LLLLDDD.ttr...',
+        '...LLLDD.tttrr..',
+        '.mmmLLDmmllldd..',
+        '.mMMmmmmmmldmmm.',
+        '..mmmmMMMmmmmnn.',
+        '..nnnnnnnnnnnn..',
+        '................',
+        '................',
+    ), {'W': '#FFFCE4', 'T': '#F0D878', 'L': '#D0B050', 'R': '#C4A248', 'D': '#98782E', 'w': '#FFF6C8',
+        't': '#EACC66', 'r': '#BC9A40', 'l': '#C6A448', 'd': '#947430', 'm': '#8E94A2', 'M': '#B4BAC8',
+        'n': '#666C7A'}),
+    # a broken lump of Franklin's ore: honey-green willemite, black franklinite and a grain of red zincite, grown tight
+    # together in white marble (0.158.0)
+    'willemite': ((
+        '................',
+        '................',
+        '......GGGGG.....',
+        '....GGGGGGGCC...',
+        '...GGGGGKKGCCc..',
+        '..GGGGGKKKKCCc..',
+        '.GGGGGGKKkkGGGg.',
+        '.CGGGGGGkkGGGGg.',
+        '.CCGGGCCCGGGGgg.',
+        '.CCKKCCCGGGGggg.',
+        '..KKKkCzzGGKKg..',
+        '..KKkkCzzgKKkk..',
+        '...kkcggggkkk...',
+        '....cggggcc.....',
+        '................',
+        '................',
+    ), {'C': '#EDEAE4', 'c': '#C2BEB6', 'G': '#BCC46E', 'g': '#98A24A', 'K': '#66646E', 'k': '#46444C',
+        'z': '#A8402C'}),
+    # square tablets of autunite, yellow-green, their sheets showing along their edges, on a crumb of granite (0.158.0)
+    'autunite': ((
+        '................',
+        '................',
+        '...TTTTTT.......',
+        '...TttttaTTTTT..',
+        '...TttttbTttta..',
+        '...TttttaTtttb..',
+        '...TttttbTttta..',
+        '..qabababTtttb..',
+        '.qqqTTTTTTTbab..',
+        '.qpqTtttttaqqqq.',
+        '.qqqTtttttbqpqQ.',
+        '.qqqTtttttaqqqQ.',
+        '..QqTtttttbqqQ..',
+        '...QababababQ...',
+        '................',
+        '................',
+    ), {'T': '#F2F48E', 't': '#D2DC54', 'a': '#A4B03A', 'b': '#7C8A28', 'q': '#C4B2A6', 'p': '#A07A6C',
+        'Q': '#94847A'}),
 }
 
 # the element goal's minerals, drawn here rather than as gen_chem_items' heaps

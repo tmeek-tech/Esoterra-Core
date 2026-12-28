@@ -14,7 +14,8 @@ import snownee.jade.api.WailaPlugin;
  * the first in its list for that kind of tool that harvests it, and its lists start at wood and stone, which are gone
  * since 0.41.0. {@link JadeTools} swaps each list for this mod's, and {@link NeededTool} shows the tool where Jade
  * shows none because what the player holds makes no headway (a log bare-handed). Jade finds and loads this itself;
- * without Jade nothing loads it. {@link CampfireBurnTime} shows how long a lit campfire still burns (0.155.0).
+ * without Jade nothing loads it. {@link CampfireBurnTime} shows how long a lit campfire still burns (0.155.0), and
+ * {@link HiddenOreLooks} has it call a hidden ore by its rock's name (0.158.0).
  */
 @WailaPlugin
 public class RemixJadePlugin implements IWailaPlugin {
@@ -30,5 +31,6 @@ public class RemixJadePlugin implements IWailaPlugin {
 		HarvestToolProvider.resultCache.invalidateAll();
 		registration.registerBlockComponent(NeededTool.INSTANCE, Block.class);
 		registration.registerBlockComponent(CampfireBurnTime.INSTANCE, CampfireBlock.class);
+		HiddenOreLooks.register(registration);
 	}
 }
