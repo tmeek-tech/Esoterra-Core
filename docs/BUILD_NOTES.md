@@ -14141,3 +14141,28 @@ nearly all of them blue ([GIA](https://4cs.gia.edu/en-us/blog/understanding-diam
 **Checked** on 2026-12-28: `./gradlew build`: `esoterra-core-1.20.1-0.158.0.jar`, 15,553,581 bytes, SHA-256
 `42c2bea7…7b7a957f`, in `builds` with its zip. GameTests 981 of 981 plain and with `-Pquests`, 989 of 989 with
 `-Pcompanions`; seen in a dev client joined to a dev server, in natural caves, with Embeddium and Jade.
+
+## 198. Ores in the painted rock under Esoterra: Depths' dry lands (0.159.0)
+
+From the Esoterra: Depths thread "Polish the Upper Caves further". Taran (2026-12-28): "Can you please give some more focus
+to the upper caves now that the biome overhauls are done?" Depths 0.46.3 lays the rock round the caves under deserts,
+badlands and the other dry lands in folded, coloured layers from 18 blocks under the ground down to about y -25, where it was
+stone before. Four to five tenths of those layers were rocks no ore of this mod lies in, so a body broke off at each. Built
+on dev 8f92ac68 (0.158.0).
+
+- **Five more rocks** (`Host`): smooth sandstone, smooth red sandstone, and pink, magenta and light blue terracotta. The
+  ores of dry rock lie in them, the ones the badlands' terracottas already had: **hematite**, **malachite**, **coal**,
+  **carnotite** and **gold quartz** (`Mineral`), 25 new ore blocks in four looks each. Hematite in them is the earthy red
+  of the red beds, not the steel grey of banded iron (`SEDIMENT` in `tools/gen_ores.py`).
+- **What still leaves painted rock bare**: tin, zinc, lead, chalcopyrite, pyrite and the two hidden ores lie in none of the
+  sandstones or terracottas, as before, so under a dry land they start below the painted rock, or in the calcite and
+  limestone in it. Under every other land nothing moved.
+- **Without Depths** the five rocks lie in no terrain, so nothing changes there.
+- **Counted** beside Depths 0.46.3 on seed 8675309, y -25 to 70, over 64 chunks each: under badlands 454 ore blocks a chunk
+  in the stone of Depths 0.46.2, 180 in the painted rock with 0.157.0's rocks, 447 with these; under a desert 82, 55 and
+  80. Coal alone, under the badlands: 369, 128 and 385.
+
+**Checked** on 2026-12-28: `esoterra-core-1.20.1-0.159.0.jar`, 15,722,566 bytes, SHA-256 `a23092c1…01af3d02`, zipped in
+the project files' `progression-remix-builds`. GameTests 981 of 981 plain; `tools/gen_assets.py` rerun, and only the new
+ores' files, the ores' tags and names changed. Counted and looked at beside Depths 0.46.3, without shaders. The `-Pquests`
+and `-Pcompanions` runs were not made.

@@ -9,6 +9,11 @@
     "esoterra_core:yellow_terracotta_carnotite_ore",
     "esoterra_core:red_terracotta_carnotite_ore",
     "esoterra_core:brown_terracotta_carnotite_ore",
-    "esoterra_core:light_gray_terracotta_carnotite_ore"
+    "esoterra_core:light_gray_terracotta_carnotite_ore",
+    "esoterra_core:smooth_sandstone_carnotite_ore",
+    "esoterra_core:smooth_red_sandstone_carnotite_ore",
+    "esoterra_core:pink_terracotta_carnotite_ore",
+    "esoterra_core:magenta_terracotta_carnotite_ore",
+    "esoterra_core:light_blue_terracotta_carnotite_ore"
   ]
 }
