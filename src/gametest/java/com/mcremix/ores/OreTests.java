@@ -338,8 +338,9 @@ public class OreTests {
 	}
 
 	/**
-	 * Kimberlite pipes stop four blocks under the ground, and coal seams and marble lenses one (Taran's card: no hints),
-	 * though some of their shapes would reach higher; bodies that do not ask for it are drawn to their own top.
+	 * Under flat ground every body stops at least a block down (Taran's card: no hints), and a kimberlite pipe four, though
+	 * some of their shapes would reach higher (until 0.163.0 those that did not ask for it, iron, zinc and gold, could lie
+	 * open where the ground is bare rock). On a hillside, which cuts through a body, all but the pipes reach its face.
 	 */
 	@GameTest(template = GT.PLATFORM)
 	public static void bodiesThatStopUnderTheGroundDo(GameTestHelper h) {
@@ -359,14 +360,13 @@ public class OreTests {
 					Body body = Body.plan(formation, seed, i, j, 3, anywhere);
 					if (body == null)
 						continue;
-					int highest = OreBodies.highest(body, ground);
-					if (s.below == 0) {
-						h.assertTrue(highest == body.maxV, formation + " should be drawn to its own top");
-						continue;
-					}
-					h.assertTrue(highest <= ground - s.below, formation + " should stop " + s.below
-						+ " blocks under the ground, reaches " + highest);
-					if (body.maxV > ground - s.below)
+					int under = Math.max(1, s.below), top = Math.min(body.maxV, s.ceiling);
+					int highest = OreBodies.highest(body, ground, false);
+					h.assertTrue(highest == Math.min(top, ground - under), formation + " should stop " + under
+						+ " blocks under flat ground, reaches " + highest + " under " + ground);
+					h.assertTrue(OreBodies.highest(body, ground, true) == Math.min(top, under == 1 ? ground : ground - under),
+						formation + " should " + (under == 1 ? "" : "not ") + "reach a hillside's face");
+					if (top > ground - under)
 						clipped++;
 				}
 		}
@@ -757,7 +757,7 @@ public class OreTests {
 			if (body == null)
 				continue;
 			bodies++;
-			int highest = OreBodies.highest(body, ground);
+			int highest = OreBodies.highest(body, ground, false);
 			h.assertTrue(highest <= ground - 1, upper + "'s lode in cell " + i + " should stop under the ground, "
 				+ "reaches y " + highest);
 			int step = Math.max(1, (body.maxX - body.minX) / 24);
@@ -845,19 +845,22 @@ public class OreTests {
 	}
 
 	/**
-	 * What a body crossing a chunk of stone may leave there: an ore in stone, the fire clay a coal seam lies on (0.113.0),
-	 * and the marble of a lens with what lies in it.
+	 * What a body crossing a chunk of stone may leave there: an ore in stone, rich or lean (0.163.0), the fire clay a coal
+	 * seam lies on (0.113.0), and the marble of a lens with what lies in it and the diorite round it where it shows.
 	 */
 	private static Set<BlockState> whatStoneBecomes() {
 		Set<BlockState> all = new HashSet<>();
 		for (Mineral mineral : Mineral.values())
 			for (Host host : List.of(Host.STONE, Host.CALCITE)) {
 				BlockState ore = Rocks.ore(mineral, host);
-				if (ore != null)
+				if (ore != null) {
 					all.add(ore);
+					all.add(OreBlock.lean(ore));
+				}
 			}
 		all.add(ModOven.FIRE_CLAY.getDefaultState());
 		all.add(Blocks.CALCITE.defaultBlockState());
+		all.add(Blocks.DIORITE.defaultBlockState());
 		return all;
 	}
 
@@ -905,7 +908,7 @@ public class OreTests {
 					}
 					h.assertTrue(state.is(Blocks.STONE) || stoneOres.contains(state),
 						"stone at " + pos + " should be stone or an ore in stone, is " + state);
-					if (state == magnetite)
+					if (state.is(magnetite.getBlock()))
 						found++;
 				}
 		h.assertTrue(found > 0, "the magnetite lens planned at " + (int) body.cx + ", " + cy + ", " + (int) body.cz
@@ -1407,7 +1410,7 @@ public class OreTests {
 						String which = formation + "'s body in cell " + i + ", " + j + ", " + k;
 						h.assertTrue(body.maxV <= ceiling, which + " should lie wholly at y " + ceiling
 							+ " or lower, reaches " + body.maxV);
-						int highest = OreBodies.highest(body, top);
+						int highest = OreBodies.highest(body, top, false);
 						h.assertTrue(highest <= ceiling, which + " is drawn up to y " + highest);
 						int step = Math.max(1, (body.maxX - body.minX) / 24);
 						for (int x = body.minX; x <= body.maxX; x += step)

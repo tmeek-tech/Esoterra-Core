@@ -34,8 +34,10 @@ in lenses of white marble, diamonds in pipes of dark kimberlite, steep lodes of 
 in the sand and gravel under some rivers, galena (lead) in pods with sphalerite and in veins of its own, pyrite
 everywhere and sulfur and vermilion cinnabar round deep lava. Each
 ore comes in every rock it is found in, drawn on that rock, so a body running from stone into granite, tuff or
-Create's stones changes with it, and each block shows one of four layouts, so a body's face does not repeat. Nothing
-on the surface gives a body away: find them in caves, or dig. Each mineral goes its own way to its metal: iron's
+Create's stones changes with it, and each block shows one of four layouts, so a body's face does not repeat. Where a
+cliff, a river's bank or a cave's mouth cuts one open its ore lies in patches that fade into the rock, and a coal
+seam runs round the hill in one thin dark line; nothing under flat ground gives a body away: find them in caves and
+cliffs, or dig. Each mineral goes its own way to its metal: iron's
 fire into a bloom, the rest melt in the crucible and are cast, and sulfides roast first and give off sulfur dioxide. With Esoterra: Depths the deep
 layers hold the biggest bodies, but no copper or tin ore in the first of them, the Blue Reaches, and the caves above
 them, its Upper Caves, more tin lodes.

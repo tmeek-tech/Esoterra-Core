@@ -1,6 +1,6 @@
 {
   "variants": {
-    "": [
+    "lean=false": [
       {
         "model": "esoterra_core:block/sandstone_coal_ore"
       },
@@ -12,6 +12,23 @@
       },
       {
         "model": "esoterra_core:block/sandstone_coal_ore_3"
+      }
+    ],
+    "lean=true": [
+      {
+        "model": "esoterra_core:block/sandstone_coal_ore_lean",
+        "weight": 4
+      },
+      {
+        "model": "esoterra_core:block/sandstone_coal_ore_lean_1",
+        "weight": 4
+      },
+      {
+        "model": "esoterra_core:block/sandstone_coal_ore_lean_2",
+        "weight": 2
+      },
+      {
+        "model": "esoterra_core:block/sandstone_coal_ore_lean_3"
       }
     ]
   }

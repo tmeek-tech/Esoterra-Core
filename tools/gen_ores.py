@@ -81,6 +81,12 @@ Franklin, New Jersey.
 five more rocks, smooth sandstone, smooth red sandstone and pink, magenta and light blue terracotta. Depths 0.46.3 lays
 the rock round its caves under deserts and badlands in coloured layers, half of them of these, and a coal seam or a red
 bed stopped at each.
+
+0.163.0 (Taran, 2026-12-28: "refine ... the way Core's ores look when exposed to the surface"): the ores a hillside or a
+cliff can cut open (Mineral.outcrops()) have a second, lean look, the state lean=true, which world generation lays round
+the edges of a patch in the open so that it fades into its rock (Body.outcrop): the same drawing with more than half its
+grains left out. Coal's is its seam pinched to a third of its height, and bauxite's is earth, reddened in places, with a
+few of its round grains.
 """
 import json
 import math
@@ -142,11 +148,22 @@ def read_hidden():
     return [name.lower() for name in re.findall(r'this == ([A-Z_]+)', body[:body.index('}')])]
 
 
+def read_outcrops():
+    """The minerals whose ores have a lean look, for the edges of what shows in the open (Mineral.outcrops())."""
+    src = open(os.path.join(JAVA, 'Mineral.java')).read()
+    body = src[src.index('public boolean outcrops()'):]
+    never = [name.lower() for name in re.findall(r'this == ([A-Z_]+)', body[:body.index('}')])]
+    assert 'hidden()' in body[:body.index('}')] and set(never) <= set(MINERALS), never
+    return [m for m in MINERALS if m not in never and m not in HIDDEN]
+
+
 HOSTS = read_hosts()
 MINERALS = read_minerals()
 HIDDEN = read_hidden()
+OUTCROPS = read_outcrops()
 assert len(HOSTS) == 39 and len(MINERALS) == 29, (len(HOSTS), len(MINERALS))
 assert len(HIDDEN) == 2 and set(HIDDEN) <= set(MINERALS), HIDDEN
+assert len(OUTCROPS) == 18, OUTCROPS
 
 
 def block_id(mineral, host):
@@ -168,8 +185,10 @@ VARIANTS = 4
 MIRRORED = {'stone', 'deepslate'}
 
 
-def variant(name, k):
+def variant(name, k, lean=False):
     """The k-th look's model or texture name: the first look keeps the block's own name."""
+    if lean:
+        name += '_lean'
     return name if k == 0 else f'{name}_{k}'
 
 
@@ -646,6 +665,43 @@ def draw_cinnabar(face, rng, host):
                                  round(b * 0.5 + pal[1][2] * 0.5), a)
 
 
+def coal_colours(face):
+    """Coal's colours on a rock: in dark rock (deepslate, tuff) as black as vanilla's there, or the seam would not show."""
+    px = face.img.load()
+    if sum(sum(px[x, y][:3]) for x in range(16) for y in range(16)) / 768 >= 100:
+        return PAL['coal']
+    return [tuple(round(c * f) for c in rgb) for rgb, f in zip(PAL['coal'], (0.45, 0.5, 0.62, 0.85))]
+
+
+# how often each look of a thin seam is picked: mostly the two that run right across, and seldom the lens on its own, for a
+# few of those in a row look like a dashed line
+THIN_SEAM_WEIGHTS = (4, 4, 2, 1)
+
+
+def draw_thin_seam(face, k):
+    """Coal's lean look on a block's side (0.163.0), a seam pinching out: a layer a third as thick, high in the block, for
+    a slab laid on the step under it hides the lower half. All four meet the block's sides at the same rows, so they join
+    into one waving line round a hillside; the third pinches out in the middle and the fourth is a lens on its own, so
+    here and there the line gives out and comes in again."""
+    rng, pal = random.Random(9100 + k), coal_colours(face)
+    waves, height = ((1, 1.0), (2, -0.9), (1, -1.0), (2, 0.8))[k]
+    for x in range(16):
+        t = (x + 0.5) / 16
+        full = (1, 1 - 0.3 * math.sin(math.pi * t), abs(2 * t - 1) * 1.9 - 0.55,
+                max(0, 1 - ((t - 0.5) / 0.44) ** 2) ** 0.6)[k]
+        half = 2.5 * min(1, full)
+        if half < 0.45:
+            continue
+        middle = 5.4 + height * math.sin(math.pi * waves * t)
+        top = round(middle - half)
+        bottom = max(top, round(middle + half) - 1)
+        for y in range(top, bottom + 1):
+            face.put(x, y, pal[0] if rng.random() < 0.2 else pal[1])
+        if bottom > top:
+            face.put(x, top, pal[2])
+        face.shade_rock(x, bottom + 1, 0.8)
+
+
 def draw_coal(face, rng, host, face_name):
     """Coal in its seam. On a block's sides a layer of dull coal fills most of its height, its top and bottom edges
     waving a pixel up or down inside the block and meeting its sides at the same rows, so whichever of its looks stands
@@ -653,11 +709,7 @@ def draw_coal(face, rng, host, face_name):
     top and bottom, shaded under the coal, and two faint brighter laminae of vitrain run through it. (Two thin black
     bands a block, as drawn at first, read in a dev client as a stack of black lines rather than a seam.) On top and
     bottom, the bedding plane, coal in patches."""
-    pal = PAL['coal']
-    px = face.img.load()
-    if sum(sum(px[x, y][:3]) for x in range(16) for y in range(16)) / 768 < 100:
-        # in dark rock (deepslate, tuff) coal is as black as vanilla's there, or the seam would not show
-        pal = [tuple(round(c * f) for c in rgb) for rgb, f in zip(pal, (0.45, 0.5, 0.62, 0.85))]
+    pal = coal_colours(face)
     if face_name in ('side', 'all'):
         def wave():
             # half a wave or a whole one across the block, nought at both its sides
@@ -1138,14 +1190,69 @@ def ore_faces(mineral, host, k=0):
     return faces
 
 
-def ore_face(mineral, host, face_name, img, k=0):
+def ore_face(mineral, host, face_name, img, k=0, lean=False):
     if mineral == 'nether_quartz' and NETHER_QUARTZ_LOOK == 'vanilla':
         return lifted_nether_quartz(img, k)
-    return ore_drawing(mineral, host, face_name, img, k).img
+    return ore_drawing(mineral, host, face_name, img, k, lean).img
 
 
-def ore_drawing(mineral, host, face_name, img, k=0):
+# how much of an ore's mineral its lean look keeps, about
+LEAN_SHARE = 0.42
+
+
+def grains_of(cells):
+    """The grains a drawing is made of: its cells in the sets that touch, corners too."""
+    left, grains = set(cells), []
+    while left:
+        todo = [min(left)]
+        left.remove(todo[0])
+        grain = set(todo)
+        while todo:
+            x, y = todo.pop()
+            for near in ((x + dx, y + dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1)):
+                if near in left:
+                    left.remove(near)
+                    grain.add(near)
+                    todo.append(near)
+        grains.append(grain)
+    return grains
+
+
+def lean_drawing(mineral, host, face_name, img, k):
+    """An ore's face in its lean look (0.163.0): the rich one's drawing with more than half of its grains left out, each
+    one that stays whole, with its shadow. Where the rich one is all one grain, of another drawing like it."""
+    if mineral == 'coal' and face_name == 'side':
+        face = Face(img)
+        draw_thin_seam(face, k)
+        return face
+    look = k
+    rich = ore_drawing(mineral, host, face_name, img, look)
+    while len(grains_of(rich.taken)) < 2 and look < 12:
+        look += VARIANTS
+        rich = ore_drawing(mineral, host, face_name, img, look)
+    grains = grains_of(rich.taken)
+    random.Random(f'{mineral}{face_name}{k}').shuffle(grains)
+    face, most = Face(img), LEAN_SHARE * len(rich.taken)
+    for grain in grains:
+        if face.taken and len(face.taken) + len(grain) > 1.15 * most:
+            continue
+        for (x, y) in grain:
+            face.put(x, y, rich.px[x, y][:3])
+        if len(face.taken) >= most:
+            break
+    for (x, y) in face.taken:
+        for shade in ((x + 1, y), (x, y + 1), (x + 1, y + 1)):
+            if max(shade) < 16 and shade not in rich.taken:
+                face.px[shade] = rich.px[shade]
+    if hasattr(rich, 'dark'):
+        face.dark = rich.dark & face.taken
+    return face
+
+
+def ore_drawing(mineral, host, face_name, img, k=0, lean=False):
     """An ore's face as it is drawn, with the pixels of it that are mineral (Face.taken), which gen_uv.py makes glow."""
+    if lean:
+        return lean_drawing(mineral, host, face_name, img, k)
     # the same pattern in every rock, as vanilla's stone and deepslate ores share theirs; each face of a block its own,
     # and each look its own
     seed = sum(ord(ch) * (i + 1) for i, ch in enumerate(mineral)) * 31 + {'all': 0, 'side': 1, 'end': 2, 'top': 2,
@@ -1202,6 +1309,29 @@ def bauxite_texture(k=0):
     rng = random.Random(4201 + 101 * k)
     face = Face(recolour(own_rock('terracotta', k), [(86, 38, 21), (112, 52, 29), (134, 64, 35), (156, 78, 43)]))
     for _ in range(10):
+        cells = place(face, rng, lambda x, y: disc(x + 0.5, y + 0.5, rng.choice((0.9, 1.3, 1.3))), margin=0)
+        if cells:
+            face.grain(cells, [(74, 32, 16), (150, 82, 44), (194, 120, 70), (222, 152, 98)], base=2, shadow=0.7)
+    return face.img
+
+
+def lean_bauxite_texture(k=0):
+    """Bauxite's lean look (0.163.0): the earth a blanket of it gives out into, a little red all over and laterite in soft
+    patches, with half its grains."""
+    rng = random.Random(5201 + 101 * k)
+    img = host_faces('dirt', k)['all'].convert('RGBA')
+    red = recolour(own_rock('terracotta', k), [(86, 38, 21), (112, 52, 29), (134, 64, 35), (156, 78, 43)]).load()
+    patches = [(rng.uniform(0, 16), rng.uniform(0, 16), rng.uniform(3.5, 5.5)) for _ in range(4)]
+    px = img.load()
+    for x in range(16):
+        for y in range(16):
+            # the patches run on over the block's sides, as the earth does
+            near = max(1 - math.hypot(min(abs(x - px0), 16 - abs(x - px0)), min(abs(y - py0), 16 - abs(y - py0))) / r
+                       for px0, py0, r in patches)
+            much = 0.75 if near > 0.32 + rng.uniform(-0.2, 0.2) else 0.18
+            px[x, y] = tuple(round((1 - much) * a + much * b) for a, b in zip(px[x, y][:3], red[x, y][:3])) + (255,)
+    face = Face(img)
+    for _ in range(5):
         cells = place(face, rng, lambda x, y: disc(x + 0.5, y + 0.5, rng.choice((0.9, 1.3, 1.3))), margin=0)
         if cells:
             face.grain(cells, [(74, 32, 16), (150, 82, 44), (194, 120, 70), (222, 152, 98)], base=2, shadow=0.7)
@@ -1359,11 +1489,14 @@ def textures():
             for host in hosts:
                 for face_name, img in ore_faces(mineral, host, k).items():
                     suffix = '' if face_name == 'all' else '_' + face_name
-                    G.save_png(ore_face(mineral, host, face_name, img, k),
-                               G.asset('textures', 'block', 'ore', variant(block_id(mineral, host), k) + suffix + '.png'))
+                    for lean in (False, True) if mineral in OUTCROPS else (False,):
+                        G.save_png(ore_face(mineral, host, face_name, img, k, lean),
+                                   G.asset('textures', 'block', 'ore',
+                                           variant(block_id(mineral, host), k, lean) + suffix + '.png'))
         for name, draw in (('bauxite_ore', bauxite_texture), ('rock_salt', rock_salt_texture),
                            ('kimberlite', kimberlite_texture), ('pegmatite', pegmatite_texture)):
             G.save_png(draw(k), G.asset('textures', 'block', variant(name, k) + '.png'))
+        G.save_png(lean_bauxite_texture(k), G.asset('textures', 'block', variant('bauxite_ore', k, True) + '.png'))
     for name in ITEMS:
         G.save_png(item_texture(name), G.asset('textures', 'item', name + '.png'))
 
@@ -1379,8 +1512,8 @@ def rock_looks(host):
 
 def models():
     """A model for each look of each ore block and own rock, and a blockstate that picks one of them at random for each
-    block (the item shows the first). A hidden ore's are its rock's own, and its item is drawn as a UV Lamp shows it
-    (gen_uv.lit_ore)."""
+    block (the item shows the first), from the rich looks or the lean ones as its state says. A hidden ore's are its
+    rock's own, and its item is drawn as a UV Lamp shows it (gen_uv.lit_ore)."""
     for mineral, (_, _, _, _, hosts) in MINERALS.items():
         for host in hosts:
             name = block_id(mineral, host)
@@ -1391,31 +1524,37 @@ def models():
                 continue
             look = HOSTS[host][1]
             column = look in ('COLUMN', 'PILLAR') or 'end' in ore_faces(mineral, host)
-            looks = []
-            for k in range(VARIANTS):
-                tex = f'esoterra_core:block/ore/{variant(name, k)}'
-                if column:
-                    model = {'parent': 'minecraft:block/cube_column',
-                             'textures': {'side': tex + '_side', 'end': tex + '_end'}}
-                elif look == 'SANDSTONE':
-                    model = {'parent': 'minecraft:block/cube_bottom_top',
-                             'textures': {'top': tex + '_top', 'side': tex + '_side', 'bottom': tex + '_bottom'}}
-                else:
-                    model = {'parent': 'minecraft:block/cube_all', 'textures': {'all': tex}}
-                D.model(variant(name, k), model)
-                looks.append(f'esoterra_core:block/{variant(name, k)}')
-            if look == 'PILLAR':
-                D.states(name, {'variants': {'axis=x': [{'model': m, 'x': 90, 'y': 90} for m in looks],
-                                             'axis=y': [{'model': m} for m in looks],
-                                             'axis=z': [{'model': m, 'x': 90} for m in looks]}})
-            else:
-                D.states(name, {'variants': {'': [{'model': m} for m in looks]}})
-            D.item_model(name, {'parent': looks[0]})
+
+            def looks(lean):
+                models = []
+                for k in range(VARIANTS):
+                    tex = f'esoterra_core:block/ore/{variant(name, k, lean)}'
+                    if column:
+                        model = {'parent': 'minecraft:block/cube_column',
+                                 'textures': {'side': tex + '_side', 'end': tex + '_end'}}
+                    elif look == 'SANDSTONE':
+                        model = {'parent': 'minecraft:block/cube_bottom_top',
+                                 'textures': {'top': tex + '_top', 'side': tex + '_side', 'bottom': tex + '_bottom'}}
+                    else:
+                        model = {'parent': 'minecraft:block/cube_all', 'textures': {'all': tex}}
+                    D.model(variant(name, k, lean), model)
+                    weight = THIN_SEAM_WEIGHTS[k] if lean and mineral == 'coal' else 1
+                    models.append(dict({'model': f'esoterra_core:block/{variant(name, k, lean)}'},
+                                       **({'weight': weight} if weight > 1 else {})))
+                return models
+            turns = {'axis=x': {'x': 90, 'y': 90}, 'axis=y': {}, 'axis=z': {'x': 90}} if look == 'PILLAR' else {'': {}}
+            states = {'lean=false': looks(False), 'lean=true': looks(True)} if mineral in OUTCROPS else {'': looks(False)}
+            D.states(name, {'variants': {','.join(filter(None, (axis, state))): [dict(m, **turn) for m in models]
+                                         for state, models in states.items() for axis, turn in turns.items()}})
+            D.item_model(name, {'parent': f'esoterra_core:block/{name}'})
     for name in OWN_ROCKS:
-        for k in range(VARIANTS):
-            D.model(variant(name, k), {'parent': 'minecraft:block/cube_all',
-                                       'textures': {'all': f'esoterra_core:block/{variant(name, k)}'}})
-        D.states(name, {'variants': {'': [{'model': f'esoterra_core:block/{variant(name, k)}'} for k in range(VARIANTS)]}})
+        def looks(lean):
+            for k in range(VARIANTS):
+                D.model(variant(name, k, lean), {'parent': 'minecraft:block/cube_all',
+                                                 'textures': {'all': f'esoterra_core:block/{variant(name, k, lean)}'}})
+            return [{'model': f'esoterra_core:block/{variant(name, k, lean)}'} for k in range(VARIANTS)]
+        D.states(name, {'variants': {'lean=false': looks(False), 'lean=true': looks(True)} if name == 'bauxite_ore'
+                        else {'': looks(False)}})
         D.item_model(name, {'parent': f'esoterra_core:block/{name}'})
     for name in ITEMS:
         D.item_model(name, {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'esoterra_core:item/{name}'}})

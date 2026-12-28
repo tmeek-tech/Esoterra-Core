@@ -7,6 +7,7 @@ import com.mcremix.ores.Formation.Spec;
 import com.mcremix.registry.ModOven;
 
 import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
@@ -20,22 +21,41 @@ import net.minecraft.world.level.block.state.BlockState;
  * also has {@code ROCK}, its own rock with no ore in it, and coal's seams have {@code UNDERCLAY}, the bed of fire clay a
  * block thick under each of them (0.113.0). A pegmatite dike's heart is {@code CORE} (0.128.0): pollucite, along the
  * middle of the sheet where it is thickest.
+ *
+ * <p>Where the land cuts a body open (0.163.0; Taran, 2026-12-28: refine how the ores look "when exposed to the
+ * surface"), it is drawn to be seen whole. Deep in the rock an ore is grains strewn through its body, of which a miner
+ * sees a few blocks at a time; on a cliff they looked like noise, and a body's side like a cut-out. So in the open the
+ * same ore gathers in patches a few blocks wide ({@link #outcrop}) that thin out into {@link OreBlock#LEAN lean} blocks,
+ * a coal seam runs on in one line with no fire clay to break it, and marble fades into the rock that baked it.
  */
 final class Body {
 	/** The lowest height fire clay lies at: none under the vanilla world's floor, y -64 (Taran, 2026-12-14). */
 	static final int FIRE_CLAY_FLOOR = -64;
-	static final int NONE = 0, MAIN = 1, ACCESSORY = 2, HALO = 3, CAP = 4, ROCK = 5, UNDERCLAY = 6, CORE = 7;
+	static final int NONE = 0, MAIN = 1, ACCESSORY = 2, HALO = 3, CAP = 4, ROCK = 5, UNDERCLAY = 6, CORE = 7, RIM = 8;
+	/** Added to what a block is where only a little of its ore shows, at the edge of a patch in the open. */
+	static final int LEAN = 16;
 	/** A depth not looked up: the body does not need to know how far under the ground a block is. */
 	static final int NO_DEPTH = Integer.MIN_VALUE;
 
 	private static final long EDGE = 0x5ED6E1L, WAVE = 0xA7E5L, PINCH = 0x91C4L, WEB = 0x3EBL, CLUMP = 0xC1B9L,
-		WITH = 0xACCE55L, CAP_LINE = 0xCA9L, XENO = 0x8E9011L, FRAY = 0xF4A7L, HEART = 0xC0E3L;
+		WITH = 0xACCE55L, CAP_LINE = 0xCA9L, XENO = 0x8E9011L, FRAY = 0xF4A7L, HEART = 0xC0E3L, OPEN = 0x09E2L,
+		BAKED = 0xBA4EDL;
 	/** How far a vein's middle wanders off its plane, in blocks. */
 	private static final double WANDER = 1.5;
 	/** How far a pipe's middle wanders off its line as it rises, in blocks. */
 	static final double PIPE_WANDER = 1.5;
 	/** How much of a pipe is blocks of the rock it broke through, caught up in it: where this noise is higher. */
 	private static final double XENOLITHS = 0.6;
+	/** In the open, ore that is this little over the edge of its patch is lean ({@link #outcrop}). */
+	private static final double FADE = 0.14;
+
+	/** How far in from the open air a block lies ({@link Land#cover}): asked only of the blocks a body's shape holds. */
+	interface Cover {
+		int at(int x, int y, int z);
+	}
+
+	/** A body deep in the rock, or one looked at as if it were. */
+	static final Cover BURIED = (x, y, z) -> Land.DEEP;
 
 	final Formation formation;
 	final Spec spec;
@@ -178,20 +198,28 @@ final class Body {
 		};
 	}
 
+	/** As {@link #at(int, int, int, int, int, Cover)}, deep in the rock. */
+	int at(int x, int y, int z, int v, int depth) {
+		return at(x, y, z, v, depth, BURIED);
+	}
+
 	/**
 	 * What block ({@code x}, {@code y}, {@code z}) is in this body: {@link #NONE}, {@link #MAIN}, {@link #ACCESSORY},
-	 * {@link #HALO}, {@link #CAP}, {@link #ROCK} or {@link #UNDERCLAY}.
+	 * {@link #HALO}, {@link #CAP}, {@link #ROCK}, {@link #UNDERCLAY}, {@link #CORE} or {@link #RIM}, with {@link #LEAN}
+	 * added where only a little of its ore shows.
 	 *
 	 * @param v     its height, or for a body set by depth, how far under the ground it is
 	 * @param depth how far under the ground it is, or {@link #NO_DEPTH} where the body does not ask
+	 * @param cover how far in from the open air a block is
 	 */
-	int at(int x, int y, int z, int v, int depth) {
+	int at(int x, int y, int z, int v, int depth, Cover cover) {
 		Spec s = spec;
 		double dx = x + 0.5 - cx, dz = z + 0.5 - cz, dv = v + 0.5 - cv;
 		double u = dx * cos + dz * sin, w = -dx * sin + dz * cos;
 		double d; // 0 at its heart, 1 at its edge
 		double layer = 0; // a bed's height inside it, for its bands; how far down a pipe it is, 0 at its top
 		double inner = -1; // how far from a vein's middle to its wall a block is, 0 to 1; elsewhere d
+		double out = 0; // how far out into its fray a seam's block is: 0 within its edge, 1 where the last of it gives out
 		switch (s.shape) {
 			case LENS, STOCK -> {
 				double q = sq(u / a) + sq(dv / b) + sq(w / c);
@@ -242,15 +270,16 @@ final class Body {
 				if (q > edge)
 					return NONE;
 				d = q / edge;
-				double thick = 2 * b * (0.55 + 0.45 * Hash.noise(seed ^ WAVE, x, z, 11)) * (1 - 0.4 * d);
-				if (v < minV || v >= minV + Math.max(1, Math.round(thick)))
+				long thick = Math.round(2 * b * (0.55 + 0.45 * Hash.noise(seed ^ WAVE, x, z, 11)) * (1 - 0.4 * d));
+				// where a bank cuts a solid bed open it starts right under the turf, or its ends stick out as odd squares
+				boolean bank = s.pattern == Pattern.SOLID && v >= 1 && v < minV + Math.max(3, thick)
+					&& cover.at(x, y, z) == 0;
+				if (!bank && (v < minV || v >= minV + Math.max(1, thick)))
 					return NONE;
 			}
 			case SEAMS -> {
 				double q = sq(u / a) + sq(w / c);
 				double edge = 1 + s.rough * Hash.noise(seed ^ EDGE, x, z, 9);
-				// how far out into its fray a block is: 0 within its edge, 1 where the last of it gives out
-				double out = 0;
 				if (q > edge) {
 					if (s.fray <= 0)
 						return NONE;
@@ -272,8 +301,9 @@ final class Body {
 					// the block under a seam's lowest, all along it: the soil its swamp grew in
 					under |= s.underclay && y >= FIRE_CLAY_FLOOR && off < -half && off >= -half - 1;
 				}
+				// in the open its pale bed would break the seam's dark line up
 				if (!in)
-					return under ? UNDERCLAY : NONE;
+					return under && cover.at(x, y, z) == Land.DEEP ? UNDERCLAY : NONE;
 			}
 			case PIPE -> {
 				double t = (dv + b) / (2 * b); // 0 at its root, 1 at its top
@@ -294,38 +324,45 @@ final class Body {
 			default -> throw new IllegalStateException(s.shape.name());
 		}
 
+		boolean open = cover.at(x, y, z) != Land.DEEP;
+		if (open && s.matrix == OwnRock.MARBLE && d > 0.74 + 0.2 * Hash.noise(seed ^ BAKED, x, y, z, 4))
+			return RIM;
 		// where a body that is a rock of its own has no ore, it is still that rock
 		int bare = s.matrix != null ? ROCK : NONE;
 		int what = MAIN;
 		double grain = Hash.unit(Hash.mix(seed, x, y, z));
-		switch (s.pattern) {
-			case SPECKS -> {
-				double clump = 0.5 + 0.5 * Hash.noise(seed ^ CLUMP, x, y, z, 3);
-				if (0.5 * grain + 0.5 * clump >= s.fill * (1.2 - 0.4 * d))
-					return bare;
+		int shows = open ? outcrop(x, y, z, v, depth, d, layer, inner, out, grain) : MAIN;
+		if (shows == NONE)
+			return bare;
+		if (!open)
+			switch (s.pattern) {
+				case SPECKS -> {
+					double clump = 0.5 + 0.5 * Hash.noise(seed ^ CLUMP, x, y, z, 3);
+					if (0.5 * grain + 0.5 * clump >= s.fill * (1.2 - 0.4 * d))
+						return bare;
+				}
+				case BANDS -> {
+					if ((Math.floorMod((int) Math.floor(layer), 2)) != 0 || grain >= s.fill)
+						return bare;
+				}
+				case STOCKWORK -> {
+					boolean veinlet = Math.abs(Hash.noise(seed ^ WEB, x, y, z, 5)) < (0.06 + 0.08 * (1 - d)) * s.fill;
+					if (!veinlet && grain >= 0.1 * (1 - d) * s.fill)
+						return bare;
+				}
+				case DENDRITIC -> {
+					double ridge = 1 - Math.abs(Hash.noise(seed ^ WEB, x, y, z, 4));
+					if (ridge < 0.82 && grain >= 0.12)
+						return bare;
+				}
+				case SOLID -> {}
+				case SCATTER -> {
+					if (grain >= s.fill * (0.6 + 0.8 * layer))
+						return bare;
+				}
 			}
-			case BANDS -> {
-				if ((Math.floorMod((int) Math.floor(layer), 2)) != 0 || grain >= s.fill)
-					return bare;
-			}
-			case STOCKWORK -> {
-				boolean veinlet = Math.abs(Hash.noise(seed ^ WEB, x, y, z, 5)) < (0.06 + 0.08 * (1 - d)) * s.fill;
-				if (!veinlet && grain >= 0.1 * (1 - d) * s.fill)
-					return bare;
-				if (s.halo != null && d > 0.7)
-					what = HALO;
-			}
-			case DENDRITIC -> {
-				double ridge = 1 - Math.abs(Hash.noise(seed ^ WEB, x, y, z, 4));
-				if (ridge < 0.82 && grain >= 0.12)
-					return bare;
-			}
-			case SOLID -> {}
-			case SCATTER -> {
-				if (grain >= s.fill * (0.6 + 0.8 * layer))
-					return bare;
-			}
-		}
+		if (s.halo != null && d > 0.7)
+			what = HALO;
 		if (s.accessory != null && Hash.unit(Hash.mix(seed ^ WITH, x, y, z)) < s.accessoryShare)
 			what = ACCESSORY;
 		// a dike's heart, along its middle and the inner half of it: half its ore there is the core's mineral
@@ -336,10 +373,66 @@ final class Body {
 			// leached bare in its last few blocks, weathered green above the cap line
 			if (depth <= 3)
 				return NONE;
-			if (depth <= s.capDepth + 3 * Hash.noise(seed ^ CAP_LINE, x, z, 13))
-				return what == MAIN ? CAP : NONE;
+			if (depth <= s.capDepth + 3 * Hash.noise(seed ^ CAP_LINE, x, z, 13)) {
+				if (what != MAIN)
+					return NONE;
+				what = CAP;
+			}
 		}
-		return what;
+		return shows == LEAN ? what | LEAN : what;
+	}
+
+	/**
+	 * How much ore shows at a block of the body in the open: none ({@link #NONE}), a little ({@link #LEAN}) or all a block
+	 * holds ({@link #MAIN}). About as much ore as deep in the rock, but in patches a few blocks wide, or along veins and
+	 * bands, thinner toward the body's edge, where the last of it is lean.
+	 *
+	 * @param d     how far out from the body's heart the block is: 1 at its edge
+	 * @param inner how far from a vein's middle to its wall, or less than 0
+	 * @param out   how far out into its fray a seam's block is
+	 */
+	private int outcrop(int x, int y, int z, int v, int depth, double d, double layer, double inner, double out,
+		double grain) {
+		Spec s = spec;
+		return switch (s.pattern) {
+			case SPECKS -> {
+				double far = inner < 0 ? d : Math.max(d, 0.6 * inner * inner);
+				double patch = 0.5 + 0.5 * Hash.noise(seed ^ OPEN, x, y, z, 3.5);
+				// a flat bed has more of itself near its middle than a lens has
+				double most = s.shape == Shape.BED || s.shape == Shape.BLANKET ? 1.45 : 1.55;
+				yield fade(s.fill * (most - far) - 0.88 * patch - 0.12 * grain);
+			}
+			// each band in lengths of its own
+			case BANDS -> {
+				double band = Math.floor(layer);
+				double run = 0.5 + 0.5 * Hash.noise(seed ^ OPEN, x, 9 * band, z, 5);
+				yield Math.floorMod((int) band, 2) != 0 ? NONE : fade(s.fill * (1.35 - 0.8 * d) - 0.9 * run - 0.1 * grain);
+			}
+			// the veinlets alone, a little wider, with none of the grains between them
+			case STOCKWORK -> along(Hash.noise(seed ^ WEB, x, y, z, 5), (0.08 + 0.08 * (1 - d)) * s.fill);
+			case DENDRITIC -> along(Hash.noise(seed ^ WEB, x, y, z, 4), 0.22);
+			case SOLID -> {
+				// a seam pinches out into its fray, and lies thin where it comes out on a slope's tread
+				if (s.fray > 0)
+					yield out > 0 || depth == 0 || d > 0.8 ? LEAN : MAIN;
+				if (s.shape != Shape.BLANKET)
+					yield MAIN;
+				// a bed of the soil is earth with a few of its grains right under the turf and round its edge
+				double edge = d + 0.25 * Hash.noise(seed ^ OPEN, x, z, 5);
+				yield edge > 0.95 ? NONE : v < 2 || edge > 0.65 ? LEAN : MAIN;
+			}
+			case SCATTER -> grain < s.fill * (0.6 + 0.8 * layer) ? MAIN : NONE;
+		};
+	}
+
+	/** What shows of a vein that runs where {@code noise} is 0 and is {@code half} of it wide to each side. */
+	private static int along(double noise, double half) {
+		return fade(2 * FADE * (1 - Math.abs(noise) / half));
+	}
+
+	/** What shows of ore {@code over} the edge of its patch by so much. */
+	private static int fade(double over) {
+		return over <= 0 ? NONE : over < FADE ? LEAN : MAIN;
 	}
 
 	/**
@@ -360,7 +453,14 @@ final class Body {
 
 	/** The same, given whether there are caves that hold the minerals of a body such as this one ({@link ElementCaves}). */
 	BlockState place(int what, BlockState old, boolean caves) {
+		if ((what & LEAN) != 0) {
+			BlockState ore = place(what & ~LEAN, old, caves);
+			return ore != null ? OreBlock.lean(ore) : null;
+		}
 		Spec s = spec;
+		// the diorite whose heat baked the marble, where that lies in plain stone; other rocks meet it as they are
+		if (what == RIM)
+			return old.is(Blocks.STONE) ? Blocks.DIORITE.defaultBlockState() : null;
 		if (s.matrix != null) {
 			BlockState rock = s.matrix.place(old);
 			// barren where the element caves hold its crystals

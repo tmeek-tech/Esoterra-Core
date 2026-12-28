@@ -6,6 +6,7 @@ import java.util.concurrent.atomic.AtomicReferenceArray;
 import java.util.function.Consumer;
 
 import com.mcremix.ores.Formation.Mode;
+import com.mcremix.ores.Formation.Shape;
 import com.mcremix.ores.Formation.Spec;
 
 import net.minecraft.core.BlockPos;
@@ -22,7 +23,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.LevelChunkSection;
-import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraftforge.registries.ForgeRegistries;
 
 /**
@@ -52,11 +52,11 @@ public final class OreBodies {
 		long seed = level.getSeed();
 		int x0 = chunk.getMinBlockX(), z0 = chunk.getMinBlockZ();
 		int minY = level.getMinBuildHeight(), maxY = level.getMaxBuildHeight() - 1;
-		Ground ground = new Ground(level, x0, z0);
+		Land land = Land.of(level, x0, z0);
 		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
 		for (Formation formation : Formation.DRAW_ORDER)
-			bodies(formation, level, seed, x0, z0, 0, body -> draw(level, access, body, ground, pos, x0, z0, minY, maxY));
-		pyrite(level, access, seed, chunk, pos, minY, maxY);
+			bodies(formation, level, seed, x0, z0, 0, body -> draw(level, access, body, land, pos, x0, z0, minY, maxY));
+		pyrite(level, access, seed, chunk, land, pos, minY, maxY);
 		sections(level, access, seed, x0, z0, pos);
 		// last, on the walls as they are now
 		AutuniteCrusts.draw(level, access, seed, x0, z0);
@@ -113,20 +113,25 @@ public final class OreBodies {
 		return body;
 	}
 
-	private static void draw(WorldGenLevel level, ChunkAccess chunk, Body body, Ground ground,
+	private static void draw(WorldGenLevel level, ChunkAccess chunk, Body body, Land land,
 		BlockPos.MutableBlockPos pos, int x0, int z0, int minY, int maxY) {
 		Spec s = body.spec;
 		boolean byDepth = s.mode == Mode.DEPTH;
-		boolean needsGround = byDepth || s.cap != null || s.columns || s.below > 0;
+		// a body that stays far under the ground has nothing to ask of the land
+		boolean near = byDepth || s.cap != null || s.columns || body.maxV >= land.floor();
+		Body.Cover cover = near ? land::cover : Body.BURIED;
 		int xa = Math.max(body.minX, x0), xb = Math.min(body.maxX, x0 + 15);
 		int za = Math.max(body.minZ, z0), zb = Math.min(body.maxZ, z0 + 15);
 		for (int x = xa; x <= xb; x++)
 			for (int z = za; z <= zb; z++) {
 				if (!body.reaches(x, z))
 					continue;
-				int top = needsGround ? ground.top(x, z) : Body.NO_DEPTH;
+				int top = near ? land.top(x, z) : Body.NO_DEPTH;
 				if (s.columns && !level
 					.getNoiseBiome(QuartPos.fromBlock(x), QuartPos.fromBlock(top), QuartPos.fromBlock(z)).is(s.biomes))
+					continue;
+				// laterite is weathered soil: there is none under bare rock
+				if (s.rock == OwnRock.BAUXITE && !soil(chunk.getBlockState(pos.set(x, top, z))))
 					continue;
 				int ya, yb;
 				if (byDepth) {
@@ -134,19 +139,28 @@ public final class OreBodies {
 					yb = Math.min(top - shallowest(body), maxY);
 				} else {
 					ya = Math.max(body.minV, minY);
-					yb = Math.min(highest(body, top), maxY);
+					yb = Math.min(near ? highest(body, top, land.face(x, z)) : Math.min(body.maxV, s.ceiling), maxY);
 				}
 				for (int y = ya; y <= yb; y++) {
-					int depth = needsGround ? top - y : Body.NO_DEPTH;
-					int what = body.at(x, y, z, byDepth ? depth : y, depth);
+					int depth = near ? top - y : Body.NO_DEPTH;
+					int what = body.at(x, y, z, byDepth ? depth : y, depth, cover);
 					if (what == Body.NONE)
 						continue;
-					pos.set(x, y, z);
-					BlockState ore = body.place(what, chunk.getBlockState(pos));
+					BlockState old = chunk.getBlockState(pos.set(x, y, z));
+					// a blanket is a bed of the soil: none of it shows in a bank's bare rock
+					if (s.shape == Shape.BLANKET && !soil(old) && cover.at(x, y, z) == 0)
+						continue;
+					BlockState ore = body.place(what, old);
 					if (ore != null)
 						level.setBlock(pos, ore, Block.UPDATE_CLIENTS);
 				}
 			}
+	}
+
+	/** Whether a block is soft ground, or anything but a rock an ore sits in: grass, sand, moss. */
+	private static boolean soil(BlockState state) {
+		Host host = Rocks.host(state);
+		return host == null || host.soft;
 	}
 
 	/**
@@ -158,18 +172,19 @@ public final class OreBodies {
 	}
 
 	/**
-	 * The highest a body set by height comes over ground whose top block is at {@code top}: its own top, or for a body
-	 * that stops under the ground (Taran's card: no hints), that many blocks under it, so a kimberlite pipe's top, a
-	 * marble lens or a coal seam never lies open on flat ground; and never over its formation's ceiling (the Basalt
-	 * Galleries' ilmenite, in their bottom two thirds alone).
+	 * The highest a body set by height is drawn in a column whose top block is at {@code top}: its own top, and at least a
+	 * block under flat ground (Taran's card: no hints), or for a body that stops deeper, a kimberlite pipe, that many. A
+	 * hillside or a cliff cuts through a body, so where {@code face} says the column is part of one its top block belongs to
+	 * the cut (0.163.0): a seam round a slope came out in dashes, bare on every tread. Never over its formation's ceiling
+	 * (the Basalt Galleries' ilmenite, in their bottom two thirds alone).
 	 */
-	static int highest(Body body, int top) {
-		int highest = body.spec.below > 0 ? Math.min(body.maxV, top - body.spec.below) : body.maxV;
-		return Math.min(highest, body.spec.ceiling);
+	static int highest(Body body, int top, boolean face) {
+		int under = Math.max(1, body.spec.below);
+		return Math.min(Math.min(body.maxV, body.spec.ceiling), face && under == 1 ? top : top - under);
 	}
 
-	/** Fool's gold, a few small clusters of cubes in every chunk's rock. */
-	private static void pyrite(WorldGenLevel level, ChunkAccess chunk, long seed, ChunkPos at,
+	/** Fool's gold, a few small clusters of cubes in every chunk's rock; no more than a glint of it in the open. */
+	private static void pyrite(WorldGenLevel level, ChunkAccess chunk, long seed, ChunkPos at, Land land,
 		BlockPos.MutableBlockPos pos, int minY, int maxY) {
 		int low = Math.max(PYRITE_MIN_Y, minY), high = Math.min(PYRITE_MAX_Y, maxY);
 		if (low > high)
@@ -187,7 +202,7 @@ public final class OreBodies {
 				pos.set(px, py, pz);
 				BlockState ore = Rocks.ore(Mineral.PYRITE, chunk.getBlockState(pos));
 				if (ore != null)
-					level.setBlock(pos, ore, Block.UPDATE_CLIENTS);
+					level.setBlock(pos, land.open(px, py, pz) ? OreBlock.lean(ore) : ore, Block.UPDATE_CLIENTS);
 			}
 		}
 	}
@@ -342,28 +357,5 @@ public final class OreBodies {
 			vanillaOres = map;
 		}
 		return map;
-	}
-
-	/** The top of the ground in each column of a chunk, read once and only when a body needs it. */
-	private static final class Ground {
-		private final WorldGenLevel level;
-		private final int x0, z0;
-		private int[] top;
-
-		Ground(WorldGenLevel level, int x0, int z0) {
-			this.level = level;
-			this.x0 = x0;
-			this.z0 = z0;
-		}
-
-		int top(int x, int z) {
-			if (top == null) {
-				top = new int[256];
-				for (int lz = 0; lz < 16; lz++)
-					for (int lx = 0; lx < 16; lx++)
-						top[lx + lz * 16] = level.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, x0 + lx, z0 + lz) - 1;
-			}
-			return top[(x - x0) + (z - z0) * 16];
-		}
 	}
 }
