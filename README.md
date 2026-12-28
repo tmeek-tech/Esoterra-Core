@@ -44,8 +44,8 @@ The full guide, with every block, rule and number, is in
 - **Real ores.** Vanilla's and Create's scattered ores are gone. In their place are real minerals in a few big ore
   bodies: banded hematite, magnetite lenses, bog iron in swamp mud, porphyry copper capped with malachite, steep gold
   quartz veins, cassiterite, galena and sphalerite, bauxite, rock salt, coal seams that fray out at their edges, lapis
-  in marble and diamonds in kimberlite pipes. Each ore is drawn in every rock it turns up in, and nothing on the
-  surface gives a body away.
+  in marble and diamonds in kimberlite pipes. Each ore is drawn in every rock it turns up in. Cliffs and river banks
+  cut some of them open, in patches that fade into the rock; nothing on flat ground gives a body away.
 - **Ores that hide.** Scheelite and powellite, tungsten's and molybdenum's, look exactly like plain stone until a UV Lamp
   shines on them. Down a dark cave the lamp turns up blue-white, yellow and blazing green in the walls, and calcite glows
   red, each as the real mineral does.

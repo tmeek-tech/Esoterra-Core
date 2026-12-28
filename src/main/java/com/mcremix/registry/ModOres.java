@@ -5,9 +5,12 @@ import static com.mcremix.McRemix.REGISTRATE;
 import java.util.EnumMap;
 import java.util.Map;
 
+import javax.annotation.Nullable;
+
 import com.mcremix.ores.HiddenOreBlock;
 import com.mcremix.ores.Host;
 import com.mcremix.ores.Mineral;
+import com.mcremix.ores.OreBlock;
 import com.tterrag.registrate.util.entry.BlockEntry;
 import com.tterrag.registrate.util.entry.ItemEntry;
 
@@ -19,6 +22,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DropExperienceBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
+import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 
 /**
@@ -49,8 +53,7 @@ public class ModOres {
 		if (mineral.hidden())
 			return hiddenOre(mineral, host);
 		UniformInt xp = mineral.xpMax() > 0 ? UniformInt.of(mineral.xpMin(), mineral.xpMax()) : null;
-		return REGISTRATE.block(mineral.blockId(host), p -> host.pillar() ? new RotatedPillarBlock(p)
-				: xp != null ? new DropExperienceBlock(p, xp) : new Block(p))
+		return REGISTRATE.block(mineral.blockId(host), p -> block(mineral, host, p, xp))
 			.initialProperties(host.like::get)
 			.properties(p -> {
 				if (host.mapColor != null)
@@ -61,6 +64,15 @@ public class ModOres {
 			})
 			.simpleItem()
 			.register();
+	}
+
+	/** The block itself: with a lean look for the edges of a patch in the open air, where its mineral can lie in one. */
+	private static Block block(Mineral mineral, Host host, BlockBehaviour.Properties p, @Nullable UniformInt xp) {
+		if (host.pillar())
+			return mineral.outcrops() ? new OreBlock.Pillar(p) : new RotatedPillarBlock(p);
+		if (xp != null)
+			return mineral.outcrops() ? new OreBlock.Gem(p, xp) : new DropExperienceBlock(p, xp);
+		return mineral.outcrops() ? new OreBlock(p) : new Block(p);
 	}
 
 	/**
@@ -79,8 +91,11 @@ public class ModOres {
 	/** How hard Create's limestone, asurine and veridium are to dig (its AllPaletteStoneTypes). */
 	private static final float CREATE_STONE_HARDNESS = 1.25f;
 
-	/** Aluminium's ore: red-brown laterite full of round grains, a blanket just under the ground of the tropics. */
-	public static final BlockEntry<Block> BAUXITE_ORE = REGISTRATE.block("bauxite_ore", Block::new)
+	/**
+	 * Aluminium's ore: red-brown laterite full of round grains, a blanket just under the ground of the tropics. Its lean
+	 * look (0.163.0) is earth with a few of the grains in it, where the blanket gives out in a bank.
+	 */
+	public static final BlockEntry<OreBlock> BAUXITE_ORE = REGISTRATE.block("bauxite_ore", OreBlock::new)
 		.initialProperties(() -> Blocks.TERRACOTTA)
 		.properties(p -> p.mapColor(MapColor.TERRACOTTA_RED).strength(1.5f, 3f).requiresCorrectToolForDrops())
 		.simpleItem()

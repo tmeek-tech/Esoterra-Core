@@ -154,6 +154,16 @@ public enum Mineral {
 	}
 
 	/**
+	 * Whether a hillside or a cliff can cut a body of it open, so that its ores have a lean look for the edges of what
+	 * shows ({@link OreBlock#LEAN}, 0.163.0): not what lies only deep down, in the Nether or on the moon, nor a diamond's
+	 * single crystals.
+	 */
+	public boolean outcrops() {
+		return !(hidden() || this == ILMENITE || this == SULFUR || this == DIAMOND || this == ARMALCOLITE
+			|| this == NETHER_QUARTZ || this == CINNABAR || this == CHROMITE || this == PENTLANDITE || this == URANINITE);
+	}
+
+	/**
 	 * The experience an ore of it drops when mined for its mineral, as vanilla's coal, lapis, diamond and nether quartz
 	 * ores do.
 	 */

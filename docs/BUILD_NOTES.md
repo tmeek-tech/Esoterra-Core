@@ -14350,3 +14350,61 @@ reactor in it lie among the vents now, y -375 to -465, and are gone from the Blu
 `2d1bc531…4106fa25`, in `builds` with its zip, and Depths' `esoterra-depths-1.20.1-0.48.0.jar` beside it. `QuestBookTests`,
 `ElementCavesTests` and `UvTests` 18 of 18 with Depths and without; three hollows in the Deep Gardens seen in a dev client
 joined to a dev server, asleep and awake, without shaders.
+
+## 202. How the ores look where the land cuts them open (0.163.0)
+
+From the thread "Improve Core's surface ore look". Taran (2026-12-28): "Can you please refine cave entrances and the way
+Core's ores look when exposed to the surface? I think sinkholes are too common right now. It would also feel better if most
+of the cave entrances were gathered together in hilly and mountainous regions." The entrances are Depths' (its 0.48.1); this is
+the ores' part. Built on dev 112e78c8 (0.162.0).
+
+**What was there.** Squares of ten lands were made with the pack's world generation mods (seed 8675309) and every ore block open to the sky
+counted, then looked at. Most bodies never come out: what does is coal seams on steep slopes (a dark forest hillside had 173
+blocks of coal and 77 of fire clay in one 224-block square), bauxite in savanna banks, a little malachite, bog iron and pyrite.
+What looked wrong in them was the same everywhere, that a body was drawn for a miner, who sees a few blocks of it at a time,
+and the land showed a slice of the whole: grains strewn through a lens looked like noise, a lens' side like a cut-out, a bank had
+odd red squares, and a seam round a hillside came out in dashes, bare on every tread of the slope and with a row of
+cream-coloured fire clay under it, the first thing the eye found.
+
+- **The land is asked** (`ores/Land`). For each chunk: the ground's top block in each column and three blocks round it, and from
+  those how far in from the open air a block lies, the shortest way out to a side (`cover`). A wall, floor or roof of a cave counts
+  as open too where the cave is a mouth: no more than 16 blocks under the lowest ground within about a dozen blocks. Flat
+  ground has no cover to give: everything under it is deep. The heightmap is read down through trees and slabs, because a chunk
+  saved half made and read back takes it again from what stands there by then, and how a world was explored must not change an
+  ore body.
+- **Two sets of rules** (`Body.at`). Deep in the rock nothing changed, block for block. Within three blocks of the open the same
+  ore, about as much of it, gathers in patches a few blocks wide (`Body.outcrop`): lenses and pods in soft-edged patches that thin
+  out toward the body's edge, banded iron in lengths of band, porphyry copper and native copper along their veinlets with no
+  grains between them.
+- **A lean look** (`ores/OreBlock`, the blockstate `lean`). The last of a patch is a block with a few of the same grains in it, so a
+  patch fades into its rock over a block or two. 18 of the 29 minerals have one, in every rock and all four layouts: what lies
+  only deep down, in the Nether or on the moon has none, nor have diamonds, nor tungsten's and molybdenum's, which hide. Drawn
+  by `tools/gen_ores.py` from the rich one: the largest of its grains, about two fifths of it. It is the same block: it drops as
+  much, and comes up with Silk Touch as the ore it is. Placed by hand an ore is always rich.
+- **Coal** is one line round a hillside. Where a column stands on a slope of four blocks or more its top block belongs to the cut
+  (`Land.face`), so a seam runs on across the treads, thin there; its ends pinch out through seams half as thick into the fray.
+  Its fire clay stays in the rock: none shows, and three blocks in it is there as before.
+- **Bauxite** is one bed in a bank, from right under the turf down, its first block and its edge reddened earth with a few of the
+  grains in it, and none under bare rock or in it.
+- **Marble** (lapis' lens) meets plain stone through a broken rim of diorite, the rock whose heat baked it. In other rocks it ends as
+  it did.
+- **No hints still** (Taran's card). A body stops at least a block under flat ground, now every body: iron, zinc and gold did not ask,
+  and could lie open where the ground is bare rock. Pipes stay four blocks under everything.
+- **Kept on purpose**: the formations' order, their places, sizes and biomes, and the ore a body holds. No stain or gossan was
+  added, which would be a hint.
+- **Not in Depths' crags and boulders.** They go down before the ores but stand on the ground the heightmap knows, so a seam
+  runs into the foot of a crag and no further up it, as before.
+- **Tests**: `OutcropTests` (6): a block's way out against a search of every column round it, on rough ground; a cave's walls at its
+  mouth, deep in the mountain and far under it; a seam in every column of a folded slope, thin on its treads, with no fire clay
+  showing; every formation that is strewn or veined with 0.75 to 1.3 times its deep amount in the open, under 2% of it alone
+  and more than a tenth lean; bauxite's bed and marble's rim; and that a lean ore drops and picks up as the same ore. In
+  `OreTests` every body now stops under flat ground and reaches a hillside's face, pipes excepted.
+- **Known gaps**: chunks made before keep the ores they have. Caves further down keep the old look in their walls: only a cave's mouth
+  has the new one. Emerald and redstone, vanilla's still, are drawn in plain stone whatever rock they lie in. Depths'
+  land layout can put a savanna where the climate alone says otherwise, and bauxite asks the climate, so now and then a bed lies
+  just outside its land.
+
+**Checked** on 2026-12-28: `./gradlew assemble`: `esoterra-core-1.20.1-0.163.0.jar`, 16,788,619 bytes, SHA-256
+`690a8def…805baeb07e`. GameTests 1003 of 1003, and the 39 of the ores, the element caves and the quest book again on top of 0.162.0;
+seen in a client joined to a server with the pack's world generation mods, without shaders, in worlds made before and after. To look at it on
+seed 8675309 with the pack: `/tp 258 71 -144 92 -2` for coal round a hillside, `/tp 59 165 -1592 -84 31` for bauxite in a pit's walls.

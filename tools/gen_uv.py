@@ -150,11 +150,13 @@ def coloured(face, *palettes):
 
 
 def ore(mineral, host, k):
-    """Each face of an ore's k-th look as it is drawn (gen_ores.Face), and the name its texture goes by."""
-    for face_name, img in O.ore_faces(mineral, host, k).items():
-        suffix = '' if face_name == 'all' else '_' + face_name
-        yield (O.ore_drawing(mineral, host, face_name, img, k),
-               f'esoterra_core:block/ore/{O.variant(O.block_id(mineral, host), k)}{suffix}')
+    """Each face of an ore's k-th look as it is drawn (gen_ores.Face), and the name its texture goes by; and of its lean
+    look, if it has one."""
+    for lean in (False, True) if mineral in O.OUTCROPS else (False,):
+        for face_name, img in O.ore_faces(mineral, host, k).items():
+            suffix = '' if face_name == 'all' else '_' + face_name
+            yield (O.ore_drawing(mineral, host, face_name, img, k, lean),
+                   f'esoterra_core:block/ore/{O.variant(O.block_id(mineral, host), k, lean)}{suffix}')
 
 
 def glows():

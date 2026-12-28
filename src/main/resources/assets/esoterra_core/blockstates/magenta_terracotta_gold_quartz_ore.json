@@ -1,6 +1,6 @@
 {
   "variants": {
-    "": [
+    "lean=false": [
       {
         "model": "esoterra_core:block/magenta_terracotta_gold_quartz_ore"
       },
@@ -12,6 +12,20 @@
       },
       {
         "model": "esoterra_core:block/magenta_terracotta_gold_quartz_ore_3"
+      }
+    ],
+    "lean=true": [
+      {
+        "model": "esoterra_core:block/magenta_terracotta_gold_quartz_ore_lean"
+      },
+      {
+        "model": "esoterra_core:block/magenta_terracotta_gold_quartz_ore_lean_1"
+      },
+      {
+        "model": "esoterra_core:block/magenta_terracotta_gold_quartz_ore_lean_2"
+      },
+      {
+        "model": "esoterra_core:block/magenta_terracotta_gold_quartz_ore_lean_3"
       }
     ]
   }
