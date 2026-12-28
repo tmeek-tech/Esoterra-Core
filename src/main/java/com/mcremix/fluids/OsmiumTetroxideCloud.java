@@ -15,16 +15,19 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Osmium tetroxide let loose (0.126.0, the element goal's fifth stage, card 47's pick): what a vat's pipes don't take
- * away, or a basin lets go. A faintly yellow vapour nine times as heavy as air, so it sinks round where it came out and
- * lingers; its reek is the warning. Its vapour clouds the eye's surface, so the world seems to swim in halos and then
- * goes dark: whatever breathes it is blinded a while and hurt a little. Real exposure clears in days; here, in
- * seconds once out of it.
+ * Osmium tetroxide let loose (0.126.0, the element goal's fifth stage, card 47's pick): what comes out of the chimney of
+ * a Furnace roasting a meteorite's residue with no room in its tank (0.160.0), or a pipe or basin lets go. A faintly
+ * yellow vapour nine times as heavy as air, so it sinks round where it came out and lingers; its reek is the warning.
+ * Its vapour clouds the eye's surface, so the world seems to swim in halos and then goes dark: whatever breathes it is
+ * blinded a while and hurt a little. Real exposure clears in days; here, in seconds once out of it.
  */
 public class OsmiumTetroxideCloud extends GasCloud {
 	public static final DustParticleOptions HAZE = new DustParticleOptions(new Vector3f(0.93f, 0.91f, 0.72f), 1.4f);
-	/** How long a bucket's worth lingers: twenty seconds, as selenium dioxide's. */
-	public static final int TICKS_PER_BUCKET = 400;
+	/**
+	 * How long a bucket's worth would linger: two minutes, so that the 25 mB one residue gives off hangs three seconds
+	 * (0.160.0; at the twenty seconds a bucket it had, half a second, too short to blind anyone).
+	 */
+	public static final int TICKS_PER_BUCKET = 2400;
 	/** How long it blinds for, refreshed while it's breathed: eight seconds. */
 	public static final int BLIND_TICKS = 160;
 
@@ -40,6 +43,11 @@ public class OsmiumTetroxideCloud extends GasCloud {
 	@Override
 	protected int ticksPerBucket() {
 		return TICKS_PER_BUCKET;
+	}
+
+	@Override
+	float radiusFor(int life) {
+		return strong(life / (float) TICKS_PER_BUCKET);
 	}
 
 	@Override

@@ -11,6 +11,7 @@ import javax.annotation.Nullable;
 
 import com.mcremix.config.RemixConfig;
 import com.mcremix.fluids.Chemical;
+import com.mcremix.fluids.OsmiumTetroxideCloud;
 import com.mcremix.fluids.SulfurDioxideCloud;
 import com.mcremix.heat.BellowsTarget;
 import com.mcremix.heat.HeatLevel;
@@ -483,17 +484,18 @@ public class BeehiveOvenBlockEntity extends SmartBlockEntity implements IHaveGog
 
 	/**
 	 * What a piece gave off as it fired: nothing is kept, as a Furnace keeps it. What burns has burnt inside, flaring at
-	 * the chimney mouth; sulfur dioxide goes up the chimney and sinks round the oven as its choking cloud; any other gas,
-	 * lime's CO2 among them, goes up unseen.
+	 * the chimney mouth; sulfur dioxide goes up the chimney and sinks round the oven as its choking cloud, and a
+	 * meteorite's osmium tetroxide as the one that blinds (0.160.0); any other gas, lime's CO2 among them, goes up unseen.
 	 */
 	private void vent(FluidStack given) {
 		if (given.isEmpty() || !(level instanceof ServerLevel server))
 			return;
 		Vec3 top = chimneyTop();
-		if (Chemical.of(given.getFluid()) == Chemical.SULFUR_DIOXIDE) {
+		Chemical gas = Chemical.of(given.getFluid());
+		if (gas == Chemical.SULFUR_DIOXIDE)
 			SulfurDioxideCloud.release(server, top, given.getAmount());
-			return;
-		}
+		else if (gas == Chemical.OSMIUM_TETROXIDE)
+			OsmiumTetroxideCloud.release(server, top, given.getAmount());
 		if (!burns(given))
 			return;
 		lastFlared = level.getGameTime();

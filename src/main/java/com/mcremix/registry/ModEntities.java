@@ -118,7 +118,7 @@ public class ModEntities {
 	public static final EntityEntry<SeleniumDioxideCloud> SELENIUM_DIOXIDE_CLOUD = cloud("selenium_dioxide_cloud",
 		SeleniumDioxideCloud::new);
 
-	// the black residue's tetroxides (0.126.0): osmium's a heavy reeking vapour that blinds, ruthenium's a golden one that
+	// the platinum metals' tetroxides (0.126.0): osmium's a heavy reeking vapour that blinds, ruthenium's a golden one that
 	// stings and breaks down into its black oxide
 	public static final EntityEntry<OsmiumTetroxideCloud> OSMIUM_TETROXIDE_CLOUD = cloud("osmium_tetroxide_cloud",
 		OsmiumTetroxideCloud::new);

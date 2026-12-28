@@ -1,0 +1,318 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "metal": "esoterra_core:block/meteoritic_iron",
+    "particle": "esoterra_core:block/meteoritic_iron"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        7,
+        3,
+        6
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            6,
+            5
+          ],
+          "texture": "#metal"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            6,
+            5
+          ],
+          "texture": "#metal"
+        },
+        "north": {
+          "uv": [
+            8,
+            0,
+            14,
+            3
+          ],
+          "texture": "#metal"
+        },
+        "south": {
+          "uv": [
+            8,
+            0,
+            14,
+            3
+          ],
+          "texture": "#metal"
+        },
+        "west": {
+          "uv": [
+            8,
+            0,
+            13,
+            3
+          ],
+          "texture": "#metal"
+        },
+        "east": {
+          "uv": [
+            8,
+            0,
+            13,
+            3
+          ],
+          "texture": "#metal"
+        }
+      },
+      "rotation": {
+        "origin": [
+          4.0,
+          0,
+          3.5
+        ],
+        "axis": "x",
+        "angle": 22.5
+      }
+    },
+    {
+      "from": [
+        8,
+        0,
+        5
+      ],
+      "to": [
+        15,
+        3,
+        10
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            7,
+            5
+          ],
+          "texture": "#metal"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            7,
+            5
+          ],
+          "texture": "#metal"
+        },
+        "north": {
+          "uv": [
+            8,
+            0,
+            15,
+            3
+          ],
+          "texture": "#metal"
+        },
+        "south": {
+          "uv": [
+            8,
+            0,
+            15,
+            3
+          ],
+          "texture": "#metal"
+        },
+        "west": {
+          "uv": [
+            8,
+            0,
+            13,
+            3
+          ],
+          "texture": "#metal"
+        },
+        "east": {
+          "uv": [
+            8,
+            0,
+            13,
+            3
+          ],
+          "texture": "#metal"
+        }
+      },
+      "rotation": {
+        "origin": [
+          11.5,
+          0,
+          7.5
+        ],
+        "axis": "z",
+        "angle": 22.5
+      }
+    },
+    {
+      "from": [
+        10,
+        0,
+        6
+      ],
+      "to": [
+        13,
+        5,
+        9
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            8,
+            3,
+            11
+          ],
+          "texture": "#metal"
+        },
+        "down": {
+          "uv": [
+            0,
+            8,
+            3,
+            11
+          ],
+          "texture": "#metal"
+        },
+        "north": {
+          "uv": [
+            8,
+            8,
+            11,
+            13
+          ],
+          "texture": "#metal"
+        },
+        "south": {
+          "uv": [
+            8,
+            8,
+            11,
+            13
+          ],
+          "texture": "#metal"
+        },
+        "west": {
+          "uv": [
+            8,
+            8,
+            11,
+            13
+          ],
+          "texture": "#metal"
+        },
+        "east": {
+          "uv": [
+            8,
+            8,
+            11,
+            13
+          ],
+          "texture": "#metal"
+        }
+      },
+      "rotation": {
+        "origin": [
+          11.5,
+          0,
+          7.5
+        ],
+        "axis": "x",
+        "angle": -22.5
+      }
+    },
+    {
+      "from": [
+        3,
+        0,
+        10
+      ],
+      "to": [
+        8,
+        2,
+        14
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            8,
+            5,
+            12
+          ],
+          "texture": "#metal"
+        },
+        "down": {
+          "uv": [
+            0,
+            8,
+            5,
+            12
+          ],
+          "texture": "#metal"
+        },
+        "north": {
+          "uv": [
+            8,
+            8,
+            13,
+            10
+          ],
+          "texture": "#metal"
+        },
+        "south": {
+          "uv": [
+            8,
+            8,
+            13,
+            10
+          ],
+          "texture": "#metal"
+        },
+        "west": {
+          "uv": [
+            8,
+            8,
+            12,
+            10
+          ],
+          "texture": "#metal"
+        },
+        "east": {
+          "uv": [
+            8,
+            8,
+            12,
+            10
+          ],
+          "texture": "#metal"
+        }
+      },
+      "rotation": {
+        "origin": [
+          5.5,
+          0,
+          12.0
+        ],
+        "axis": "z",
+        "angle": -22.5
+      }
+    }
+  ]
+}

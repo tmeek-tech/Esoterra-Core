@@ -1392,7 +1392,8 @@ c.q('gunpowder', -1, 1, 'Gunpowder', 'Made, not hunted', [
 ], [item('esoterra_core:saltpetre')], deps=['sulfur', 'nitric'], optional=True)
 # (0.126.0) the platinum metals, the element goal's fifth stage (gen_platinum), along the top: aqua regia over nitric
 # and hydrochloric acid, the platinum it parts out of crude nuggets, then palladium and rhodium out of what the
-# platinum leaves, and to the left the residue's osmium, ruthenium and iridium; over them, their uses
+# platinum leaves, and to the left the residue's ruthenium (its osmium and iridium too until 0.160.0, which come out of
+# the moon's meteorites now); over them, their uses
 c.q('aqua_regia', -1, -1, 'Aqua Regia', 'Royal water', [
 	"Stir one part nitric acid into three of hydrochloric for aqua regia, 'royal water', named for dissolving gold, "
 	"the king of metals. Neither acid can alone: the nitric acid takes the metal and the chloride holds on to it.",
@@ -1419,15 +1420,12 @@ c.q('rhodium', 1, -2, 'Rhodium', 'Rose red', [
 	"Rhodium is Greek for rose, after its salts' colour. Most of it goes into cars' exhaust catalysts, and it often "
 	"costs more than any other metal.",
 ], [item('esoterra_core:rhodium_sponge')], deps=['palladium', 'steel:flow', 'electrolysis:chlorine'])
-c.q('residue', -2, -2, 'Osmium, Iridium and Ruthenium', 'What aqua regia leaves', [
-	"The black residue is three metals no acid touches. Fuse it in a heated basin with soda ash and saltpetre, which "
-	"soda ash and nitric acid make, then stir it into water under chlorine in a vat: osmium and ruthenium boil off as "
-	"their tetroxides, and iridium stays behind as its oxide. Hydrogen in a {Hot} Steel Furnace takes the oxygen out "
-	"of all three.",
-	"Osmium is the densest metal there is, named from the Greek for smell after its tetroxide's reek. Keep that in "
-	"pipes: let loose, it blinds for a while.",
-], [item('esoterra_core:osmium_powder'), item('esoterra_core:ruthenium_powder'),
-	item('esoterra_core:iridium_sponge')],
+c.q('residue', -2, -2, 'Ruthenium', 'What aqua regia leaves', [
+	"The black residue holds ruthenium, which no acid touches. Fuse it in a heated basin with soda ash and saltpetre, "
+	"which soda ash and nitric acid make, then stir it into water under chlorine in a vat: it boils off as its golden "
+	"tetroxide. Hydrogen in a {Hot} Steel Furnace takes the oxygen back out.",
+	"In 2001 IBM laid it three atoms thick inside hard disks, to fit more onto them, and nicknamed it pixie dust.",
+], [item('esoterra_core:ruthenium_powder')],
 	deps=['pure_platinum', 'glass_lab:caustic', 'steel:flow', 'electrolysis:chlorine'])
 c.q('thermocouple', 1, -3, 'The Thermocouple', 'Heat into redstone', [
 	"Press a platinum ingot and a rhodium sponge together over a heated basin for platinum-rhodium, a tenth rhodium, "
@@ -2247,6 +2245,30 @@ c.q('fusion', 4, -0.5, 'Fusion Heater', 'Moon dust, burning', [
 	"@Ponder: the Fusion Heater.",
 ], [item('esoterra_core:fusion_heater')], deps=['rock'])
 
+# the iron meteorites in the craters (0.160.0), and the two metals that come out of nothing else, each with a quest of
+# its own along one row
+c.q('meteorites', 4, 0.5, 'Meteorites', 'Look for dark glass', [
+	"Most of what strikes the moon goes up as vapour, but the slowest can leave pieces of itself in the crater it dug. "
+	"Climb a rim and look for dark glass on the floor, dust melted by the blow: there's torn metal in the middle, at the "
+	"foot of the peak if the crater has one, and more of it lying loose all round.",
+	"The first meteorite ever found anywhere but Earth came home in Apollo 12's moon dust, a speck a few millimetres "
+	"across.",
+], [item('esoterra_core:meteoritic_iron')], deps=['rock'])
+c.q('osmium', 5, 0.5, 'Osmium', 'Mind the fumes', [
+	"Meteoritic iron is about a sixteenth nickel, with a trace of osmium and iridium. Stir four pieces with carbon "
+	"monoxide in a vat: it carries the nickel off, as it does in the Mond process, and leaves the iron and a dark "
+	"residue.",
+	"Fire the residue {Hot}. Its osmium comes off as the tetroxide: pipe that out of the Furnace into a {Hot} Steel "
+	"Furnace, where hydrogen turns it to metal. If the first Furnace's tank is full, or holds something else, the gas "
+	"goes up the chimney instead, and blinds whoever is standing by.",
+], [item('esoterra_core:osmium_powder')], deps=['meteorites', 'hard_metals:mond'])
+c.q('iridium', 6, 0.5, 'Iridium', 'What the fire leaves', [
+	"What stays in the Furnace is iridium's oxide. Lay it in a {Hot} Steel Furnace and run hydrogen over it for the "
+	"metal.",
+	"While the Earth was young and molten, nearly all its iridium and osmium sank to the core with its iron. Iron "
+	"meteorites are bits of smaller worlds' cores, broken open, so they still hold theirs.",
+], [item('esoterra_core:iridium_sponge')], deps=['osmium'])
+
 # ---------------------------------------------------------------- 17. Decor, Dyes and Off-Roading
 # Taran, 0.94.0: decor, dyes and off-roaders in one chapter. Decor along the top, the dyes (earth colours, then the
 # coal tar dyes) on the left, the off-roader on the right.
@@ -2634,12 +2656,12 @@ ELEMENT_QUESTS = {
 		"Rhine, it was the last stable element discovered, and it's among the rarest in the Earth's crust.",
 	]),
 	'osmium': ('esoterra_core:osmium_powder', [
-		"The densest element there is: a litre of it would weigh over 22 kilograms. It's named from the Greek for "
-		"smell, after the reek of its tetroxide.",
+		"Out of the moon's iron meteorites, as the tetroxide whose reek it's named for, from the Greek for smell. It's "
+		"the densest element there is: a litre of it would weigh over 22 kilograms.",
 	]),
 	'iridium': ('esoterra_core:iridium_sponge', [
-		"The metal acids touch least, named for the rainbow after its salts' colours. A thin layer of it in clay the "
-		"world over marks the asteroid that ended the dinosaurs.",
+		"Out of the moon's iron meteorites, as the oxide a fire leaves. It's named for the rainbow, after its salts' "
+		"colours. A thin layer of it in clay the world over marks the asteroid that ended the dinosaurs.",
 	]),
 	'platinum': ('esoterra_core:platinum_ingot', [
 		"Washing red sand turns up crude platinum, and aqua regia parts it pure. Spanish miners found it in Colombian "

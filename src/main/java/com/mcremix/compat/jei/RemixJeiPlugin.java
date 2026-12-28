@@ -37,6 +37,7 @@ import com.mcremix.registry.ModCar;
 import com.mcremix.registry.ModFluids;
 import com.mcremix.registry.ModItems;
 import com.mcremix.registry.ModMachines;
+import com.mcremix.registry.ModMoon;
 import com.mcremix.registry.ModOldMetals;
 import com.mcremix.platinum.PalladiumMembrane;
 import com.mcremix.registry.ModHardMetals;
@@ -253,6 +254,9 @@ public class RemixJeiPlugin implements IModPlugin {
 			if (block instanceof HiddenOreBlock)
 				hiddenOres.add(new ItemStack(block));
 		registration.addItemStackInfo(hiddenOres, Component.translatable("esoterra_core.jei.info.hidden_ores"));
+		// the moon's meteorites (0.160.0): where they lie, which no recipe shows
+		registration.addItemStackInfo(List.of(ModMoon.METEORITIC_IRON.asStack(), ModMoon.IRON_METEORITE.asStack(),
+			ModMoon.IMPACT_GLASS.asStack()), Component.translatable("esoterra_core.jei.info.meteorite"));
 		registration.addItemStackInfo(List.of(ModFluids.chemical(Chemical.RADIUM_SOLUTION).bucket().asStack()),
 			Component.translatable("esoterra_core.jei.info.radium_solution"));
 		registration.addIngredientInfo(List.of(Chemical.RADIUM_SOLUTION.stack(1000)), ForgeTypes.FLUID_STACK,

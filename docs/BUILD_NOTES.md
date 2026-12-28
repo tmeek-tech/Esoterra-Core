@@ -14166,3 +14166,90 @@ on dev 8f92ac68 (0.158.0).
 the project files' `progression-remix-builds`. GameTests 981 of 981 plain; `tools/gen_assets.py` rerun, and only the new
 ores' files, the ores' tags and names changed. Counted and looked at beside Depths 0.46.3, without shaders. The `-Pquests`
 and `-Pcompanions` runs were not made.
+
+## 199. Iron meteorites in the moon's craters, and the osmium and iridium in them (0.160.0)
+
+From the thread "Add moon meteorites with iridium and osmium", the first piece of the moon's part of the plan to give
+elements places of their own. Taran (2026-12-28): "Also please add iridium and osmium to meteorites in craters on the
+moon", with "focus on looks first, then gameplay and realism" said of the cave biomes in the same message. Built on dev
+6ca84098 (0.159.0). Two cards, both open, built on Claude's picks: the two metals come from meteorites only, no longer out
+of crude platinum too; and nothing more than iron lumps for now (no green-crystal pallasites, none that fall).
+
+- **Where they lie** (`moon/Meteorite`, `MoonTerrain.meteorites`, `MoonChunkGenerator.meteorite`): worked out from the
+  crater alone, so every chunk one reaches draws the same one. Of the craters 6 to 14 blocks from middle to rim, three in
+  ten hold a lump, and of those 20 to 48, half; it lies at the foot of the peak where there is one, and near the middle
+  where not. One in twelve of the bowls under 6 holds a piece or two and no lump, and the basins none, having melted
+  whatever dug them. Counted, there is a lump for every 110 to 120 blocks walked over the highlands and every 160 over the
+  plains.
+- **Their shape**: one main slab stuck in the floor at a lean of 6 to 18 degrees, and up to three smaller ones split off to
+  its sides, each cut to flat faces with a slanting, notched top, in half blocks (`IronMeteoriteBlock` has any of its eight
+  corners) over the ground and whole blocks under it. The first lumps were cut from a ball and came out as round knobs of
+  cobbles; the next, slabs lying at any angle, as little stepped pyramids, because half blocks draw a face at 45 degrees as
+  a staircase. Kept within some 20 degrees of level, plumb and the block grid, a face comes out as a few broad steps, and
+  the lump reads as torn metal.
+- **Their size**, over 3,000 blocks square: in craters under 8 blocks from middle to rim, 6 blocks' worth of metal over
+  the ground and 2 to 3 tall, some 54 pieces mined out whole; 12 to 14, 20 blocks' worth, 4 to 5 tall, 181 pieces; in the
+  big ones 95 blocks' worth, 6 to 7 tall, 770 pieces. A real crater is ten to twenty times as wide as what dug it, which
+  would leave the middling ones a lump of a block or less, so these are nearer a sixth.
+- **Impact Glass**: dust the blow melted, frozen dark, one or two blocks deep in a ragged pool round the lump with
+  splashes out towards the rim. It is what shows from the rim. Decorative, by any pickaxe.
+- **Meteoritic Iron** (`MeteoriticIronBlock`): loose pieces of it in 3 to 5 places round a lump and one more for every 4
+  blocks from the crater's middle to its rim, thickest near the lump and thinning out past the rim, one to three to a
+  block, picked up by hand and set back down. `ores/LooseLumpsBlock` is what they share with manganese nodules, taken out
+  of `ManganeseNoduleBlock`. Two small faults went with it: nodules under water vanished when the floor under them was
+  dug away, and now drop; and a schematicannon laid a block of three nodules for the price of one.
+- **The lump's metal** takes an iron pickaxe (strength 6, 8 against blasts) and gives a piece for each upright quarter of a
+  block with metal in it, so four from a whole one, and four pieces craft a block. A piece melts Blazing into 90 mB of
+  iron.
+- **Parting them** (`tools/gen_meteorites.py`): four pieces and 100 mB of carbon monoxide in a vat, 200 ticks, give 25 mB
+  of nickel carbonyl, 33 iron nuggets and a **Meteorite Residue**. A piece is so a sixteenth nickel, within the 5 to 20%
+  of real ones. The residue fired Hot, 200 ticks, gives off 25 mB of osmium tetroxide and leaves iridium oxide, and the
+  last steps are 0.126.0's: 100 mB of hydrogen in a Steel Furnace at Hot for an osmium powder or an iridium sponge. So
+  four pieces make one of each, and a small lump a dozen.
+- **A Furnace with no room for osmium tetroxide** lets it out of the chimney as the cloud that blinds
+  (`KilnBlockEntity.giveOff`), as it does mercury and arsenic, and so does a Beehive Oven, which keeps no gas. The 25 mB of
+  one residue made a cloud half a block across that was gone in half a second, before it had done anything to anyone, and
+  ruthenium's was gone sooner. A little of either now goes a long way (`GasCloud.strong`): 25 mB spread two and a half
+  blocks and hang for three seconds, ruthenium's for half that, and more of it up to six blocks.
+- **Crude platinum's black residue** gives ruthenium alone: `vat_mixing/tetroxides` is now
+  `vat_mixing/ruthenium_tetroxide`, 25 mB from a fused residue. Nothing needed to reach the moon used osmium or iridium;
+  nothing but the element goal uses them yet.
+- **Textures** (`tools/art_meteorites.py`): the metal and the glass drawn by hand in four looks each, the plain ones
+  commonest, and the glass's turned four ways. In a wall of metal several blocks across, bright torn edges and bronze
+  nodules looked like static and like gold ore, so the lump's greys are close together and the nodules are kept for the
+  piece's item.
+- **Text**: tooltips, a JEI page on where they lie, and quests: Meteorites, Osmium and Iridium along the foot of the
+  moon's chapter (the piece, then each metal), and Acids' "Osmium, Iridium and Ruthenium" is Ruthenium, with its id kept.
+  Their two squares in the periodic table say where they come from. 440 quests.
+- **Tests**: `MeteoriteTests` (8): where they lie and how many, over 6,000 blocks square; one in the world whole across
+  the chunks it reaches; one's glass leaving another's metal alone; what a block breaks into, crafts from and turns to;
+  loose pieces picked up, stacked and dropping; nothing else giving either metal; the vat parting eight pieces; the
+  Furnace keeping its tetroxide, or letting it out to blind whoever stands at its door. `PlatinumTests` now asks the fused
+  residue for ruthenium alone, and 25 mB of either tetroxide for its effect.
+- **What it costs**: 0.05 ms a chunk on average beside the 0.13 ms of working out its heights, and 7 to 10 ms in one with
+  the whole of a big lump in it, on the threads that make chunks.
+- **Also fixed**, found while checking the new models with `tools/check_zfight.py`: the end of the Target Station's wheel
+  motor lay in the top of the lead bricks beside it, level with them, and the two flickered. It sits a pixel higher.
+- **Known gaps**: a boulder thrown from a crater beside can lie on the edge of a lump. Moon made before this version has
+  none; new chunks do.
+
+**The real things**, checked before building: a piece of a meteorite came home in Apollo 12's dust, the first found off the
+Earth ([Bench Crater](https://en.wikipedia.org/wiki/Bench_Crater_meteorite)); impactors slower than 12 km/s, about a
+quarter of those that strike the moon, can leave pieces of themselves by the central peak ([Nature
+Geoscience](https://www.nature.com/articles/ngeo1828), [Physics World](https://physicsworld.com/?p=21778)); glazed dust
+near the middles of small craters, Apollo 11 ([Scilit](https://scilit.com/publications/08f79b10c742be2fe9dcec7937e08ebf));
+irons that burst low down come to the ground as torn shrapnel, with nodules of troilite
+([Sikhote-Alin](https://en.wikipedia.org/wiki/Sikhote-Alin_meteorite)); the Earth's own platinum metals went down into its
+core ([Nature Geoscience](https://www.nature.com/articles/ngeo658), [PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC6402820)),
+and iridium in clay gave the dinosaurs' asteroid away ([Berkeley
+Lab](https://newscenter.lbl.gov/2010/03/09/alvarez-theory-on-dinosaur/)); carbon monoxide proposed for parting asteroid
+metal ([CORE](https://core.ac.uk/works/24868691)), as the Mond process left residues refined for platinum metals at Acton
+([Minerals Yearbook 1940](https://search.library.wisc.edu/digital/ADCTPMSF6KGZOY85/text/AZ4PJ37TDCJ4KN8N)); osmium roasted
+off as its tetroxide (US patent 3997337); and ruthenium found by Klaus in 1844 in what aqua regia left of Russian platinum
+([Encyclopedia.com](https://encyclopedia.com/science/dictionaries-thesauruses-pictures-and-press-releases/claus-carl-ernst)),
+later IBM's "pixie dust", three atoms thick ([eWeek](https://www.eweek.com/storage/the-magic-of-pixie-dust/)).
+
+**Checked** on 2026-12-28: `./gradlew build`: `esoterra-core-1.20.1-0.160.0.jar`, 15,769,250 bytes, SHA-256
+`28de566e…e02e323f`, in `builds` with its zip. GameTests 989 of 989 plain and with `-Pquests`, 997 of 997 with
+`-Pcompanions`; the craters, the fumes at a Furnace, the JEI pages and the quests seen in a dev client joined to a dev
+server, without shaders.

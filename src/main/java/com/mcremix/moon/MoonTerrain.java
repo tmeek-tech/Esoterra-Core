@@ -248,6 +248,22 @@ public final class MoonTerrain {
 		return found;
 	}
 
+	// ---------------------------------------------------------------------------------------------- meteorites
+
+	/** The iron meteorites (0.160.0) in these craters whose metal, glass or pieces reach the box from (x0, z0) to (x1, z1). */
+	public List<Meteorite> meteorites(List<Crater> craters, int x0, int z0, int x1, int z1) {
+		List<Meteorite> found = new ArrayList<>();
+		for (Crater c : craters) {
+			Meteorite meteorite = Meteorite.in(this, c);
+			if (meteorite == null)
+				continue;
+			double r = meteorite.reach;
+			if (meteorite.x + r > x0 && meteorite.x - r < x1 + 1 && meteorite.z + r > z0 && meteorite.z - r < z1 + 1)
+				found.add(meteorite);
+		}
+		return found;
+	}
+
 	// ---------------------------------------------------------------------------------------------- ilmenite
 
 	/** Over this, the basalt under the plains is ilmenite: lenses a few blocks down. */

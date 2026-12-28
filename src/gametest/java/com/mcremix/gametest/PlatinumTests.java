@@ -72,9 +72,10 @@ import net.minecraftforge.items.IItemHandler;
 /**
  * The platinum metals (0.126.0), the fifth stage of collecting every element, on the picks of cards 46 to 50: aqua
  * regia parts crude platinum into platinum, palladium and rhodium, one nugget in four leaving a black residue that gives
- * osmium, ruthenium and iridium; hydrogen in a Steel Furnace runs over a salt or oxide lying in its chamber, or beside a
- * tetroxide; the tetroxides let loose blind and weaken; a thermocouple gives a redstone signal by the heat of what it is
- * bolted to; a palladium membrane parts fuel gas over heat and cracks with hydrogen in it cold; methane is a fuel.
+ * ruthenium (osmium and iridium too until 0.160.0, when they went to the moon's meteorites, MeteoriteTests); hydrogen in
+ * a Steel Furnace runs over a salt or oxide lying in its chamber, or beside a tetroxide; the tetroxides let loose blind
+ * and weaken; a thermocouple gives a redstone signal by the heat of what it is bolted to; a palladium membrane parts fuel
+ * gas over heat and cracks with hydrogen in it cold; methane is a fuel.
  */
 @GameTestHolder(McRemix.ID)
 @PrefixGameTestTemplate(false)
@@ -85,7 +86,7 @@ public class PlatinumTests {
 	 * nugget dissolved in a quarter bucket of it, heated, with a black residue one nugget in four; ammonium chloride
 	 * bringing platinum's salt down, fired Hot into sponge giving chlorine off; a bucket of palladium liquor and ammonia
 	 * in a vat giving palladium's salt and rhodium's liquor, boiled down to its salt; the residue fused with soda ash and
-	 * saltpetre, stirred under chlorine into the tetroxides and iridium oxide; nine sponges pressed hot into an ingot;
+	 * saltpetre, stirred under chlorine into ruthenium tetroxide; nine sponges pressed hot into an ingot;
 	 * platinum-rhodium and the wires; the thermocouple and the membrane crafted.
 	 */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 20)
@@ -125,11 +126,11 @@ public class PlatinumTests {
 		h.assertTrue(takes(fused, ModPlatinum.BLACK_RESIDUE.get()) && takes(fused, ModItems.SODA_ASH.get())
 			&& takes(fused, com.mcremix.registry.ModDyes.SALTPETRE.get()) && fused.getRequiredHeat() == HeatCondition.HEATED,
 			"the residue should fuse with soda ash and saltpetre in a heated basin");
-		var tetroxides = (ProcessingRecipe<?>) ours(h, "vat_mixing/tetroxides");
-		h.assertTrue(takes(tetroxides, ModPlatinum.FUSED_RESIDUE.get()) && takes(tetroxides, Chemical.CHLORINE.stack(50))
-			&& gives(tetroxides, ModPlatinum.IRIDIUM_OXIDE.get()) && gives(tetroxides, Chemical.OSMIUM_TETROXIDE, 25)
-			&& gives(tetroxides, Chemical.RUTHENIUM_TETROXIDE, 25), "the fused residue under chlorine should give off "
-				+ "both tetroxides and leave iridium oxide");
+		var tetroxide = (ProcessingRecipe<?>) ours(h, "vat_mixing/ruthenium_tetroxide");
+		h.assertTrue(takes(tetroxide, ModPlatinum.FUSED_RESIDUE.get()) && takes(tetroxide, Chemical.CHLORINE.stack(50))
+			&& gives(tetroxide, Chemical.RUTHENIUM_TETROXIDE, 25) && tetroxide.getFluidResults().size() == 1
+			&& tetroxide.getRollableResults().isEmpty(), "the fused residue under chlorine should give off ruthenium's "
+				+ "tetroxide and nothing else");
 		h.assertTrue(Chemical.isGas(Chemical.OSMIUM_TETROXIDE.stack(1)) && Chemical.isGas(Chemical.RUTHENIUM_TETROXIDE
 			.stack(1)) && Chemical.isGas(Chemical.METHANE.stack(1)), "the tetroxides and methane are gases");
 		for (var metal : List.of(ModPlatinum.PLATINUM_SPONGE, ModPlatinum.PALLADIUM_SPONGE)) {
@@ -225,7 +226,8 @@ public class PlatinumTests {
 
 	/**
 	 * Osmium tetroxide let loose blinds what breathes it and hurts it a little (card 47's pick); ruthenium tetroxide
-	 * weakens and dizzies. Methane let loose is fuel gas's haze; it fuels a Steel Furnace and a hot blast stove.
+	 * weakens and dizzies. A powder's worth of either, 25 mB, is enough (0.160.0). Methane let loose is fuel gas's haze;
+	 * it fuels a Steel Furnace and a hot blast stove.
 	 */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 80)
 	public static void theTetroxidesBlindAndWeakenAndMethaneBurns(GameTestHelper h) {
@@ -233,8 +235,8 @@ public class PlatinumTests {
 		Mob blinded = h.spawnWithNoFreeWill(EntityType.PIG, osmiumAt);
 		Mob weakened = h.spawnWithNoFreeWill(EntityType.PIG, rutheniumAt);
 		ServerLevel level = h.getLevel();
-		OsmiumTetroxideCloud.release(level, h.absoluteVec(Vec3.atBottomCenterOf(osmiumAt)), 250);
-		RutheniumTetroxideCloud.release(level, h.absoluteVec(Vec3.atBottomCenterOf(rutheniumAt)), 250);
+		OsmiumTetroxideCloud.release(level, h.absoluteVec(Vec3.atBottomCenterOf(osmiumAt)), 25);
+		RutheniumTetroxideCloud.release(level, h.absoluteVec(Vec3.atBottomCenterOf(rutheniumAt)), 25);
 		Gases.escape(level, h.absoluteVec(Vec3.atBottomCenterOf(methaneAt)), List.of(Chemical.METHANE.stack(500)));
 		h.assertTrue(!level.getEntitiesOfClass(FuelGasCloud.class, new AABB(h.absolutePos(methaneAt)).inflate(2))
 			.isEmpty(), "methane let loose should hang as fuel gas does");

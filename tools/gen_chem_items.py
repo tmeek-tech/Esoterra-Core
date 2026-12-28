@@ -310,10 +310,10 @@ POWDERS = {
     'roasted_acid_sludge': ((0x96, 0x8A, 0x7E), (0.002, -0.006), [(8, 4, 9, 13, 6.4, 6.4, 1.2)], 0.18,
                             {'clumps': 4}),
     'red_selenium': ((0xB4, 0x36, 0x2A), (0.014, 0.000), [(8, 3, 8, 13, 6.0, 6.0, 1.0)], 0.12, {}),
-    # the platinum metals (0.126.0): the black residue aqua regia leaves, a dark grey grit glinting with the osmium and
-    # iridium grains in it; iridium oxide a blue-black powder; the platinum salt the bright yellow ammonium chloride brings
-    # down, a little crystalline; osmium a blue-grey powder, as the metal is the bluest of the white metals, in two heaps;
-    # ruthenium a plainer steel grey
+    # the platinum metals (0.126.0): the black residue aqua regia leaves, a dark grey grit glinting with the grains of
+    # metal the acid never touched; iridium oxide a blue-black powder; the platinum salt the bright yellow ammonium
+    # chloride brings down, a little crystalline; osmium a blue-grey powder, as the metal is the bluest of the white
+    # metals, in two heaps; ruthenium a plainer steel grey
     'black_residue': ((0x5C, 0x5A, 0x5E), (0.000, -0.008), [(8, 4, 9, 13, 6.6, 6.6, 1.3)], 0.20, {'glints': 6}),
     # the hot blast stove's (0.142.0): carbon black, the soot it cracks out of methane, a soft dark grey heaped round
     # and fluffy, matte with no glint, a clump or two caked in it
@@ -339,6 +339,11 @@ POWDERS = {
     'manganese_thermite': ((0xA6, 0xA2, 0x9C), (0.002, -0.006), [(8, 4, 9, 13, 6.6, 6.6, 1.3)], 0.14,
                            {'glints': 4, 'dots': [((0x6A, 0x54, 0x46), 9)]}),
     'cobalt_residue': ((0x66, 0x62, 0x68), (0.002, -0.008), [(8, 4, 9, 13, 6.6, 6.6, 1.3)], 0.20, {'glints': 5}),
+    # what carbon monoxide leaves of a meteorite's metal (0.160.0): a coarse dark grit in two heaps, bright with hard
+    # white grains of osmium and iridium that nothing has touched, and a little of cobalt's violet in its shadows
+    'meteorite_residue': ((0x5E, 0x5C, 0x66), (0.004, -0.012),
+                          [(9.5, 4, 9, 12, 5.4, 5.6, 1.3), (5, 8, 11, 13, 4.2, 4.4, 1.2)], 0.24,
+                          {'clumps': 3, 'dots': [((0xC6, 0xCE, 0xDC), 6), ((0x74, 0x6A, 0x84), 4)]}),
     'cobalt_carbonate': ((0xCC, 0x7E, 0xA4), (0.010, -0.010), [(8, 3, 8, 13, 6.2, 6.4, 1.0)], 0.10, {'clumps': 2}),
     'cobalt_oxide': ((0x56, 0x58, 0x64), (-0.002, -0.010), [(8, 4, 9, 13, 6.4, 6.4, 1.2)], 0.14, {'clumps': 3}),
     'cobalt_powder': ((0x96, 0x9A, 0xA6), (-0.004, -0.012), [(7.5, 4, 9, 13, 6.4, 6.8, 1.3)], 0.12, {'glints': 5}),

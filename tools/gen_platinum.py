@@ -1,8 +1,9 @@
 """
 The platinum metals (0.126.0), the fifth stage of the goal of collecting every element (design/periodic-table.md, stage
-5), on the picks of cards 46 to 51 (project memory, element-goal-stage-5): ruthenium, rhodium, palladium, osmium and
-iridium, and pure platinum, all out of the crude platinum washed out of red sand, parted by aqua regia; and the two
-things they are for in card 6's table, the thermocouple (platinum and rhodium) and the palladium membrane.
+5), on the picks of cards 46 to 51 (project memory, element-goal-stage-5): ruthenium, rhodium and palladium, and pure
+platinum, all out of the crude platinum washed out of red sand, parted by aqua regia; the last steps of osmium and
+iridium; and the two things they are for in card 6's table, the thermocouple (platinum and rhodium) and the palladium
+membrane.
 
   aqua regia  nitric and hydrochloric acid stirred one to three: royal water, as it dissolves gold and platinum, which
               neither acid can alone. Crude platinum stirred into it, heated, gives platinum liquor; one nugget in four
@@ -14,14 +15,16 @@ things they are for in card 6's table, the thermocouple (platinum and rhodium) a
   rhodium     what the ammonia leaves is rose-red rhodium liquor; boiled down, its dark red chloride, which hydrogen run
               over it in a Steel Furnace at Hot turns to rhodium sponge (SteelFurnaceBlockEntity takes hydrogen first only
               while a salt or oxide it reduces lies in the chamber)
-  osmium      the black residue fused with soda ash and saltpetre, and the frit stirred with water and chlorine in a
-  ruthenium   vat, gives off osmium and ruthenium tetroxides, which the vat keeps; osmium's reeks, and blinds (card 47;
-              OsmiumTetroxideCloud). Each, with hydrogen in a Steel Furnace at Hot, leaves its metal as a powder
-  iridium     the iridium stays in the frit as its oxide, which hydrogen in a Steel Furnace at Hot turns to sponge
+  ruthenium   the black residue fused with soda ash and saltpetre, and the frit stirred with water and chlorine in a
+              vat, gives off ruthenium tetroxide, which the vat keeps. With hydrogen in a Steel Furnace at Hot, it leaves
+              its metal as a powder
+  osmium      come out of the moon's meteorites since 0.160.0 (gen_meteorites; until then, out of the residue too): the
+  iridium     one as its tetroxide, which reeks, and blinds (card 47; OsmiumTetroxideCloud), the other as its oxide.
+              Hydrogen in a Steel Furnace at Hot turns the one to a powder and the other to sponge
 
 Four crude nuggets give four platinum sponges, a palladium and a rhodium sponge, and, from the one black residue among
-them, an osmium and a ruthenium powder and an iridium sponge (card 46). Platinum and palladium come as sponges, ingots
-and blocks; rhodium and iridium as sponges, osmium and ruthenium as powders (card 48).
+them, a ruthenium powder (card 46). Platinum and palladium come as sponges, ingots and blocks; rhodium and iridium as
+sponges, osmium and ruthenium as powders (card 48).
 
   thermocouple       platinum wire and platinum-rhodium wire (an ingot of platinum and a rhodium sponge, a tenth of
                      rhodium, as the real one is) joined in an alumina sheath, bolted to a block as a lever is: one
@@ -64,7 +67,7 @@ LIQUOR, RESIDUE_CHANCE = 250, 0.25
 # the vat's batch of palladium liquor: four nuggets' worth, so a palladium salt for every four nuggets, and the rhodium
 # liquor left a rhodium salt's worth
 PALLADIUM_BATCH = 1000
-# what the vat gives off a fused residue: a powder's worth of each tetroxide
+# a powder's worth of a tetroxide: what the vat gives off a fused residue, and a Furnace off a meteorite's
 TETROXIDE = 25
 # hydrogen run over a salt or oxide in a Steel Furnace for each sponge
 HYDROGEN = 100
@@ -314,7 +317,7 @@ def recipes():
     # ---- aqua regia: one part nitric acid to three of hydrochloric; the nitric acid oxidises the metal and the chloride
     # takes it into the liquor, which neither does alone
     mixing('aqua_regia', [fluid('nitric_acid', 250), fluid('hydrochloric_acid', 750)], [fluid('aqua_regia', 1000)])
-    # crude platinum dissolved in it, heated; osmium and iridium grains, and ruthenium with them, are left behind
+    # crude platinum dissolved in it, heated; its ruthenium, which no acid touches, is left behind
     mixing('platinum_liquor', [item('esoterra_core:platinum_nugget'), fluid('aqua_regia', LIQUOR)],
            [fluid('platinum_liquor', LIQUOR), {'item': 'esoterra_core:black_residue', 'chance': RESIDUE_CHANCE}],
            heat='heated')
@@ -347,16 +350,16 @@ def recipes():
         'ingredients': [item('esoterra_core:rhodium_salt'), fluid('hydrogen', HYDROGEN)],
         'results': [item('esoterra_core:rhodium_sponge'), fluid('hydrogen_chloride', 200)]})
 
-    # ---- the black residue: fused with soda ash and saltpetre, its osmium and ruthenium turn to salts that dissolve;
-    # chlorine in a vat oxidises them on to the tetroxides, which boil off, and the iridium stays behind as its oxide
+    # ---- the black residue: fused with soda ash and saltpetre, its ruthenium turns to a salt that dissolves; chlorine in
+    # a vat oxidises it on to the tetroxide, which boils off
     mixing('fused_residue', [item('esoterra_core:black_residue'), item('esoterra_core:soda_ash'),
                              item('esoterra_core:saltpetre')], [item('esoterra_core:fused_residue')], heat='heated')
-    G.recipe('vat_mixing/tetroxides', {
+    G.recipe('vat_mixing/ruthenium_tetroxide', {
         'type': 'esoterra_core:vat_mixing', 'processingTime': 200,
         'ingredients': [item('esoterra_core:fused_residue'), water(250), fluid('chlorine', 50)],
-        'results': [item('esoterra_core:iridium_oxide'), fluid('osmium_tetroxide', TETROXIDE),
-                    fluid('ruthenium_tetroxide', TETROXIDE)]})
-    # hydrogen takes their oxygen: OsO4 + 4 H2 -> Os + 4 H2O, and the same for ruthenium, and IrO2 + 2 H2 -> Ir + 2 H2O
+        'results': [fluid('ruthenium_tetroxide', TETROXIDE)]})
+    # hydrogen takes its oxygen, and that of a meteorite's osmium tetroxide and iridium oxide (gen_meteorites): RuO4 +
+    # 4 H2 -> Ru + 4 H2O, the same for osmium, and IrO2 + 2 H2 -> Ir + 2 H2O
     for metal in ('osmium', 'ruthenium'):
         steel_furnace(f'{metal}_powder', {
             'processingTime': 100,
@@ -461,12 +464,12 @@ def lang():
         # the residue
         'item.esoterra_core.black_residue': 'Black Residue',
         'item.esoterra_core.black_residue.tooltip.summary': (
-            'What _aqua regia_ can\'t touch: grains of _osmium_ and _iridium_, with _ruthenium_ in them. One crude '
-            'nugget in four leaves some. _Fuse_ it with _soda ash_ and _saltpetre_ in a heated basin.'),
+            'What _aqua regia_ can\'t touch of crude platinum: its _ruthenium_, in dark grains. One nugget in four leaves '
+            'some. _Fuse_ it with _soda ash_ and _saltpetre_ in a heated basin.'),
         'item.esoterra_core.fused_residue': 'Fused Residue',
         'item.esoterra_core.fused_residue.tooltip.summary': (
-            'Stir it with _water_ and _chlorine_ in a _vat_: its osmium and ruthenium come off as _tetroxides_, which '
-            'the vat keeps, and _iridium oxide_ is left. Keep the osmium\'s in its pipes.'),
+            'Stir it with _water_ and _chlorine_ in a _vat_: its ruthenium comes off as a golden _tetroxide_, which the '
+            'vat keeps. _Hydrogen_ in a _Hot Steel Furnace_ turns that to the metal.'),
         'item.esoterra_core.iridium_oxide': 'Iridium Oxide',
         'item.esoterra_core.iridium_oxide.tooltip.summary': (
             'Lay it in a _Steel Furnace_ at _Hot_ and run _hydrogen_ over it: the hydrogen takes its oxygen, and '

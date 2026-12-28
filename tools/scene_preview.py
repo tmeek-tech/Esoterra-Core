@@ -111,22 +111,30 @@ def matches(when, props):
     return all(str(props.get(k, '')).lower() in str(v).lower().split('|') for k, v in when.items())
 
 
-def state_models(assets, block, props):
-    """The models a block state draws: [(model id, x turn, y turn)]."""
+def look_at(x, y, z):
+    """A number for where a block stands, to pick among its looks: any, but always the same for the same place."""
+    h = (x * 73856093 ^ y * 19349663 ^ z * 83492791) & 0xffffffff
+    return (h ^ h >> 13) * 0x5bd1e995 >> 7 & 0xffff
+
+
+def state_models(assets, block, props, look=0):
+    """The models a block state draws: [(model id, x turn, y turn)]. Of a list of looks the game picks among by where
+    the block stands, the one numbered look (counted round)."""
     ns, path = L.split_id(block, 'minecraft')
     bs = assets.json(f'{ns}/blockstates/{path}.json')
     if not bs:
         return []
-    first = lambda v: v[0] if isinstance(v, list) else v
+    pick = lambda v: [m for m in v for _ in range(m.get('weight', 1))][look % sum(m.get('weight', 1) for m in v)] \
+        if isinstance(v, list) else v
     out = []
     for key, v in (bs.get('variants') or {}).items():
         pairs = [kv.split('=', 1) for kv in key.split(',') if kv]
         if all(str(props.get(k, '')).lower() == val.lower() for k, val in pairs):
-            out.append(first(v))
+            out.append(pick(v))
             break
     for part in bs.get('multipart', []):
         if matches(part.get('when'), props):
-            out.append(first(part['apply']))
+            out.append(pick(part['apply']))
     return [(m['model'], int(m.get('x', 0)), int(m.get('y', 0))) for m in out]
 
 
@@ -149,7 +157,7 @@ class Scene:
             if block.endswith(':air') or any(fnmatch.fnmatch(block, h) or fnmatch.fnmatch(block.split(':')[-1], h)
                                              for h in hide):
                 continue
-            for ident, bx, by in state_models(self.assets, block, props):
+            for ident, bx, by in state_models(self.assets, block, props, look_at(x, y, z)):
                 m = self.model(ident)
                 for el in m.elements:
                     for corners, *rest in L.element_quads(el, m, self.ns, bx, by):
