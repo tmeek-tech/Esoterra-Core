@@ -22,6 +22,7 @@ import com.mcremix.heat.HeatLevel;
 import com.mcremix.kiln.KilnProcessing;
 import com.mcremix.kiln.SteelFurnaceBlockEntity;
 import com.mcremix.kiln.SteelFurnaceFuels;
+import com.mcremix.ores.ElementCaves;
 import com.mcremix.platinum.PalladiumMembrane;
 import com.mcremix.platinum.PalladiumMembraneBlock;
 import com.mcremix.platinum.PalladiumMembraneBlockEntity;
@@ -94,8 +95,10 @@ public class PlatinumTests {
 		BasinRecipe regia = mixing(h, "aqua_regia");
 		h.assertTrue(takes(regia, Chemical.NITRIC_ACID.stack(250)) && takes(regia, Chemical.HYDROCHLORIC_ACID.stack(750))
 			&& gives(regia, Chemical.AQUA_REGIA, 1000), "a part nitric acid to three hydrochloric should be aqua regia");
-		BasinRecipe dissolved = mixing(h, "platinum_liquor");
-		h.assertTrue(takes(dissolved, ModAir.PLATINUM_NUGGET.get()) && takes(dissolved, Chemical.AQUA_REGIA.stack(250))
+		// out of Esoterra: Depths' platinum reef where its element caves are, which hold the other metals (ElementCavesTests)
+		boolean caves = ElementCaves.there();
+		BasinRecipe dissolved = mixing(h, caves ? "platinum_liquor_from_reef" : "platinum_liquor");
+		h.assertTrue(takes(dissolved, ModAir.PLATINUM_NUGGET.get()) == !caves && takes(dissolved, Chemical.AQUA_REGIA.stack(250))
 			&& gives(dissolved, Chemical.PLATINUM_LIQUOR, 250) && chance(dissolved, ModPlatinum.BLACK_RESIDUE.get()) == .25f
 			&& dissolved.getRequiredHeat() == HeatCondition.HEATED, "a crude nugget should dissolve heated in a quarter "
 				+ "bucket of aqua regia, leaving a black residue one time in four");

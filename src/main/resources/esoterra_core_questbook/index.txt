@@ -1,5 +1,5 @@
 # The quest book Esoterra: Core installs for FTB Quests, made by tools/gen_quests.py.
-book d8794736f3904010
+book f3709d8ffa58a3f5
 chapter_groups.snbt
 chapters/accelerator.snbt
 chapters/acids.snbt
@@ -20,3 +20,11 @@ chapters/radioactivity.snbt
 chapters/rare_earths.snbt
 chapters/steel.snbt
 data.snbt
+# where Esoterra: Depths' caves of single elements are, these in the place of those of the same names
+with_element_caves 0f04507741640eab
+with_element_caves/chapters/acids.snbt
+with_element_caves/chapters/electricity.snbt
+with_element_caves/chapters/hard_metals.snbt
+with_element_caves/chapters/pegmatites.snbt
+with_element_caves/chapters/periodic_table.snbt
+with_element_caves/chapters/radioactivity.snbt

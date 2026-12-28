@@ -15,6 +15,7 @@ import java.util.Map;
 import java.util.stream.Stream;
 
 import com.mcremix.McRemix;
+import com.mcremix.ores.ElementCaves;
 
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.loading.FMLPaths;
@@ -30,10 +31,17 @@ import net.minecraftforge.fml.loading.FMLPaths;
  * still matches its hash and no chapter was added: a book changed in FTB Quests' editor is left alone, as is a book
  * that came with a modpack (no marker) or one whose marker was deleted. Quest ids come from fixed keys in the
  * generator, so progress carries over when the book is replaced.
+ * <p>
+ * There are two books since 0.161.0: where Esoterra: Depths' caves of single elements are ({@link ElementCaves}), some
+ * elements are found and worked otherwise, and the chapters about them, in the folder {@value #CAVES}, take the places of
+ * those of the same names. Each book has a version of its own, so adding that mod to a game, or taking it out, brings the
+ * other book as an update does.
  */
 public final class QuestBook {
 	static final String RESOURCES = "/esoterra_core_questbook/";
 	static final String INDEX = "index.txt";
+	/** The folder of the files a game with the element caves has instead, and, in the index, the word before their version. */
+	static final String CAVES = "with_element_caves";
 	public static final String MARKER = "esoterra_core_book.txt";
 	/** The marker's name before 0.95.0, when the mod's id was mcremix: such a book is taken as this mod's own. */
 	public static final String OLD_MARKER = "mcremix_book.txt";
@@ -59,7 +67,7 @@ public final class QuestBook {
 			return;
 		Path folder = FMLPaths.CONFIGDIR.get().resolve("ftbquests").resolve("quests");
 		try {
-			switch (install(folder, QuestBook::resource)) {
+			switch (install(folder, QuestBook::resource, ElementCaves.there())) {
 				case INSTALLED -> McRemix.LOGGER.info("Installed the Esoterra: Core quest book in {}", folder);
 				case UPDATED -> McRemix.LOGGER.info("Updated the Esoterra: Core quest book in {}", folder);
 				case KEPT_CHANGED -> McRemix.LOGGER.info("The quest book in {} was changed after Esoterra: Core "
@@ -87,9 +95,12 @@ public final class QuestBook {
 		}
 	}
 
-	/** Installs or updates the book in {@code folder} from {@code source}, as the class comment says. */
-	public static Result install(Path folder, Source source) throws IOException {
-		Book book = Book.read(source);
+	/**
+	 * Installs or updates the book in {@code folder} from {@code source}, as the class comment says: the one for a game with
+	 * the element caves, or the one without.
+	 */
+	public static Result install(Path folder, Source source, boolean caves) throws IOException {
+		Book book = Book.read(source, caves);
 		Path marker = folder.resolve(MARKER);
 		Path oldMarker = folder.resolve(OLD_MARKER);
 		if (!Files.exists(marker) && Files.isRegularFile(oldMarker))
@@ -115,17 +126,23 @@ public final class QuestBook {
 
 	/** The book's files, by their paths in the book folder, and its version. */
 	public record Book(String version, Map<String, byte[]> files) {
-		public static Book read(Source source) throws IOException {
+		/** The book for a game with the element caves, or the one without. */
+		public static Book read(Source source, boolean caves) throws IOException {
 			String version = null;
 			Map<String, byte[]> files = new LinkedHashMap<>();
 			for (String line : new String(source.read(INDEX), StandardCharsets.UTF_8).split("\n")) {
 				line = line.strip();
 				if (line.isEmpty() || line.startsWith("#"))
 					continue;
+				boolean instead = line.startsWith(CAVES);
+				if (instead && !caves)
+					continue;
 				if (line.startsWith("book "))
 					version = line.substring(5).strip();
+				else if (line.startsWith(CAVES + " "))
+					version = line.substring(CAVES.length() + 1).strip();
 				else
-					files.put(line, source.read(line));
+					files.put(instead ? line.substring(CAVES.length() + 1) : line, source.read(line));
 			}
 			if (version == null || files.isEmpty())
 				throw new IOException("the quest book's index names no version or no files");

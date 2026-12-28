@@ -2,7 +2,7 @@
   "type": "create:mixing",
   "ingredients": [
     {
-      "item": "esoterra_core:lepidolite"
+      "tag": "esoterra_core:minerals/lepidolite"
     },
     {
       "fluid": "esoterra_core:sulfuric_acid",

@@ -9,6 +9,7 @@ import javax.annotation.Nullable;
 import org.joml.Matrix4f;
 
 import com.mcremix.ores.HiddenOreBlock;
+import com.mcremix.registry.ModTags;
 import com.mcremix.uv.UvLight;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -175,6 +176,8 @@ final class UvBeam {
 	private static final int TRIED = 4;
 	/** How bright a round light's violet is on the rock beside it, next to a lamp's. */
 	private static final float ROUND_VIOLET = 0.55f;
+	/** How strongly what gives off ultraviolet glows in its own, which reaches its skin from inside. */
+	private static final float OWN_LIGHT = 0.8f;
 
 	/**
 	 * Finds what small lights that shine all round them light between them. Each face takes the light of the one that lights
@@ -206,8 +209,9 @@ final class UvBeam {
 						if (block == null || block.state != state || block.open != open || scans - block.built >= REBUILD)
 							lit.put(key, block = build(level, pos.immutable(), state, open, block));
 						block.scan = scans;
+						float inside = state.is(ModTags.Blocks.GIVES_ULTRAVIOLET) ? power * OWN_LIGHT : 0;
 						for (Face face : block.faces)
-							shineRound(level, block, face, lights, reach, power);
+							shineRound(level, block, face, lights, reach, power, inside);
 					}
 		}
 		lit.values().removeIf(block -> block.scan != scans && !linger(level, block));
@@ -233,10 +237,10 @@ final class UvBeam {
 		return a.x != b.x ? a.x < b.x : a.z != b.z ? a.z < b.z : a.y < b.y;
 	}
 
-	private void shineRound(Level level, Lit block, Face face, List<Vec3> lights, double reach, float power) {
+	private void shineRound(Level level, Lit block, Face face, List<Vec3> lights, double reach, float power, float inside) {
 		System.arraycopy(face.seen, 0, face.was, 0, 4);
 		System.arraycopy(face.wash, 0, face.washed, 0, 4);
-		Arrays.fill(face.seen, 0);
+		Arrays.fill(face.seen, inside);
 		Arrays.fill(face.wash, 0);
 		double mx = (face.x[0] + face.x[1] + face.x[2] + face.x[3]) / 4, my = (face.y[0] + face.y[1] + face.y[2] + face.y[3]) / 4,
 			mz = (face.z[0] + face.z[1] + face.z[2] + face.z[3]) / 4;

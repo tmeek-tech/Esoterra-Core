@@ -317,7 +317,9 @@ def recipes():
     # ---- aqua regia: one part nitric acid to three of hydrochloric; the nitric acid oxidises the metal and the chloride
     # takes it into the liquor, which neither does alone
     mixing('aqua_regia', [fluid('nitric_acid', 250), fluid('hydrochloric_acid', 750)], [fluid('aqua_regia', 1000)])
-    # crude platinum dissolved in it, heated; its ruthenium, which no acid touches, is left behind
+    # crude platinum dissolved in it, heated; its ruthenium, which no acid touches, is left behind (where Esoterra:
+    # Depths' caves have a reef of platinum ore, this is what that does, and crude platinum is platinum alone:
+    # gen_element_caves)
     mixing('platinum_liquor', [item('esoterra_core:platinum_nugget'), fluid('aqua_regia', LIQUOR)],
            [fluid('platinum_liquor', LIQUOR), {'item': 'esoterra_core:black_residue', 'chance': RESIDUE_CHANCE}],
            heat='heated')
@@ -451,9 +453,9 @@ def lang():
         # aqua regia and the liquors
         'item.esoterra_core.aqua_regia_bucket.tooltip.summary': (
             'One part _nitric acid_ to three of _hydrochloric_: royal water, as it dissolves gold and _platinum_, which '
-            'neither acid touches alone. Stir _crude platinum_ into it in a heated basin.'),
+            'neither acid touches alone. Stir _platinum\'s ore_ into it in a heated basin.'),
         'item.esoterra_core.platinum_liquor_bucket.tooltip.summary': (
-            'Crude platinum dissolved in aqua regia: mostly _platinum_, with _palladium_ and a little _rhodium_. Stir '
+            'Platinum\'s ore dissolved in aqua regia: mostly _platinum_, with _palladium_ and a little _rhodium_. Stir '
             '_ammonium chloride_ into it to bring the platinum down.'),
         'item.esoterra_core.palladium_liquor_bucket.tooltip.summary': (
             'The liquor once its platinum is out. _Ammonia_ stirred through a bucket of it in a _vat_ brings down its '
@@ -464,8 +466,8 @@ def lang():
         # the residue
         'item.esoterra_core.black_residue': 'Black Residue',
         'item.esoterra_core.black_residue.tooltip.summary': (
-            'What _aqua regia_ can\'t touch of crude platinum: its _ruthenium_, in dark grains. One nugget in four leaves '
-            'some. _Fuse_ it with _soda ash_ and _saltpetre_ in a heated basin.'),
+            'What _aqua regia_ can\'t touch of platinum\'s ore: its _ruthenium_, in dark grains, one time in four. _Fuse_ '
+            'it with _soda ash_ and _saltpetre_ in a heated basin.'),
         'item.esoterra_core.fused_residue': 'Fused Residue',
         'item.esoterra_core.fused_residue.tooltip.summary': (
             'Stir it with _water_ and _chlorine_ in a _vat_: its ruthenium comes off as a golden _tetroxide_, which the '

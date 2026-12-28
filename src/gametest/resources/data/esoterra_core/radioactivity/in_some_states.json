@@ -1,0 +1,6 @@
+{
+  "blocks": {
+    "minecraft:sea_pickle": 0.5,
+    "minecraft:sea_pickle[pickles=4,waterlogged=false]": 3.0
+  }
+}

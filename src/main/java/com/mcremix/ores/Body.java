@@ -355,10 +355,16 @@ final class Body {
 
 	/** The block {@code what} makes of {@code old}, or null where {@code old} is not a rock it occurs in. */
 	BlockState place(int what, BlockState old) {
+		return place(what, old, ElementCaves.there());
+	}
+
+	/** The same, given whether there are caves that hold the minerals of a body such as this one ({@link ElementCaves}). */
+	BlockState place(int what, BlockState old, boolean caves) {
 		Spec s = spec;
 		if (s.matrix != null) {
 			BlockState rock = s.matrix.place(old);
-			if (rock == null || what == ROCK)
+			// barren where the element caves hold its crystals
+			if (rock == null || what == ROCK || caves && s.inElementCaves)
 				return rock;
 			// a pegmatite's lepidolite through it and pollucite at its heart (0.128.0), in its own rock as its spodumene
 			Mineral mineral = what == ACCESSORY && s.accessory != null ? s.accessory

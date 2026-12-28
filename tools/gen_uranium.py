@@ -401,7 +401,7 @@ def recipes():
     # ---- uranium (cards 95, 96). Uraninite in sulfuric acid, a little bleach raising U4+ to the uranyl ion that
     # dissolves (UO2 + 2 H+ + ClO- -> UO2^2+ + Cl- + H2O), giving off the helium its decay has left in it; carnotite's
     # uranium is already uranyl, and its vanadium comes out with it
-    mixing('uranium_liquor', [item('esoterra_core:uraninite'), fluid('sulfuric_acid', LEACH), fluid('bleach', 50)],
+    mixing('uranium_liquor', [G.mineral('uraninite'), fluid('sulfuric_acid', LEACH), fluid('bleach', 50)],
            [fluid('uranium_liquor', LEACH), {'item': 'esoterra_core:uranium_leach_residue', 'chance': 0.5},
             fluid('helium', HELIUM)])
     mixing('uranium_liquor_from_carnotite', [item('esoterra_core:carnotite'), fluid('sulfuric_acid', LEACH)],

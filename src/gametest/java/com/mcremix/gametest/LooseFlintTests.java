@@ -19,6 +19,7 @@ import com.mcremix.flint.Knapping;
 import com.mcremix.flint.LooseFlintBlock;
 import com.mcremix.flint.LooseFlintFeature;
 import com.mcremix.registry.ModFeatures;
+import com.mcremix.registry.ModTags;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -251,6 +252,10 @@ public class LooseFlintTests {
 		h.assertTrue(LooseFlintFeature.floors(h.getLevel(), h.absolutePos(p(3, top, 2))).isEmpty(),
 			"floors of planks, dirt and sand should be no floors, found "
 				+ LooseFlintFeature.floors(h.getLevel(), h.absolutePos(p(3, top, 2))).stream().map(h::relativePos).toList());
+		// (whatever other mods add to it: with Esoterra: Depths its caves' dirt, clay and ores once counted)
+		for (Block no : new Block[] { Blocks.DIRT, Blocks.CLAY, Blocks.MOSS_BLOCK, Blocks.SAND, Blocks.COAL_ORE,
+			Blocks.DEEPSLATE_IRON_ORE, Blocks.OAK_PLANKS })
+			h.assertFalse(no.defaultBlockState().is(ModTags.Blocks.LOOSE_FLINT_GROUND), no + " should hold no flint");
 		h.assertTrue(LooseFlintFeature.share(LooseFlintFeature.SHALLOWEST - 1) == 0
 			&& LooseFlintFeature.share(LooseFlintFeature.SHALLOWEST) == 1
 			&& LooseFlintFeature.share(LooseFlintFeature.FULL_DEPTH) == 1

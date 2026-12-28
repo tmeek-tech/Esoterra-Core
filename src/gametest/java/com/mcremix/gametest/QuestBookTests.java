@@ -19,6 +19,7 @@ import java.util.stream.Stream;
 
 import com.mcremix.McRemix;
 import com.mcremix.compat.QuestBook;
+import com.mcremix.ores.ElementCaves;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 
 import net.minecraft.commands.arguments.blocks.BlockStateParser;
@@ -79,11 +80,22 @@ public class QuestBookTests {
 	 * any structure tag a quest wants has structures in it (none since the ruins chapter went, 0.94.0), every dimension a
 	 * quest sends you to is in the game (the moon's), every picture a chapter or quest shows is in the mod (0.120.0's
 	 * Periodic Table squares), every advancement a quest waits on is loaded (an element's, earned by holding it), and
-	 * every quest a quest waits on, or a picture opens, is in the book.
+	 * every quest a quest waits on, or a picture opens, is in the book. So for the book of a game with Esoterra: Depths'
+	 * element caves as well (0.161.0), whose blocks are only looked for in one.
 	 */
 	@GameTest(template = GT.PLATFORM)
 	public static void questBookNamesThingsThatExist(GameTestHelper h) throws IOException {
-		QuestBook.Book book = QuestBook.Book.read(QuestBook::resource);
+		for (boolean caves : new boolean[] { false, true })
+			namesThingsThatExist(h, QuestBook.Book.read(QuestBook::resource, caves));
+		h.succeed();
+	}
+
+	/** Whether an id is one of Esoterra: Depths' in a game without its element caves, which nothing can be said of. */
+	private static boolean elsewhere(String id) {
+		return id.startsWith(ElementCaves.DEPTHS + ":") && !ElementCaves.there();
+	}
+
+	private static void namesThingsThatExist(GameTestHelper h, QuestBook.Book book) throws IOException {
 		h.assertTrue(book.files().keySet().stream().filter(n -> n.startsWith("chapters/")).count() >= 10,
 			"the book should have its chapters");
 		Set<String> ids = new HashSet<>(), wanted = new HashSet<>();
@@ -95,8 +107,8 @@ public class QuestBookTests {
 				h.assertTrue(!item.contains(":textures/"),
 					name + " names a picture as an item (it goes on a ftbquests:custom_icon): " + item);
 				ResourceLocation id = ResourceLocation.tryParse(item);
-				h.assertTrue(id != null && ForgeRegistries.ITEMS.containsKey(id)
-					&& ForgeRegistries.ITEMS.getValue(id) != Items.AIR, name + " names an item that doesn't exist: " + item);
+				h.assertTrue(id != null && (elsewhere(item) || ForgeRegistries.ITEMS.containsKey(id)
+					&& ForgeRegistries.ITEMS.getValue(id) != Items.AIR), name + " names an item that doesn't exist: " + item);
 			}
 			List<String> types = all(OBSERVE_TYPE, text), targets = all(TO_OBSERVE, text);
 			h.assertTrue(types.size() == targets.size(), name + " should give each observation one thing to look at");
@@ -104,10 +116,14 @@ public class QuestBookTests {
 				String target = targets.get(i);
 				if (target.startsWith("#")) {
 					h.assertTrue(types.get(i).equals("1"), name + " should look for " + target + " as a block tag");
+					if (elsewhere(target.substring(1)))
+						continue;
 					var tag = BuiltInRegistries.BLOCK.getTag(TagKey.create(Registries.BLOCK, new ResourceLocation(target.substring(1))));
 					h.assertTrue(tag.isPresent() && tag.get().size() > 0, name + " looks for an empty block tag: " + target);
 				} else {
 					h.assertTrue(types.get(i).equals("2"), name + " should look for " + target + " as a block state");
+					if (elsewhere(target))
+						continue;
 					try {
 						BlockStateParser.parseForBlock(BuiltInRegistries.BLOCK.asLookup(), target, false);
 					} catch (CommandSyntaxException e) {
@@ -158,7 +174,56 @@ public class QuestBookTests {
 		h.assertTrue(advancements >= 21, "the Periodic Table should tick off every element in reach, not " + advancements);
 		wanted.removeAll(ids);
 		h.assertTrue(wanted.isEmpty(), "quests wait on quests that aren't in the book: " + wanted);
+	}
+
+	/**
+	 * The two books (0.161.0): the one for a game without the element caves never speaks of Esoterra: Depths' blocks, and the
+	 * one with them has the same chapters and every quest of the other's under the same id, so that progress carries over
+	 * when a game gains or loses the caves, with a few quests of its own. Each takes the other's place as an update does.
+	 */
+	@GameTest(template = GT.PLATFORM)
+	public static void theElementCavesHaveABookOfTheirOwn(GameTestHelper h) throws IOException {
+		QuestBook.Book plain = QuestBook.Book.read(QuestBook::resource, false), caves = QuestBook.Book.read(QuestBook::resource, true);
+		h.assertTrue(plain.files().keySet().equals(caves.files().keySet()), "both books should have the same files, and not "
+			+ plain.files().keySet() + " and " + caves.files().keySet());
+		h.assertFalse(plain.version().equals(caves.version()), "each book should have a version of its own");
+		Set<String> ids = ids(plain), withCaves = ids(caves);
+		h.assertTrue(withCaves.containsAll(ids) && withCaves.size() > ids.size(),
+			"the caves' book should have every quest of the other, and more");
+		String depths = "\"" + ElementCaves.DEPTHS + ":";
+		int chapters = 0;
+		for (Map.Entry<String, byte[]> file : plain.files().entrySet()) {
+			h.assertFalse(new String(file.getValue(), StandardCharsets.UTF_8).contains(depths),
+				file.getKey() + " should not ask for Esoterra: Depths' blocks without it");
+			if (new String(caves.files().get(file.getKey()), StandardCharsets.UTF_8).contains(depths))
+				chapters++;
+		}
+		h.assertTrue(chapters >= 4, "with the caves, the chapters about their elements should ask for their blocks, not " + chapters);
+
+		Path tmp = Files.createTempDirectory("esoterra_core_questbooks");
+		try {
+			for (boolean there : new boolean[] { true, false, true }) {
+				QuestBook.Result result = QuestBook.install(tmp, QuestBook::resource, there);
+				h.assertTrue(result == QuestBook.Result.UPDATED || result == QuestBook.Result.INSTALLED,
+					"one book should take the other's place, not " + result);
+				for (Map.Entry<String, byte[]> file : (there ? caves : plain).files().entrySet())
+					h.assertTrue(Arrays.equals(Files.readAllBytes(tmp.resolve(file.getKey())), file.getValue()),
+						file.getKey() + " should be that book's");
+				h.assertTrue(QuestBook.install(tmp, QuestBook::resource, there) == QuestBook.Result.UP_TO_DATE,
+					"the same book should be left be");
+			}
+		} finally {
+			try (Stream<Path> walk = Files.walk(tmp)) {
+				walk.sorted(Comparator.reverseOrder()).forEach(p -> p.toFile().delete());
+			}
+		}
 		h.succeed();
+	}
+
+	private static Set<String> ids(QuestBook.Book book) {
+		Set<String> ids = new HashSet<>();
+		book.files().values().forEach(file -> ids.addAll(all(ID, new String(file, StandardCharsets.UTF_8))));
+		return ids;
 	}
 
 	/**
@@ -170,20 +235,20 @@ public class QuestBookTests {
 	public static void questBookInstallsOnlyOverItsOwnUnchangedBook(GameTestHelper h) throws IOException {
 		Path tmp = Files.createTempDirectory("esoterra_core_questbook");
 		try {
-			QuestBook.Book book = QuestBook.Book.read(QuestBook::resource);
+			QuestBook.Book book = QuestBook.Book.read(QuestBook::resource, false);
 			Path a = tmp.resolve("a"), marker = a.resolve(QuestBook.MARKER);
-			h.assertTrue(QuestBook.install(a, QuestBook::resource) == QuestBook.Result.INSTALLED, "an empty folder should get the book");
+			h.assertTrue(QuestBook.install(a, QuestBook::resource, false) == QuestBook.Result.INSTALLED, "an empty folder should get the book");
 			for (Map.Entry<String, byte[]> file : book.files().entrySet())
 				h.assertTrue(Arrays.equals(Files.readAllBytes(a.resolve(file.getKey())), file.getValue()), file.getKey() + " should be written");
 			h.assertTrue(Files.isRegularFile(marker), "the marker should be written");
-			h.assertTrue(QuestBook.install(a, QuestBook::resource) == QuestBook.Result.UP_TO_DATE, "the same version should be left be");
+			h.assertTrue(QuestBook.install(a, QuestBook::resource, false) == QuestBook.Result.UP_TO_DATE, "the same version should be left be");
 
 			// an earlier version, untouched, with a chapter this one doesn't have
 			byte[] old = "{ }\n".getBytes(StandardCharsets.UTF_8);
 			Files.write(a.resolve("chapters/gone.snbt"), old);
 			Files.writeString(marker, Files.readString(marker).replace("book " + book.version(), "book 0")
 				+ sha1(old) + " chapters/gone.snbt\n");
-			h.assertTrue(QuestBook.install(a, QuestBook::resource) == QuestBook.Result.UPDATED, "an unchanged earlier version should be updated");
+			h.assertTrue(QuestBook.install(a, QuestBook::resource, false) == QuestBook.Result.UPDATED, "an unchanged earlier version should be updated");
 			h.assertTrue(!Files.exists(a.resolve("chapters/gone.snbt")), "a chapter the new book doesn't have should go");
 			h.assertTrue(Files.readString(marker).contains("book " + book.version()), "the marker should name the new version");
 
@@ -191,34 +256,34 @@ public class QuestBookTests {
 			String someChapter = book.files().keySet().stream().filter(n -> n.startsWith("chapters/")).findFirst().orElseThrow();
 			Files.writeString(a.resolve(someChapter), "\n", StandardCharsets.UTF_8, java.nio.file.StandardOpenOption.APPEND);
 			Files.writeString(marker, Files.readString(marker).replace("book " + book.version(), "book 0"));
-			h.assertTrue(QuestBook.install(a, QuestBook::resource) == QuestBook.Result.KEPT_CHANGED, "a changed book should be kept");
+			h.assertTrue(QuestBook.install(a, QuestBook::resource, false) == QuestBook.Result.KEPT_CHANGED, "a changed book should be kept");
 			h.assertTrue(!Arrays.equals(Files.readAllBytes(a.resolve(someChapter)), book.files().get(someChapter)), "the change should stay");
 
 			// an unchanged book installed before 0.95.0, whose marker has the mod's old id in its name
 			Path f = tmp.resolve("f");
-			QuestBook.install(f, QuestBook::resource);
+			QuestBook.install(f, QuestBook::resource, false);
 			Files.writeString(f.resolve(QuestBook.OLD_MARKER), Files.readString(f.resolve(QuestBook.MARKER)).replace("book " + book.version(), "book 0"));
 			Files.delete(f.resolve(QuestBook.MARKER));
-			h.assertTrue(QuestBook.install(f, QuestBook::resource) == QuestBook.Result.UPDATED, "a book under the old marker should be updated");
+			h.assertTrue(QuestBook.install(f, QuestBook::resource, false) == QuestBook.Result.UPDATED, "a book under the old marker should be updated");
 			h.assertTrue(Files.isRegularFile(f.resolve(QuestBook.MARKER)) && !Files.exists(f.resolve(QuestBook.OLD_MARKER)), "the marker should take its new name");
 
 			// an earlier version with a chapter someone added
 			Path c = tmp.resolve("c");
-			QuestBook.install(c, QuestBook::resource);
+			QuestBook.install(c, QuestBook::resource, false);
 			Files.writeString(c.resolve(QuestBook.MARKER), Files.readString(c.resolve(QuestBook.MARKER)).replace("book " + book.version(), "book 0"));
 			Files.writeString(c.resolve("chapters/added.snbt"), "{ }\n");
-			h.assertTrue(QuestBook.install(c, QuestBook::resource) == QuestBook.Result.KEPT_CHANGED, "a book with an added chapter should be kept");
+			h.assertTrue(QuestBook.install(c, QuestBook::resource, false) == QuestBook.Result.KEPT_CHANGED, "a book with an added chapter should be kept");
 
 			// someone else's book, and FTB Quests' own empty book
 			Path b = tmp.resolve("b");
 			Files.createDirectories(b.resolve("chapters"));
 			Files.writeString(b.resolve("chapters/mine.snbt"), "{ }\n");
-			h.assertTrue(QuestBook.install(b, QuestBook::resource) == QuestBook.Result.KEPT_OTHER, "another book should be kept");
+			h.assertTrue(QuestBook.install(b, QuestBook::resource, false) == QuestBook.Result.KEPT_OTHER, "another book should be kept");
 			h.assertTrue(!Files.exists(b.resolve(QuestBook.MARKER)), "another book should get no marker");
 			Path e = tmp.resolve("e");
 			Files.createDirectories(e);
 			Files.writeString(e.resolve("data.snbt"), "{ }\n");
-			h.assertTrue(QuestBook.install(e, QuestBook::resource) == QuestBook.Result.INSTALLED, "FTB Quests' empty book should be filled");
+			h.assertTrue(QuestBook.install(e, QuestBook::resource, false) == QuestBook.Result.INSTALLED, "FTB Quests' empty book should be filled");
 
 			// a marker naming a file outside the folder
 			Path d = tmp.resolve("d"), outside = tmp.resolve("outside.txt");
@@ -227,7 +292,7 @@ public class QuestBookTests {
 			Files.writeString(d.resolve(QuestBook.MARKER), "book 0\n" + sha1(old) + " ../outside.txt\n");
 			boolean refused = false;
 			try {
-				QuestBook.install(d, QuestBook::resource);
+				QuestBook.install(d, QuestBook::resource, false);
 			} catch (IOException ex) {
 				refused = true;
 			}

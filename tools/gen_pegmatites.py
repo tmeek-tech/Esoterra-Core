@@ -358,7 +358,7 @@ def recipes():
     # ---- lithium: spodumene fired Searing (near 1,050 °C its crystals turn to a looser form acid can open), leached in
     # sulfuric acid (Li2O.Al2O3.4SiO2 + H2SO4 -> Li2SO4 + the rest), soda ash bringing the carbonate down (Li2SO4 +
     # Na2CO3 -> Li2CO3 + Na2SO4), hydrochloric acid turning it to the chloride, and the molten chloride split by a current
-    G.firing('roasted_spodumene', item('esoterra_core:spodumene'), 'esoterra_core:roasted_spodumene', 'searing', 200)
+    G.firing('roasted_spodumene', G.mineral('spodumene'), 'esoterra_core:roasted_spodumene', 'searing', 200)
     mixing('lithium_liquor', [item('esoterra_core:roasted_spodumene'), fluid('sulfuric_acid', LEACH)],
            [fluid('lithium_liquor', LEACH)], heat='heated')
     mixing('lithium_carbonate', [fluid('lithium_liquor', LEACH), item('esoterra_core:soda_ash')],
@@ -388,7 +388,7 @@ def recipes():
     # its liquor settling out a mixed alum of potassium and rubidium and giving back the lithium in it; that alum
     # dissolved again and settled once more, the rubidium alum coming out first as the less soluble. Pollucite's caesium
     # alum, the least soluble of all, settles out of its liquor at once
-    mixing('lepidolite_liquor', [item('esoterra_core:lepidolite'), fluid('sulfuric_acid', LEACH)],
+    mixing('lepidolite_liquor', [G.mineral('lepidolite'), fluid('sulfuric_acid', LEACH)],
            [fluid('lepidolite_liquor', LEACH)], heat='heated')
     settling('mixed_alum', [fluid('lepidolite_liquor', LEACH)],
              [item('esoterra_core:mixed_alum'), fluid('lithium_liquor', 100)])
@@ -396,7 +396,7 @@ def recipes():
            heat='heated')
     settling('rubidium_alum', [fluid('alum_liquor', LEACH)],
              [item('esoterra_core:rubidium_alum'), item('esoterra_core:potash_alum')])
-    mixing('pollucite_liquor', [item('esoterra_core:pollucite'), fluid('sulfuric_acid', LEACH)],
+    mixing('pollucite_liquor', [G.mineral('pollucite'), fluid('sulfuric_acid', LEACH)],
            [fluid('pollucite_liquor', LEACH)], heat='heated')
     settling('caesium_alum', [fluid('pollucite_liquor', LEACH)], [item('esoterra_core:caesium_alum')])
     # potash alum fired gives off its sulfur as sulfur trioxide and leaves alumina with potassium sulfate in it, as

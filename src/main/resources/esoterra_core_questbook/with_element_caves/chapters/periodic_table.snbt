@@ -1,0 +1,3870 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "periodic_table"
+	group: ""
+	icon: {
+		Count: 1b
+		id: "ftbquests:custom_icon"
+		tag: {
+			Icon: "esoterra_core:textures/gui/periodic_table/table.png"
+		}
+	}
+	id: "79B8545F6888D8C5"
+	images: [ ]
+	order_index: 17
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: [ ]
+			description: [
+				"Everything in this book is on the way to one goal: every element on the periodic table. Hold any pure form of one, an ingot, a crystal, a bucket of its melt, a flask of it, and its square ticks itself off. Compounds don't count: salt isn't sodium."
+				""
+				"Gases slip through your fingers, so seal them. A Pressurizer turned to seal, over &6Hot&r heat, draws a glass bottle shut round a millibucket of any gas piped into its vessel: an ampoule to keep."
+				""
+				"&7An element's tooltip draws its atom.&r"
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/table.png"
+				}
+			}
+			id: "4EC7D1BB5EE07E70"
+			rewards: [ ]
+			shape: "hexagon"
+			size: 1.5d
+			subtitle: "Collect every element"
+			tasks: [
+				{
+					id: "35515E4FC71AC192"
+					title: "Got it"
+					type: "checkmark"
+				}
+			]
+			title: "The Periodic Table"
+			x: 5.4d
+			y: 1.08d
+		}
+		{
+			dependencies: [
+				"4EC7D1BB5EE07E70"
+			]
+			description: [
+				"Hydrogen to oganesson, every square on the table ticked. When the last one ticks, the credits roll."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/every.png"
+				}
+			}
+			id: "2088082EFC6C9BB2"
+			rewards: [ ]
+			shape: "hexagon"
+			size: 1.5d
+			subtitle: "All 118"
+			tasks: [
+				{
+					advancement: "esoterra_core:every_element"
+					criterion: ""
+					icon: {
+						Count: 1b
+						id: "ftbquests:custom_icon"
+						tag: {
+							Icon: "esoterra_core:textures/gui/periodic_table/every.png"
+						}
+					}
+					id: "79214A736701547B"
+					title: "Hold every element"
+					type: "advancement"
+				}
+			]
+			title: "Every Element"
+			x: 8.64d
+			y: 1.08d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Split salt water with a current and hydrogen bubbles off one electrode. Its name means water-maker: burn it and water is all you get."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/hydrogen.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "0E8B61190666619F"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "1 · Nonmetal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/hydrogen"
+					criterion: ""
+					icon: "esoterra_core:hydrogen_ampoule"
+					id: "063D978866C97C50"
+					title: "Hold any pure hydrogen"
+					type: "advancement"
+				}
+			]
+			title: "Hydrogen"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Pitchblende leached in a vat lets a little out, as a uranium mineral did for the first helium found on Earth, in 1895, and moon dust fired &bBlazing&r gives off helium-3. It's named for the Sun, where its yellow line turned up 27 years before."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/helium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "6853C23B7CF0DF75"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "2 · Noble gas"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/helium"
+					criterion: ""
+					icon: "esoterra_core:helium_ampoule"
+					id: "2FA87F84C7F1FF3A"
+					title: "Hold any pure helium"
+					type: "advancement"
+				}
+			]
+			title: "Helium"
+			x: 18.36d
+			y: 0.0d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Kunzite gives it up, split out of its molten chloride. The lightest metal of all, it floats even on the oil that sodium and potassium are kept under."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/lithium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "2EAA21BF62D8EF61"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "3 · Alkali metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/lithium"
+					criterion: ""
+					icon: "esoterra_core:lithium_ingot"
+					id: "7D21EEF84D94871E"
+					title: "Hold any pure lithium"
+					type: "advancement"
+				}
+			]
+			title: "Lithium"
+			x: 0.0d
+			y: 1.08d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Emerald is a kind of beryl, the stone beryllium is named for and won from. The James Webb Space Telescope's 18 mirror segments are beryllium under gold, as it barely changes shape in the deep cold of space."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/beryllium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "002CD808259FA8AB"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "4 · Alkaline earth metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/beryllium"
+					criterion: ""
+					icon: "esoterra_core:beryllium_pebbles"
+					id: "24145FD1BFFA26C7"
+					title: "Hold any pure beryllium"
+					type: "advancement"
+				}
+			]
+			title: "Beryllium"
+			x: 1.08d
+			y: 1.08d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Magnesium takes boron oxide's oxygen and leaves a brown powder. The oxide is what lets borosilicate glass take the jump from a cold fridge into a hot oven that cracks ordinary glass."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/boron.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "22F0EC65F8C12699"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "5 · Metalloid"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/boron"
+					criterion: ""
+					icon: "esoterra_core:boron"
+					id: "51FD37F88FAC242C"
+					title: "Hold any pure boron"
+					type: "advancement"
+				}
+			]
+			title: "Boron"
+			x: 12.96d
+			y: 1.08d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Coal and coke are mostly carbon, but not pure. A diamond is: in 1796 one was burned and gave off the same gas as charcoal, weight for weight. So is the graphite a carbon electrode is baked into."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/carbon.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "0F3D9B56D861A0CF"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "6 · Nonmetal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/carbon"
+					criterion: ""
+					icon: "minecraft:diamond"
+					id: "08C380FAFDDAE289"
+					title: "Hold any pure carbon"
+					type: "advancement"
+				}
+			]
+			title: "Carbon"
+			x: 14.04d
+			y: 1.08d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Nearly four fifths of the air is nitrogen, the part that, when it was found in 1772, kept neither a candle burning nor a mouse alive. The air column splits it out of liquid air."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/nitrogen.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "283E0704C6AA2533"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "7 · Nonmetal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/nitrogen"
+					criterion: ""
+					icon: "esoterra_core:nitrogen_ampoule"
+					id: "31521F8DD576E8A6"
+					title: "Hold any pure nitrogen"
+					type: "advancement"
+				}
+			]
+			title: "Nitrogen"
+			x: 15.12d
+			y: 1.08d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"The air column splits oxygen out of liquid air: the fifth of the air every fire burns on. One of the two chemists who found it in the 1770s called it fire air."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/oxygen.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "7D2058A35FFF5ABA"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "8 · Nonmetal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/oxygen"
+					criterion: ""
+					icon: "esoterra_core:oxygen_ampoule"
+					id: "71696856F8725CBF"
+					title: "Hold any pure oxygen"
+					type: "advancement"
+				}
+			]
+			title: "Oxygen"
+			x: 16.2d
+			y: 1.08d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"A current splits it out of potassium bifluoride, as it was first isolated in 1886, after seventy years of tries that poisoned many of the chemists making them. It's named for fluorite, from the Latin for flow: smelters added the stone to help ores melt."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/fluorine.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "58C39524663BA2E3"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "9 · Halogen"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/fluorine"
+					criterion: ""
+					icon: "esoterra_core:fluorine_cylinder"
+					id: "7F068288078509AB"
+					title: "Hold any pure fluorine"
+					type: "advancement"
+				}
+			]
+			title: "Fluorine"
+			x: 17.28d
+			y: 1.08d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"A trace of neon gathers at the very top of the air column. It was found the same way, boiling off liquid air in 1898, and the first current put through it lit the tube crimson."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/neon.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "49C8E5FBD6E64DD1"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "10 · Noble gas"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/neon"
+					criterion: ""
+					icon: "esoterra_core:neon_ampoule"
+					id: "579ABF9484492A4F"
+					title: "Hold any pure neon"
+					type: "advancement"
+				}
+			]
+			title: "Neon"
+			x: 18.36d
+			y: 1.08d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"The Electrolyser splits molten salt into chlorine and molten sodium, much as sodium was first freed in 1807: by a current through molten caustic soda. Keep a bucket of it molten."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/sodium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "6AB30AACC277DE34"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "11 · Alkali metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/sodium"
+					criterion: ""
+					icon: "esoterra_core:molten_sodium_bucket"
+					id: "74B21A451D66B02B"
+					title: "Hold any pure sodium"
+					type: "advancement"
+				}
+			]
+			title: "Sodium"
+			x: 0.0d
+			y: 2.16d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Bittern, left when salt boils out of the sea, is rich in it. It burns a blinding white, which early photographers set off in a flash to light their pictures."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/magnesium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "53E3BA98B1429F7E"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "12 · Alkaline earth metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/magnesium"
+					criterion: ""
+					icon: "esoterra_core:magnesium_ingot"
+					id: "1536AAC5A047DFF2"
+					title: "Hold any pure magnesium"
+					type: "advancement"
+				}
+			]
+			title: "Magnesium"
+			x: 1.08d
+			y: 2.16d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"The commonest metal in the ground, and one of the last people learned to free: alumina from bauxite, split by the Electrolyser."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/aluminium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "2FB97849942AA639"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "13 · Post-transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/aluminium"
+					criterion: ""
+					icon: "esoterra_core:aluminium_ingot"
+					id: "722F8D40FC1F5B29"
+					title: "Hold any pure aluminium"
+					type: "advancement"
+				}
+			]
+			title: "Aluminium"
+			x: 12.96d
+			y: 2.16d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"After oxygen, silicon is the commonest element in the ground, nearly all of it locked up with oxygen as quartz and sand. The Arc Furnace pulls it free with coke, and a wafer is silicon too."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/silicon.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "5A2953D8C5EF1E47"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "14 · Metalloid"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/silicon"
+					criterion: ""
+					icon: "esoterra_core:polysilicon"
+					id: "53D84F949FEDA7CA"
+					title: "Hold any pure silicon"
+					type: "advancement"
+				}
+			]
+			title: "Silicon"
+			x: 14.04d
+			y: 2.16d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"The Arc Furnace drives phosphorus out of bone meal. It was first boiled down from urine in 1669, and the white kind glowed in the dark, which is all its name means: light-bearer. The red kind you make is calmer."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/phosphorus.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "271C5495EC639FF1"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "15 · Nonmetal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/phosphorus"
+					criterion: ""
+					icon: "esoterra_core:red_phosphorus"
+					id: "0CCE087EA3D4C0C3"
+					title: "Hold any pure phosphorus"
+					type: "advancement"
+				}
+			]
+			title: "Phosphorus"
+			x: 15.12d
+			y: 2.16d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Brimstone, the burning stone: yellow sulfur crusts the rock round deep lava, and sour gas gives up more when it's cleaned."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/sulfur.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "60C82DE27552988F"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "16 · Nonmetal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/sulfur"
+					criterion: ""
+					icon: "esoterra_core:sulfur"
+					id: "4639349DF5F9AB0B"
+					title: "Hold any pure sulfur"
+					type: "advancement"
+				}
+			]
+			title: "Sulfur"
+			x: 16.2d
+			y: 2.16d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Split salt water and chlorine comes off the other electrode, yellow-green and choking. It was first made in 1774 but taken for a compound for 36 years, until it was shown to be an element and named for its colour."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/chlorine.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "7C3D3CF881280057"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "17 · Halogen"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/chlorine"
+					criterion: ""
+					icon: "esoterra_core:chlorine_ampoule"
+					id: "60390B11127B1991"
+					title: "Hold any pure chlorine"
+					type: "advancement"
+				}
+			]
+			title: "Chlorine"
+			x: 17.28d
+			y: 2.16d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"The air column splits argon out of liquid air. It's the third gas of the air, after nitrogen and oxygen, with more than twenty times as much of it as carbon dioxide."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/argon.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "52853E1EF94EDA07"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "18 · Noble gas"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/argon"
+					criterion: ""
+					icon: "esoterra_core:argon_ampoule"
+					id: "1F395BE6F30AE407"
+					title: "Hold any pure argon"
+					type: "advancement"
+				}
+			]
+			title: "Argon"
+			x: 18.36d
+			y: 2.16d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Molten sodium boils it out of sylvite. It's named for potash, plant ashes soaked in pots, and in 1807 it was the first metal ever freed by a current: beads like mercury, some bursting into flame as they formed."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/potassium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "0354B24572EBC603"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "19 · Alkali metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/potassium"
+					criterion: ""
+					icon: "esoterra_core:molten_potassium_bucket"
+					id: "6EF3552E4E1B40DF"
+					title: "Hold any pure potassium"
+					type: "advancement"
+				}
+			]
+			title: "Potassium"
+			x: 0.0d
+			y: 3.24d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Limestone, chalk and bone are full of it, though the metal wasn't seen until 1808. It's named for calx, Latin for lime, and it's the most common metal in your body."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/calcium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "4D2263BF68CD629D"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "20 · Alkaline earth metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/calcium"
+					criterion: ""
+					icon: "esoterra_core:calcium_ingot"
+					id: "053CDAA963298485"
+					title: "Hold any pure calcium"
+					type: "advancement"
+				}
+			]
+			title: "Calcium"
+			x: 1.08d
+			y: 3.24d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Red mud, what's left of bauxite once its alumina is out, holds a trace a short bank finds. Mendeleev left a gap for it in 1871 and guessed its weight; found eight years later in Scandinavia, it fit almost exactly."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/scandium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "3EBE9E73FD83C6E7"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "21 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/scandium"
+					criterion: ""
+					icon: "esoterra_core:scandium_button"
+					id: "0A4AAA15B50E2167"
+					title: "Hold any pure scandium"
+					type: "advancement"
+				}
+			]
+			title: "Scandium"
+			x: 2.16d
+			y: 3.24d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Melted down from sponge, deep in the titanium chain. It was named in 1795 for the Titans of Greek myth, by the same chemist who had named uranium six years before."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/titanium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "75F1A5EFE12569D0"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "22 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/titanium"
+					criterion: ""
+					icon: "esoterra_core:titanium_ingot"
+					id: "75C8C9EDB4C4C178"
+					title: "Hold any pure titanium"
+					type: "advancement"
+				}
+			]
+			title: "Titanium"
+			x: 3.24d
+			y: 3.24d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Iron ore carries a trace of it into the converter's slag, and thermite frees it from its oxide. It was named in 1830 for Vanadís, a Norse goddess of beauty, for the many colours of its salts."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/vanadium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "782395CFD5868C98"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "23 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/vanadium"
+					criterion: ""
+					icon: "esoterra_core:vanadium_button"
+					id: "234ACF8A00B1147B"
+					title: "Hold any pure vanadium"
+					type: "advancement"
+				}
+			]
+			title: "Vanadium"
+			x: 4.32d
+			y: 3.24d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Thermite frees it from chrome green oxide. It's named from the Greek for colour, after its bright salts, and a trace of it is what makes a ruby red and an emerald green."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/chromium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "41D2E5BD30809FB5"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "24 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/chromium"
+					criterion: ""
+					icon: "esoterra_core:chromium_button"
+					id: "7DB913E28F984633"
+					title: "Hold any pure chromium"
+					type: "advancement"
+				}
+			]
+			title: "Chromium"
+			x: 5.4d
+			y: 3.24d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Leached out of nodules off the deep sea floor, and nearly all of it goes into steel. Its name and magnesium's both come from magnesia, an old name for a black stone and a white one."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/manganese.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "6ACA615FACF1CB38"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "25 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/manganese"
+					criterion: ""
+					icon: "esoterra_core:manganese_button"
+					id: "1B88744F38F07BC0"
+					title: "Hold any pure manganese"
+					type: "advancement"
+				}
+			]
+			title: "Manganese"
+			x: 6.48d
+			y: 3.24d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"The first iron people worked fell from the sky: before anyone could smelt it, beads and blades were hammered out of meteorites."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/iron.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "1EF2CE6D805CFD07"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "26 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/iron"
+					criterion: ""
+					icon: "minecraft:iron_ingot"
+					id: "63A0DAEC9613999C"
+					title: "Hold any pure iron"
+					type: "advancement"
+				}
+			]
+			title: "Iron"
+			x: 7.56d
+			y: 3.24d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Fire drives the arsenic out of its ore, and hydrogen frees it from what is left. Its blue coloured glass for thousands of years before a chemist showed, in the 1730s, that the blue came from a metal, named for the kobold, a goblin of the mines."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/cobalt.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "176FFC91EE03DEF5"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "27 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/cobalt"
+					criterion: ""
+					icon: "esoterra_core:cobalt_powder"
+					id: "5A33F11D9FA43958"
+					title: "Hold any pure cobalt"
+					type: "advancement"
+				}
+			]
+			title: "Cobalt"
+			x: 8.64d
+			y: 3.24d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Carbon monoxide carries it out of crude nickel as a gas and lays it down pure, by the process Mond found in 1890, still used at his refinery in Wales. Its name is the miners' kupfernickel, Old Nick's copper: an ore that looked like copper and gave none."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/nickel.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "72B7020D55FC2759"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "28 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/nickel"
+					criterion: ""
+					icon: "esoterra_core:nickel_ingot"
+					id: "07B1346CEB30709F"
+					title: "Hold any pure nickel"
+					type: "advancement"
+				}
+			]
+			title: "Nickel"
+			x: 9.72d
+			y: 3.24d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"People have worked copper for some 10,000 years, and Rome got so much of it from Cyprus that the island gave the metal its name."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/copper.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "52A98F3F17E635F0"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "29 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/copper"
+					criterion: ""
+					icon: "minecraft:copper_ingot"
+					id: "787882D1E9EC044E"
+					title: "Hold any pure copper"
+					type: "advancement"
+				}
+			]
+			title: "Copper"
+			x: 10.8d
+			y: 3.24d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Freed from its ore in a furnace, zinc boils away as vapour unless something catches it, which kept it a mystery in Europe until the 1700s. India had been distilling it since the 1100s."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/zinc.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "578EF27955291A44"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "30 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/zinc"
+					criterion: ""
+					icon: "create:zinc_ingot"
+					id: "7BD7944467724215"
+					title: "Hold any pure zinc"
+					type: "advancement"
+				}
+			]
+			title: "Zinc"
+			x: 11.88d
+			y: 3.24d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Drawn out of the Bayer liquor once its aluminium hydroxide has settled. The periodic table's gap under aluminium foretold it in 1871, four years before it was found. It melts at 30 °C, in your hand."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/gallium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "46E68316E56D95BC"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "31 · Post-transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/gallium"
+					criterion: ""
+					icon: "esoterra_core:gallium_ingot"
+					id: "15DAE9C73E7D1376"
+					title: "Hold any pure gallium"
+					type: "advancement"
+				}
+			]
+			title: "Gallium"
+			x: 12.96d
+			y: 3.24d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Zinc's leach residue gives it up as a chloride that a still boils off first. It filled another gap the table foretold, in 1886, and the first transistor, in 1947, was a sliver of it."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/germanium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "4BC62D1331494220"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "32 · Metalloid"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/germanium"
+					criterion: ""
+					icon: "esoterra_core:germanium"
+					id: "442084DF01489804"
+					title: "Hold any pure germanium"
+					type: "advancement"
+				}
+			]
+			title: "Germanium"
+			x: 14.04d
+			y: 3.24d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Roasted out of arsenopyrite as fumes that settle as white arsenic, fired grey. Grey arsenic won't melt unless it's squeezed: heated, it turns straight to vapour."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/arsenic.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "353889DD891AEE53"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "33 · Metalloid"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/arsenic"
+					criterion: ""
+					icon: "esoterra_core:arsenic"
+					id: "0FAE37AB09916576"
+					title: "Hold any pure arsenic"
+					type: "advancement"
+				}
+			]
+			title: "Arsenic"
+			x: 15.12d
+			y: 3.24d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Found in 1817 in the red sludge at the bottom of a sulfuric acid works, and named for the Moon, as tellurium had been named for the Earth. Grey selenium conducts better in light than in the dark, which is how photocopiers' drums once worked."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/selenium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "1BB105586AC148A3"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "34 · Nonmetal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/selenium"
+					criterion: ""
+					icon: "esoterra_core:red_selenium"
+					id: "6170AF2832DFE3DE"
+					title: "Hold any pure selenium"
+					type: "advancement"
+				}
+			]
+			title: "Selenium"
+			x: 16.2d
+			y: 3.24d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Chlorine run through bittern turns it orange as the bromine comes free, which is how it was found in 1826, in the bittern of a sea-salt works. It's one of only two elements liquid at room temperature, and named for the Greek for stench."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/bromine.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "133202BD8533B361"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "35 · Halogen"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/bromine"
+					criterion: ""
+					icon: "esoterra_core:bromine_bucket"
+					id: "6BE37FD27FD0D90B"
+					title: "Hold any pure bromine"
+					type: "advancement"
+				}
+			]
+			title: "Bromine"
+			x: 17.28d
+			y: 3.24d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Found in 1898 in the last drops of liquid air left to boil away, and named for the Greek for hidden. From 1960 to 1983 the metre itself was set by the wavelength of krypton's orange-red light."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/krypton.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "0EDCBC2E323BA3AA"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "36 · Noble gas"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/krypton"
+					criterion: ""
+					icon: "esoterra_core:krypton_ampoule"
+					id: "5A711B24F38953D8"
+					title: "Hold any pure krypton"
+					type: "advancement"
+				}
+			]
+			title: "Krypton"
+			x: 18.36d
+			y: 3.24d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Crystallised out of lepidolite as its alum, and boiled out of its chloride by calcium. It was found in 1861 as two deep red lines in the light of lepidolite's salts in a flame, and it's named for the Latin for deep red."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/rubidium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "07129E0CFCF2A86E"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "37 · Alkali metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/rubidium"
+					criterion: ""
+					icon: "esoterra_core:rubidium_ampoule"
+					id: "372A13555CE4279F"
+					title: "Hold any pure rubidium"
+					type: "advancement"
+				}
+			]
+			title: "Rubidium"
+			x: 0.0d
+			y: 4.32d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Fired out of celestine from the lead veins, as the first strontium ore came out of the lead mines at Strontian, the Scottish village it's named for. Its salts are what burn red in fireworks."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/strontium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "511B8E190C41D9DA"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "38 · Alkaline earth metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/strontium"
+					criterion: ""
+					icon: "esoterra_core:strontium_ingot"
+					id: "5246BAAC1940BA46"
+					title: "Hold any pure strontium"
+					type: "advancement"
+				}
+			]
+			title: "Strontium"
+			x: 1.08d
+			y: 4.32d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Last out of xenotime's bank. It's one of four elements named for Ytterby, the Swedish quarry village whose black rock gave up the first rare earth ever found, in 1794."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/yttrium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "02F99A3F34BC485A"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "39 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/yttrium"
+					criterion: ""
+					icon: "esoterra_core:yttrium_button"
+					id: "56BD4CF35D4CBA96"
+					title: "Hold any pure yttrium"
+					type: "advancement"
+				}
+			]
+			title: "Yttrium"
+			x: 2.16d
+			y: 4.32d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Zircon goes titanium's way, chlorinated and taken by magnesium. Its name is the Persian for gold-coloured, after the gem, and nuclear fuel is clad in it because neutrons pass it by."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/zirconium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "16D26626ED9C9ECA"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "40 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/zirconium"
+					criterion: ""
+					icon: "esoterra_core:zirconium_ingot"
+					id: "6BDEBEB89FA46067"
+					title: "Hold any pure zirconium"
+					type: "advancement"
+				}
+			]
+			title: "Zirconium"
+			x: 3.24d
+			y: 4.32d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Columbite's bank gives up its liquor, and thermite does the rest. It was found in 1801 and named columbium, for America, and in 1949 it officially took the name of Niobe, daughter of Tantalus."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/niobium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "11303E776EAE3469"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "41 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/niobium"
+					criterion: ""
+					icon: "esoterra_core:niobium_button"
+					id: "4BA0A78C7EE47230"
+					title: "Hold any pure niobium"
+					type: "advancement"
+				}
+			]
+			title: "Niobium"
+			x: 4.32d
+			y: 4.32d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Molybdenite in copper ore roasts to its oxide, hydrogen takes that to powder, and a current sinters the powder into bars. Its name is the Greek for lead: molybdenite, graphite and lead ore were taken for each other until 1778."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/molybdenum.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "538DE30A34FD3663"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "42 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/molybdenum"
+					criterion: ""
+					icon: "esoterra_core:molybdenum_bar"
+					id: "5EDEDD6A14FE4A83"
+					title: "Hold any pure molybdenum"
+					type: "advancement"
+				}
+			]
+			title: "Molybdenum"
+			x: 5.4d
+			y: 4.32d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Parted out of spent fuel. It was the first element made rather than found, in 1937, and its name is Greek for artificial."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/technetium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "4951FAC101745133"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "43 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/technetium"
+					criterion: ""
+					icon: "esoterra_core:technetium_bar"
+					id: "3A0FDE6A89389866"
+					title: "Hold any pure technetium"
+					type: "advancement"
+				}
+			]
+			title: "Technetium"
+			x: 6.48d
+			y: 4.32d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Out of the black residue as its tetroxide, which hydrogen turns to powder. It's named for Ruthenia, old Latin for Russia, whose Ural platinum it was found in, in 1844."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/ruthenium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "3C4DE0DABDDE805D"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "44 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/ruthenium"
+					criterion: ""
+					icon: "esoterra_core:ruthenium_powder"
+					id: "7E48C1836E565A50"
+					title: "Hold any pure ruthenium"
+					type: "advancement"
+				}
+			]
+			title: "Ruthenium"
+			x: 7.56d
+			y: 4.32d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Rhodium's liquor boils down to a dark red salt, and hydrogen leaves the metal. A thin coat of it is what makes white gold rings so bright."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/rhodium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "38B8E3F541C84FFD"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "45 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/rhodium"
+					criterion: ""
+					icon: "esoterra_core:rhodium_sponge"
+					id: "03892A4D50DF84E9"
+					title: "Hold any pure rhodium"
+					type: "advancement"
+				}
+			]
+			title: "Rhodium"
+			x: 8.64d
+			y: 4.32d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Ammonia brings it out of the liquor platinum leaves. Cold, palladium soaks up hundreds of times its own volume of hydrogen; hot, it lets it straight through."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/palladium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "0DB4BF23F3486806"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "46 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/palladium"
+					criterion: ""
+					icon: "esoterra_core:palladium_sponge"
+					id: "22091BEACC9034A7"
+					title: "Hold any pure palladium"
+					type: "advancement"
+				}
+			]
+			title: "Palladium"
+			x: 9.72d
+			y: 4.32d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Galena's lead carries a little silver, and a cupel of bone ash soaks the lead away from it. Its symbol, Ag, is the Latin argentum, which Argentina is named for."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/silver.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "60EDD689B8E1566C"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "47 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/silver"
+					criterion: ""
+					icon: "esoterra_core:silver_ingot"
+					id: "238BFF62BC913DE9"
+					title: "Hold any pure silver"
+					type: "advancement"
+				}
+			]
+			title: "Silver"
+			x: 10.8d
+			y: 4.32d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Zinc dust brings it down out of zinc liquor. It was found in 1817 in zinc carbonate that turned yellow when heated, as pure zinc carbonate doesn't, and named for cadmia, the old word for zinc ore. Its yellow sulfide is the painters' cadmium yellow."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/cadmium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "648656467A80775C"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "48 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/cadmium"
+					criterion: ""
+					icon: "esoterra_core:cadmium_ingot"
+					id: "7E5308DBEE532349"
+					title: "Hold any pure cadmium"
+					type: "advancement"
+				}
+			]
+			title: "Cadmium"
+			x: 11.88d
+			y: 4.32d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Aluminium brings it down out of the zinc residue's liquor. It was found in 1863 by an indigo line in the light of zinc ore, which an assistant had to look for, as the chemist was colour-blind. Most indium now goes into the clear film on touchscreens."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/indium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "4AAF665B352981F6"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "49 · Post-transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/indium"
+					criterion: ""
+					icon: "esoterra_core:indium_ingot"
+					id: "2DAB0D4217785160"
+					title: "Hold any pure indium"
+					type: "advancement"
+				}
+			]
+			title: "Indium"
+			x: 12.96d
+			y: 4.32d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Melted out of cassiterite. Tin turned copper into bronze, the metal a whole age of history is named for."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/tin.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "1682D83F60BB290F"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "50 · Post-transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/tin"
+					criterion: ""
+					icon: "esoterra_core:tin_ingot"
+					id: "4B8CBE25191D92A9"
+					title: "Hold any pure tin"
+					type: "advancement"
+				}
+			]
+			title: "Tin"
+			x: 14.04d
+			y: 4.32d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Melted out of stibnite by iron. Its symbol, Sb, is from stibium, Latin for the stibnite Egyptians ground into black eye paint 5,000 years ago."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/antimony.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "0084D5C94E580585"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "51 · Metalloid"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/antimony"
+					criterion: ""
+					icon: "esoterra_core:antimony_ingot"
+					id: "0C7DFBAC9D986D3B"
+					title: "Hold any pure antimony"
+					type: "advancement"
+				}
+			]
+			title: "Antimony"
+			x: 15.12d
+			y: 4.32d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Fused out of calaverite, a gold telluride. At Kalgoorlie in Australia miners took calaverite for fool's gold and filled potholes with it, until 1896, when it turned out to be gold ore and the town dug it back up. Tellurium is named for the Earth."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/tellurium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "41B8495DA59E66D4"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "52 · Metalloid"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/tellurium"
+					criterion: ""
+					icon: "esoterra_core:tellurium"
+					id: "30F959DCE124A97B"
+					title: "Hold any pure tellurium"
+					type: "advancement"
+				}
+			]
+			title: "Tellurium"
+			x: 16.2d
+			y: 4.32d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Kelp ash liquor heated with sulfuric acid gives off a violet vapour that sets into dark crystals on anything cool, as a saltpetre maker saw in 1811 when too much acid went into his seaweed ash. Its name is the Greek for violet."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/iodine.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "454A669CD1F8CDA7"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "53 · Halogen"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/iodine"
+					criterion: ""
+					icon: "esoterra_core:iodine"
+					id: "1FF3B1423EA9245F"
+					title: "Hold any pure iodine"
+					type: "advancement"
+				}
+			]
+			title: "Iodine"
+			x: 17.28d
+			y: 4.32d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"About a ten-millionth of the air, split from krypton in a second column, as it was first split from krypton six weeks after krypton was found, in 1898. Its name is the Greek for stranger, and its arc lights cinema projectors."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/xenon.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "07D9B7F68E2B8208"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "54 · Noble gas"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/xenon"
+					criterion: ""
+					icon: "esoterra_core:xenon_ampoule"
+					id: "1D040620096EBC22"
+					title: "Hold any pure xenon"
+					type: "advancement"
+				}
+			]
+			title: "Xenon"
+			x: 18.36d
+			y: 4.32d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Pollucite's alum gives it up as lepidolite's gives up rubidium. Two sky-blue lines in a flame gave it away in 1860, hence its name, and since 1967 the second has been set by caesium atoms: 9,192,631,770 of their ticks."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/caesium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "1C5789366D83A6A8"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "55 · Alkali metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/caesium"
+					criterion: ""
+					icon: "esoterra_core:caesium_ampoule"
+					id: "2F5F53876736E7B4"
+					title: "Hold any pure caesium"
+					type: "advancement"
+				}
+			]
+			title: "Caesium"
+			x: 0.0d
+			y: 5.4d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Barite is named from the Greek for heavy. In 1603 a shoemaker in Bologna who dabbled in alchemy roasted some with charcoal and got barium sulfide, a stone that glowed in the dark."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/barium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "01690E7DFBD46624"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "56 · Alkaline earth metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/barium"
+					criterion: ""
+					icon: "esoterra_core:barium_ingot"
+					id: "603958A38955BD92"
+					title: "Hold any pure barium"
+					type: "advancement"
+				}
+			]
+			title: "Barium"
+			x: 1.08d
+			y: 5.4d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Last out of monazite's bank, and cast from the Electrolyser's melt. Its name means to lie hidden: it hid in cerium's oxide until 1839."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/lanthanum.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "24B36D7CB30CAE3B"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "57 · Lanthanide"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/lanthanum"
+					criterion: ""
+					icon: "esoterra_core:lanthanum_ingot"
+					id: "772C0B6987387329"
+					title: "Hold any pure lanthanum"
+					type: "advancement"
+				}
+			]
+			title: "Lanthanum"
+			x: 2.16d
+			y: 8.1d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Bleach lifts it out of monazite's liquor on its own. Named for Ceres, found two years before it in 1801, it sparks when scratched, which is what a lighter's flint does."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/cerium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "6E7059E05B1631A3"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "58 · Lanthanide"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/cerium"
+					criterion: ""
+					icon: "esoterra_core:cerium_ingot"
+					id: "1B76CDB7C1465BFC"
+					title: "Hold any pure cerium"
+					type: "advancement"
+				}
+			]
+			title: "Cerium"
+			x: 3.24d
+			y: 8.1d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Out four cells past neodymium, its twin. Its name means green twin, for its green salts."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/praseodymium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "50E7E3D370DE0411"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "59 · Lanthanide"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/praseodymium"
+					criterion: ""
+					icon: "esoterra_core:praseodymium_ingot"
+					id: "3ED94D2E252B1787"
+					title: "Hold any pure praseodymium"
+					type: "advancement"
+				}
+			]
+			title: "Praseodymium"
+			x: 4.32d
+			y: 8.1d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Out of monazite's bank, its name the Greek for new twin. With iron and boron it makes the strongest magnets there are, in phone speakers, hard drives and electric car motors."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/neodymium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "4CE9BFFA8C40A758"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "60 · Lanthanide"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/neodymium"
+					criterion: ""
+					icon: "esoterra_core:neodymium_ingot"
+					id: "4ED52BE9E4B0F3FA"
+					title: "Hold any pure neodymium"
+					type: "advancement"
+				}
+			]
+			title: "Neodymium"
+			x: 5.4d
+			y: 8.1d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Parted out of spent fuel, where it was first found, in 1945: the one rare earth with nothing stable to it, named for Prometheus, who stole fire from the gods."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/promethium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "6FAC84B0722647F6"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "61 · Lanthanide"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/promethium"
+					criterion: ""
+					icon: "esoterra_core:promethium_button"
+					id: "056DCD5A09D87A64"
+					title: "Hold any pure promethium"
+					type: "advancement"
+				}
+			]
+			title: "Promethium"
+			x: 6.48d
+			y: 8.1d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Boiled off lanthanum. It's named for the mineral samarskite, itself named for a Russian mining officer: the first element named, if at second hand, for a person."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/samarium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "7C9657E86B72A0C5"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "62 · Lanthanide"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/samarium"
+					criterion: ""
+					icon: "esoterra_core:samarium_crystal"
+					id: "14F6B1923CDCB6AD"
+					title: "Hold any pure samarium"
+					type: "advancement"
+				}
+			]
+			title: "Samarium"
+			x: 7.56d
+			y: 8.1d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Zinc brings it out of xenotime's liquor before the bank ever sees it. Named for Europe, its glow is the red of old colour TVs and the marks on euro notes only ultraviolet shows."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/europium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "1D68E116E26ED56E"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "63 · Lanthanide"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/europium"
+					criterion: ""
+					icon: "esoterra_core:europium_crystal"
+					id: "25469146661FF850"
+					title: "Hold any pure europium"
+					type: "advancement"
+				}
+			]
+			title: "Europium"
+			x: 8.64d
+			y: 8.1d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"The first out of both banks. Below about 20 °C it's magnetic, and its compounds sharpen MRI scans."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/gadolinium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "08460A4E4EA36553"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "64 · Lanthanide"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/gadolinium"
+					criterion: ""
+					icon: "esoterra_core:gadolinium_button"
+					id: "1E621D1AB40CED49"
+					title: "Hold any pure gadolinium"
+					type: "advancement"
+				}
+			]
+			title: "Gadolinium"
+			x: 9.72d
+			y: 8.1d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Another of Ytterby's four, out of xenotime's bank. Its glow is the green in fluorescent lamps."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/terbium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "15BB17EAD47842DE"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "65 · Lanthanide"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/terbium"
+					criterion: ""
+					icon: "esoterra_core:terbium_button"
+					id: "0DC4D4E105427BDB"
+					title: "Hold any pure terbium"
+					type: "advancement"
+				}
+			]
+			title: "Terbium"
+			x: 10.8d
+			y: 8.1d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Out of xenotime's bank, its name the Greek for hard to get at. A little of it keeps neodymium magnets strong when they run hot, as in electric car motors."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/dysprosium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "5F5BF5BDB5B61A70"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "66 · Lanthanide"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/dysprosium"
+					criterion: ""
+					icon: "esoterra_core:dysprosium_button"
+					id: "1A02250C4ECC2486"
+					title: "Hold any pure dysprosium"
+					type: "advancement"
+				}
+			]
+			title: "Dysprosium"
+			x: 11.88d
+			y: 8.1d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Out of xenotime's bank, and named for Stockholm. No element is more strongly magnetic, so it tips the poles of the strongest magnets."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/holmium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "27D606C712CBF115"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "67 · Lanthanide"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/holmium"
+					criterion: ""
+					icon: "esoterra_core:holmium_button"
+					id: "4681B794E63F9738"
+					title: "Hold any pure holmium"
+					type: "advancement"
+				}
+			]
+			title: "Holmium"
+			x: 12.96d
+			y: 8.1d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Out of xenotime's bank, and named for Ytterby too. Its salts are rose pink, and erbium in glass fibre boosts the light carrying the internet across oceans."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/erbium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "25472D17266FAEC8"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "68 · Lanthanide"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/erbium"
+					criterion: ""
+					icon: "esoterra_core:erbium_button"
+					id: "2A6BC9CA378F52AB"
+					title: "Hold any pure erbium"
+					type: "advancement"
+				}
+			]
+			title: "Erbium"
+			x: 14.04d
+			y: 8.1d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Boiled off lanthanum. Named for Thule, the ancient name for the far north, it's the scarcest rare earth that isn't radioactive."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/thulium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "1E5AB42F4D375787"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "69 · Lanthanide"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/thulium"
+					criterion: ""
+					icon: "esoterra_core:thulium_crystal"
+					id: "2467CA8BE11C5A7D"
+					title: "Hold any pure thulium"
+					type: "advancement"
+				}
+			]
+			title: "Thulium"
+			x: 15.12d
+			y: 8.1d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Boiled off lanthanum, the fourth element named for Ytterby. Lasers made of glass fibre laced with it cut steel."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/ytterbium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "2B7DF6EF21B3832B"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "70 · Lanthanide"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/ytterbium"
+					criterion: ""
+					icon: "esoterra_core:ytterbium_crystal"
+					id: "2E705EEF915270B0"
+					title: "Hold any pure ytterbium"
+					type: "advancement"
+				}
+			]
+			title: "Ytterbium"
+			x: 16.2d
+			y: 8.1d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"First out of xenotime's bank: the heaviest and hardest rare earth, named for Lutetia, Paris's Roman name."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/lutetium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "04DEC55BB1CF7443"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "71 · Lanthanide"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/lutetium"
+					criterion: ""
+					icon: "esoterra_core:lutetium_button"
+					id: "62196B6B72023D2D"
+					title: "Hold any pure lutetium"
+					type: "advancement"
+				}
+			]
+			title: "Lutetium"
+			x: 17.28d
+			y: 8.1d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"A bank of five takes it out of zirconium's liquor. It hid unnoticed in zirconium ores until 1923, and it's named for Copenhagen, where it was found."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/hafnium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "54411AB8B1AF2B50"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "72 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/hafnium"
+					criterion: ""
+					icon: "esoterra_core:hafnium_ingot"
+					id: "41B7141B5C82611C"
+					title: "Hold any pure hafnium"
+					type: "advancement"
+				}
+			]
+			title: "Hafnium"
+			x: 3.24d
+			y: 5.4d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"First out of columbite's bank, then pressed and sintered. Named for Tantalus, who stood in water he could never drink, as it sits in acid and takes none up; most of it goes into the tiny capacitors in phones."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/tantalum.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "1136E902F75DC652"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "73 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/tantalum"
+					criterion: ""
+					icon: "esoterra_core:tantalum_bar"
+					id: "75F6EE69606D1370"
+					title: "Hold any pure tantalum"
+					type: "advancement"
+				}
+			]
+			title: "Tantalum"
+			x: 4.32d
+			y: 5.4d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"At 3,422 °C it melts hotter than any other metal, so a current sinters its powder into bars instead. Tungsten is Swedish for heavy stone, and its symbol, W, is for wolfram, from wolf's froth: tin smelters said the ore ate their tin like a wolf."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/tungsten.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "6F540DF705537852"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "74 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/tungsten"
+					criterion: ""
+					icon: "esoterra_core:tungsten_bar"
+					id: "3A7CF32615B5ADE7"
+					title: "Hold any pure tungsten"
+					type: "advancement"
+				}
+			]
+			title: "Tungsten"
+			x: 5.4d
+			y: 5.4d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Molybdenite's roasting fumes carry it off, still where most rhenium comes from. Found in 1925 and named for the Rhine, it was the last stable element discovered, and it's among the rarest in the Earth's crust."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/rhenium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "41B22E11321297B2"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "75 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/rhenium"
+					criterion: ""
+					icon: "esoterra_core:rhenium_powder"
+					id: "5443A25EB368C04D"
+					title: "Hold any pure rhenium"
+					type: "advancement"
+				}
+			]
+			title: "Rhenium"
+			x: 6.48d
+			y: 5.4d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Out of the moon's iron meteorites, as the tetroxide whose reek it's named for, from the Greek for smell. It's the densest element there is: a litre of it would weigh over 22 kilograms."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/osmium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "06B62E3DCE7AE0BB"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "76 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/osmium"
+					criterion: ""
+					icon: "esoterra_core:osmium_powder"
+					id: "33B136412A3F6936"
+					title: "Hold any pure osmium"
+					type: "advancement"
+				}
+			]
+			title: "Osmium"
+			x: 7.56d
+			y: 5.4d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Out of the moon's iron meteorites, as the oxide a fire leaves. It's named for the rainbow, after its salts' colours. A thin layer of it in clay the world over marks the asteroid that ended the dinosaurs."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/iridium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "50B96F8A8D6F1C36"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "77 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/iridium"
+					criterion: ""
+					icon: "esoterra_core:iridium_sponge"
+					id: "571CDA849A53C4FF"
+					title: "Hold any pure iridium"
+					type: "advancement"
+				}
+			]
+			title: "Iridium"
+			x: 8.64d
+			y: 5.4d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Washing red sand turns up crude platinum, and aqua regia parts it pure. Spanish miners found it in Colombian gold and called it platina, little silver: a nuisance that wouldn't melt, which they threw back into the rivers."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/platinum.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "4D444B42B5E4AD4D"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "78 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/platinum"
+					criterion: ""
+					icon: "esoterra_core:platinum_ingot"
+					id: "729AF4F04FC361F3"
+					title: "Hold any pure platinum"
+					type: "advancement"
+				}
+			]
+			title: "Platinum"
+			x: 9.72d
+			y: 5.4d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Crush gold quartz and the gold comes free. All the gold ever mined would fit in a cube about 22 metres on a side."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/gold.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "7D0825B5BDAFC5F7"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "79 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/gold"
+					criterion: ""
+					icon: "minecraft:gold_ingot"
+					id: "058F603E79ECA479"
+					title: "Hold any pure gold"
+					type: "advancement"
+				}
+			]
+			title: "Gold"
+			x: 10.8d
+			y: 5.4d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Roast cinnabar and its mercury comes off as vapour, to be cooled into the one metal that's liquid at room temperature. Its symbol, Hg, is short for hydrargyrum: water-silver."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/mercury.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "7B96425F78B76397"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "80 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/mercury"
+					criterion: ""
+					icon: "esoterra_core:mercury_bucket"
+					id: "7035B85D96ED60CC"
+					title: "Hold any pure mercury"
+					type: "advancement"
+				}
+			]
+			title: "Mercury"
+			x: 11.88d
+			y: 5.4d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Left in the roasted acid sludge, and brought down by zinc. It was found in 1861 by a bright green line in its light, and named for thallos, Greek for a green shoot. Its salts are tasteless, and were sold as rat poison."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/thallium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "52FF5478D183878B"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "81 · Post-transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/thallium"
+					criterion: ""
+					icon: "esoterra_core:thallium_ingot"
+					id: "29123650B58B75DD"
+					title: "Hold any pure thallium"
+					type: "advancement"
+				}
+			]
+			title: "Thallium"
+			x: 12.96d
+			y: 5.4d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Romans piped their water through lead, plumbum, which gave us both plumbing and lead's symbol."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/lead.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "3B4AD50B1080ACDE"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "82 · Post-transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/lead"
+					criterion: ""
+					icon: "esoterra_core:lead_ingot"
+					id: "70BBD792C855D2A1"
+					title: "Hold any pure lead"
+					type: "advancement"
+				}
+			]
+			title: "Lead"
+			x: 14.04d
+			y: 5.4d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Native bismuth turns up in tin ore. It was taken for tin or lead until 1753, and only in 2003 was it found to be radioactive, barely: half of it will decay in over a billion times the age of the universe."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/bismuth.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "2A5F3A1664007FC5"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "83 · Post-transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/bismuth"
+					criterion: ""
+					icon: "esoterra_core:bismuth_crystal"
+					id: "762440F62E6E7C93"
+					title: "Hold any pure bismuth"
+					type: "advancement"
+				}
+			]
+			title: "Bismuth"
+			x: 15.12d
+			y: 5.4d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Bismuth taken a step up in a pile. The Curies found it in 1898 and named it for Marie's Poland, and it's so radioactive it glows blue."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/polonium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "1E41FC2318A65B5A"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "84 · Metalloid"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/polonium"
+					criterion: ""
+					icon: "esoterra_core:polonium_bead"
+					id: "3F0CE131285AED4E"
+					title: "Hold any pure polonium"
+					type: "advancement"
+				}
+			]
+			title: "Polonium"
+			x: 16.2d
+			y: 5.4d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Helium on bismuth, in a cyclotron. The rarest element found in nature, it's named from the Greek for unstable."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/astatine.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "2C4ED7F7EAEEB5C7"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "85 · Halogen"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/astatine"
+					criterion: ""
+					icon: "esoterra_core:astatine_atom_trap"
+					id: "531AF57FE5268025"
+					title: "Hold any pure astatine"
+					type: "advancement"
+				}
+			]
+			title: "Astatine"
+			x: 17.28d
+			y: 5.4d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Liquid nitrogen freezes it out of the air over radium in water. It seeps out of uranium-bearing rock into cellars and caves, and after smoking it's the commonest cause of lung cancer."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/radon.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "26A308195E8D820B"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "86 · Noble gas"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/radon"
+					criterion: ""
+					icon: "esoterra_core:radon_ampoule"
+					id: "37149AF9B70AE3E1"
+					title: "Hold any pure radon"
+					type: "advancement"
+				}
+			]
+			title: "Radon"
+			x: 18.36d
+			y: 5.4d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Oxygen on gold. Named for France, it was the last element found in nature, in 1939, and the most of it anyone has gathered, a quarter of a million atoms glowing in a trap of light, was made this very way."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/francium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "15FF766E5999FDA9"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "87 · Alkali metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/francium"
+					criterion: ""
+					icon: "esoterra_core:francium_atom_trap"
+					id: "4FCF1D6F7B5F6233"
+					title: "Hold any pure francium"
+					type: "advancement"
+				}
+			]
+			title: "Francium"
+			x: 0.0d
+			y: 6.48d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Crystallised out of what acid leaves of pitchblende, then taken into mercury and boiled clean. The Curies found it in 1898 and named it for its rays, which in the 1920s lit the glowing dials of watches."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/radium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "4F0FC9594B17A025"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "88 · Alkaline earth metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/radium"
+					criterion: ""
+					icon: "esoterra_core:radium_bead"
+					id: "7DF628483DCB7444"
+					title: "Hold any pure radium"
+					type: "advancement"
+				}
+			]
+			title: "Radium"
+			x: 1.08d
+			y: 6.48d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"A trace that a separation bank finds in pitchblende's leftovers, a fifth of a milligram to a tonne. It's named from the Greek for a ray, and it glows a faint blue in the dark."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/actinium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "581F0D05242D4C22"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "89 · Actinide"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/actinium"
+					criterion: ""
+					icon: "esoterra_core:actinium_button"
+					id: "27533F4B144C5549"
+					title: "Hold any pure actinium"
+					type: "advancement"
+				}
+			]
+			title: "Actinium"
+			x: 2.16d
+			y: 9.18d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Left behind when acid takes monazite up. It's named for Thor, and it's radioactive, slowly: half of it will still be here in 14 billion years."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/thorium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "7FD9BE77D9B77800"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "90 · Actinide"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/thorium"
+					criterion: ""
+					icon: "esoterra_core:thorium_button"
+					id: "3DB541B6F668CFF0"
+					title: "Hold any pure thorium"
+					type: "advancement"
+				}
+			]
+			title: "Thorium"
+			x: 3.24d
+			y: 9.18d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"A trace beside actinium in pitchblende's leftovers. Its name means before actinium, which it decays into."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/protactinium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "3B3B03D041D2D6FD"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "91 · Actinide"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/protactinium"
+					criterion: ""
+					icon: "esoterra_core:protactinium_button"
+					id: "2D8E5E7562A6E33F"
+					title: "Hold any pure protactinium"
+					type: "advancement"
+				}
+			]
+			title: "Protactinium"
+			x: 4.32d
+			y: 9.18d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Leached out of pitchblende and freed by magnesium in a sealed can. It's named for Uranus, found eight years before it, and its commonest kind takes about the age of the Earth to halve."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/uranium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "65D6113D0AEC02EE"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "92 · Actinide"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/uranium"
+					criterion: ""
+					icon: "esoterra_core:uranium_ingot"
+					id: "28F65C6D738D9799"
+					title: "Hold any pure uranium"
+					type: "advancement"
+				}
+			]
+			title: "Uranium"
+			x: 5.4d
+			y: 9.18d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Parted out of spent fuel. The first element past uranium, found in 1940, it's named for the next planet out."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/neptunium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "06E8701778E39863"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "93 · Actinide"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/neptunium"
+					criterion: ""
+					icon: "esoterra_core:neptunium_button"
+					id: "23E1612200BDC611"
+					title: "Hold any pure neptunium"
+					type: "advancement"
+				}
+			]
+			title: "Neptunium"
+			x: 6.48d
+			y: 9.18d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Bred out of uranium in a pile, and parted out of its spent fuel. Named for Pluto, the planet past Neptune, as it was then."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/plutonium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "07555904AD508D36"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "94 · Actinide"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/plutonium"
+					criterion: ""
+					icon: "esoterra_core:plutonium_button"
+					id: "57E682615EE6A906"
+					title: "Hold any pure plutonium"
+					type: "advancement"
+				}
+			]
+			title: "Plutonium"
+			x: 7.56d
+			y: 9.18d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Plutonium built up in a pile. Named for the Americas, as europium above it is for Europe, and smoke alarms hold a speck of it."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/americium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "6A534D4C061BE15F"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "95 · Actinide"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/americium"
+					criterion: ""
+					icon: "esoterra_core:americium_button"
+					id: "3C2D67368537443D"
+					title: "Hold any pure americium"
+					type: "advancement"
+				}
+			]
+			title: "Americium"
+			x: 8.64d
+			y: 9.18d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Built up beside americium in a pile. Named for the Curies, it's so radioactive that it warms itself."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/curium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "212E3F7D5C648E80"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "96 · Actinide"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/curium"
+					criterion: ""
+					icon: "esoterra_core:curium_button"
+					id: "325E086231FA08DE"
+					title: "Hold any pure curium"
+					type: "advancement"
+				}
+			]
+			title: "Curium"
+			x: 9.72d
+			y: 9.18d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Curium built up further, where a pile's neutrons are thickest. Named for Berkeley, where it was first made, in 1949."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/berkelium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "37083E0FA20F433A"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "97 · Actinide"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/berkelium"
+					criterion: ""
+					icon: "esoterra_core:berkelium_button"
+					id: "7BA4D0A4AF39C127"
+					title: "Hold any pure berkelium"
+					type: "advancement"
+				}
+			]
+			title: "Berkelium"
+			x: 10.8d
+			y: 9.18d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Curium built up further still. Named for California, it splits all by itself, and real reactors are started on it."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/californium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "7CE6FEF0F126485B"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "98 · Actinide"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/californium"
+					criterion: ""
+					icon: "esoterra_core:californium_button"
+					id: "6DF07609147B5374"
+					title: "Hold any pure californium"
+					type: "advancement"
+				}
+			]
+			title: "Californium"
+			x: 11.88d
+			y: 9.18d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"A trace in curium targets, too little ever for a lump. It turned up in the fallout of the first hydrogen bomb, in 1952, and is named for Einstein."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/einsteinium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "499ED5376FE8D13B"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "99 · Actinide"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/einsteinium"
+					criterion: ""
+					icon: "esoterra_core:einsteinium_film"
+					id: "7B3117E24C09E435"
+					title: "Hold any pure einsteinium"
+					type: "advancement"
+				}
+			]
+			title: "Einsteinium"
+			x: 12.96d
+			y: 9.18d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Found beside einsteinium in the same fallout, and named for Fermi, who built the first pile. Nobody has ever made enough of it to see."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/fermium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "43ADC53686A0D43E"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "100 · Actinide"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/fermium"
+					criterion: ""
+					icon: "esoterra_core:fermium_film"
+					id: "70AC1ED880B2A3C4"
+					title: "Hold any pure fermium"
+					type: "advancement"
+				}
+			]
+			title: "Fermium"
+			x: 14.04d
+			y: 9.18d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Helium on einsteinium. Named for Mendeleev, who drew up the periodic table, it was the first element made one atom at a time: seventeen of them, in 1955."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/mendelevium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "2AC2B10DDD26596B"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "101 · Actinide"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/mendelevium"
+					criterion: ""
+					icon: "esoterra_core:mendelevium_atom_trap"
+					id: "2FC96ED2FA898418"
+					title: "Hold any pure mendelevium"
+					type: "advancement"
+				}
+			]
+			title: "Mendelevium"
+			x: 15.12d
+			y: 9.18d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Carbon on curium. Named for Alfred Nobel, of the prizes."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/nobelium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "3A50CCF9CDC5A52E"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "102 · Actinide"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/nobelium"
+					criterion: ""
+					icon: "esoterra_core:nobelium_atom_trap"
+					id: "350E4AEF265DB73E"
+					title: "Hold any pure nobelium"
+					type: "advancement"
+				}
+			]
+			title: "Nobelium"
+			x: 16.2d
+			y: 9.18d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Boron on californium. Named for Ernest Lawrence, who invented the cyclotron."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/lawrencium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "62D344EEE92D3CC7"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "103 · Actinide"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/lawrencium"
+					criterion: ""
+					icon: "esoterra_core:lawrencium_atom_trap"
+					id: "730660E4B6600DB6"
+					title: "Hold any pure lawrencium"
+					type: "advancement"
+				}
+			]
+			title: "Lawrencium"
+			x: 17.28d
+			y: 9.18d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Carbon on californium. Named for Ernest Rutherford, who found that every atom has a nucleus."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/rutherfordium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "2802B5D5F9FDD8FB"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "104 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/rutherfordium"
+					criterion: ""
+					icon: "esoterra_core:rutherfordium_atom_trap"
+					id: "367CA92B3A77AA7A"
+					title: "Hold any pure rutherfordium"
+					type: "advancement"
+				}
+			]
+			title: "Rutherfordium"
+			x: 3.24d
+			y: 6.48d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Nitrogen on californium. Named for Dubna, the Russian town whose lab went on to make the table's last five."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/dubnium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "4F96C57B391EDCED"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "105 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/dubnium"
+					criterion: ""
+					icon: "esoterra_core:dubnium_atom_trap"
+					id: "7DE9D6CC80455BEE"
+					title: "Hold any pure dubnium"
+					type: "advancement"
+				}
+			]
+			title: "Dubnium"
+			x: 4.32d
+			y: 6.48d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Oxygen on californium. Named for Glenn Seaborg, who had a hand in ten elements, while he was still alive to hear it."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/seaborgium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "24CB326896507042"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "106 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/seaborgium"
+					criterion: ""
+					icon: "esoterra_core:seaborgium_atom_trap"
+					id: "44ABC4D55F4AA558"
+					title: "Hold any pure seaborgium"
+					type: "advancement"
+				}
+			]
+			title: "Seaborgium"
+			x: 5.4d
+			y: 6.48d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Chromium on bismuth. Named for Niels Bohr, whose model of the atom every element's tooltip draws."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/bohrium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "03F4C4DA058B2419"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "107 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/bohrium"
+					criterion: ""
+					icon: "esoterra_core:bohrium_atom_trap"
+					id: "66548060660EA655"
+					title: "Hold any pure bohrium"
+					type: "advancement"
+				}
+			]
+			title: "Bohrium"
+			x: 6.48d
+			y: 6.48d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Iron on lead. Named for Hesse, the German state where it was first made, in 1984."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/hassium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "4C270E38B3B3A3FD"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "108 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/hassium"
+					criterion: ""
+					icon: "esoterra_core:hassium_atom_trap"
+					id: "0C7977201C0E7848"
+					title: "Hold any pure hassium"
+					type: "advancement"
+				}
+			]
+			title: "Hassium"
+			x: 7.56d
+			y: 6.48d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Iron on bismuth. Named for Lise Meitner, who first worked out that a uranium atom can split in two, the thing a pile runs on."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/meitnerium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "59A7EF2021EEDD21"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "109 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/meitnerium"
+					criterion: ""
+					icon: "esoterra_core:meitnerium_atom_trap"
+					id: "0AAD251F4039C0A6"
+					title: "Hold any pure meitnerium"
+					type: "advancement"
+				}
+			]
+			title: "Meitnerium"
+			x: 8.64d
+			y: 6.48d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Nickel on lead. Named for Darmstadt, the German city whose lab made six of the elements in this row."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/darmstadtium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "60D6BB9037A4616B"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "110 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/darmstadtium"
+					criterion: ""
+					icon: "esoterra_core:darmstadtium_atom_trap"
+					id: "4C2526D83CCB1F12"
+					title: "Hold any pure darmstadtium"
+					type: "advancement"
+				}
+			]
+			title: "Darmstadtium"
+			x: 9.72d
+			y: 6.48d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Nickel on bismuth. Named for Wilhelm Röntgen, who found X-rays."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/roentgenium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "3EF8E8DFE56345BC"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "111 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/roentgenium"
+					criterion: ""
+					icon: "esoterra_core:roentgenium_atom_trap"
+					id: "46D8885E0B51B1D7"
+					title: "Hold any pure roentgenium"
+					type: "advancement"
+				}
+			]
+			title: "Roentgenium"
+			x: 10.8d
+			y: 6.48d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Zinc on lead. Named for Copernicus, who set the planets circling the Sun, as electrons circle a nucleus."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/copernicium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "5605F81B6FED3DE6"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "112 · Transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/copernicium"
+					criterion: ""
+					icon: "esoterra_core:copernicium_atom_trap"
+					id: "53D32AE9505DA13E"
+					title: "Hold any pure copernicium"
+					type: "advancement"
+				}
+			]
+			title: "Copernicium"
+			x: 11.88d
+			y: 6.48d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Zinc on bismuth, the slowest pair. A lab in Japan ran it for 553 days of beam over nine years and caught three atoms, and Nihon is Japanese for Japan."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/nihonium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "5EEBD4FDD91F4DE7"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "113 · Post-transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/nihonium"
+					criterion: ""
+					icon: "esoterra_core:nihonium_atom_trap"
+					id: "3454B6F0E6F48FAE"
+					title: "Hold any pure nihonium"
+					type: "advancement"
+				}
+			]
+			title: "Nihonium"
+			x: 12.96d
+			y: 6.48d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Calcium on plutonium. Named for Georgy Flerov, who founded the Dubna lab that made it."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/flerovium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "7D996601DFC4EB92"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "114 · Post-transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/flerovium"
+					criterion: ""
+					icon: "esoterra_core:flerovium_atom_trap"
+					id: "0DEFFA231D5E704B"
+					title: "Hold any pure flerovium"
+					type: "advancement"
+				}
+			]
+			title: "Flerovium"
+			x: 14.04d
+			y: 6.48d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Calcium on americium. Named for the Moscow region, where Dubna is."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/moscovium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "1B41138B5643059E"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "115 · Post-transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/moscovium"
+					criterion: ""
+					icon: "esoterra_core:moscovium_atom_trap"
+					id: "25A2A6BA3FBDD416"
+					title: "Hold any pure moscovium"
+					type: "advancement"
+				}
+			]
+			title: "Moscovium"
+			x: 15.12d
+			y: 6.48d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Calcium on curium. Named for Livermore, the American lab that hunted the last five with Dubna's."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/livermorium.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "1F93D691169C73AD"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "116 · Post-transition metal"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/livermorium"
+					criterion: ""
+					icon: "esoterra_core:livermorium_atom_trap"
+					id: "77E59E7743D5CB25"
+					title: "Hold any pure livermorium"
+					type: "advancement"
+				}
+			]
+			title: "Livermorium"
+			x: 16.2d
+			y: 6.48d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Calcium on berkelium. A reactor in Tennessee ran 250 days for the first target's 22 milligrams of berkelium, flown to Russia before it could decay, and five months of beam on it caught six atoms."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/tennessine.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "5D25CD5E5A8A926D"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "117 · Halogen"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/tennessine"
+					criterion: ""
+					icon: "esoterra_core:tennessine_atom_trap"
+					id: "6C0EEDAA0EF9C1DE"
+					title: "Hold any pure tennessine"
+					type: "advancement"
+				}
+			]
+			title: "Tennessine"
+			x: 17.28d
+			y: 6.48d
+		}
+		{
+			dependencies: [ ]
+			description: [
+				"Calcium on californium, the table's last square. Named for Yuri Oganessian, who led the hunt for the last five, while he was alive to hear it, and only a handful of its atoms have ever been made."
+			]
+			icon: {
+				Count: 1b
+				id: "ftbquests:custom_icon"
+				tag: {
+					Icon: "esoterra_core:textures/gui/periodic_table/oganesson.png"
+				}
+			}
+			icon_scale: 1.5d
+			id: "10050C771363C547"
+			rewards: [ ]
+			shape: "rsquare"
+			size: 1.0d
+			subtitle: "118 · Noble gas"
+			tasks: [
+				{
+					advancement: "esoterra_core:elements/oganesson"
+					criterion: ""
+					icon: "esoterra_core:oganesson_atom_trap"
+					id: "065BAAF7CD90AF9A"
+					title: "Hold any pure oganesson"
+					type: "advancement"
+				}
+			]
+			title: "Oganesson"
+			x: 18.36d
+			y: 6.48d
+		}
+	]
+	subtitle: [
+		"Collect every element"
+	]
+	title: "The Periodic Table"
+}

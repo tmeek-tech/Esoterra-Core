@@ -1,0 +1,497 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "acids"
+	group: ""
+	icon: "esoterra_core:sulfuric_acid_bucket"
+	id: "14D1708B66DFB197"
+	images: [ ]
+	order_index: 8
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: [
+				"281D3C0BF60C95A1"
+			]
+			description: [
+				"Chlorine stirred into vinegar or light oil in a vat gives off hydrogen chloride, and so does cracking ethylene dichloride. Stir it into water in a vat for hydrochloric acid, or split it back into chlorine and hydrogen with an Electrolyser."
+				""
+				"Poured out, the acid strips rust and patina back to bare metal, though wax seals metal against it. Let loose, hydrogen chloride hangs as a mist that rusts the metal under it."
+			]
+			id: "235B86F05A44489C"
+			rewards: [ ]
+			subtitle: "Rust remover"
+			tasks: [
+				{
+					id: "0077322FF1EB7DC0"
+					item: "esoterra_core:hydrochloric_acid_bucket"
+					type: "item"
+				}
+			]
+			title: "Hydrochloric Acid"
+			x: 0.0d
+			y: -1.75d
+		}
+		{
+			dependencies: [
+				"3AC9A7994C4F9DC0"
+			]
+			description: [
+				"An Encased Fan washing red sand turns up a platinum nugget about once in a hundred. Hoard them: nuggets make a gauze, a catalyst that lasts a long time."
+			]
+			id: "755426362648C75A"
+			rewards: [ ]
+			subtitle: "Rare in red sand"
+			tasks: [
+				{
+					id: "28E92C9586D1067C"
+					item: "esoterra_core:platinum_gauze"
+					type: "item"
+				}
+			]
+			title: "Platinum"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"39E181355BA6BAE4"
+			]
+			description: [
+				"Native sulfur crusts the rock round lava deep underground."
+				""
+				"Crude oil's sour gas carries more, as hydrogen sulfide, which poisons and flashes. Pipe the gas through a vat of red mud, then air the foul mud in an open basin. At scale, wash it with soda ash and burn the hydrogen sulfide over alumina in a Steel Furnace into molten sulfur, as refineries still do, by a process from 1883: most of the world's sulfur now comes from cleaning oil and gas, not from mines."
+				""
+				"&7Ponder: sulfur.&r"
+			]
+			id: "33985E4CA0475CF3"
+			rewards: [ ]
+			subtitle: "Dug up, or cleaned out of sour gas"
+			tasks: [
+				{
+					id: "768908582E409F8F"
+					item: "esoterra_core:sulfur"
+					type: "item"
+				}
+			]
+			title: "Sulfur"
+			x: 0.0d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"755426362648C75A"
+				"5242ADDF56F91A4D"
+				"4E069455AC7A5FE8"
+			]
+			description: [
+				"Burn ammonia and oxygen over platinum gauze in a &cSearing&r Steel Furnace for nitrogen dioxide, a brown, poisonous haze. Stir it with water in a vat for nitric acid, or with caustic soda for sodium nitrite. Patented in 1902, burning ammonia over platinum still makes nearly all nitric acid, the gas touching the gauze for about a thousandth of a second."
+				""
+				"Every coal tar dye needs nitric acid, so make plenty."
+			]
+			id: "1507C0D6C030E902"
+			rewards: [ ]
+			subtitle: "Ammonia, burnt"
+			tasks: [
+				{
+					id: "7860B2BD56A9DF80"
+					item: "esoterra_core:nitric_acid_bucket"
+					type: "item"
+				}
+			]
+			title: "Nitric Acid"
+			x: -1.75d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"33985E4CA0475CF3"
+				"755426362648C75A"
+				"66503F11B0F24374"
+			]
+			description: [
+				"Burn sulfur in a Furnace for sulfur dioxide, and platinum gauze in a &6Hot&r Steel Furnace turns that into sulfur trioxide, as it did in real acid plants until cheaper vanadium took over. Stir it into water in a vat for sulfuric acid, but half fogs off as acid mist unless there's acid in the vat already. Mixed with nitric acid, it nitrates four times as fast."
+				""
+				"&7Ponder: sulfuric acid.&r"
+			]
+			id: "1507D5C8C34759E1"
+			rewards: [ ]
+			subtitle: "Sulfur, burnt twice"
+			tasks: [
+				{
+					id: "453C0544BC4A8F46"
+					item: "esoterra_core:sulfuric_acid_bucket"
+					type: "item"
+				}
+			]
+			title: "Sulfuric Acid"
+			x: 1.75d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"1507D5C8C34759E1"
+				"2468E92E3AA7A9B7"
+				"19C6B7DF3104EC98"
+			]
+			description: [
+				"Stir zinc calcine into sulfuric acid under a mixer for zinc liquor, which leaves a leach residue now and then. Zinc dust, zinc ground in a millstone, brings cadmium down out of the liquor as a sponge to melt, and an Electrolyser splits what's left into zinc and the acid back, as most zinc is made today."
+			]
+			id: "3B89F19BA6E7B4C5"
+			rewards: [ ]
+			subtitle: "Cadmium first"
+			tasks: [
+				{
+					id: "3FB76C1829CFD3DE"
+					item: "esoterra_core:cadmium_ingot"
+					type: "item"
+				}
+			]
+			title: "Zinc Won Wet"
+			x: 3.5d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"3B89F19BA6E7B4C5"
+				"235B86F05A44489C"
+				"3120A738668C125F"
+			]
+			description: [
+				"Hydrochloric acid dissolves the leach residue into a liquor whose germanium chloride boils off first in a still or the Steel Column, at 86 °C. Water turns the chloride into germanium oxide, and charcoal in a heated basin takes its oxygen."
+			]
+			id: "6B2E7C3837060DB8"
+			rewards: [ ]
+			subtitle: "First out of the still"
+			tasks: [
+				{
+					id: "438ACFABD20EACFC"
+					item: "esoterra_core:germanium"
+					type: "item"
+				}
+			]
+			title: "Germanium"
+			x: 5.25d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"6B2E7C3837060DB8"
+				"028B0660FD4BDF35"
+			]
+			description: [
+				"What the germanium leaves behind is indium liquor. Stir an aluminium nugget into it and indium comes down as a sponge to melt. A bent bar of it squeals, as tin does."
+			]
+			id: "4B0C40BB20C3AD2A"
+			rewards: [ ]
+			subtitle: "Left in the flask"
+			tasks: [
+				{
+					id: "515C4F967B9231EA"
+					item: "esoterra_core:indium_ingot"
+					type: "item"
+				}
+			]
+			title: "Indium"
+			x: 7.0d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"1507D5C8C34759E1"
+				"764E14D4DF0D32B5"
+			]
+			description: [
+				"A vat making sulfuric acid settles out acid sludge now and then. Fired &6Hot&r, the sludge gives off selenium dioxide into the Furnace's tank: pipe it into a vat with sulfur dioxide and water and red selenium settles out. Warmed, it turns grey."
+				""
+				"Selenium dioxide that escapes up the chimney hangs as a sour yellow-green cloud that poisons and dizzies."
+			]
+			id: "78CF5300EB737FEA"
+			rewards: [ ]
+			subtitle: "Out of the acid sludge"
+			tasks: [
+				{
+					id: "3A574F5273BE496E"
+					item: "esoterra_core:red_selenium"
+					type: "item"
+				}
+			]
+			title: "Selenium"
+			x: 1.75d
+			y: 3.5d
+		}
+		{
+			dependencies: [
+				"78CF5300EB737FEA"
+				"3B89F19BA6E7B4C5"
+			]
+			description: [
+				"The fired sludge still holds thallium. Stir it with zinc dust and sulfuric acid and thallium comes down as a sponge to melt, the zinc going into zinc liquor."
+			]
+			id: "5BB45096EAF97C40"
+			rewards: [ ]
+			subtitle: "What the fire leaves"
+			tasks: [
+				{
+					id: "7F4C311CEB52BB0D"
+					item: "esoterra_core:thallium_ingot"
+					type: "item"
+				}
+			]
+			title: "Thallium"
+			x: 3.5d
+			y: 3.5d
+		}
+		{
+			dependencies: [
+				"33985E4CA0475CF3"
+				"1507C0D6C030E902"
+			]
+			description: [
+				"Soda ash and nitric acid give saltpetre, and saltpetre with sulfur and charcoal gives gunpowder, the mix Chinese alchemists stumbled on in the 9th century while looking for an elixir of life. One of their books warns it had burnt alchemists' hands and faces, and the house down. The creepers can keep theirs."
+			]
+			id: "262F85A1AF5BF3FC"
+			optional: true
+			rewards: [ ]
+			subtitle: "Made, not hunted"
+			tasks: [
+				{
+					id: "1E40CB89105121B9"
+					item: "esoterra_core:saltpetre"
+					type: "item"
+				}
+			]
+			title: "Gunpowder"
+			x: -1.75d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"1507D5C8C34759E1"
+				"4573077A5B22F693"
+				"2F5032893F65C980"
+			]
+			description: [
+				"Manganese nodules lie loose on the floors of deep oceans. Leach them in sulfuric acid in a heated basin, and soda ash brings the manganese down out of the liquor. Fired &6Hot&r, that leaves the oxide, and thermite does the rest."
+			]
+			id: "1F33DE5D4A2C658E"
+			rewards: [ ]
+			subtitle: "Off the deep sea floor"
+			tasks: [
+				{
+					id: "6107CB96AE30C122"
+					item: "esoterra_core:manganese_button"
+					type: "item"
+				}
+			]
+			title: "Manganese"
+			x: 0.0d
+			y: 3.5d
+		}
+		{
+			dependencies: [
+				"1507C0D6C030E902"
+				"235B86F05A44489C"
+			]
+			description: [
+				"Stir one part nitric acid into three of hydrochloric for aqua regia, 'royal water', named for dissolving gold, the king of metals. Neither acid can alone: the nitric acid takes the metal and the chloride holds on to it."
+				""
+				"In 1940 a chemist in Copenhagen hid two gold Nobel medals from the invading army by dissolving them in it. The bottle sat on a shelf all through the war; afterwards the gold was brought back out and the medals cast again."
+			]
+			id: "4CA2A7BA0664B49C"
+			rewards: [ ]
+			subtitle: "Royal water"
+			tasks: [
+				{
+					id: "740880F234AA7455"
+					item: "esoterra_core:aqua_regia_bucket"
+					type: "item"
+				}
+			]
+			title: "Aqua Regia"
+			x: -1.75d
+			y: -1.75d
+		}
+		{
+			dependencies: [
+				"4CA2A7BA0664B49C"
+				"5242ADDF56F91A4D"
+			]
+			description: [
+				"A platinum nugget out of red sand is nearly all platinum. Heat one in a quarter bucket of aqua regia with ammonium chloride, ammonia meeting hydrogen chloride in a vat, and the platinum dissolves and comes straight back down as a yellow salt."
+				""
+				"Fired &6Hot&r, the salt leaves platinum sponge; hot-press nine into an ingot. No furnace could melt platinum until the 1850s, so it was worked just like this: sponge, pressed and hammered while white hot."
+			]
+			id: "2A222AEE168AC995"
+			rewards: [ ]
+			subtitle: "Brought down yellow"
+			tasks: [
+				{
+					id: "03F43D7E4A57667F"
+					item: "esoterra_core:platinum_ingot"
+					type: "item"
+				}
+			]
+			title: "Pure Platinum"
+			x: -1.75d
+			y: -3.5d
+		}
+		{
+			dependencies: [
+				"2A222AEE168AC995"
+				"60DE58F8432EF623"
+			]
+			description: [
+				"Somewhere in the stripes of a Chromite Reef runs a speckled seam a block thick, with platinum in it and three of its sister metals. It doesn't look like much, but most of the world's platinum comes out of two seams like it in South Africa, neither much more than a metre thick."
+				""
+				"Hot aqua regia takes it up as orange platinum liquor, and one block in four leaves a black residue behind: keep it. Ammonium chloride brings the platinum down as it did before, and the liquor it leaves has the palladium and rhodium."
+			]
+			id: "31B4D5CF68DEBF01"
+			rewards: [ ]
+			subtitle: "Platinum, and what comes with it"
+			tasks: [
+				{
+					id: "08DA66E0D96A4408"
+					item: "esoterra_depths:platinum_reef"
+					type: "item"
+				}
+			]
+			title: "The Platinum Reef"
+			x: -1.75d
+			y: -5.25d
+		}
+		{
+			dependencies: [
+				"31B4D5CF68DEBF01"
+				"764E14D4DF0D32B5"
+			]
+			description: [
+				"The liquor the platinum leaves is palladium's. A bucket of it and a little ammonia in a vat bring the palladium down as a pale salt, and leave rhodium's rose-red liquor. Fired &6Hot&r, the salt leaves palladium sponge: press it flat for a foil."
+				""
+				"It's named for the asteroid Pallas, found only months before. Its finder sold the first of it anonymously in a London shop, and another chemist declared it a fake, platinum and mercury."
+			]
+			id: "2D1D666E979DF3B8"
+			rewards: [ ]
+			subtitle: "Named for an asteroid"
+			tasks: [
+				{
+					id: "563490A11BF9CA12"
+					item: "esoterra_core:palladium_sponge"
+					type: "item"
+				}
+			]
+			title: "Palladium"
+			x: 0.0d
+			y: -3.5d
+		}
+		{
+			dependencies: [
+				"2D1D666E979DF3B8"
+				"66503F11B0F24374"
+				"281D3C0BF60C95A1"
+			]
+			description: [
+				"Boil rhodium's liquor down in a heated basin to a dark red salt. Lay it in a &6Hot&r Steel Furnace's chamber and run hydrogen through: it leaves rhodium sponge, and the hydrogen comes out as hydrogen chloride."
+				""
+				"Rhodium is Greek for rose, after its salts' colour. Most of it goes into cars' exhaust catalysts, and it often costs more than any other metal."
+			]
+			id: "1AF08B6C71D9EE65"
+			rewards: [ ]
+			subtitle: "Rose red"
+			tasks: [
+				{
+					id: "12EE3A4C2DBE7265"
+					item: "esoterra_core:rhodium_sponge"
+					type: "item"
+				}
+			]
+			title: "Rhodium"
+			x: 1.75d
+			y: -3.5d
+		}
+		{
+			dependencies: [
+				"31B4D5CF68DEBF01"
+				"2F5032893F65C980"
+				"66503F11B0F24374"
+				"281D3C0BF60C95A1"
+			]
+			description: [
+				"The black residue holds ruthenium, which no acid touches. Fuse it in a heated basin with soda ash and saltpetre, which soda ash and nitric acid make, then stir it into water under chlorine in a vat: it boils off as its golden tetroxide. Hydrogen in a &6Hot&r Steel Furnace takes the oxygen back out."
+				""
+				"In 2001 IBM laid it three atoms thick inside hard disks, to fit more onto them, and nicknamed it pixie dust."
+			]
+			id: "6A03E75692A92ED8"
+			rewards: [ ]
+			subtitle: "What aqua regia leaves"
+			tasks: [
+				{
+					id: "6800A12A8BEB0968"
+					item: "esoterra_core:ruthenium_powder"
+					type: "item"
+				}
+			]
+			title: "Ruthenium"
+			x: -3.5d
+			y: -3.5d
+		}
+		{
+			dependencies: [
+				"1AF08B6C71D9EE65"
+				"008AD6AA8A865A86"
+				"79D3C636DD73D69C"
+			]
+			description: [
+				"Press a platinum ingot and a rhodium sponge together over a heated basin for platinum-rhodium, a tenth rhodium, and draw both metals into wire on the Coil Winder. Joined in an alumina sheath they make a thermocouple: bolt it to anything hot for a redstone signal of 1 for every 100 °C, 15 at 1500 °C."
+				""
+				"Two different metals joined make a tiny voltage that grows with the heat. Platinum against platinum-rhodium has been measuring furnaces since 1886."
+				""
+				"&7Ponder: the thermocouple.&r"
+			]
+			id: "1FEF475E5B41DDD0"
+			rewards: [ ]
+			subtitle: "Heat into redstone"
+			tasks: [
+				{
+					id: "0A3EA755F40B160A"
+					item: "esoterra_core:thermocouple"
+					type: "item"
+				}
+			]
+			title: "The Thermocouple"
+			x: 1.75d
+			y: -5.25d
+		}
+		{
+			dependencies: [
+				"2D1D666E979DF3B8"
+				"0DC65B29A0E81B0B"
+				"77A54992179DB0AA"
+			]
+			description: [
+				"Hot palladium lets hydrogen soak straight through it, and nothing else. Set a Palladium Membrane over a fire and pump fuel gas in at an end: it pushes the hydrogen out of its top and the methane out of its ends, into tanks set against them. Methane burns as hot as fuel gas, so nothing's wasted."
+				""
+				"Hydrogen in it below &6Hot&r makes the palladium brittle, and in seconds it cracks. Heat it first, let it run dry before the fire dies, and mend a cracked one with a palladium foil."
+				""
+				"&7Ponder: the palladium membrane.&r"
+			]
+			id: "24DB6481CA25036C"
+			rewards: [ ]
+			subtitle: "Only hydrogen gets through"
+			tasks: [
+				{
+					id: "6ED82C53F72527C1"
+					item: "esoterra_core:palladium_membrane"
+					type: "item"
+				}
+			]
+			title: "The Palladium Membrane"
+			x: 0.0d
+			y: -5.25d
+		}
+	]
+	subtitle: [
+		"Hydrochloric, nitric and sulfuric"
+	]
+	title: "Acids"
+}

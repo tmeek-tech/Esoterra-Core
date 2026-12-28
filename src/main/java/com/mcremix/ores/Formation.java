@@ -16,7 +16,8 @@ import net.minecraft.world.level.biome.Biome;
  * ({@link SurfaceClimate}), from a biome tag {@code esoterra_core:ore_bodies/<formation>} that packs can change. The deep
  * formations sit at the depths of Exploration Remix's layers (its default bounds) and are left out of worlds that do not
  * go that deep; they find their rocks the same way as the rest, by what each block is. The Blue Reaches, the first of
- * those layers, hold no copper or tin ore ({@link BlueReaches}).
+ * those layers, hold no copper or tin ore ({@link BlueReaches}). Where those layers have caves of single elements
+ * ({@link ElementCaves}), the formations whose elements are in them are left out ({@link Spec#orElementCaves}).
  */
 enum Formation {
 	// ------------------------------------------------------------------------------------------------- iron
@@ -199,7 +200,8 @@ enum Formation {
 		.fill(0.8)),
 	/** The Basalt Galleries' chromite seams, in their bottom two thirds, where their ilmenite lies. */
 	CHROMITE_DEEP(new Spec(Shape.SEAMS, Pattern.SPECKS, Mineral.CHROMITE).cell(192).chance(0.6).y(-776, -707)
-		.ceiling(Galleries.ILMENITE_TOP).size(20, 34, 0.6, 1.2, 14, 26).seams(3, 5, 2, 5).undulate(3).fill(0.8)),
+		.ceiling(Galleries.ILMENITE_TOP).orElementCaves().size(20, 34, 0.6, 1.2, 14, 26).seams(3, 5, 2, 5).undulate(3)
+		.fill(0.8)),
 	/**
 	 * Nickel sulfide: pods of bronze pentlandite with chalcopyrite through them, at the base of the layered rock, where
 	 * the molten sulfide sank as heavy drops before the rock set, as at Sudbury and Norilsk: down by the bottom of a world
@@ -210,7 +212,7 @@ enum Formation {
 		.pods(3, 5, 4, 8).fill(0.6)),
 	/** The Basalt Galleries' nickel pods, at their very base. */
 	PENTLANDITE_DEEP(new Spec(Shape.PODS, Pattern.SPECKS, Mineral.PENTLANDITE).accessory(Mineral.CHALCOPYRITE, 0.2)
-		.cell(176).chance(0.65).y(-778, -752).size(14, 24, 0, 0, 0, 0).pods(4, 6, 5, 10).fill(0.65)),
+		.cell(176).chance(0.65).y(-778, -752).orElementCaves().size(14, 24, 0, 0, 0, 0).pods(4, 6, 5, 10).fill(0.65)),
 
 	// ---------------------------- lithium, rubidium and caesium (0.128.0, the element goal's seventh stage)
 	/**
@@ -218,11 +220,12 @@ enum Formation {
 	 * cutting the rock from y -32 to 64 under hills, mountains and the cold uplands most, as granite's tin lodes do, and
 	 * stopping a block under the ground (no hints). Spodumene's pale laths grow through them, lilac lepidolite with
 	 * it, and in the heart of the dike, along its middle where it is thickest, white pollucite, as the zoned dikes of
-	 * Tanco and Bikita hold it. The dike is a rock of its own, so whatever it cuts through, it is pegmatite.
+	 * Tanco and Bikita hold it. The dike is a rock of its own, so whatever it cuts through, it is pegmatite: barren, as
+	 * most real ones are, where Esoterra: Depths' element caves hold the crystals.
 	 */
 	PEGMATITE(new Spec(Shape.VEIN, Pattern.SPECKS, Mineral.SPODUMENE).in(OwnRock.PEGMATITE)
 		.accessory(Mineral.LEPIDOLITE, 0.3).core(Mineral.POLLUCITE, 0.25).cell(224).biomes("pegmatite", 0.6, 0.25)
-		.y(-32, 64).below(1).size(16, 28, 12, 22, 1.2, 2.4).dip(70, 90).fill(0.32)),
+		.y(-32, 64).below(1).orElementCaves().size(16, 28, 12, 22, 1.2, 2.4).dip(70, 90).fill(0.32)),
 
 	// -------------------------------------------------- uranium (0.131.0, the element goal's ninth stage)
 	/**
@@ -234,11 +237,12 @@ enum Formation {
 		.onlyWhereBottomAbove(UpperCaves.FLOOR - 1).size(12, 22, 10, 18, 0.8, 1.4).dip(60, 90).fill(0.6)),
 	/** The Blue Reaches' pitchblende, in longer veins, two to a cell, through their deepslate, tuff and asurine. */
 	URANINITE_DEEP(new Spec(Shape.VEIN, Pattern.SPECKS, Mineral.URANINITE).cell(208).chance(0.6).y(-264, -96)
-		.stack(2).size(16, 28, 12, 24, 0.9, 1.6).dip(55, 90).fill(0.65)),
+		.stack(2).orElementCaves().size(16, 28, 12, 24, 0.9, 1.6).dip(55, 90).fill(0.65)),
 	/**
 	 * Carnotite: canary-yellow crusts in a bed through the sandstone and terracotta a few blocks under badlands, as the
 	 * Colorado Plateau's roll fronts lie, where America's radium was mined from 1910. Wide and thin, and never at the
-	 * surface (no hints).
+	 * surface (no hints). A little uranium and vanadium close to home, with Esoterra: Depths' pitchblende or without: the
+	 * radium and all that follows it want uraninite.
 	 */
 	CARNOTITE(new Spec(Shape.BED, Pattern.SPECKS, Mineral.CARNOTITE).cell(176).biomes("carnotite", 0.7, 0)
 		.depth(4, 22).size(14, 24, 1, 2, 10, 18).undulate(2).dip(6).fill(0.45)),
@@ -381,6 +385,8 @@ enum Formation {
 		int bottomAbove = Integer.MIN_VALUE;
 		/** The formation is drawn only in a world whose bottom is below this height. */
 		int bottomBelow = Integer.MAX_VALUE;
+		/** Whether {@link ElementCaves} hold what it is made of, where there are any. */
+		boolean inElementCaves;
 		/** A pipe's width at its root, as a share of its width at its top. */
 		double taper = 1;
 		double aMin, aMax, bMin, bMax, cMin, cMax;
@@ -444,6 +450,15 @@ enum Formation {
 		 */
 		Spec onlyWhereBottomBelow(int y) {
 			bottomBelow = y;
+			return this;
+		}
+
+		/**
+		 * Its minerals come from Esoterra: Depths' caves of single elements where there are any ({@link ElementCaves}): it is
+		 * not drawn then, or, a body with a rock of its own, drawn as that rock alone.
+		 */
+		Spec orElementCaves() {
+			inElementCaves = true;
 			return this;
 		}
 

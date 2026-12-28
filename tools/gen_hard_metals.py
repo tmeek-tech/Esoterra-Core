@@ -341,7 +341,7 @@ def recipes():
     # ---- chromium: chromite roasted with soda ash in air turns its chromium to sodium chromate (4 FeCr2O4 + 8 Na2CO3 +
     # 7 O2 -> 8 Na2CrO4 + 2 Fe2O3 + 8 CO2), sulfur takes it down to green chromium oxide (Na2Cr2O7 + S -> Cr2O3 +
     # Na2SO4), and aluminium frees the metal, as much of the world's pure chromium still is made
-    mixing('sodium_chromate', [item('esoterra_core:chromite'), item('esoterra_core:soda_ash')],
+    mixing('sodium_chromate', [G.mineral('chromite'), item('esoterra_core:soda_ash')],
            [item('esoterra_core:sodium_chromate')], heat='heated')
     mixing('chromium_oxide', [item('esoterra_core:sodium_chromate'), item('esoterra_core:sulfur')],
            [item('esoterra_core:chromium_oxide')], heat='heated')
@@ -349,7 +349,8 @@ def recipes():
 
     # ---- manganese and cobalt: the nodules leached in sulfuric acid (with one in four leaving its cobalt behind), soda
     # ash bringing the manganese down as its carbonate (MnSO4 + Na2CO3 -> MnCO3 + Na2SO4), fired to the oxide, which
-    # thermite frees as Mn3O4 is freed; the cobalt the same way to its oxide, which hydrogen takes down at Hot
+    # thermite frees as Mn3O4 is freed; the cobalt the same way to its oxide, which hydrogen takes down at Hot. (Where
+    # Esoterra: Depths' caves hold cobaltite, nothing but that gives cobalt: gen_element_caves)
     mixing('manganese_liquor', [item('esoterra_core:manganese_nodule'), fluid('sulfuric_acid', 250)],
            [fluid('manganese_liquor', 250), {'item': 'esoterra_core:cobalt_residue', 'chance': 0.25}], heat='heated')
     mixing('manganese_carbonate', [fluid('manganese_liquor', 250), item('esoterra_core:soda_ash')],
@@ -367,7 +368,7 @@ def recipes():
 
     # ---- nickel: pentlandite roasted to its oxide, giving off sulfur dioxide; hydrogen takes that down to crude
     # nickel at Hot, as Mond's own works at Clydach did with water gas
-    G.firing('nickel_calcine', item('esoterra_core:pentlandite'), 'esoterra_core:nickel_calcine', 'hot', 200,
+    G.firing('nickel_calcine', G.mineral('pentlandite'), 'esoterra_core:nickel_calcine', 'hot', 200,
              byproduct=('esoterra_core:sulfur_dioxide', 100))
     reduced('crude_nickel', 'nickel_calcine', 'hot', 'crude_nickel')
     # carbon monoxide: carbon dioxide run over red-hot coke (CO2 + C -> 2 CO), the coke wearing away as it goes
@@ -377,6 +378,7 @@ def recipes():
         'results': [fluid('carbon_monoxide', 2 * BOUDOUARD_CO2)]})
     # the Mond process (card 53): carbon monoxide takes the nickel up out of the crude metal at a gentle warmth (Ni +
     # 4 CO -> Ni(CO)4) and leaves the rest: iron, copper and the cobalt, which comes out as a residue one time in four
+    # (gen_element_caves has the same without the cobalt)
     G.recipe('vat_mixing/nickel_carbonyl', {
         'type': 'esoterra_core:vat_mixing', 'processingTime': 100,
         'ingredients': [item('esoterra_core:crude_nickel'), fluid('carbon_monoxide', CARBONYL_CO)],

@@ -480,6 +480,11 @@ public class RemixJeiPlugin implements IModPlugin {
 		List<ItemStack> listed = ingredients.getAllItemStacks().stream().filter(s -> hidden.contains(s.getItem())).toList();
 		if (!listed.isEmpty())
 			ingredients.removeIngredientsAtRuntime(VanillaTypes.ITEM_STACK, listed);
+		// a liquid goes with its bucket
+		List<FluidStack> poured = ingredients.getAllIngredients(ForgeTypes.FLUID_STACK).stream()
+			.filter(f -> Leftovers.isGone(new ItemStack(f.getFluid().getBucket()))).toList();
+		if (!poured.isEmpty())
+			ingredients.removeIngredientsAtRuntime(ForgeTypes.FLUID_STACK, poured);
 
 		ClientPacketListener connection = Minecraft.getInstance().getConnection();
 		if (connection == null)

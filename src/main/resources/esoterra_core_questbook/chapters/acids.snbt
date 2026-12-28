@@ -267,6 +267,29 @@
 		}
 		{
 			dependencies: [
+				"1507D5C8C34759E1"
+				"4573077A5B22F693"
+				"2F5032893F65C980"
+			]
+			description: [
+				"Manganese nodules lie loose on the floors of deep oceans. Leach them in sulfuric acid in a heated basin, and soda ash brings the manganese down out of the liquor. Fired &6Hot&r, that leaves the oxide, and thermite does the rest."
+			]
+			id: "1F33DE5D4A2C658E"
+			rewards: [ ]
+			subtitle: "Off the deep sea floor"
+			tasks: [
+				{
+					id: "6107CB96AE30C122"
+					item: "esoterra_core:manganese_button"
+					type: "item"
+				}
+			]
+			title: "Manganese"
+			x: 0.0d
+			y: 3.5d
+		}
+		{
+			dependencies: [
 				"1507C0D6C030E902"
 				"235B86F05A44489C"
 			]

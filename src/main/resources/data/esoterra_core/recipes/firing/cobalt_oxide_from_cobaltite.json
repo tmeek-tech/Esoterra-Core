@@ -1,0 +1,21 @@
+{
+  "conditions": [
+    {
+      "type": "forge:item_exists",
+      "item": "esoterra_depths:pitchblende"
+    }
+  ],
+  "type": "esoterra_core:firing",
+  "ingredient": {
+    "item": "esoterra_depths:cobaltite_ore"
+  },
+  "result": {
+    "item": "esoterra_core:cobalt_oxide"
+  },
+  "heat": "hot",
+  "time": 200,
+  "byproduct": {
+    "fluid": "esoterra_core:arsenic_fumes",
+    "amount": 100
+  }
+}

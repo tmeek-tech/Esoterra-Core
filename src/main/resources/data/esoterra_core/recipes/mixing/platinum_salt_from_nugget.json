@@ -1,0 +1,27 @@
+{
+  "conditions": [
+    {
+      "type": "forge:item_exists",
+      "item": "esoterra_depths:pitchblende"
+    }
+  ],
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:platinum_nugget"
+    },
+    {
+      "item": "esoterra_core:ammonium_chloride"
+    },
+    {
+      "fluid": "esoterra_core:aqua_regia",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:platinum_salt"
+    }
+  ],
+  "heatRequirement": "heated"
+}

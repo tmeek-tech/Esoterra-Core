@@ -540,7 +540,9 @@ def recipes():
     crafted('fusion_heater', ['TMT', 'MAM', 'TCT'],
             {'T': plates('titanium'), 'M': item('powergrid:magnet'), 'A': item('aluminium_fluid_tank'),
              'C': item('powergrid:integrated_circuit')})
-    shaped('polished_anorthosite', ['##', '##'], {'#': item('anorthosite')}, 4)
+    # the moon's, or any other: Esoterra: Depths' reefs have bands of it, whiter (0.161.0), which polish and cut as this does
+    anorthosite = {'tag': 'esoterra_core:anorthosite'}
+    shaped('polished_anorthosite', ['##', '##'], {'#': anorthosite}, 4)
     shaped('anorthosite_bricks', ['##', '##'], {'#': item('polished_anorthosite')}, 4)
     for family, full, shapes in SHAPES:
         base = item(full)
@@ -551,7 +553,8 @@ def recipes():
         if 'wall' in shapes:
             shaped(family + '_wall', ['###', '###'], {'#': base}, 6)
     cut = lambda source, result, count=1: G.recipe(f'stonecutting/{result}_from_{source}', {
-        'type': 'minecraft:stonecutting', 'ingredient': item(source), 'result': f'esoterra_core:{result}', 'count': count})
+        'type': 'minecraft:stonecutting', 'ingredient': anorthosite if source == 'anorthosite' else item(source),
+        'result': f'esoterra_core:{result}', 'count': count})
     for result in ('polished_anorthosite', 'anorthosite_bricks', 'polished_anorthosite_stairs',
                    'anorthosite_brick_stairs', 'anorthosite_brick_wall'):
         cut('anorthosite', result)
@@ -585,6 +588,7 @@ def tags():
         D.add_tag('minecraft', kind, 'stairs', shapes['stairs'])
         D.add_tag('minecraft', kind, 'slabs', shapes['slab'])
         D.add_tag('minecraft', kind, 'walls', shapes['wall'])
+    D.add_tag('esoterra_core', 'items', 'anorthosite', ['esoterra_core:anorthosite'])
     # stone tools and kilns can be made on the moon
     D.add_tag('minecraft', 'items', 'stone_tool_materials', ['esoterra_core:cobbled_anorthosite'])
     D.add_tag('minecraft', 'items', 'stone_crafting_materials', ['esoterra_core:cobbled_anorthosite'])

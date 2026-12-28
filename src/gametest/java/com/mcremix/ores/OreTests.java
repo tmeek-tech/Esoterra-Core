@@ -563,7 +563,8 @@ public class OreTests {
 	/**
 	 * A pegmatite dike (0.128.0) is a sheet of its own pale rock, whatever it cuts through: spodumene all through it,
 	 * lilac lepidolite with it, and white pollucite only at its heart, so nearer its middle than the rest of its ore.
-	 * Each places as its ore in pegmatite, and the bare rock as pegmatite, in any hard rock.
+	 * Each places as its ore in pegmatite, and the bare rock as pegmatite, in any hard rock. (With Esoterra: Depths' element
+	 * caves they are barren: {@link ElementCavesTests}.)
 	 */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 200)
 	public static void pegmatiteDikesKeepPolluciteAtTheirHeart(GameTestHelper h) {
@@ -607,11 +608,11 @@ public class OreTests {
 		for (int i = 0; dike == null; i++)
 			dike = Body.plan(Formation.PEGMATITE, seed, i, 0, 3, anywhere);
 		BlockState stone = Blocks.STONE.defaultBlockState(), deepslate = Blocks.DEEPSLATE.defaultBlockState();
-		h.assertTrue(dike.place(Body.ROCK, stone).is(ModOres.PEGMATITE.get())
-			&& dike.place(Body.ROCK, deepslate).is(ModOres.PEGMATITE.get()), "the bare dike should be pegmatite in any rock");
-		h.assertTrue(dike.place(Body.MAIN, stone) == Rocks.ore(Mineral.SPODUMENE, ModOres.PEGMATITE.getDefaultState())
-			&& dike.place(Body.ACCESSORY, stone) == Rocks.ore(Mineral.LEPIDOLITE, ModOres.PEGMATITE.getDefaultState())
-			&& dike.place(Body.CORE, deepslate) == Rocks.ore(Mineral.POLLUCITE, ModOres.PEGMATITE.getDefaultState())
+		h.assertTrue(dike.place(Body.ROCK, stone, false).is(ModOres.PEGMATITE.get())
+			&& dike.place(Body.ROCK, deepslate, false).is(ModOres.PEGMATITE.get()), "the bare dike should be pegmatite in any rock");
+		h.assertTrue(dike.place(Body.MAIN, stone, false) == Rocks.ore(Mineral.SPODUMENE, ModOres.PEGMATITE.getDefaultState())
+			&& dike.place(Body.ACCESSORY, stone, false) == Rocks.ore(Mineral.LEPIDOLITE, ModOres.PEGMATITE.getDefaultState())
+			&& dike.place(Body.CORE, deepslate, false) == Rocks.ore(Mineral.POLLUCITE, ModOres.PEGMATITE.getDefaultState())
 			&& Rocks.ore(Mineral.POLLUCITE, ModOres.PEGMATITE.getDefaultState()) != null,
 			"its three minerals should place as their ores in pegmatite");
 		h.assertTrue(dike.place(Body.ROCK, Blocks.DIRT.defaultBlockState()) == null, "a dike should cut only rock");

@@ -3,6 +3,9 @@
   "values": [
     "#minecraft:base_stone_overworld",
     "#forge:gravel",
+    "minecraft:basalt",
+    "minecraft:smooth_basalt",
+    "minecraft:blackstone",
     "create:asurine",
     "create:crimsite",
     "create:limestone",
@@ -11,7 +14,7 @@
     "create:scorchia",
     "create:veridium",
     {
-      "id": "#esoterra_depths:cave_rock",
+      "id": "#esoterra_depths:painted_rock",
       "required": false
     }
   ]

@@ -1,4 +1,13 @@
 {
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:item_exists",
+        "item": "esoterra_depths:pitchblende"
+      }
+    }
+  ],
   "type": "create:mixing",
   "ingredients": [
     {

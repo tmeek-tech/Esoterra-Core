@@ -7,6 +7,7 @@ import java.util.Set;
 
 import com.mcremix.McRemix;
 import com.mcremix.compat.Leftovers;
+import com.mcremix.ores.ElementCaves;
 import com.mcremix.registry.ModOres;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
@@ -37,9 +38,13 @@ public class LeftoversTests {
 		Set<Item> cold = Leftovers.hidden(true), lit = Leftovers.hidden(false);
 		List<Item> raw = List.of(Items.RAW_IRON, Items.RAW_COPPER, Items.RAW_GOLD, AllItems.RAW_ZINC.get(),
 			Items.RAW_IRON_BLOCK, Items.RAW_COPPER_BLOCK, Items.RAW_GOLD_BLOCK, AllBlocks.RAW_ZINC_BLOCK.get().asItem());
+		// of this mod's own, only what Esoterra: Depths' element caves hold instead, where they are (ElementCavesTests)
+		List<Item> own = Leftovers.gone().stream()
+			.filter(i -> BuiltInRegistries.ITEM.getKey(i).getNamespace().equals(McRemix.ID)).toList();
 		h.assertTrue(Leftovers.gone().containsAll(raw) && Leftovers.gone().contains(AllItems.CRUSHED_IRON.get())
-			&& Leftovers.gone().size() == raw.size() + 13, "raw ores and their blocks and Create's thirteen crushed ores "
-				+ "should be gone, and nothing else: " + Leftovers.gone());
+			&& Leftovers.gone().size() == raw.size() + 13 + own.size() && own.isEmpty() != ElementCaves.there(),
+			"raw ores and their blocks and Create's thirteen crushed ores should be gone, and nothing else: "
+				+ Leftovers.gone());
 		for (Item furnace : Leftovers.coldFurnaces())
 			h.assertTrue(cold.contains(furnace) && !lit.contains(furnace),
 				furnace + " should be left out of JEI while furnaces are cold, and only then");
