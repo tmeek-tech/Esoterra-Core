@@ -1,4 +1,13 @@
 {
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:item_exists",
+        "item": "esoterra_depths:pitchblende"
+      }
+    }
+  ],
   "type": "esoterra_core:vat_mixing",
   "processingTime": 100,
   "ingredients": [

@@ -1,0 +1,709 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "electricity"
+	group: ""
+	icon: "powergrid:copper_coil"
+	id: "6E20C1F41CA459A1"
+	images: [ ]
+	order_index: 4
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: [
+				"72D10DA6E05DEDBB"
+				"088A20E8DBCED8A2"
+			]
+			description: [
+				"Power Grid adds real circuits: generators, wire, transformers and devices that care about volts and amps. Its own Ponder scenes explain its parts better than this book could."
+				""
+				"Here its parts are made as real ones are: wire drawn on a Coil Winder, carbon resistors, steel magnets, glass insulators, and Bakelite boards etched in ferric chloride."
+				""
+				"&7Ponder: the Coil Winder.&r"
+			]
+			id: "79D3C636DD73D69C"
+			rewards: [ ]
+			subtitle: "Real circuits, volts and amps"
+			tasks: [
+				{
+					id: "39A5044982D833FD"
+					item: "esoterra_core:coil_winder"
+					type: "item"
+				}
+				{
+					id: "766DD828BAEE81E7"
+					item: "powergrid:wire"
+					type: "item"
+				}
+			]
+			title: "Create: Power Grid"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"79D3C636DD73D69C"
+				"3AC9A7994C4F9DC0"
+			]
+			description: [
+				"Power Grid's coils come off the Coil Winder: copper wire into a Copper Coil, iron wire round a brick into a Resistive Coil. The faster it turns, the faster it winds."
+				""
+				"&7Ponder: the Coil Winder.&r"
+			]
+			id: "6AEF9F7DC91405D5"
+			rewards: [ ]
+			subtitle: "Wound, not crafted"
+			tasks: [
+				{
+					id: "2EAADC0E0B5F895A"
+					item: "powergrid:copper_coil"
+					type: "item"
+				}
+			]
+			title: "Coils"
+			x: 1.75d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"6AEF9F7DC91405D5"
+				"29CC8F5AB0429C0C"
+				"77A54992179DB0AA"
+				"2468E92E3AA7A9B7"
+			]
+			description: [
+				"Power Grid's generator is copper coils strung on shafts round rotors and a commutator, and it has to be excited before it gives anything. Its rotor and commutator come together on Mechanical Crafters."
+				""
+				"&7Ponder: the generator parts show how to build and start one.&r"
+			]
+			id: "319C7C5E0FF2477D"
+			rewards: [ ]
+			shape: "hexagon"
+			size: 1.5d
+			subtitle: "Rotation into current"
+			tasks: [
+				{
+					id: "67C459D089354B55"
+					item: "powergrid:generator_induction_rotor"
+					type: "item"
+				}
+				{
+					id: "2408436DC4F3EB76"
+					item: "powergrid:generator_commutator"
+					type: "item"
+				}
+			]
+			title: "A Generator"
+			x: 3.5d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"319C7C5E0FF2477D"
+			]
+			description: [
+				"A generator gives one voltage and every device wants another. A transformer steps it up or down: the Electrolyser wants a few volts, the Spark Plug about a thousand."
+			]
+			id: "4B4A1C9CC8E643DD"
+			rewards: [ ]
+			subtitle: "Every device wants its own voltage"
+			tasks: [
+				{
+					id: "56C9AB622170575F"
+					item: "powergrid:transformer_core"
+					type: "item"
+				}
+			]
+			title: "Stepping Volts"
+			x: 5.25d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"4B4A1C9CC8E643DD"
+			]
+			description: [
+				"A Spark Plug screws into a Furnace's or Steel Furnace's side or back and, from about 900 V, sparks its fuel alight. A switch or relay in its circuit decides when."
+				""
+				"&7Ponder: the Spark Plug.&r"
+			]
+			id: "53D6AD1F23844450"
+			optional: true
+			rewards: [ ]
+			subtitle: "Light a fire from a circuit"
+			tasks: [
+				{
+					id: "1F32FC744F2201E7"
+					item: "esoterra_core:spark_plug"
+					type: "item"
+				}
+			]
+			title: "The Spark Plug"
+			x: 7.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"6AEF9F7DC91405D5"
+			]
+			description: [
+				"Power Grid's heating coil and basin heater count by their real temperature: 200 °C is &eWarm&r and 400 &6Hot&r. Under a Furnace they heat it with no fuel at all."
+				""
+				"Their iron wire scales away in air past &6Hot&r, so they stop there. Wound with nichrome a heater reaches &cSearing&r, at 600 °C, and with tungsten &bBlazing&r, at 1,200."
+				""
+				"Skip the Bellows: moving air only cools an electric heater."
+			]
+			id: "2FF08B923E6168E2"
+			optional: true
+			rewards: [ ]
+			subtitle: "Heat with no fire"
+			tasks: [
+				{
+					id: "7CE3E8E597AE36E4"
+					item: "powergrid:heating_coil"
+					type: "item"
+				}
+			]
+			title: "Electric Heat"
+			x: 0.0d
+			y: -1.75d
+		}
+		{
+			dependencies: [
+				"79D3C636DD73D69C"
+				"4378878CA9F22A01"
+				"417852A32B92B847"
+			]
+			description: [
+				"Power Grid's finer parts are soldered together. Two parts tin to one of lead, melted together, make solder: a campfire under the crucible is enough. Cast it into bars and draw them into wire on the Coil Winder."
+			]
+			id: "698AF0BD57A22B9D"
+			rewards: [ ]
+			subtitle: "Tin and lead, in every joint"
+			tasks: [
+				{
+					id: "7FA24D10AE0BF28A"
+					item: "esoterra_core:solder_wire"
+					type: "item"
+				}
+			]
+			title: "Solder"
+			x: 1.75d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"79D3C636DD73D69C"
+				"211EDAB3AE1ED6F2"
+			]
+			description: [
+				"Run a Pressurizer backwards and it pulls a vacuum, sealing whatever lies in its vessel over a &6Hot&r fire. Power Grid's light bulbs and vacuum tubes are made this way now, not by hand."
+				""
+				"Deeper vacuums need more speed: bulbs seal from 128 RPM, tubes from 256, and the cathode ray tube needs 512."
+				""
+				"&7Ponder: the Pressurizer.&r"
+			]
+			id: "3DF657EDB3006F1C"
+			rewards: [ ]
+			subtitle: "The Pressurizer, run backwards"
+			tasks: [
+				{
+					id: "17BB141AAC07B404"
+					item: "powergrid:light_bulb"
+					type: "item"
+				}
+			]
+			title: "Vacuum Sealing"
+			x: 0.0d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"319C7C5E0FF2477D"
+				"1507D5C8C34759E1"
+				"417852A32B92B847"
+			]
+			description: [
+				"Lead plates pasted with litharge in sulfuric acid hold twice what Power Grid's Battery does, at any heat. It's the first rechargeable battery, from 1859, and still the one that starts cars. It comes empty."
+				""
+				"Charged past full, it gasses acid fog that stings and rusts whatever's near. A Threshold Switch on it can stop the generator through a clutch."
+				""
+				"&7Goggles show its charge, and when it's gassing.&r"
+			]
+			id: "6FDB9F23EFB953F8"
+			optional: true
+			rewards: [ ]
+			subtitle: "Twice a Battery, and it gasses"
+			tasks: [
+				{
+					id: "7FC7DD22805BBD07"
+					item: "esoterra_core:lead_acid_battery"
+					type: "item"
+				}
+			]
+			title: "Lead-Acid Battery"
+			x: 1.75d
+			y: -1.75d
+		}
+		{
+			dependencies: [
+				"319C7C5E0FF2477D"
+				"33985E4CA0475CF3"
+				"4EA5CCF85AF6EEFD"
+				"008AD6AA8A865A86"
+				"5AF40633E36AE46C"
+			]
+			description: [
+				"Molten sodium in a beta-alumina tube, molten sulfur round it, sealed in steel. It holds four times what Power Grid's Battery does and comes full, but works only with &eWarm&r heat or hotter under every block of its bottom, like the real ones, which run at about 300 °C. Ford first built them in the 1960s, for electric cars; later ones backed up whole power grids."
+				""
+				"&7Ponder: the Sodium-Sulfur Battery.&r"
+			]
+			id: "057D7C81438651F5"
+			optional: true
+			rewards: [ ]
+			subtitle: "Four Batteries in one, kept hot"
+			tasks: [
+				{
+					id: "0644CD72192BCD9F"
+					item: "esoterra_core:sodium_sulfur_battery"
+					type: "item"
+				}
+			]
+			title: "Sodium-Sulfur Battery"
+			x: 3.5d
+			y: -1.75d
+		}
+		{
+			dependencies: [
+				"319C7C5E0FF2477D"
+				"3E301F4C9CC824B9"
+				"1507D5C8C34759E1"
+				"764E14D4DF0D32B5"
+			]
+			description: [
+				"Stir vanadium oxide into sulfuric acid in a vat, with a little sulfur dioxide, for Vanadium Electrolyte. Set a Flow Cell between two tanks of it and the electrolyte is the charge: 120 Wh a bucket on each side, so the bigger the tanks, the more it stores. More cells on the same tanks give more power at once. It comes empty."
+				""
+				"Vanadium can give up two, three, four or five electrons and wears a different colour for each, so one metal does for both sides: the sight glasses go from green and blue to violet and yellow as it charges. Flow batteries like this were worked out in Australia in the 1980s."
+				""
+				"&7Ponder: the Flow Cell. Goggles show its charge.&r"
+			]
+			id: "0A94F6B6DF9F030B"
+			optional: true
+			rewards: [ ]
+			subtitle: "The charge is in the tanks"
+			tasks: [
+				{
+					id: "4CB51AE87F239371"
+					item: "esoterra_core:flow_cell"
+					type: "item"
+				}
+			]
+			title: "Vanadium Flow Battery"
+			x: 5.25d
+			y: -1.75d
+		}
+		{
+			dependencies: [
+				"4B4A1C9CC8E643DD"
+				"19C6B7DF3104EC98"
+			]
+			description: [
+				"One of the two chemists behind aluminium's process built the first successful arc furnace for steel, in 1900, and arcs now make over a quarter of the world's steel and most of America's. This one is a Power Grid multiblock, built a block at a time, with a transformer core on its gantry and three Carbon Electrodes hanging from it."
+				""
+				"It melts nothing until enough power runs through it, and run dry it overheats fast, so pipe water into its jacket."
+				""
+				"&7Ponder: the Arc Furnace.&r"
+			]
+			id: "488876A9C1DE16B0"
+			rewards: [ ]
+			subtitle: "An arc over a cooled hearth"
+			tasks: [
+				{
+					icon: "esoterra_core:arc_furnace"
+					id: "2EE4A59255E1351A"
+					observe_type: 1
+					timer: 10L
+					title: "Build an Arc Furnace"
+					to_observe: "#esoterra_core:arc_furnace"
+					type: "observation"
+				}
+			]
+			title: "The Arc Furnace"
+			x: 5.25d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"488876A9C1DE16B0"
+				"3DF657EDB3006F1C"
+				"7C46F89CFDFCEB48"
+			]
+			description: [
+				"The Arc Furnace melts a pillar of quartz into tubes. Seal one with a drop of mercury and a current through it boils the mercury to a vapour that shines in ultraviolet. Window glass would keep that in, and quartz lets it out."
+				""
+				"It's hard on germs, too: Marseille was cleaning its drinking water with ultraviolet by 1910."
+			]
+			id: "1B6FD16BB9CABBB0"
+			rewards: [ ]
+			subtitle: "A light you can't see"
+			tasks: [
+				{
+					id: "2D0460284BBB30DB"
+					item: "esoterra_core:mercury_vapour_tube"
+					type: "item"
+				}
+			]
+			title: "The Mercury Tube"
+			x: 1.75d
+			y: 3.5d
+		}
+		{
+			dependencies: [
+				"1B6FD16BB9CABBB0"
+				"29CC8F5AB0429C0C"
+				"028B0660FD4BDF35"
+			]
+			description: [
+				"Some minerals soak up ultraviolet and give it back as light you can see: zircon orange, willemite green with the calcite round it red, one diamond ore in four blue, kunzite orange and slow to stop. Carry the lamp down a dark cave and look."
+				""
+				"Daylight and torches drown a glow, and anything solid stops the light, glass too."
+				""
+				"The Deep Gardens grow a mushroom that does a little of the lamp's work. The Blacklight Cap gives off ultraviolet too, wherever it stands or whoever holds it."
+				""
+				"&7Ponder: the UV Lamp.&r"
+			]
+			id: "2409E2E5BD3975D3"
+			rewards: [ ]
+			subtitle: "Rocks that glow"
+			tasks: [
+				{
+					id: "60A19901B94F7C77"
+					item: "esoterra_core:uv_lamp"
+					type: "item"
+				}
+			]
+			title: "The UV Lamp"
+			x: 1.75d
+			y: 5.25d
+		}
+		{
+			dependencies: [
+				"488876A9C1DE16B0"
+			]
+			description: [
+				"A press binds quartz and coke with pitch into a briquette, and in the Arc Furnace the coke takes the quartz's oxygen. What's left is silicon, 98% pure, which is far too dirty for a chip."
+			]
+			id: "5BBCCBAFAA770813"
+			rewards: [ ]
+			subtitle: "Quartz, robbed of its oxygen"
+			tasks: [
+				{
+					id: "28F428EE25B7FB38"
+					item: "esoterra_core:crude_silicon"
+					type: "item"
+				}
+			]
+			title: "Crude Silicon"
+			x: 3.5d
+			y: 3.5d
+		}
+		{
+			dependencies: [
+				"5BBCCBAFAA770813"
+				"235B86F05A44489C"
+				"5AF40633E36AE46C"
+			]
+			description: [
+				"Crude silicon in a &6Hot&r Steel Furnace turns hydrogen chloride into crude trichlorosilane, a liquid that boils just under blood heat. Distil the iron out of it."
+				""
+				"Run it with hydrogen through a &bBlazing&r Steel Furnace and pure silicon settles in the tray, giving the hydrogen chloride back for another round. Chip-grade silicon is 99.9999999% pure: nine nines, or one stray atom in a billion."
+			]
+			id: "0E6220A88C8912E0"
+			rewards: [ ]
+			subtitle: "As pure as anything gets"
+			tasks: [
+				{
+					id: "03549A5F9CF6ECCE"
+					item: "esoterra_core:polysilicon"
+					type: "item"
+				}
+			]
+			title: "Polysilicon"
+			x: 3.5d
+			y: 5.25d
+		}
+		{
+			dependencies: [
+				"0E6220A88C8912E0"
+				"5AF40633E36AE46C"
+				"3EEC4B6E68B06CB6"
+			]
+			description: [
+				"A chip wants its silicon as one single crystal. A Crystal Puller melts polysilicon in a quartz crucible over &bBlazing&r heat, under argon so the melt doesn't burn, and draws the crystal up out of it on a slowly turning seed. That trick was found in 1916, by a chemist who dipped his pen in molten tin instead of his inkwell."
+				""
+				"Turn it past 16 RPM and the crystal tears off and melts back."
+				""
+				"&7Ponder: the Crystal Puller. Goggles show how far along the crystal is.&r"
+			]
+			id: "055BE7A91018AE6A"
+			rewards: [ ]
+			shape: "hexagon"
+			size: 1.5d
+			subtitle: "One crystal, every atom in line"
+			tasks: [
+				{
+					id: "608A88D5242F6F70"
+					item: "esoterra_core:crystal_puller"
+					type: "item"
+				}
+			]
+			title: "The Crystal Puller"
+			x: 5.25d
+			y: 5.25d
+		}
+		{
+			dependencies: [
+				"1507D5C8C34759E1"
+			]
+			description: [
+				"Rock salt from dried-up desert seas holds borax, as the salt flats of Death Valley did when twenty-mule teams hauled it out in the 1880s. Mining rock salt turns some up now and then, and crushing it more often."
+				""
+				"Hot sulfuric acid turns borax into boric acid, which fires &6Hot&r into boron oxide."
+			]
+			id: "067C4836D8B19052"
+			rewards: [ ]
+			subtitle: "For P-type silicon"
+			tasks: [
+				{
+					id: "05283D206190DD84"
+					item: "esoterra_core:boron_oxide"
+					type: "item"
+				}
+			]
+			title: "Boron"
+			x: 8.75d
+			y: 5.25d
+		}
+		{
+			dependencies: [
+				"488876A9C1DE16B0"
+			]
+			description: [
+				"Bone meal is mostly calcium phosphate, where phosphorus came from once chemists stopped boiling it out of urine in the 1770s. Pressed with quartz and coke, it gives its phosphorus up in the Arc Furnace, as phosphate rock still does in real electric furnaces."
+			]
+			id: "7C90E12CC204F582"
+			rewards: [ ]
+			subtitle: "For N-type silicon"
+			tasks: [
+				{
+					id: "3831110C5D5AF4DF"
+					item: "esoterra_core:red_phosphorus"
+					type: "item"
+				}
+			]
+			title: "Red Phosphorus"
+			x: 7.0d
+			y: 3.5d
+		}
+		{
+			dependencies: [
+				"055BE7A91018AE6A"
+				"067C4836D8B19052"
+				"7C90E12CC204F582"
+				"008AD6AA8A865A86"
+				"2F5032893F65C980"
+			]
+			description: [
+				"A crystal grown with boron oxide is P-type, with red phosphorus N-type: a boron atom in a few million leaves the silicon an electron short, a phosphorus atom one over. Where P meets N, current flows only one way, and every diode, transistor and solar cell is built on that."
+				""
+				"Saw the crystal into wafers, then lap, etch and polish them on one line. Chip makers told the two kinds apart by the flats ground into their edges, as here: P-type's second flat is a quarter-turn from the first, N-type's straight across."
+			]
+			id: "67665856049CE00D"
+			rewards: [ ]
+			subtitle: "P-type and N-type"
+			tasks: [
+				{
+					id: "3B294160577C220A"
+					item: "esoterra_core:p_type_wafer"
+					type: "item"
+				}
+				{
+					id: "2AEA4DAB4205FFC9"
+					item: "esoterra_core:n_type_wafer"
+					type: "item"
+				}
+			]
+			title: "Silicon Wafers"
+			x: 7.0d
+			y: 5.25d
+		}
+		{
+			dependencies: [
+				"1507D5C8C34759E1"
+				"417852A32B92B847"
+			]
+			description: [
+				"Lead and zinc veins hold fluorite: mining galena or sphalerite turns some up now and then, and crushing their ores more often. Hot sulfuric acid turns it into hydrofluoric acid, which glassmakers have frosted glass with since the 1670s."
+				""
+				"It etches through glass just as happily: keep it out of windowed pipes and lab glass."
+			]
+			id: "1B81ED06F8F94D10"
+			rewards: [ ]
+			subtitle: "The acid that eats glass"
+			tasks: [
+				{
+					id: "1E83400D4178016B"
+					item: "esoterra_core:hydrofluoric_acid_bucket"
+					type: "item"
+				}
+			]
+			title: "Hydrofluoric Acid"
+			x: 10.5d
+			y: 7.0d
+		}
+		{
+			dependencies: [
+				"4C4C483FDFE2E0E1"
+				"5A80D4145EDA62A2"
+				"1507D5C8C34759E1"
+			]
+			description: [
+				"Naphthol stirred into phenol and formaldehyde gives photoresist: Bakelite's resin, with something from the naphthol that light breaks down. Wherever light falls on it, caustic soda washes it off. It was made for printing plates first."
+			]
+			id: "714B97E1243F94AE"
+			rewards: [ ]
+			subtitle: "Undone by light"
+			tasks: [
+				{
+					id: "197A7D68B6C5A63D"
+					item: "esoterra_core:photoresist_bucket"
+					type: "item"
+				}
+			]
+			title: "Photoresist"
+			x: 8.75d
+			y: 8.75d
+		}
+		{
+			dependencies: [
+				"67665856049CE00D"
+				"1B81ED06F8F94D10"
+				"714B97E1243F94AE"
+			]
+			description: [
+				"Fired &cSearing&r, a polished wafer grows a skin of oxide thin enough to look blue. Then three loops on one line: coat it in photoresist, light it through a photomask, wash the lit resist off and etch the oxide under it with hydrofluoric acid. The photomask is never used up."
+				""
+				"Each loop draws another layer of circuit, its lines so fine they split light into a rainbow, as a CD does. Power Grid's chips and static induction transistors are cut from it."
+			]
+			id: "1C8E70E897579EBD"
+			rewards: [ ]
+			shape: "hexagon"
+			size: 1.5d
+			subtitle: "Circuits drawn in light"
+			tasks: [
+				{
+					id: "303E10ECC572A0C5"
+					item: "esoterra_core:etched_wafer"
+					type: "item"
+				}
+			]
+			title: "Etched Wafers"
+			x: 8.75d
+			y: 7.0d
+		}
+		{
+			dependencies: [
+				"67665856049CE00D"
+			]
+			description: [
+				"A saw cuts a polished or etched wafer into square dies along the bare streets between them, as real dicing saws do with a diamond blade thinner than a hair. The curved bits round the rim are too small to use."
+				""
+				"Diodes, transistors and chips are built on dies, but a solar cell takes whole wafers: in a real panel, each cell is one wafer."
+			]
+			id: "5B49BA5A0FC25368"
+			rewards: [ ]
+			subtitle: "Cut along the streets"
+			tasks: [
+				{
+					id: "7965E651E9CF8C08"
+					item: "esoterra_core:p_type_die"
+					type: "item"
+				}
+				{
+					id: "27738338036BD6E3"
+					item: "esoterra_core:n_type_die"
+					type: "item"
+				}
+			]
+			title: "Dies"
+			x: 7.0d
+			y: 7.0d
+		}
+		{
+			dependencies: [
+				"055BE7A91018AE6A"
+				"6B2E7C3837060DB8"
+				"3DB996EEAF7AC215"
+				"3F6D60D5D7AC6A07"
+				"281D3C0BF60C95A1"
+			]
+			description: [
+				"The first transistors were germanium. A Crystal Puller pulls it at only &6Hot&r, as germanium melts at 938 °C, out of a carbon crucible under hydrogen: antimony in the melt makes it N-type, gallium P-type. Molten germanium leaves carbon alone, so the crucible goes back in for the next pull four times in five."
+				""
+				"A saw cuts a crystal straight into dies."
+			]
+			id: "027F20C515A491FE"
+			rewards: [ ]
+			subtitle: "Pulled at Hot"
+			tasks: [
+				{
+					id: "3572B7644F17FA6B"
+					item: "esoterra_core:n_type_germanium_boule"
+					type: "item"
+				}
+				{
+					id: "7E0CB802803253D3"
+					item: "esoterra_core:p_type_germanium_boule"
+					type: "item"
+				}
+			]
+			title: "Germanium Crystals"
+			x: 5.25d
+			y: 7.0d
+		}
+		{
+			dependencies: [
+				"027F20C515A491FE"
+				"4B0C40BB20C3AD2A"
+				"417852A32B92B847"
+			]
+			description: [
+				"Dot an N-type die with indium and fire it &6Hot&r: each bead dissolves a little germanium and freezes back out of it P-type, leaving P, N, P. Lead with a little antimony in it does the same on a P-type die, for N, P, N. Can the junction on copper legs and it's a transistor, the everyday kind of the 1950s."
+				""
+				"On a circuit board it switches on at 0.3 V, half what a silicon BJT needs, but it burns out at 90 °C, where silicon lasts to 175. Give a warm board a fan."
+			]
+			id: "336A305E27F2E767"
+			rewards: [ ]
+			subtitle: "The 1950s, in a can"
+			tasks: [
+				{
+					id: "7EF2736AB14418E4"
+					item: "esoterra_core:germanium_npn_transistor"
+					type: "item"
+				}
+				{
+					id: "1B1CB278B0A3054A"
+					item: "esoterra_core:germanium_pnp_transistor"
+					type: "item"
+				}
+			]
+			title: "Germanium Transistors"
+			x: 5.25d
+			y: 8.75d
+		}
+	]
+	subtitle: [
+		"Create: Power Grid, from wire to chips"
+	]
+	title: "Electricity"
+}

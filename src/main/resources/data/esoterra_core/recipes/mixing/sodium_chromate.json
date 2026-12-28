@@ -2,7 +2,7 @@
   "type": "create:mixing",
   "ingredients": [
     {
-      "item": "esoterra_core:chromite"
+      "tag": "esoterra_core:minerals/chromite"
     },
     {
       "item": "esoterra_core:soda_ash"

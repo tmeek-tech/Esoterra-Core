@@ -27,6 +27,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.event.AddReloadListenerEvent;
@@ -48,7 +49,10 @@ import net.minecraftforge.registries.ForgeRegistries;
  *   "fluids": { "esoterra_core:radium_solution": 3.2 }      // a bucket's worth
  * }
  * </pre>
- * What a stack holds counts as well: a shulker box's items, a Lead Pig's (a hundredth of it gets out, {@link
+ * A block that is radioactive only in some of its states names them, as {@code "esoterra_depths:reactor_pitchblende[awake=true]"}
+ * (0.161.0); the block's own line, if it has one, is for the rest.
+ *
+ * <p>What a stack holds counts as well: a shulker box's items, a Lead Pig's (a hundredth of it gets out, {@link
  * Radiation#LEAD_PIG}), and a bucket's or flask's fluid.
  */
 @Mod.EventBusSubscriber(modid = McRemix.ID)
@@ -57,12 +61,29 @@ public final class Radioactivity extends SimpleJsonResourceReloadListener {
 	public static final Radioactivity INSTANCE = new Radioactivity();
 
 	private final Map<ResourceLocation, Float> items = new HashMap<>(), blocks = new HashMap<>(), fluids = new HashMap<>();
+	private final Map<ResourceLocation, List<InState>> states = new HashMap<>();
 	private final List<Map.Entry<TagKey<Item>, Float>> itemTags = new ArrayList<>();
 	private final List<Map.Entry<TagKey<Block>, Float>> blockTags = new ArrayList<>();
 	private final List<Map.Entry<TagKey<Fluid>, Float>> fluidTags = new ArrayList<>();
-	// what each item, block and fluid was found to give, cleared whenever the files or the tags are loaded again
+	/** What a block gives while its properties are these. */
+	private record InState(Map<String, String> properties, float activity) {
+		boolean is(BlockState state) {
+			for (Map.Entry<String, String> wanted : properties.entrySet()) {
+				Property<?> property = state.getBlock().getStateDefinition().getProperty(wanted.getKey());
+				if (property == null || !named(state, property).equals(wanted.getValue()))
+					return false;
+			}
+			return true;
+		}
+
+		private static <T extends Comparable<T>> String named(BlockState state, Property<T> property) {
+			return property.getName(state.getValue(property));
+		}
+	}
+
+	// what each item, block (in each of its states) and fluid was found to give, cleared whenever the files or the tags are loaded again
 	private final Map<Item, Float> itemCache = new ConcurrentHashMap<>();
-	private final Map<Block, Float> blockCache = new ConcurrentHashMap<>();
+	private final Map<BlockState, Float> blockCache = new ConcurrentHashMap<>();
 	private final Map<Fluid, Float> fluidCache = new ConcurrentHashMap<>();
 	// whether an item can hold a fluid at all, so the rest are never copied to ask
 	private static final Map<Item, Boolean> HOLDS_FLUID = new ConcurrentHashMap<>();
@@ -85,6 +106,7 @@ public final class Radioactivity extends SimpleJsonResourceReloadListener {
 	protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager resources, ProfilerFiller profiler) {
 		items.clear();
 		blocks.clear();
+		states.clear();
 		fluids.clear();
 		itemTags.clear();
 		blockTags.clear();
@@ -95,6 +117,7 @@ public final class Radioactivity extends SimpleJsonResourceReloadListener {
 			JsonObject json = file.getValue().getAsJsonObject();
 			read(json, "items", items, itemTags, Registries.ITEM);
 			read(json, "blocks", blocks, blockTags, Registries.BLOCK);
+			readStates(json);
 			read(json, "fluids", fluids, fluidTags, Registries.FLUID);
 		}
 		forget();
@@ -116,6 +139,26 @@ public final class Radioactivity extends SimpleJsonResourceReloadListener {
 				if (id != null)
 					ids.put(id, activity);
 			}
+		}
+	}
+
+	/** The blocks named with some of their properties, {@code id[name=value,name=value]}. */
+	private void readStates(JsonObject json) {
+		if (!json.has("blocks") || !json.get("blocks").isJsonObject())
+			return;
+		for (Map.Entry<String, JsonElement> entry : json.getAsJsonObject("blocks").entrySet()) {
+			String name = entry.getKey();
+			int open = name.indexOf('[');
+			ResourceLocation id = open < 0 || !name.endsWith("]") ? null : ResourceLocation.tryParse(name.substring(0, open));
+			if (id == null)
+				continue;
+			Map<String, String> properties = new HashMap<>();
+			for (String each : name.substring(open + 1, name.length() - 1).split(",")) {
+				String[] pair = each.split("=", 2);
+				if (pair.length == 2)
+					properties.put(pair[0].trim(), pair[1].trim());
+			}
+			states.computeIfAbsent(id, i -> new ArrayList<>()).add(new InState(properties, entry.getValue().getAsFloat()));
 		}
 	}
 
@@ -142,12 +185,16 @@ public final class Radioactivity extends SimpleJsonResourceReloadListener {
 
 	/** The dose a second a block of this gives at a block away. */
 	public static float block(BlockState state) {
-		return INSTANCE.blockCache.computeIfAbsent(state.getBlock(), b -> {
-			Float own = INSTANCE.blocks.get(ForgeRegistries.BLOCKS.getKey(b));
+		return INSTANCE.blockCache.computeIfAbsent(state, s -> {
+			ResourceLocation id = ForgeRegistries.BLOCKS.getKey(s.getBlock());
+			for (InState some : INSTANCE.states.getOrDefault(id, List.of()))
+				if (some.is(s))
+					return some.activity;
+			Float own = INSTANCE.blocks.get(id);
 			if (own != null)
 				return own;
 			for (Map.Entry<TagKey<Block>, Float> tag : INSTANCE.blockTags)
-				if (state.is(tag.getKey()))
+				if (s.is(tag.getKey()))
 					return tag.getValue();
 			return 0f;
 		});

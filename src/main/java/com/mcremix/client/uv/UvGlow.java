@@ -33,7 +33,9 @@ import net.minecraftforge.fml.common.Mod;
  * at {@code esoterra_core:block/uv/<its namespace>/<its path>}: the light it gives off, over the same pixels, clear where
  * it stays dark. So calcite's is {@code block/uv/minecraft/block/calcite}, and a resource pack can make any block or item
  * glow by adding one. What of it goes on glowing a while once the light is gone has a second picture, at
- * {@code block/uv/lingers/<its namespace>/<its path>}. An ore that looks like plain rock ({@link HiddenOreBlock}) shares
+ * {@code block/uv/lingers/<its namespace>/<its path>}. Another mod can keep them with its own textures instead, under the
+ * texture's name with {@code _uvglow} and {@code _uvglow_lingers} after it (0.161.0; Esoterra: Depths does, whose crystals
+ * are vanilla's recoloured as the game loads, their glows with them). An ore that looks like plain rock ({@link HiddenOreBlock}) shares
  * the rock's own texture, so its glow goes by its mineral instead: {@code block/uv/hidden/<mineral>_0} to {@code _3}, or,
  * in a rock that glows itself, {@code block/uv/hidden/<rock>_<mineral>_0} to {@code _3}.
  */
@@ -42,6 +44,7 @@ public final class UvGlow {
 	/** How many pictures of its glow each hidden ore's mineral has, one picked for each face of each block. */
 	public static final int HIDDEN_LOOKS = 4;
 	private static final String FOLDER = "block/uv/", HIDDEN = "hidden/", LINGERS = "lingers/";
+	private static final String BESIDE = "_uvglow", BESIDE_LINGERS = "_uvglow_lingers";
 	/** The least alpha of a pixel that counts as glowing, for how much of a texture does. */
 	private static final int FAINT = 40;
 
@@ -92,6 +95,14 @@ public final class UvGlow {
 		Map<String, Glow[]> ores = new HashMap<>();
 		TextureAtlasSprite missing = atlas.getSprite(new ResourceLocation(McRemix.ID, "block/uv/no_such_texture"));
 		for (ResourceLocation name : atlas.getTextureLocations()) {
+			if (name.getPath().endsWith(BESIDE)) {
+				String of = name.getPath().substring(0, name.getPath().length() - BESIDE.length());
+				TextureAtlasSprite plain = atlas.getSprite(new ResourceLocation(name.getNamespace(), of));
+				TextureAtlasSprite lingers = atlas.getSprite(new ResourceLocation(name.getNamespace(), of + BESIDE_LINGERS));
+				if (plain != missing)
+					found.put(plain, Glow.of(plain, atlas.getSprite(name), lingers == missing ? null : lingers));
+				continue;
+			}
 			if (!name.getNamespace().equals(McRemix.ID) || !name.getPath().startsWith(FOLDER))
 				continue;
 			String path = name.getPath().substring(FOLDER.length());

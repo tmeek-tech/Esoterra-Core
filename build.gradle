@@ -121,7 +121,10 @@ mixin {
 
 repositories {
     maven { url = 'https://maven.createmod.net' }       // Create, Ponder, Flywheel
-    maven { url = 'https://maven.ithundxr.dev/mirror' } // Registrate
+    maven {                                             // Registrate, and only that: asked for any other library, this
+        url = 'https://maven.ithundxr.dev/mirror'       // mirror can answer with an error that stops the whole build
+        content { includeGroup 'com.tterrag.registrate' }
+    }
     maven { url = 'https://maven.blamejared.com' }      // JEI
     exclusiveContent {                                  // Power Grid, Architectury, and the -Pcompanions mods
         forRepository { maven { url = 'https://api.modrinth.com/maven' } }

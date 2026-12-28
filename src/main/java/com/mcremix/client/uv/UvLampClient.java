@@ -32,7 +32,8 @@ import net.minecraftforge.fml.common.Mod;
 /**
  * UV Lamps in hand (0.158.0): each lit one anybody near holds shines the way they look, from their eyes, so that what its
  * holder sees is what it lights. What it lights is found once a tick and drawn each frame ({@link UvBeam}). A lamp set
- * down draws its own ({@link UvLampRenderer}).
+ * down draws its own ({@link UvLampRenderer}), and what gives off ultraviolet by itself is drawn with them
+ * ({@link UvBlooms}).
  */
 @Mod.EventBusSubscriber(modid = McRemix.ID, value = Dist.CLIENT)
 public final class UvLampClient {
@@ -72,6 +73,7 @@ public final class UvLampClient {
 		Minecraft mc = Minecraft.getInstance();
 		if (event.phase != TickEvent.Phase.END || mc.level == null || mc.isPaused())
 			return;
+		UvBlooms.tick(mc, mc.level);
 		for (Held held : HELD.values())
 			held.on = false;
 		for (Player player : mc.level.players()) {
@@ -119,27 +121,28 @@ public final class UvLampClient {
 					held.on ? power(mc.level.getGameTime() - held.since + partialTick) : 0, partialTick);
 			});
 		}
+		UvBlooms.draw(event.getPoseStack(), buffers, event.getFrustum(), event.getCamera().getPosition(), event.getPartialTick());
 		// the lamps set down, drawn with the block entities, wait in the same buffer
 		buffers.endBatch(UvRenderTypes.LIGHT);
 	}
 
-	/** Whether any lamp near is lit, held or set down. */
+	/** Whether anything near gives off ultraviolet: a lamp, held or set down, or what does by itself. */
 	static boolean anyLit() {
 		for (Held held : HELD.values())
 			if (held.on)
 				return true;
-		return UvLampRenderer.anyLit();
+		return UvLampRenderer.anyLit() || UvBlooms.any();
 	}
 
-	/** How strongly the lamp a player holds lights what is in their other hand. */
+	/** How strongly the lamp a player holds, or what else in their hand gives off ultraviolet, lights what is in the other. */
 	static float inHand(Player player) {
 		Held held = HELD.get(player.getUUID());
-		return held == null || !held.on ? 0 : power(player.level().getGameTime() - held.since);
+		return Math.max(UvBlooms.inHand(player), held == null || !held.on ? 0 : power(player.level().getGameTime() - held.since));
 	}
 
-	/** How strongly something at a point in the world glows, 0 to 1, by whichever lamp shines on it best. */
+	/** How strongly something at a point in the world glows, 0 to 1, by whichever light shines on it best. */
 	static float strengthAt(ClientLevel level, Vec3 at) {
-		float most = UvLampRenderer.strengthAt(level, at);
+		float most = Math.max(UvLampRenderer.strengthAt(level, at), UvBlooms.strengthAt(level, at));
 		for (Map.Entry<UUID, Held> entry : HELD.entrySet()) {
 			Player player = entry.getValue().on ? level.getPlayerByUUID(entry.getKey()) : null;
 			if (player != null)
@@ -160,7 +163,7 @@ public final class UvLampClient {
 		return shine > 0 && UvLight.clear(level, from, at, BlockPos.containing(at)) ? shine : 0;
 	}
 
-	/** Whether a lamp somebody near holds, or one set down, makes a block glow now. */
+	/** Whether a lamp somebody near holds, one set down or what gives off ultraviolet by itself makes a block glow now. */
 	public static boolean showsGlow(ClientLevel level, BlockPos pos) {
 		for (Map.Entry<UUID, Held> held : HELD.entrySet()) {
 			Player player = level.getPlayerByUUID(held.getKey());
@@ -168,11 +171,12 @@ public final class UvLampClient {
 				&& held.getValue().beam.showsGlow(pos, player.getEyePosition(), player.getViewVector(1)))
 				return true;
 		}
-		return UvLampRenderer.showsGlow(level, pos);
+		return UvLampRenderer.showsGlow(level, pos) || UvBlooms.showsGlow(pos);
 	}
 
 	@SubscribeEvent
 	public static void onLoggingOut(ClientPlayerNetworkEvent.LoggingOut event) {
 		HELD.clear();
+		UvBlooms.clear();
 	}
 }

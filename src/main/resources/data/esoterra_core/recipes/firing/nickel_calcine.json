@@ -1,7 +1,7 @@
 {
   "type": "esoterra_core:firing",
   "ingredient": {
-    "item": "esoterra_core:pentlandite"
+    "tag": "esoterra_core:minerals/pentlandite"
   },
   "result": {
     "item": "esoterra_core:nickel_calcine"

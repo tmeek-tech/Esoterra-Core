@@ -427,12 +427,14 @@ def loose_flint():
                 'properties': {'pieces': str(n)}}]} for n in LOOSE_CUBES if n > 1]
             + [{'function': 'minecraft:explosion_decay'}]}]}]})
     # what it lies on in caves (flint/LooseFlintFeature): stone and gravel only (Taran, 2026-12-08: "have them only
-    # generate on top of stone or gravel"): the overworld's stones, Create's, Esoterra: Depths' cave rock where it is
-    # installed, and gravel; no dirt, sand, clay, ore or anything built
+    # generate on top of stone or gravel"): the overworld's stones, the dark ones some lands have, Create's, the painted
+    # rock of Esoterra: Depths' dry lands where it is installed, and gravel; no dirt, sand, clay, ore or anything built
+    # (until 0.161.0 the whole of Depths' cave_rock, which holds dirt, clay, moss and every ore)
     D.add_tag('esoterra_core', 'blocks', 'loose_flint_ground', [
         '#minecraft:base_stone_overworld', '#forge:gravel',
+        'minecraft:basalt', 'minecraft:smooth_basalt', 'minecraft:blackstone',
         'create:asurine', 'create:crimsite', 'create:limestone', 'create:ochrum', 'create:scoria', 'create:scorchia',
-        'create:veridium', {'id': '#esoterra_depths:cave_rock', 'required': False}])
+        'create:veridium', {'id': '#esoterra_depths:painted_rock', 'required': False}])
     D.merge_json(G.asset('lang', 'en_us.json'), lambda obj: obj.update({'block.esoterra_core.loose_flint': 'Flint'}))
 
     # a few columns a chunk, each looked down from the ground for a cave floor (the feature does the looking)

@@ -89,6 +89,7 @@ public class McRemixClient {
 			TintedWater.install();
 			RadiationClient.setup();
 			UvLampClient.setup();
+			CaveTooltips.register();
 			// a mold with metal in it shows that metal's own molten texture: its model picks by the metal's place, a
 			// 64th for each since 0.129.0 brought the metals to 31 of the 32 a 32nd left room for (tools/gen_molds.py)
 			for (Item mold : new Item[] { ModBlocks.SAND_INGOT_MOLD.asItem(), ModBlocks.SAND_BLOCK_MOLD.asItem() }) {

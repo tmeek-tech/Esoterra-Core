@@ -61,6 +61,16 @@ public class ModTags {
 		public static final TagKey<Block> NEEDS_BRONZE_TOOL = tag("needs_bronze_tool");
 		/** Blocks only an axe makes headway on (see {@link com.mcremix.flint.LogsNeedAnAxe}): every log. */
 		public static final TagKey<Block> NEEDS_AN_AXE = tag("needs_an_axe");
+		/**
+		 * Blocks that give off ultraviolet by themselves, all round them, where they stand and in a hand (0.161.0,
+		 * {@code client/uv/UvBlooms}): Esoterra: Depths' Blacklight Cap. A pack can add more.
+		 */
+		public static final TagKey<Block> GIVES_ULTRAVIOLET = tag("gives_ultraviolet");
+		/**
+		 * Uranium's rock that is no ore of this mod's, on which autunite grows in caves as it does round this mod's veins
+		 * (0.161.0, {@code ores/AutuniteCrusts}): Esoterra: Depths' pitchblende and gummite.
+		 */
+		public static final TagKey<Block> AUTUNITE_GROWS_ON = tag("autunite_grows_on");
 		/** Logs a tree tap goes into, latex dripping from them while their tree lives (0.48.0). */
 		public static final TagKey<Block> LATEX_LOGS = tag("latex_logs");
 		/**

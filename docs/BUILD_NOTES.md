@@ -14253,3 +14253,82 @@ later IBM's "pixie dust", three atoms thick ([eWeek](https://www.eweek.com/stora
 `28de566e…e02e323f`, in `builds` with its zip. GameTests 989 of 989 plain and with `-Pquests`, 997 of 997 with
 `-Pcompanions`; the craters, the fumes at a Furnace, the JEI pages and the quests seen in a dev client joined to a dev
 server, without shaders.
+
+## 200. The elements of Esoterra: Depths' caves, and a mushroom that gives off ultraviolet (0.161.0)
+
+From the thread "Add element cave biomes to Depths", the second piece of the plan to give elements places of their own.
+Taran (2026-12-28): "Can you add the new cave biomes to Depths based around elements? Focus on looks first, then gameplay
+and realism. I don't want to make it required but assume depths will be played alongside this mod", and, in the thread,
+"Can you also add a mushroom to the Deep Gardens that emits UV light?" The caves, their blocks and the mushroom are
+Depths' 0.47.0 (its `docs/REFERENCE.md`, "Caves of the elements"); this is what this mod does with them. Built on dev
+dbbdf67e (0.160.0). Two cards, both open, built on Claude's picks: with the caves these elements come from nowhere else;
+and a mushroom held in the hand is a weak UV light too.
+
+- **One question** (`ores/ElementCaves`): whether the game has `esoterra_depths:pitchblende`. Java asks it once the blocks
+  are registered, recipes with Forge's `item_exists` condition, the quest book as the game starts. Without Depths, or with
+  one from before the caves, every body, recipe, tooltip and quest is as it was.
+- **Out of the ground** (`OreBodies`, `Formation`, `Body`): with the caves no body holds spodumene, lepidolite, pollucite,
+  uraninite, chromite or pentlandite. A pegmatite dike still cuts the mountains, barren. Formations keep their places in the
+  list, so no other body moved. Carnotite stays under the badlands: uranium and nothing else, near the surface.
+- **Into the machines** (`tools/gen_element_caves.py`): the first recipe of each route takes the item tag
+  `minerals/<name>`, which holds this mod's own mineral and which Depths puts the blocks of its caves in. A crystal is worth
+  one piece of ore.
+- **Cobalt** comes of `cobaltite_ore` alone, fired Hot into cobalt oxide and 100 mB of arsenic fumes (2 CoAsS + 5 O₂ → 2 CoO +
+  As₂O₃ + 2 SO₂). Manganese liquor and nickel carbonyl have twins with no residue, `*_without_cobalt`.
+- **The platinum metals**: a block of `platinum_reef` goes into aqua regia as a crude nugget did, residue and all, and a
+  nugget with ammonium chloride goes straight to platinum's salt. Osmium and iridium are still the moon's (0.160.0).
+- **What has no source any more** leaves the creative tabs and JEI (`compat/Leftovers`): the ores of the six minerals in
+  every rock, the minerals, and the cobalt residue with what it led to. A liquid goes from JEI with its bucket.
+- **Radiation** (`Radioactivity`): a block's activity may name its state, `"esoterra_depths:reactor_pitchblende[awake=true]"`,
+  and the line without one is for the rest. Depths brings the numbers: pitchblende 0.004 (this mod's uraninite ore, thin in
+  its rock, is 0.002), gummite 0.002, torbernite and sklodowskite 0.001, the reactor 4.0 awake, a thousand times its ore.
+  Radon seeps from every one of them, by the tag that says what does.
+- **Autunite** (`AutuniteCrusts`) grows on `#esoterra_core:autunite_grows_on` and the rock beside it, so the hollows' walls
+  wear it in patches between their own minerals.
+- **Blocks that give off ultraviolet** (`client/uv/UvBlooms`, `UvBeam.scanRound`): the block tag `gives_ultraviolet`. They have
+  nothing of their own to draw by, so the sections round the camera are gone through for them, a tenth each tick, and what the
+  ones of a section light is worked out together: each corner by whichever of them lights it best, so that a ring of twenty is
+  no brighter on a wall than one. They light what the lamp would, all round them, to seven blocks (a little more weakly from
+  a hand), and themselves; torches and daylight drown it as they do the lamp's. A section is looked at again when
+  something in it changes. Drawing works out only the faces turned to the eye of what is in view, and writes each corner in
+  the one call the game has a short way for: at a grove of some forty mushrooms that took it from 2.9 ms a frame to 0.9, on
+  a machine that draws without a graphics card.
+- **Glows beside a texture**: `<texture>_uvglow.png` and `_uvglow_lingers.png`, in whatever mod's folder, count as the pictures
+  under `block/uv` do. Depths' crystals are vanilla's amethyst recoloured as the game loads, and their glows with them.
+- **Two quest books** (`tools/gen_quests.py`, `compat/QuestBook`): `Chapter.caves(key, …)` gives what a quest says where the
+  caves are, and `caves_only` marks one that is only in that book. The six chapters that differ are written to
+  `with_element_caves/` and take their namesakes' places as the book is installed. Ids are the same in both, so progress
+  carries over from one to the other. New: The Lepidolite Grotto, The Reactor Nobody Built, The Metal Reefs and The Platinum
+  Reef; eighteen quests read otherwise. In both books Manganese moved from The Hard Metals to Acids, under the acid that takes
+  it up, keeping its id: cobalt was all that had hung it where it was. 440 quests, 444 with the caves.
+- **Tooltips** for Depths' blocks are this mod's (`client/CaveTooltips`), as Depths can be played without Create: what each
+  is, what to do with it, and how radioactive it is.
+- **Also fixed**: with Depths installed, cave flint lay on dirt, clay, moss and ore as well as on stone, because
+  `loose_flint_ground` took all of Depths' `cave_rock`. It takes base stone, gravel, basalt, blackstone, Create's stones and
+  Depths' painted rock. JEI listed only the first colour of Depths' neon plants and lurkers' spines, which differ by their
+  tags alone (`RemixJeiPlugin.registerItemSubtypes`). And the build asked Registrate's mirror for every library, so one of
+  its errors stopped it; it is asked for Registrate alone.
+- **Tests**: `ElementCavesTests` (7), most of them true both ways, so that they hold whichever way the suite is run: what lies
+  in the ground, barren pegmatite, the machines taking the caves' blocks, one way in for cobalt and the platinum metals,
+  activity by state, autunite, radon and ultraviolet by tag, and what leaves the tabs. `QuestBookTests` reads both books: every id
+  the same quest, every item and block named there, the right book for the game. `LooseFlintTests` asks that no flint lies on
+  dirt, clay, moss, sand, ore or planks.
+- **Known gaps**: this mod's own ores of these minerals stay in chunks made before, and still work. With Depths installed and
+  its deep world switched off in its settings (`world.enabled`) there are no caves, and these elements have no source. A shader
+  pack draws none of the ultraviolet's effects of its own, as with the lamp.
+
+**The real things**, checked before building: kunzite found at Pala, California, in 1902 and named for George F. Kunz, pink
+from manganese ([Smithsonian](https://naturalhistory.si.edu/node/14161),
+[UC Santa Barbara](http://bancroft.geol.ucsb.edu)); the Merensky Reef, found in 1924, 30 to 90 cm thick, which with the UG2 layer
+gives about four fifths of the platinum mined ([Merensky Reef](https://en.wikipedia.org/wiki/Merensky_Reef),
+[Johnson Matthey](https://technology.matthey.com/article/43/4/146-148)); South Africa the leading producer of chromite, about
+46% of it in 2022 ([USGS](https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-chromium.pdf)); Oklo, given away in 1972 at Pierrelatte by
+uranium with 0.7171% of uranium-235 where there should be 0.7202%, some 1.7 to 2 billion years old and running half an hour on
+and two and a half off ([Natural nuclear fission reactor](https://en.wikipedia.org/wiki/Natural_nuclear_fission_reactor), Meshik and
+others 2004).
+
+**Checked** on 2026-12-28: `./gradlew build`: `esoterra-core-1.20.1-0.161.0.jar`, 15,840,561 bytes, SHA-256
+`d63bcb61…1a3185a0`, in `builds` with its zip, and Depths' `esoterra-depths-1.20.1-0.47.0.jar` beside it. GameTests 997 of 997
+alone and 1005 of 1005 with Depths and the companions, four of them only once mended; both quest books by `QuestBookTests` with
+`-Pquests`; the caves, the mushrooms, the tooltips, the JEI pages and the quests seen in a dev client joined to a dev server,
+without shaders; both jars started together on a real Forge server, where a uranium hollow grew with its reactor.

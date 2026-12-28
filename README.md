@@ -160,7 +160,8 @@ Gameplay settings are per world, in `saves/<world>/serverconfig/esoterra_core-se
   companion mod, extends the underground to y -784 and gives the overworld biomes of its own. Its deep layers hold the
   biggest ore bodies, its Upper Caves more tin lodes, tin and pegmatite follow its granite lands, this mod's flint lies
   on its badlands and shingle beaches, its Seep Beds fill with this mod's crude oil, and a Chimney Spider Spine from it
-  lights an argon tube's whole line in its colour.
+  lights an argon tube's whole line in its colour. From its 0.47.0 lithium, rubidium, caesium, uranium, chromium, nickel,
+  cobalt, platinum, palladium, rhodium and ruthenium come from caves made of them, down in its deep layers.
 - **Immersive Weathering**: its iron weathers too, and some ruined houses have burned down to charred shells.
 - **Better Combat**: the flint knife fights as a dagger.
 - **Embeddium and Oculus**: Ponder's fire and fluids still move.

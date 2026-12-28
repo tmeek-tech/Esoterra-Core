@@ -245,11 +245,12 @@ def lang():
             '_compressed air_, and this valve liquefies it. A _steel Pressurizer_ at full speed makes a bucket of '
             '_liquid air_ every _12.5 seconds_.'),
         # items
-        # crude since 0.126.0, when aqua regia parts it into pure platinum and the five metals with it
+        # crude since 0.126.0, when aqua regia parts it into pure platinum and the metals with it. How many those are goes by
+        # where else they come from (gen_meteorites, gen_element_caves), so it doesn't count them
         'item.esoterra_core.platinum_nugget': 'Crude Platinum Nugget',
         'item.esoterra_core.platinum_nugget.tooltip.summary': (
-            'Now and then _washed out of red sand_, beside its gold: platinum with a little of _five other metals_ in '
-            'it. Four make a _platinum gauze_; _aqua regia_ parts it into all six.'),
+            'Now and then _washed out of red sand_, beside its gold: platinum with a little of its _sister metals_ in it. '
+            'Four make a _platinum gauze_; _aqua regia_ parts the platinum out pure.'),
         'item.esoterra_core.platinum_gauze': 'Platinum Gauze',
         'item.esoterra_core.platinum_gauze.tooltip.summary': (
             'Lies in a _Steel Furnace\'s_ chamber, as copper mesh does: _ammonia_ and _oxygen_ burnt over it at '

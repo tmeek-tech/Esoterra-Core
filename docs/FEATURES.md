@@ -138,8 +138,8 @@ sickens: pipe the vat's gases off. The last two platinum metals, **osmium** and 
 the moon (below).
 
 **The hard metals.** **Pentlandite**, a bronze nickel ore, lies in pods at the base of the deep layered rock (y -62 to
--44), and **chromite** in thin black seams over it (y -60 to -24); with Esoterra: Depths both lie low in its Basalt
-Galleries instead. Pentlandite fired Hot is **nickel calcine**, which hydrogen in a Steel Furnace at Hot takes down to
+-44), and **chromite** in thin black seams over it (y -60 to -24); with Esoterra: Depths they come from its Nickel Falls
+and its Chromite Reefs instead (below). Pentlandite fired Hot is **nickel calcine**, which hydrogen in a Steel Furnace at Hot takes down to
 **crude nickel**. **Carbon monoxide** is carbon dioxide run over coke in a Steel Furnace at Searing, and crude nickel
 stirred in a vat with 400 mB of it gives 100 mB of **nickel carbonyl** (and one time in four a **cobalt residue**),
 leaving the iron and copper behind. Piped into a Steel Furnace at Warm over a **nickel pellet** in its chamber (an iron
@@ -208,6 +208,24 @@ mountains, melts Searing into an ingot's worth of zinc, and mills into phosphor.
 within six blocks of a uraninite vein in yellow-green scales, which come off by hand, one autunite a side, and 250 mB of
 cold sulfuric acid takes one to 125 mB of uranium liquor, as it does carnotite. Each of these is a second source: whatever
 gave the metal before still does.
+
+**The caves of the elements, with Esoterra: Depths.** Its 0.47.0 has caves made of what rare elements really come in, and
+in a game with them those elements come from there and no longer from this mod's own ores: lithium from the great pink,
+green and white crystals of the Kunzite Halls, rubidium from the lilac mica and caesium from the glassy pollucite of the
+Lepidolite Grottoes, uranium, radium and the rest of that family from the black ore of the Pitchblende Hollows, chromium
+from the Chromite Reefs, nickel from the Nickel Falls and cobalt from the Cobalt Gardens. Every block of them goes into the
+furnace, basin or vat its ore did, as it is. The **Platinum Reef**, a seam through each Chromite Reef, goes into aqua regia
+in the crude platinum nugget's place, for platinum, palladium, rhodium and ruthenium; a nugget from a river then gives
+platinum alone. **Cobaltite ore** fired Hot gives cobalt oxide and, as fumes a steel condenser catches, arsenic; manganese
+nodules and crude nickel leave no cobalt behind. Carnotite still lies under the badlands, a lean source of uranium with no
+radium in it. In the hollows' pools lies a natural reactor, awake for fifty seconds in every five minutes and deadly to
+bathe in then, though water stops most of what it gives off. Autunite crusts the hollows' walls too. Each of those blocks
+has a tooltip, and the quest book has pages of its own for the caves. Without that mod, or with one from before them,
+everything is where it was.
+
+**Blacklight Caps**, violet mushrooms of its Deep Gardens, give off ultraviolet all round them: what glows in the UV Lamp
+glows within seven blocks of one, set down or held in the hand, and under two groves in three there is hidden scheelite
+or powellite to show.
 
 **No ore from plain stone.** Create's crushing wheels and millstone get nothing out of tuff, diorite, andesite, granite
 or calcite, nor out of Create's ore stones (asurine, crimsite, ochrum and veridium) or the cut and polished blocks made

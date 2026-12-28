@@ -1,7 +1,7 @@
 {
   "type": "minecraft:stonecutting",
   "ingredient": {
-    "item": "esoterra_core:anorthosite"
+    "tag": "esoterra_core:anorthosite"
   },
   "result": "esoterra_core:anorthosite_bricks",
   "count": 1

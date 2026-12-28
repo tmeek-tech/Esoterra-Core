@@ -1,7 +1,7 @@
 {
   "type": "esoterra_core:firing",
   "ingredient": {
-    "item": "esoterra_core:spodumene"
+    "tag": "esoterra_core:minerals/spodumene"
   },
   "result": {
     "item": "esoterra_core:roasted_spodumene"

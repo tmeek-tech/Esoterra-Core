@@ -9,11 +9,19 @@ import java.util.stream.Collectors;
 
 import com.google.common.base.Supplier;
 import com.google.common.base.Suppliers;
+import com.mcremix.fluids.Chemical;
+import com.mcremix.ores.ElementCaves;
+import com.mcremix.ores.Host;
+import com.mcremix.ores.Mineral;
+import com.mcremix.registry.ModFluids;
+import com.mcremix.registry.ModHardMetals;
+import com.mcremix.registry.ModOres;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.content.processing.recipe.ProcessingRecipe;
 
 import net.minecraft.core.RegistryAccess;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -33,7 +41,8 @@ public final class Leftovers {
 	/**
 	 * Gone from the game: vanilla's raw iron, copper and gold and Create's raw zinc, and their blocks, which no ore drops
 	 * since the real minerals took the ores' place, and every one of Create's crushed ores, which nothing makes since
-	 * 0.87.0. A recipe that makes one, or has a slot only one of them fills, is left out of JEI with them.
+	 * 0.87.0. Where Esoterra: Depths' caves of single elements hold some of this mod's own minerals (0.161.0), so are
+	 * those. A recipe that makes one, or has a slot only one of them fills, is left out of JEI with them.
 	 */
 	public static List<Item> gone() {
 		return GONE.get();
@@ -102,8 +111,26 @@ public final class Leftovers {
 			if (id.getNamespace().equals("create") && id.getPath().startsWith("crushed_raw_"))
 				items.add(entry.getValue());
 		});
+		if (ElementCaves.there())
+			items.addAll(inElementCaves());
 		return List.copyOf(items);
 	});
+
+	/**
+	 * What of this mod's has no source where there are element caves ({@link ElementCaves}): its own ores of what they hold
+	 * and the minerals those drop, and the cobalt residue nodules and crude nickel leave otherwise, with what it leads to.
+	 */
+	private static List<Item> inElementCaves() {
+		List<Item> items = new ArrayList<>(List.of(ModHardMetals.COBALT_RESIDUE.get(), ModHardMetals.COBALT_CARBONATE.get(),
+			ModFluids.chemical(Chemical.COBALT_LIQUOR).bucket().get()));
+		for (Mineral mineral : ElementCaves.MINERALS) {
+			items.add(ForgeRegistries.ITEMS.getValue(new ResourceLocation(mineral.drop)));
+			for (Host host : mineral.hosts)
+				items.add(ModOres.ore(mineral, host).asItem());
+		}
+		return items;
+	}
+
 	private static final Supplier<Set<Item>> GONE_SET =
 		Suppliers.memoize(() -> GONE.get().stream().collect(Collectors.toUnmodifiableSet()));
 }

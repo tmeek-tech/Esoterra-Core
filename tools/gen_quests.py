@@ -73,6 +73,13 @@ Steel Casing both its machines open from; the Steel Column is Tar, Spirit and Gl
 Crude Oil and Liquid Air share Oil and Air, the two mixtures split by boiling point; and Titanium shares a chapter with
 Aluminium, the two late metals, titanium's row under aluminium's. A moved quest keeps its key, its text, what it
 depends on and, through was=, its id, so progress made before the move carries over.
+
+0.161.0 (Taran, 2026-12-28: element caves for Esoterra: Depths, "I don't want to make it required but assume depths will be
+played alongside this mod"): two books. Where that mod's caves of single elements are, their minerals are found and worked
+otherwise than in a game without them, so the quests about them say so: Chapter.caves gives what a quest says there, and a
+quest with caves_only is in that book alone. The chapters that differ go into with_element_caves/, and the mod installs the
+book for the game it is in (compat/QuestBook). A quest keeps its id in both, so progress carries over from one to the
+other.
 """
 
 import hashlib
@@ -81,6 +88,7 @@ import re
 import sys
 
 OUT = os.path.join('src', 'main', 'resources', 'esoterra_core_questbook')
+CAVES = 'with_element_caves'  # the folder of what the book has instead with Esoterra: Depths' caves (QuestBook.CAVES)
 SPACING = 1.75  # grid units between neighbouring quests
 
 HEAT = {
@@ -146,6 +154,8 @@ def look(state, title, icon):
 
 
 def look_tag(tag, title, icon):
+	"""An observation task: look at any block in this tag (named with its #)."""
+	assert tag.startswith('#'), tag
 	return {'type': 'observation', 'observe_type': 1, 'to_observe': tag, 'timer': Long(10), 'title': title, 'icon': icon}
 
 
@@ -177,15 +187,38 @@ class Chapter:
 		CHAPTERS.append(self)
 
 	def q(self, key, x, y, title, subtitle, desc, tasks, deps=(), icon=None, shape=None, size=None, optional=False,
-			any_dep=False, icon_scale=None, was=None):
+			any_dep=False, icon_scale=None, was=None, caves_only=False):
 		"""
 		A quest; with any_dep, any one of its dependencies done opens it (two ways to the same thing, 0.71.0). was names
 		the chapter a quest sat in before it moved here (0.138.0): its id and its tasks' still come from that chapter's
-		key, so progress made before the move carries over.
+		key, so progress made before the move carries over. caves_only: only in the book for a game with Esoterra: Depths'
+		element caves (0.161.0).
 		"""
 		self.quests.append(dict(key=key, x=x, y=y, title=title, subtitle=subtitle, desc=desc, tasks=tasks,
 			deps=list(deps), icon=icon, shape=shape, size=size, optional=optional, any_dep=any_dep,
-			icon_scale=icon_scale, was=was))
+			icon_scale=icon_scale, was=was, caves_only=caves_only, caves=None))
+
+	def caves(self, key, swap=(), more=(), **changes):
+		"""
+		What a quest has instead where there are element caves (0.161.0): any of q's arguments by name, or, for a line or
+		two, words swapped for others all through its text (swap, pairs of them) and paragraphs after it, before its grey
+		pointers (more).
+		"""
+		q = next(q for q in self.quests if q['key'] == key)
+		if q['caves'] is not None or q['caves_only'] or 'desc' in changes and (swap or more):
+			raise SystemExit('%s:%s says what it has with the caves twice' % (self.key, key))
+		if swap or more:
+			desc = list(q['desc'])
+			for old, new in swap:
+				if not any(old in p for p in desc):
+					raise SystemExit('%s:%s has no "%s" to swap' % (self.key, key, old))
+				desc = [p.replace(old, new) for p in desc]
+			end = next((i for i, p in enumerate(desc) if p.startswith('@')), len(desc))
+			changes['desc'] = desc[:end] + list(more) + desc[end:]
+		unknown = set(changes) - set(q)
+		if unknown:
+			raise SystemExit('%s:%s has no %s' % (self.key, key, unknown))
+		q['caves'] = changes
 
 	def image(self, x, y, size, image, alpha=255, hover=(), click=None):
 		"""
@@ -889,6 +922,9 @@ c.q('uv_lamp', 1, 3, 'The UV Lamp', 'Rocks that glow', [
 	"Daylight and torches drown a glow, and anything solid stops the light, glass too.",
 	"@Ponder: the UV Lamp.",
 ], [item('esoterra_core:uv_lamp')], deps=['mercury_tube', 'glass_lab:bakelite', 'aluminium:aluminium'])
+c.caves('uv_lamp', swap=[("one diamond ore in four blue.", "one diamond ore in four blue, kunzite orange and slow to stop.")],
+	more=["The Deep Gardens grow a mushroom that does a little of the lamp's work. The Blacklight Cap gives off ultraviolet "
+		"too, wherever it stands or whoever holds it."])
 # silicon (0.98.0 moved it here from Titanium: it's what Power Grid's chips are made on)
 c.q('crude_silicon', 2, 2, 'Crude Silicon', 'Quartz, robbed of its oxygen', [
 	"A press binds quartz and coke with pitch into a briquette, and in the Arc Furnace the coke takes the quartz's "
@@ -1390,6 +1426,12 @@ c.q('gunpowder', -1, 1, 'Gunpowder', 'Made, not hunted', [
 	"alchemists stumbled on in the 9th century while looking for an elixir of life. One of their books warns it had "
 	"burnt alchemists' hands and faces, and the house down. The creepers can keep theirs.",
 ], [item('esoterra_core:saltpetre')], deps=['sulfur', 'nitric'], optional=True)
+# (0.161.0) manganese, from The Hard Metals, under the acid that takes it up: cobalt hung it there, which where there are
+# element caves comes out of an ore of its own
+c.q('manganese', 0, 2, 'Manganese', 'Off the deep sea floor', [
+	"Manganese nodules lie loose on the floors of deep oceans. Leach them in sulfuric acid in a heated basin, and soda "
+	"ash brings the manganese down out of the liquor. Fired {Hot}, that leaves the oxide, and thermite does the rest.",
+], [item('esoterra_core:manganese_button')], deps=['sulfuric', 'steel:thermite', 'glass_lab:caustic'], was='hard_metals')
 # (0.126.0) the platinum metals, the element goal's fifth stage (gen_platinum), along the top: aqua regia over nitric
 # and hydrochloric acid, the platinum it parts out of crude nuggets, then palladium and rhodium out of what the
 # platinum leaves, and to the left the residue's ruthenium (its osmium and iridium too until 0.160.0, which come out of
@@ -1407,6 +1449,21 @@ c.q('pure_platinum', -1, -2, 'Pure Platinum', 'Brought down yellow', [
 	"{Hot}, the salt leaves platinum sponge; hot-press nine into an ingot. No furnace could melt platinum until the "
 	"1850s, so it was worked just like this: sponge, pressed and hammered while white hot.",
 ], [item('esoterra_core:platinum_ingot')], deps=['aqua_regia', 'oil_and_air:ammonia'])
+c.caves('pure_platinum', desc=[
+	"A platinum nugget out of red sand is nearly all platinum. Heat one in a quarter bucket of aqua regia with ammonium "
+	"chloride, ammonia meeting hydrogen chloride in a vat, and the platinum dissolves and comes straight back down as a "
+	"yellow salt.",
+	"Fired {Hot}, the salt leaves platinum sponge; hot-press nine into an ingot. No furnace could melt platinum until the "
+	"1850s, so it was worked just like this: sponge, pressed and hammered while white hot.",
+])
+# where platinum comes with the rest of its kind: a seam in the Galleries' chromite reefs
+c.q('platinum_reef', -1, -3, 'The Platinum Reef', 'Platinum, and what comes with it', [
+	"Somewhere in the stripes of a Chromite Reef runs a speckled seam a block thick, with platinum in it and three of its "
+	"sister metals. It doesn't look like much, but most of the world's platinum comes out of two seams like it in South "
+	"Africa, neither much more than a metre thick.",
+	"Hot aqua regia takes it up as orange platinum liquor, and one block in four leaves a black residue behind: keep it. "
+	"Ammonium chloride brings the platinum down as it did before, and the liquor it leaves has the palladium and rhodium.",
+], [item('esoterra_depths:platinum_reef')], deps=['pure_platinum', 'hard_metals:reefs'], caves_only=True)
 c.q('palladium', 0, -2, 'Palladium', 'Named for an asteroid', [
 	"The liquor the platinum leaves is palladium's. A bucket of it and a little ammonia in a vat bring the palladium "
 	"down as a pale salt, and leave rhodium's rose-red liquor. Fired {Hot}, the salt leaves palladium sponge: press "
@@ -1414,6 +1471,7 @@ c.q('palladium', 0, -2, 'Palladium', 'Named for an asteroid', [
 	"It's named for the asteroid Pallas, found only months before. Its finder sold the first of it anonymously in a "
 	"London shop, and another chemist declared it a fake, platinum and mercury.",
 ], [item('esoterra_core:palladium_sponge')], deps=['pure_platinum', 'glass_lab:vat'])
+c.caves('palladium', deps=['platinum_reef', 'glass_lab:vat'])
 c.q('rhodium', 1, -2, 'Rhodium', 'Rose red', [
 	"Boil rhodium's liquor down in a heated basin to a dark red salt. Lay it in a {Hot} Steel Furnace's chamber and "
 	"run hydrogen through: it leaves rhodium sponge, and the hydrogen comes out as hydrogen chloride.",
@@ -1427,6 +1485,7 @@ c.q('residue', -2, -2, 'Ruthenium', 'What aqua regia leaves', [
 	"In 2001 IBM laid it three atoms thick inside hard disks, to fit more onto them, and nicknamed it pixie dust.",
 ], [item('esoterra_core:ruthenium_powder')],
 	deps=['pure_platinum', 'glass_lab:caustic', 'steel:flow', 'electrolysis:chlorine'])
+c.caves('residue', deps=['platinum_reef', 'glass_lab:caustic', 'steel:flow', 'electrolysis:chlorine'])
 c.q('thermocouple', 1, -3, 'The Thermocouple', 'Heat into redstone', [
 	"Press a platinum ingot and a rhodium sponge together over a heated basin for platinum-rhodium, a tenth rhodium, "
 	"and draw both metals into wire on the Coil Winder. Joined in an alumina sheath they make a thermocouple: bolt it "
@@ -1449,8 +1508,9 @@ c.q('membrane', 0, -3, 'The Palladium Membrane', 'Only hydrogen gets through', [
 # they make, in a chapter of their own. Molybdenum along the top with its rhenium over it, sintered into the bars that
 # open tungsten (and, since 0.158.0, the ores of both that hide) and, with the Mond process's nickel beside it, the
 # Tungsten Heater; nickel opens nichrome (with
-# chromium under the Mond process) and fluorine, split in nickel; manganese and the cobalt its leaching leaves along the
-# bottom
+# chromium under the Mond process) and fluorine, split in nickel; cobalt beside the Mond process that leaves it. (0.161.0)
+# Where there are element caves, the Basalt Galleries' metal reefs open the chapter in its place: nickel, chromium and
+# cobalt, each out of a reef of its own
 c = Chapter('hard_metals', 'The Hard Metals', 'Metals that harden steel and stand the heat',
 	'esoterra_core:tungsten_heater')
 c.q('molybdenum', 0, -1, 'Molybdenum', 'Hiding in copper ore', [
@@ -1489,6 +1549,15 @@ c.q('hidden_ores', 3, -1, 'Hidden in Plain Stone', 'Tungsten and molybdenum, by 
 	"Hot hydrochloric acid takes either straight to its oxide, to fire under hydrogen as before. Prospectors once told "
 	"scheelite from quartz only by its weight, and since the 1930s they've hunted it at night with ultraviolet lamps.",
 ], [item('esoterra_core:scheelite'), item('esoterra_core:powellite')], deps=['tungsten', 'electricity:uv_lamp'])
+c.caves('hidden_ores', more=["The Deep Gardens' Blacklight Caps grow over powellite, and light it up yellow by themselves."])
+c.q('reefs', -1, 0, 'The Metal Reefs', 'Where the magma dropped them', [
+	"The Basalt Galleries were cut through an old pool of magma, and its metals still lie where they sank. Black and "
+	"white stripes are chromium's: rock like it in South Africa gives the world more of it than anywhere else. Bronze "
+	"run down a wall like candle wax is nickel's, and pink bloom underfoot has cobalt beneath it.",
+	"The bloom tells the time as well. It dries as the lava under it climbs, from pink to violet to blue, so when it's "
+	"blue, run.",
+], [look_tag('#esoterra_depths:reef_rock', 'Look at a metal reef', 'esoterra_depths:pentlandite')], deps=['hearth:ores'],
+	caves_only=True)
 c.q('mond', 0, 0, 'The Mond Process', 'Nickel that leaves as a gas', [
 	"Pentlandite lies in bronze pods at the very bottom of the Basalt Galleries, or of the deepslate in a world without "
 	"them. Fire it {Hot}, with a pipe on the Furnace for the sulfur dioxide, and hydrogen in a {Hot} Steel Furnace turns "
@@ -1501,6 +1570,12 @@ c.q('mond', 0, 0, 'The Mond Process', 'Nickel that leaves as a gas', [
 	"Wales still makes nickel this way. Keep it in its pipes: breathed in, it barely bothers you until later.",
 ], [item('esoterra_core:nickel_pellet')],
 	deps=['steel:flow', 'electrolysis:chlorine', 'glass_lab:vat', 'glass_lab:caustic', 'hearth:coke'])
+c.caves('mond', swap=[(
+	"Pentlandite lies in bronze pods at the very bottom of the Basalt Galleries, or of the deepslate in a world without "
+	"them. Fire it {Hot},",
+	"The bronze of the Nickel Falls is pentlandite, which sank through the molten rock as heavy drops, the way water sinks "
+	"through oil, and set as it ran. Down the middle of the falls it's running yet, so mine the cold end. Fire it {Hot},")],
+	deps=['reefs', 'steel:flow', 'electrolysis:chlorine', 'glass_lab:vat', 'glass_lab:caustic', 'hearth:coke'])
 c.q('nickel', 1, 0, 'Nickel', 'Cast Blazing', [
 	"Nickel pellets melt {Blazing}, an ingot's worth each, and the metal casts like any other.",
 	"Its pipes, pump and tank hold fluids to {Searing}, and they're the only ones fluorine can't eat: a skin of nickel "
@@ -1522,6 +1597,12 @@ c.q('chromium', 0, 1, 'Chromium', 'Chrome green, then thermite', [
 	"Two of the oxide and aluminium powder make a thermite charge, and the crucible leaves a chromium button, as much "
 	"of the world's pure chromium is still made.",
 ], [item('esoterra_core:chromium_button')], deps=['steel:thermite', 'glass_lab:caustic', 'acids:sulfur'])
+c.caves('chromium', swap=[(
+	"Chromite lies in thin black seams low in the Basalt Galleries, or deep in the deepslate in a world without them. "
+	"Roast it with soda ash",
+	"A Chromite Reef's black stripes are nearly all chromium's ore, and the little that strayed into other crystals "
+	"coloured them: the green of its garnets, the red of its rubies. Roast the black with soda ash")],
+	deps=['reefs', 'steel:thermite', 'glass_lab:caustic', 'acids:sulfur'])
 c.q('nichrome', 1, 1, 'Nichrome', 'Wire that glows and lasts', [
 	"Melt four parts nickel with a chromium button at {Blazing} for nichrome. The Coil Winder draws it into wire and "
 	"winds the wire on a fire brick into a coil, and coils make a Nichrome Heater.",
@@ -1538,15 +1619,17 @@ c.q('fluorine', 2, 1, 'Fluorine', 'Split in nickel', [
 ], [item('esoterra_core:fluorine_cylinder')],
 	deps=['nickel', 'glass_lab:potassium', 'electricity:hydrofluoric', 'electrolysis:electrolyser',
 		'electricity:vacuum'])
-c.q('manganese', -1, 1, 'Manganese', 'Off the deep sea floor', [
-	"Manganese nodules lie loose on the floors of deep oceans. Leach them in sulfuric acid in a heated basin, and soda "
-	"ash brings the manganese down out of the liquor. Fired {Hot}, that leaves the oxide, and thermite does the rest.",
-], [item('esoterra_core:manganese_button')], deps=['steel:thermite', 'acids:sulfuric', 'glass_lab:caustic'])
 c.q('cobalt', -1, 0, 'Cobalt', 'What the leaching leaves', [
 	"One nodule in four leaves a cobalt residue behind, and so does one crude nickel in four in the Mond process's vat. "
 	"Leach it in sulfuric acid as the nodules were and bring it down with soda ash, fire that {Hot}, and hydrogen in a "
 	"{Hot} Steel Furnace leaves cobalt powder.",
-], [item('esoterra_core:cobalt_powder')], deps=['mond', 'manganese'], any_dep=True)
+], [item('esoterra_core:cobalt_powder')], deps=['mond', 'acids:manganese'], any_dep=True)
+c.caves('cobalt', x=-1, y=1, subtitle="The goblins' ore", desc=[
+	"Under the Cobalt Gardens' pink bloom lies cobaltite, nearly half of it arsenic. Fire it {Hot}, with a pipe on the "
+	"Furnace to carry off the fumes. German miners who breathed them blamed kobolds, the goblins of the mines, and the "
+	"metal has had their name since the 1730s.",
+	"The fire leaves cobalt oxide, and hydrogen in a {Hot} Steel Furnace leaves cobalt powder.",
+], deps=['reefs', 'steel:flow', 'electrolysis:chlorine'], any_dep=False)
 
 # ---------------------------------------------------------------- 11. The Pegmatites
 # (0.128.0) the element goal's seventh stage (gen_pegmatites; card 69's pick, a chapter of its own after The Hard
@@ -1560,6 +1643,20 @@ c.q('pegmatite', 0, 0, 'Pegmatite', 'Granite with giant crystals', [
 	"middle where it's thickest. The rock itself polishes and cuts like granite.",
 	"Australia's Greenbushes pegmatite, dug for tin from 1888, is now the biggest lithium mine in hard rock anywhere.",
 ], [item('esoterra_core:spodumene')], deps=['hearth:ores'])
+c.caves('pegmatite', title='The Kunzite Halls', subtitle='Crystals as thick as tree trunks', desc=[
+	"Follow a rosy light through the Blue Reaches and it opens into a hall of kunzite, crystals as thick as tree trunks "
+	"leaning wall to wall. They're spodumene, lithium's ore, in its pink gem form, found in California in 1902 and named "
+	"for the gem expert at Tiffany's. The green ones, hiddenite, and the plain white fire just as well.",
+	"The halls are the hearts of pegmatites, granite's last melt, so wet and slow to cool that its crystals grew huge: "
+	"one spodumene from a South Dakota mine was over twelve metres long.",
+], tasks=[item('esoterra_depths:kunzite_crystal')])
+c.q('grotto', 0, 1, 'The Lepidolite Grotto', 'Lilac to the ceiling', [
+	"The pale granite round a Kunzite Hall, marked like old writing, is a pegmatite's rind. Close beside nearly every "
+	"hall is a smaller cave, walled in lilac mica that peels into sheets thinner than paper: lepidolite, which holds "
+	"lithium, and rubidium in the place of a little of its potassium.",
+	"The glassy white at its heart is pollucite, nearly a third caesium. It was the last of the melt to set, and got "
+	"whatever fitted in no other crystal.",
+], [item('esoterra_depths:lepidolite'), item('esoterra_depths:pollucite')], deps=['pegmatite'], caves_only=True)
 c.q('lithium_carbonate', 1, 0, 'Lithium Carbonate', 'Roasted, leached, brought down', [
 	"Fire spodumene {Searing} and its crystals swell open, loose enough for hot sulfuric acid in a heated basin to "
 	"leach the lithium out. Stir soda ash into that liquor, heated, and lithium carbonate comes down: the white powder "
@@ -1567,6 +1664,8 @@ c.q('lithium_carbonate', 1, 0, 'Lithium Carbonate', 'Roasted, leached, brought d
 	"In 1949 an Australian doctor found that lithium salts calm mania, and the carbonate is still prescribed for it.",
 ], [item('esoterra_core:lithium_carbonate')],
 	deps=['pegmatite', 'hearth:searing', 'acids:sulfuric', 'glass_lab:caustic'])
+c.caves('lithium_carbonate', swap=[('Fire spodumene {Searing} and its crystals swell open,',
+	'Fire kunzite {Searing} and its crystals swell open, losing their pink,')])
 c.q('lithium', 2, 0, 'Lithium', 'The lightest metal', [
 	"Hydrochloric acid turns the carbonate into lithium chloride, giving off carbon dioxide. Melt the chloride {Hot} "
 	"and an Electrolyser splits it as it splits molten salt: lithium at one electrode, chlorine at the other. That's "
@@ -1580,6 +1679,7 @@ c.q('alums', 1, 1, 'Alums', 'Settled out a metal at a time', [
 	"alumina.",
 	"Pollucite leached the same way settles caesium alum at once, the least soluble alum of all.",
 ], [item('esoterra_core:rubidium_alum')], deps=['pegmatite', 'acids:sulfuric', 'aluminium:hydroxide'])
+c.caves('alums', deps=['grotto', 'acids:sulfuric', 'aluminium:hydroxide'])
 c.q('rubidium', 2, 1, 'Rubidium', 'Boiled out by calcium', [
 	"Stir rubidium alum with slaked lime and water: the lime takes its sulfate and aluminium and leaves rubidium "
 	"hydroxide, which hydrochloric acid, heated, turns into rubidium chloride. Lay the chloride in a {Searing} Steel "
@@ -1790,6 +1890,21 @@ c.q('uraninite', 0, 0, 'Uraninite', 'Pitchblende', [
 	"without them, and takes an iron pickaxe. Carnotite lies in canary-yellow beds a few blocks under badlands.",
 	"Both are radioactive, and so is nearly everything made from them.",
 ], [item('esoterra_core:uraninite')], deps=['hearth:ores'])
+c.caves('uraninite', title='Pitchblende', subtitle="Uranium's ore, and most of what comes of it", desc=[
+	"The Blue Reaches' Pitchblende Hollows are lined with it, black and heavy, in lumps like boiling pitch, crusted orange "
+	"and yellow where water has got in. Carnotite lies closer to home, in canary-yellow beds a few blocks under badlands, "
+	"but the radium and the rest come only out of pitchblende.",
+	"Both are radioactive, and so is nearly everything made from them.",
+], tasks=[item('esoterra_depths:pitchblende')])
+# (0.161.0) the ore at the bottom of the hollows' pools (Depths' ReactorPitchblendeBlock)
+c.q('reactor', 0, 1, 'The Reactor Nobody Built', 'Fifty seconds in every five minutes', [
+	"The ore at the bottom of a hollow's pool is rich enough to run as a reactor by itself. The water over it slows its "
+	"neutrons until they split more uranium, and it burns blue, until its heat boils the water off and it stops. Then the "
+	"water seeps back. Watch from the bank, and stay out of the pool until the light goes.",
+	"In 1972 a French works found uranium from Gabon with some of its uranium-235 missing. It had burnt up where it lay: "
+	"nearly two billion years ago the ore ran just like this, half an hour on and two and a half off.",
+], [look('esoterra_depths:reactor_pitchblende[awake=true]', 'See it awake', 'esoterra_depths:reactor_pitchblende')],
+	deps=['uraninite'], caves_only=True)
 # (0.158.0) what the UV Lamp shows of uranium (gen_uv)
 c.q('autunite', -1, 0, 'Autunite', 'Follow the green', [
 	"Water seeping through a uraninite vein carries a little of its uranium off and leaves it on the cave walls near by "
@@ -1798,6 +1913,14 @@ c.q('autunite', -1, 0, 'Autunite', 'Follow the green', [
 	"Glowing uranium salts are how radioactivity was found, in 1896, by a physicist trying whether minerals that glow "
 	"give off X-rays: his fogged a wrapped photographic plate even in a dark drawer.",
 ], [item('esoterra_core:autunite')], deps=['uraninite', 'electricity:uv_lamp'], optional=True)
+c.caves('autunite', swap=[(
+	"Water seeping through a uraninite vein carries a little of its uranium off and leaves it on the cave walls near by "
+	"as autunite, a crust of yellow-green scales. Hardly any mineral glows brighter: under a UV Lamp it blazes green "
+	"from across a cave, and the vein is a few blocks behind it.",
+	"Water seeping through pitchblende carries a little of its uranium off and leaves it on the walls near by as autunite, "
+	"a crust of yellow-green scales. Hardly any mineral glows brighter: turn a UV Lamp on in a hollow and it blazes green "
+	"all round you. The emerald plates beside it stay dark. They're torbernite, the same but for its copper, which puts a "
+	"glow out.")])
 c.q('radiation', 0, -1, 'Radiation', 'It builds up', [
 	"Radiation builds up in whoever is near it, slowly, as a green haze closing in over your sight, and settles again "
 	"by half every minute and a half. Once the haze is full it hurts, through any armour, until you get away.",
@@ -1808,6 +1931,7 @@ c.q('radiation', 0, -1, 'Radiation', 'It builds up', [
 	"to be lung cancer, and by the 1930s laid to the radon in the shafts.",
 	"@Tooltips say how radioactive a thing is.",
 ], [check()], deps=['uraninite'], icon='esoterra_core:deepslate_uraninite_ore')
+c.caves('radiation', icon='esoterra_depths:pitchblende')
 c.q('lead_pig', -1, -1, 'The Lead Pig', 'Lead all round', [
 	"Hospitals still carry radioactive medicines in lead pots called pigs. This one holds a stack and lets out a "
 	"hundredth of its radiation, set down or carried.",
@@ -1839,6 +1963,7 @@ c.q('leaching', 1, 0, 'Leaching', 'Acid and a little bleach', [
 	"In a vat you keep the helium uraninite gives off: uranium's rays are helium nuclei, caught in the rock, and acid "
 	"on a uranium mineral gave up the first helium ever found on Earth, in 1895.",
 ], [item('esoterra_core:uranium_liquor_bucket')], deps=['uraninite', 'acids:sulfuric', 'electrolysis:chlorine'])
+c.caves('leaching', swap=[('Stir uraninite into', 'Stir pitchblende into'), ('the helium uraninite gives', 'the helium pitchblende gives')])
 c.q('yellowcake', 2, 0, 'Yellowcake', 'Brought down by caustic soda', [
 	"Caustic soda brings the uranium down out of the liquor as yellowcake, which uranium mills still ship by the drum.",
 ], [item('esoterra_core:yellowcake')], deps=['leaching', 'glass_lab:caustic'])
@@ -2930,6 +3055,17 @@ for _number, _symbol, _name in E.ELEMENTS:
 	else:
 		c.image(_col, _y, 1.0, TILE % _name, alpha=OUT_OF_REACH_ALPHA,
 			hover=[_title, '&7%d · %s' % (_number, _family), '&8Out of reach, for now'], click='table')
+# (0.161.0) where an element comes out of Esoterra: Depths' caves, its square says so
+for _name, _old, _new in (
+		('lithium', "The pegmatites' spodumene gives it up,", 'Kunzite gives it up,'),
+		('cobalt', 'Hydrogen frees it from the residue nodules and crude nickel leave.',
+			'Fire drives the arsenic out of its ore, and hydrogen frees it from what is left.'),
+		('uranium', 'Leached out of uraninite', 'Leached out of pitchblende'),
+		('radium', 'leaves of uraninite', 'leaves of pitchblende'),
+		('actinium', "uraninite's leftovers", "pitchblende's leftovers"),
+		('protactinium', "uraninite's leftovers", "pitchblende's leftovers"),
+		('helium', 'Uraninite leached in a vat', 'Pitchblende leached in a vat')):
+	c.caves(_name, swap=[(_old, _new)])
 
 # ---------------------------------------------------------------- SNBT
 
@@ -2964,7 +3100,12 @@ def snbt(v, indent=0):
 	raise TypeError(type(v))
 
 
-def crossings():
+def told(chapter, caves):
+	"""A chapter's quests as the book for a game with the element caves, or the one without, has them."""
+	return [{**q, **(q['caves'] or {})} if caves else q for q in chapter.quests if caves or not q['caves_only']]
+
+
+def crossings(caves):
 	"""Dependency lines in a chapter that cross each other or run through a quest, to keep each chapter readable."""
 	def cross(a, b, c, d):
 		def orient(p, q, r):
@@ -2979,8 +3120,9 @@ def crossings():
 		return ((ax + t * (bx - ax) - p[0]) ** 2 + (ay + t * (by - ay) - p[1]) ** 2) ** 0.5 < 0.35
 	found = []
 	for ch in CHAPTERS:
-		at = {q['key']: (q['x'], q['y']) for q in ch.quests}
-		lines = [(d, q['key']) for q in ch.quests for d in q['deps'] if ':' not in d]
+		quests = told(ch, caves)
+		at = {q['key']: (q['x'], q['y']) for q in quests}
+		lines = [(d, q['key']) for q in quests for d in q['deps'] if ':' not in d]
 		for i, (a, b) in enumerate(lines):
 			for c, d in lines[i + 1:]:
 				if cross(at[a], at[b], at[c], at[d]):
@@ -2991,12 +3133,41 @@ def crossings():
 	return found
 
 
-def build():
-	for line in crossings():
-		print('warning:', line)
+# laid out loose on purpose (0.143.0)
+LOOSE = ('decor', 'periodic_table')
+
+
+def islands(caves):
+	"""Chapters whose quests don't all hang together, which every one but LOOSE should (0.143.0)."""
+	found = []
+	for ch in CHAPTERS:
+		if ch.key in LOOSE:
+			continue
+		quests = told(ch, caves)
+		linked = {q['key']: set() for q in quests}
+		for q in quests:
+			for d in q['deps']:
+				if d in linked:
+					linked[d].add(q['key'])
+					linked[q['key']].add(d)
+		reached, todo = set(), [quests[0]['key']]
+		while todo:
+			key = todo.pop()
+			if key not in reached:
+				reached.add(key)
+				todo += linked[key]
+		if len(reached) < len(quests):
+			found.append('%s: %s stand apart from %s' % (ch.key, sorted(set(linked) - reached), quests[0]['key']))
+	return found
+
+
+def build(caves=False):
+	"""The book's files, by their paths in its folder: the one for a game with the element caves, or the one without."""
+	for line in crossings(caves) + islands(caves):
+		print('warning:', line, '(with the element caves)' if caves else '')
 	quest_ids = {}
 	for ch in CHAPTERS:
-		for q in ch.quests:
+		for q in told(ch, caves):
 			key = ch.key + ':' + q['key']
 			if key in quest_ids:
 				raise SystemExit('duplicate quest ' + key)
@@ -3019,7 +3190,7 @@ def build():
 	for ch in CHAPTERS:
 		quests = []
 		seen = {}
-		for q in ch.quests:
+		for q in told(ch, caves):
 			at = (q['x'], q['y'])
 			if at in seen:
 				raise SystemExit('%s: %s and %s share a spot' % (ch.key, seen[at], q['key']))
@@ -3070,31 +3241,46 @@ def build():
 		}
 		order[ch.side] += 1
 		files['chapters/' + ch.key + '.snbt'] = chapter
-	if len(ids) != len(quest_ids) + sum(len(q['tasks']) for ch in CHAPTERS for q in ch.quests):
+	if len(ids) != len(quest_ids) + sum(len(q['tasks']) for ch in CHAPTERS for q in told(ch, caves)):
 		raise SystemExit('id clash')
 	return files
 
 
-def main():
-	files = build()
+def written(files):
+	"""A book's files as text, and its version: a hash of them all."""
 	text_files = {name: snbt(v) + '\n' for name, v in files.items()}
 	digest = hashlib.sha1()
 	for name in sorted(text_files):
 		digest.update(name.encode() + b'\0' + text_files[name].encode('utf-8') + b'\0')
-	os.makedirs(os.path.join(OUT, 'chapters'), exist_ok=True)
-	for name in os.listdir(os.path.join(OUT, 'chapters')):
-		if 'chapters/' + name not in text_files:
-			os.remove(os.path.join(OUT, 'chapters', name))
-	for name, body in text_files.items():
+	return text_files, digest.hexdigest()[:16]
+
+
+def main():
+	book, version = written(build())
+	caves_book, caves_version = written(build(caves=True))
+	if set(book) != set(caves_book):
+		raise SystemExit('the two books should have the same chapters')
+	instead = {CAVES + '/' + name: body for name, body in caves_book.items() if body != book[name]}
+	for folder in ('chapters', CAVES + '/chapters'):
+		os.makedirs(os.path.join(OUT, folder), exist_ok=True)
+		for name in os.listdir(os.path.join(OUT, folder)):
+			if folder + '/' + name not in {**book, **instead}:
+				os.remove(os.path.join(OUT, folder, name))
+	for name, body in {**book, **instead}.items():
 		with open(os.path.join(OUT, name), 'w', encoding='utf-8', newline='\n') as f:
 			f.write(body)
 	with open(os.path.join(OUT, 'index.txt'), 'w', encoding='utf-8', newline='\n') as f:
 		f.write('# The quest book Esoterra: Core installs for FTB Quests, made by tools/gen_quests.py.\n')
-		f.write('book ' + digest.hexdigest()[:16] + '\n')
-		for name in sorted(text_files):
+		f.write('book ' + version + '\n')
+		for name in sorted(book):
 			f.write(name + '\n')
-	quests = sum(len(ch.quests) for ch in CHAPTERS)
-	print('%d chapters, %d quests, book %s' % (len(CHAPTERS), quests, digest.hexdigest()[:16]))
+		f.write("# where Esoterra: Depths' caves of single elements are, these in the place of those of the same names\n")
+		f.write(CAVES + ' ' + caves_version + '\n')
+		for name in sorted(instead):
+			f.write(name + '\n')
+	for caves, v in ((False, version), (True, caves_version)):
+		print('%d chapters, %d quests, book %s%s' % (len(CHAPTERS), sum(len(told(ch, caves)) for ch in CHAPTERS), v,
+			' with the element caves, %d chapters its own' % len(instead) if caves else ''))
 
 
 if __name__ == '__main__':

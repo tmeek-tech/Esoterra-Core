@@ -44,6 +44,7 @@ import com.mcremix.heat.HeatSources;
 import com.mcremix.kiln.KilnProcessing;
 import com.mcremix.kiln.SteelFurnaceBlockEntity;
 import com.mcremix.kiln.SteelFurnaceRecipe;
+import com.mcremix.ores.ElementCaves;
 import com.mcremix.pressurizer.VacuumSealingRecipe;
 import com.mcremix.thermite.ThermiteRecipe;
 import com.mcremix.registry.ModBlocks;
@@ -127,22 +128,26 @@ public class HardMetalsTests {
 			"sulfur should take sodium chromate down to chromium oxide in a heated basin");
 		thermite(h, ModHardMetals.CHROMIUM_OXIDE.get(), ModHardMetals.CHROMIUM_THERMITE.get(),
 			ModHardMetals.CHROMIUM_BUTTON.get());
-		// manganese and cobalt
-		BasinRecipe nodules = mixing(h, "manganese_liquor");
+		// manganese and cobalt, which comes out of Esoterra: Depths' cobaltite instead where its element caves are
+		// (ElementCavesTests)
+		boolean caves = ElementCaves.there();
+		BasinRecipe nodules = mixing(h, caves ? "manganese_liquor_without_cobalt" : "manganese_liquor");
 		h.assertTrue(takes(nodules, ModHardMetals.MANGANESE_NODULE.asItem())
 			&& takes(nodules, Chemical.SULFURIC_ACID.stack(250)) && gives(nodules, Chemical.MANGANESE_LIQUOR, 250)
-			&& chance(nodules, ModHardMetals.COBALT_RESIDUE.get()) == .25f
+			&& (caves ? nodules.getRollableResults().isEmpty() : chance(nodules, ModHardMetals.COBALT_RESIDUE.get()) == .25f)
 			&& nodules.getRequiredHeat() == HeatCondition.HEATED, "a nodule should leach heated in a quarter bucket of "
 				+ "sulfuric acid, leaving a cobalt residue one time in four");
 		carbonate(h, "manganese", Chemical.MANGANESE_LIQUOR, ModHardMetals.MANGANESE_CARBONATE.get(),
 			ModHardMetals.MANGANESE_OXIDE.get());
 		thermite(h, ModHardMetals.MANGANESE_OXIDE.get(), ModHardMetals.MANGANESE_THERMITE.get(),
 			ModHardMetals.MANGANESE_BUTTON.get());
-		BasinRecipe residue = mixing(h, "cobalt_liquor");
-		h.assertTrue(takes(residue, ModHardMetals.COBALT_RESIDUE.get()) && gives(residue, Chemical.COBALT_LIQUOR, 250)
-			&& residue.getRequiredHeat() == HeatCondition.HEATED, "the cobalt residue should leach heated");
-		carbonate(h, "cobalt", Chemical.COBALT_LIQUOR, ModHardMetals.COBALT_CARBONATE.get(),
-			ModHardMetals.COBALT_OXIDE.get());
+		if (!caves) {
+			BasinRecipe residue = mixing(h, "cobalt_liquor");
+			h.assertTrue(takes(residue, ModHardMetals.COBALT_RESIDUE.get()) && gives(residue, Chemical.COBALT_LIQUOR, 250)
+				&& residue.getRequiredHeat() == HeatCondition.HEATED, "the cobalt residue should leach heated");
+			carbonate(h, "cobalt", Chemical.COBALT_LIQUOR, ModHardMetals.COBALT_CARBONATE.get(),
+				ModHardMetals.COBALT_OXIDE.get());
+		}
 		reduced(h, "cobalt_powder", ModHardMetals.COBALT_OXIDE.get(), HeatLevel.HOT, ModHardMetals.COBALT_POWDER.get());
 		// nickel
 		KilnProcessing calcine = KilnProcessing.find(h.getLevel(), ModHardMetals.PENTLANDITE.asStack()).orElseThrow();
@@ -155,9 +160,10 @@ public class HardMetalsTests {
 			&& monoxide.catalyst().test(new ItemStack(item("esoterra_core:coal_coke")))
 			&& takes(monoxide, Chemical.CARBON_DIOXIDE.stack(100)) && gives(monoxide, Chemical.CARBON_MONOXIDE, 200),
 			"carbon dioxide over coke at Searing should come out as twice its volume of carbon monoxide");
-		var mond = (ProcessingRecipe<?>) ours(h, "vat_mixing/nickel_carbonyl");
+		var mond = (ProcessingRecipe<?>) ours(h, "vat_mixing/nickel_carbonyl" + (caves ? "_without_cobalt" : ""));
 		h.assertTrue(takes(mond, ModHardMetals.CRUDE_NICKEL.get()) && takes(mond, Chemical.CARBON_MONOXIDE.stack(400))
-			&& gives(mond, Chemical.NICKEL_CARBONYL, 100) && chance(mond, ModHardMetals.COBALT_RESIDUE.get()) == .25f,
+			&& gives(mond, Chemical.NICKEL_CARBONYL, 100)
+			&& (caves ? mond.getRollableResults().isEmpty() : chance(mond, ModHardMetals.COBALT_RESIDUE.get()) == .25f),
 			"carbon monoxide in a vat should carry crude nickel's nickel off as its carbonyl, a cobalt residue one time "
 				+ "in four");
 		SteelFurnaceRecipe pellet = steelFurnace(h, "nickel_pellet");

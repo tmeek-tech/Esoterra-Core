@@ -2573,6 +2573,14 @@ def item(i, count=1):
     return r
 
 
+def mineral(name):
+    """
+    A mineral as a recipe takes it (0.161.0): this mod's item, or a rock of another mod's made of it, which goes in as it
+    is. Esoterra: Depths puts the rocks of its caves of single elements in these tags (gen_element_caves).
+    """
+    return {'tag': f'esoterra_core:minerals/{name}'}
+
+
 def firing(path, ingredient, result, heat, time, count=1, bonus=None, byproduct=None):
     obj = {'type': 'esoterra_core:firing', 'ingredient': ingredient, 'result': item(result, count), 'heat': heat,
            'time': time}
@@ -10489,6 +10497,10 @@ if __name__ == '__main__':
     # and the minerals' items, whose drawings it lights up
     import gen_uv
     gen_uv.run(sys.modules[__name__])
+    # Esoterra: Depths' caves of single elements (0.161.0): what this mod's recipes take from them and which of its own
+    # sources they stand in for; after every module whose recipes it changes
+    import gen_element_caves
+    gen_element_caves.run(sys.modules[__name__])
     # last, once every schematic is written: which of their blocks are props (Scenery.showPlate)
     write_props()
     print('generated', len(VARIANTS), 'kinetic variants')

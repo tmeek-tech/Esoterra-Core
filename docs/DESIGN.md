@@ -757,7 +757,7 @@ Taran, 2026-12-28: "Is there any way to make each element more memorable? I was 
 - **Autunite is a crust, not an ore** (card): water carries uranium off a vein and leaves it on the rock it seeps over, so the walls of a cave within six blocks of a uraninite vein wear patches of it. It says there is a vein behind the wall, which nothing else does.
 - **Second sources only.** No element's source moved. Hot hydrochloric acid takes scheelite and powellite straight to the oxides wolframite and molybdenite go through; willemite melts to zinc or mills to phosphor, the very phosphor of early cathode ray tubes; autunite leaches as carnotite does.
 
-Known gaps: F3 names the block looked at, hidden or not. Chests, Create's moving parts and whatever else has no plain block model show no violet, and minerals on a moving contraption don't glow. The deep layers of Esoterra: Depths have no hidden pods yet. Chunks generated before 0.158.0 have none of the new minerals.
+Known gaps: F3 names the block looked at, hidden or not. Chests, Create's moving parts and whatever else has no plain block model show no violet, and minerals on a moving contraption don't glow. The deep layers of Esoterra: Depths have hidden ore only under its Blacklight Caps (0.161.0). Chunks generated before 0.158.0 have none of the new minerals.
 
 ### The rocket and the moon (0.46.0)
 
@@ -791,6 +791,22 @@ Taran, 2026-12-28: "Also please add iridium and osmium to meteorites in craters 
 Not built, on the second card: pallasites (iron full of green olivine crystals), and new meteorites that fall while a player is there.
 
 Known gaps: a boulder thrown from a crater beside can lie on the edge of a lump. Chunks of the moon made before 0.160.0 have no meteorites.
+
+### The elements in Esoterra: Depths' caves (0.161.0)
+
+Taran, 2026-12-28: "Can you add the new cave biomes to Depths based around elements? Focus on looks first, then gameplay and realism. I don't want to make it required but assume depths will be played alongside this mod." The second piece of the plan of that day for giving elements places of their own. The caves are Depths' (its 0.47.0), and what this mod does with them is here. Two cards, both waiting, built on Claude's picks.
+
+- **Only from the caves** (card, over the caves and this mod's own ores both). Where the caves are, lithium, rubidium, caesium, uranium, chromium, nickel and cobalt no longer come from this mod's ore bodies, or nobody would need the trip. In a game without Depths, or with one from before the caves, every body, recipe and quest is as it was. The game asks one thing: whether Depths' pitchblende exists.
+- **One element, one place.** Each has a rock nobody could take for another's: pink crystals for lithium, lilac mica for rubidium, white glass at its heart for caesium, black kidneys with orange rinds for uranium, black and white bands for chromium, frozen metal falls for nickel, pink beds that turn blue for cobalt. Elements share a cave only where nature puts them together: a real lithium vein has its mica beside its crystals and its caesium at its core, and platinum's metals lie in a seam through chromite.
+- **As they are.** A crystal or a rock of the caves goes into the machine its ore did, whole, and is still a block to build with. The machines ask for a tag, `minerals/<name>`, that both mods' blocks are in.
+- **Cobalt gets an ore.** Without the caves it is what manganese nodules and crude nickel leave behind, and with them it is cobaltite's alone: fired Hot, nearly half of it goes up the chimney as arsenic, which is what killed the miners who blamed goblins for it and gave the metal their name.
+- **Platinum from the reef.** Most of the world's comes from two layers in South Africa about a metre thick. So the seam in the Chromite Reefs takes the crude nugget's place in the aqua regia, and a nugget washed out of a river gives platinum alone, which is what such nuggets nearly are.
+- **Carnotite stays** under the badlands with uranium and nothing else, a lean source near the surface for a player who wants fuel and no dive. Radium, radon, actinium and protactinium take the hollows.
+- **A reactor that ran by itself.** At Oklo in Gabon, uranium ran as a reactor nearly two billion years ago, about half an hour on and two and a half off, for as long as the water that slowed its neutrons kept coming back. The hollows' pools do it on a clock of five minutes, fifty seconds of it awake, and it is then a thousand times as radioactive as its ore. Water stops most of it, so the danger is to bathe in it, and its blue light says when.
+- **A mushroom that is a UV light** (Taran, the same morning: "Can you also add a mushroom to the Deep Gardens that emits UV light?"). Blacklight Caps light what is round them as the lamp lights what it points at, to seven blocks, and stand over hidden ore, which the deep layers had none of. Held, one is a weak lamp (card, over only where it stands): enough to see by for a player who has no aluminium yet, and no match for the lamp.
+- **Quests.** Its own pages, chosen as the game starts: four new quests, for the trip and what is there, and eighteen that read differently, in six chapters. 444 quests with the caves, 440 without.
+
+Known gaps: the numbers of the caves are Depths' to change. In a world made before, this mod's own ores stay where they were and still work.
 
 ### The rocket of sections (0.47.0)
 

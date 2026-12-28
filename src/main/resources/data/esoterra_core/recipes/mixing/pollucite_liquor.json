@@ -2,7 +2,7 @@
   "type": "create:mixing",
   "ingredients": [
     {
-      "item": "esoterra_core:pollucite"
+      "tag": "esoterra_core:minerals/pollucite"
     },
     {
       "fluid": "esoterra_core:sulfuric_acid",

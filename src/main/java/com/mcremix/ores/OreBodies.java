@@ -66,7 +66,8 @@ public final class OreBodies {
 	static void bodies(Formation formation, WorldGenLevel level, long seed, int x0, int z0, int margin,
 		Consumer<Body> each) {
 		Spec s = formation.spec;
-		if (!drawnIn(s, level.getMinBuildHeight(), level.getMaxBuildHeight() - 1))
+		if (!drawnIn(s, level.getMinBuildHeight(), level.getMaxBuildHeight() - 1)
+			|| leftToCaves(s, ElementCaves.there()))
 			return;
 		int reach = formation.reach + margin;
 		int i0 = Math.floorDiv(x0 - reach, s.cell), i1 = Math.floorDiv(x0 + 15 + reach, s.cell);
@@ -91,6 +92,11 @@ public final class OreBodies {
 		if (minY <= s.bottomAbove || minY >= s.bottomBelow)
 			return false;
 		return s.mode != Mode.HEIGHT || s.vMax + 64 >= minY && s.vMin - 64 <= maxY;
+	}
+
+	/** Whether a formation is left out for the element caves that hold its minerals, if there are any. */
+	static boolean leftToCaves(Spec s, boolean caves) {
+		return caves && s.inElementCaves && s.matrix == null;
 	}
 
 	/** The body planned in a cell, from the cache or planned now. */
