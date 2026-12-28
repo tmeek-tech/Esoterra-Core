@@ -1,7 +1,7 @@
 """
 Esoterra: Depths' caves of single elements, as this mod takes them up (0.161.0; Taran, 2026-12-28: "add the new cave biomes
 to Depths based around elements ... I don't want to make it required but assume depths will be played alongside this
-mod"). The caves are that mod's (its 0.47.0): kunzite, lilac mica and pitchblende in its Blue Reaches, reefs of chromite,
+mod"). The caves are that mod's (its 0.47.0): kunzite and lilac mica in its Blue Reaches, pitchblende in its Deep Gardens (since its 0.48.0), reefs of chromite,
 nickel and cobalt in its Basalt Galleries. In a game that has them these elements come from them alone, or nobody would
 need the trip; in any other game everything is as it was.
 

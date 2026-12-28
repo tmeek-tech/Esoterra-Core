@@ -6,13 +6,14 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.registries.ForgeRegistries;
 
 /**
- * Esoterra: Depths' caves of single elements (its 0.47.0): halls of kunzite, grottoes of lilac mica and hollows of
- * pitchblende in its Blue Reaches, and reefs of chromite, nickel and cobalt in its Basalt Galleries. Where they are,
- * lithium, rubidium, caesium, chromium, nickel and pitchblende's elements come from them instead of from this mod's own
- * ore bodies (Taran's card, 2026-12-28), which stay as they were for a game without that mod, or with one from before
- * them. Recipes ask the same with a condition on the same block (tools/gen_element_caves.py), the quest book has its own
- * pages for it ({@link com.mcremix.compat.QuestBook}), and what is left with no source goes from the creative tabs and JEI
- * ({@link com.mcremix.compat.Leftovers}).
+ * Esoterra: Depths' caves of single elements (its 0.47.0): halls of kunzite and grottoes of lilac mica in its Blue
+ * Reaches, hollows of pitchblende in its Deep Gardens (the Blue Reaches until its 0.48.0), and reefs of chromite,
+ * nickel and cobalt in its Basalt Galleries. Where they are, lithium, rubidium, caesium, chromium, nickel and
+ * pitchblende's elements come from them instead of from this mod's own ore bodies (Taran's card, 2026-12-28), which
+ * stay as they were for a game without that mod, or with one from before them. Recipes ask the same with a condition
+ * on the same block (tools/gen_element_caves.py), the quest book has its own pages for it ({@link
+ * com.mcremix.compat.QuestBook}), and what is left with no source goes from the creative tabs and JEI ({@link
+ * com.mcremix.compat.Leftovers}).
  */
 public final class ElementCaves {
 	/** The mod whose caves they are, and a block of theirs that no version of it before them has. */
