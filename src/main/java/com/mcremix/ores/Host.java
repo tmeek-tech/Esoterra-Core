@@ -42,6 +42,15 @@ public enum Host {
 	BROWN_TERRACOTTA("brown_terracotta", "minecraft:brown_terracotta", () -> Blocks.BROWN_TERRACOTTA, Look.CUBE),
 	LIGHT_GRAY_TERRACOTTA("light_gray_terracotta", "minecraft:light_gray_terracotta", () -> Blocks.LIGHT_GRAY_TERRACOTTA,
 		Look.CUBE),
+	// the rest of the painted rock Esoterra: Depths lays round the caves under deserts and badlands (0.159.0): half its
+	// layers are these, and an ore body stopped at each of them
+	SMOOTH_SANDSTONE("smooth_sandstone", "minecraft:smooth_sandstone", () -> Blocks.SMOOTH_SANDSTONE, Look.CUBE),
+	SMOOTH_RED_SANDSTONE("smooth_red_sandstone", "minecraft:smooth_red_sandstone", () -> Blocks.SMOOTH_RED_SANDSTONE,
+		Look.CUBE),
+	PINK_TERRACOTTA("pink_terracotta", "minecraft:pink_terracotta", () -> Blocks.PINK_TERRACOTTA, Look.CUBE),
+	MAGENTA_TERRACOTTA("magenta_terracotta", "minecraft:magenta_terracotta", () -> Blocks.MAGENTA_TERRACOTTA, Look.CUBE),
+	LIGHT_BLUE_TERRACOTTA("light_blue_terracotta", "minecraft:light_blue_terracotta", () -> Blocks.LIGHT_BLUE_TERRACOTTA,
+		Look.CUBE),
 	// soft ground, for bog iron (and gravel for stream tin): dug with a shovel
 	MUD("mud", "minecraft:mud", () -> Blocks.MUD, Look.CUBE, true),
 	CLAY("clay", "minecraft:clay", () -> Blocks.CLAY, Look.CUBE, true),

@@ -17,6 +17,11 @@
     "esoterra_core:calcite_hematite_ore",
     "esoterra_core:crimsite_hematite_ore",
     "esoterra_core:ochrum_hematite_ore",
-    "esoterra_core:blackstone_hematite_ore"
+    "esoterra_core:blackstone_hematite_ore",
+    "esoterra_core:smooth_sandstone_hematite_ore",
+    "esoterra_core:smooth_red_sandstone_hematite_ore",
+    "esoterra_core:pink_terracotta_hematite_ore",
+    "esoterra_core:magenta_terracotta_hematite_ore",
+    "esoterra_core:light_blue_terracotta_hematite_ore"
   ]
 }

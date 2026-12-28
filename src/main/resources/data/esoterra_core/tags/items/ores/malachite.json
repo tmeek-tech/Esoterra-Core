@@ -17,6 +17,11 @@
     "esoterra_core:red_terracotta_malachite_ore",
     "esoterra_core:brown_terracotta_malachite_ore",
     "esoterra_core:light_gray_terracotta_malachite_ore",
-    "esoterra_core:veridium_malachite_ore"
+    "esoterra_core:veridium_malachite_ore",
+    "esoterra_core:smooth_sandstone_malachite_ore",
+    "esoterra_core:smooth_red_sandstone_malachite_ore",
+    "esoterra_core:pink_terracotta_malachite_ore",
+    "esoterra_core:magenta_terracotta_malachite_ore",
+    "esoterra_core:light_blue_terracotta_malachite_ore"
   ]
 }

@@ -128,6 +128,14 @@ public class OreTests {
 			Blocks.COBBLESTONE.defaultBlockState(), Blocks.STONE_BRICKS.defaultBlockState(),
 			ModOres.ore(Mineral.HEMATITE, Host.STONE).defaultBlockState()))
 			h.assertTrue(Rocks.ore(Mineral.HEMATITE, not) == null, "hematite should never replace " + not);
+
+		// the layers Esoterra: Depths paints round its caves under deserts and badlands (its block tag painted_rock): a coal
+		// seam runs through all of them, not broken off at each colour
+		for (Block layer : List.of(Blocks.SMOOTH_SANDSTONE, Blocks.SANDSTONE, Blocks.SMOOTH_RED_SANDSTONE,
+			Blocks.RED_SANDSTONE, Blocks.WHITE_TERRACOTTA, Blocks.ORANGE_TERRACOTTA, Blocks.TERRACOTTA,
+			Blocks.PINK_TERRACOTTA, Blocks.MAGENTA_TERRACOTTA, Blocks.LIGHT_BLUE_TERRACOTTA,
+			ForgeRegistries.BLOCKS.getValue(Host.OCHRUM.block)))
+			h.assertTrue(Rocks.ore(Mineral.COAL, layer.defaultBlockState()) != null, "coal should lie in " + layer);
 		h.succeed();
 	}
 

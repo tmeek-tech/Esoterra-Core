@@ -76,6 +76,11 @@ in (HIDDEN): their blockstates are the rock's own, so each block of ore picks th
 what a lamp shows on them is a picture of the glow alone (gen_uv.py). In a slot an ore is drawn as the lamp shows it, or
 it could not be told from a stone there either. And willemite, green zinc ore in marble with black franklinite, as at
 Franklin, New Jersey.
+
+0.159.0 (Esoterra: Depths' painted caves): the ores of dry rock (hematite, malachite, coal, carnotite, and gold quartz) in
+five more rocks, smooth sandstone, smooth red sandstone and pink, magenta and light blue terracotta. Depths 0.46.3 lays
+the rock round its caves under deserts and badlands in coloured layers, half of them of these, and a coal seam or a red
+bed stopped at each.
 """
 import json
 import math
@@ -140,7 +145,7 @@ def read_hidden():
 HOSTS = read_hosts()
 MINERALS = read_minerals()
 HIDDEN = read_hidden()
-assert len(HOSTS) == 34 and len(MINERALS) == 29, (len(HOSTS), len(MINERALS))
+assert len(HOSTS) == 39 and len(MINERALS) == 29, (len(HOSTS), len(MINERALS))
 assert len(HIDDEN) == 2 and set(HIDDEN) <= set(MINERALS), HIDDEN
 
 
@@ -169,7 +174,8 @@ def variant(name, k):
 
 
 # each rock's own textures: one for every face, side and end, or sandstone's top, side and bottom
-VANILLA_TEX = {'dripstone': 'dripstone_block'}
+VANILLA_TEX = {'dripstone': 'dripstone_block', 'smooth_sandstone': 'sandstone_top',
+               'smooth_red_sandstone': 'red_sandstone_top'}
 CREATE_TEX = {'limestone': 'palettes/stone_types/limestone', 'asurine': 'palettes/stone_types/natural/asurine_0',
               'crimsite': 'palettes/stone_types/natural/crimsite_0', 'ochrum': 'palettes/stone_types/natural/ochrum_0',
               'veridium': 'palettes/stone_types/natural/veridium_0', 'scorchia': 'palettes/stone_types/scorchia',
@@ -177,7 +183,8 @@ CREATE_TEX = {'limestone': 'palettes/stone_types/limestone', 'asurine': 'palette
 # rocks laid down as sediment, where hematite is the red of the rock rather than steel-grey bands through it
 SEDIMENT = {'sandstone', 'red_sandstone', 'terracotta', 'white_terracotta', 'orange_terracotta', 'yellow_terracotta',
             'red_terracotta', 'brown_terracotta', 'light_gray_terracotta', 'limestone', 'ochrum', 'calcite',
-            'dripstone'}
+            'dripstone', 'smooth_sandstone', 'smooth_red_sandstone', 'pink_terracotta', 'magenta_terracotta',
+            'light_blue_terracotta'}
 
 
 def host_faces(host, k=0):
