@@ -133,6 +133,12 @@ wood, black sand and gold quartz start from a vanilla, Create or Power Grid text
 material's colour by `gen_colours.restyle`. The cementation pack and bronze mix are tubs of clay heaped with what goes
 into them (`clay_pack_texture`).
 
+What glows under a UV Lamp is drawn by `tools/gen_uv.py` (`glows`): beside any block's or item's texture, a picture of
+the light it gives off at `textures/block/uv/<namespace>/<path>.png`, clear where it stays dark. `save_glow` writes one,
+and nothing in Java names them (`UvGlow` finds them as the textures are stitched), so to make another mineral glow, add
+its picture there. An ore that hides in plain stone is a `Mineral` that `hidden()` names, with its glow under
+`textures/block/uv/hidden`.
+
 The decorative blocks (catwalks to argon tubes) are written by `tools/gen_decor.py`, which `gen_assets.py` runs last,
 after `gen_colours.py`, adding its lines to the lang file and tags written before it.
 
@@ -227,6 +233,7 @@ src/main/java/com/mcremix/
                 JEI tabs (compiled against JEI's API, loaded only when JEI is installed), and installing the quest
                 book for FTB Quests (plain files, no compile dependency)
   ores/         The real minerals, their ore blocks in every rock, and the ore bodies laid out by geology
+  uv/           The UV Lamp, how far and through what its light goes, and mineral crusts (client/uv draws the light)
   metals/       Bronze tools (tin, lead, bronze and solder themselves are in registry/ModMetals)
   battery/      The sodium-sulfur and lead-acid batteries
   rocket/       The rocket's sections and stack, its stages, sums, checks and flight, its landing, and its exhaust
