@@ -2489,7 +2489,7 @@
 		{
 			dependencies: [ ]
 			description: [
-				"The densest element there is: a litre of it would weigh over 22 kilograms. It's named from the Greek for smell, after the reek of its tetroxide."
+				"Out of the moon's iron meteorites, as the tetroxide whose reek it's named for, from the Greek for smell. It's the densest element there is: a litre of it would weigh over 22 kilograms."
 			]
 			icon: {
 				Count: 1b
@@ -2521,7 +2521,7 @@
 		{
 			dependencies: [ ]
 			description: [
-				"The metal acids touch least, named for the rainbow after its salts' colours. A thin layer of it in clay the world over marks the asteroid that ended the dinosaurs."
+				"Out of the moon's iron meteorites, as the oxide a fire leaves. It's named for the rainbow, after its salts' colours. A thin layer of it in clay the world over marks the asteroid that ended the dinosaurs."
 			]
 			icon: {
 				Count: 1b

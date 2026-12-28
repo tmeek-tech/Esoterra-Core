@@ -1,0 +1,450 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "lower_north_west": "true",
+        "lower_north_east": "true",
+        "lower_south_west": "true",
+        "lower_south_east": "true",
+        "upper_north_west": "true",
+        "upper_north_east": "true",
+        "upper_south_west": "true",
+        "upper_south_east": "true"
+      },
+      "apply": [
+        {
+          "model": "esoterra_core:block/iron_meteorite_0",
+          "weight": 4
+        },
+        {
+          "model": "esoterra_core:block/iron_meteorite_1",
+          "weight": 1
+        },
+        {
+          "model": "esoterra_core:block/iron_meteorite_2",
+          "weight": 1
+        },
+        {
+          "model": "esoterra_core:block/iron_meteorite_3",
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "lower_north_west": "true",
+            "lower_north_east": "false"
+          },
+          {
+            "lower_north_west": "true",
+            "lower_south_west": "false"
+          },
+          {
+            "lower_north_west": "true",
+            "lower_south_east": "false"
+          },
+          {
+            "lower_north_west": "true",
+            "upper_north_west": "false"
+          },
+          {
+            "lower_north_west": "true",
+            "upper_north_east": "false"
+          },
+          {
+            "lower_north_west": "true",
+            "upper_south_west": "false"
+          },
+          {
+            "lower_north_west": "true",
+            "upper_south_east": "false"
+          }
+        ]
+      },
+      "apply": [
+        {
+          "model": "esoterra_core:block/iron_meteorite_lower_north_west_0",
+          "weight": 4
+        },
+        {
+          "model": "esoterra_core:block/iron_meteorite_lower_north_west_1",
+          "weight": 1
+        },
+        {
+          "model": "esoterra_core:block/iron_meteorite_lower_north_west_2",
+          "weight": 1
+        },
+        {
+          "model": "esoterra_core:block/iron_meteorite_lower_north_west_3",
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "lower_north_east": "true",
+            "lower_north_west": "false"
+          },
+          {
+            "lower_north_east": "true",
+            "lower_south_west": "false"
+          },
+          {
+            "lower_north_east": "true",
+            "lower_south_east": "false"
+          },
+          {
+            "lower_north_east": "true",
+            "upper_north_west": "false"
+          },
+          {
+            "lower_north_east": "true",
+            "upper_north_east": "false"
+          },
+          {
+            "lower_north_east": "true",
+            "upper_south_west": "false"
+          },
+          {
+            "lower_north_east": "true",
+            "upper_south_east": "false"
+          }
+        ]
+      },
+      "apply": [
+        {
+          "model": "esoterra_core:block/iron_meteorite_lower_north_east_0",
+          "weight": 4
+        },
+        {
+          "model": "esoterra_core:block/iron_meteorite_lower_north_east_1",
+          "weight": 1
+        },
+        {
+          "model": "esoterra_core:block/iron_meteorite_lower_north_east_2",
+          "weight": 1
+        },
+        {
+          "model": "esoterra_core:block/iron_meteorite_lower_north_east_3",
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "lower_south_west": "true",
+            "lower_north_west": "false"
+          },
+          {
+            "lower_south_west": "true",
+            "lower_north_east": "false"
+          },
+          {
+            "lower_south_west": "true",
+            "lower_south_east": "false"
+          },
+          {
+            "lower_south_west": "true",
+            "upper_north_west": "false"
+          },
+          {
+            "lower_south_west": "true",
+            "upper_north_east": "false"
+          },
+          {
+            "lower_south_west": "true",
+            "upper_south_west": "false"
+          },
+          {
+            "lower_south_west": "true",
+            "upper_south_east": "false"
+          }
+        ]
+      },
+      "apply": [
+        {
+          "model": "esoterra_core:block/iron_meteorite_lower_south_west_0",
+          "weight": 4
+        },
+        {
+          "model": "esoterra_core:block/iron_meteorite_lower_south_west_1",
+          "weight": 1
+        },
+        {
+          "model": "esoterra_core:block/iron_meteorite_lower_south_west_2",
+          "weight": 1
+        },
+        {
+          "model": "esoterra_core:block/iron_meteorite_lower_south_west_3",
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "lower_south_east": "true",
+            "lower_north_west": "false"
+          },
+          {
+            "lower_south_east": "true",
+            "lower_north_east": "false"
+          },
+          {
+            "lower_south_east": "true",
+            "lower_south_west": "false"
+          },
+          {
+            "lower_south_east": "true",
+            "upper_north_west": "false"
+          },
+          {
+            "lower_south_east": "true",
+            "upper_north_east": "false"
+          },
+          {
+            "lower_south_east": "true",
+            "upper_south_west": "false"
+          },
+          {
+            "lower_south_east": "true",
+            "upper_south_east": "false"
+          }
+        ]
+      },
+      "apply": [
+        {
+          "model": "esoterra_core:block/iron_meteorite_lower_south_east_0",
+          "weight": 4
+        },
+        {
+          "model": "esoterra_core:block/iron_meteorite_lower_south_east_1",
+          "weight": 1
+        },
+        {
+          "model": "esoterra_core:block/iron_meteorite_lower_south_east_2",
+          "weight": 1
+        },
+        {
+          "model": "esoterra_core:block/iron_meteorite_lower_south_east_3",
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "upper_north_west": "true",
+            "lower_north_west": "false"
+          },
+          {
+            "upper_north_west": "true",
+            "lower_north_east": "false"
+          },
+          {
+            "upper_north_west": "true",
+            "lower_south_west": "false"
+          },
+          {
+            "upper_north_west": "true",
+            "lower_south_east": "false"
+          },
+          {
+            "upper_north_west": "true",
+            "upper_north_east": "false"
+          },
+          {
+            "upper_north_west": "true",
+            "upper_south_west": "false"
+          },
+          {
+            "upper_north_west": "true",
+            "upper_south_east": "false"
+          }
+        ]
+      },
+      "apply": [
+        {
+          "model": "esoterra_core:block/iron_meteorite_upper_north_west_0",
+          "weight": 4
+        },
+        {
+          "model": "esoterra_core:block/iron_meteorite_upper_north_west_1",
+          "weight": 1
+        },
+        {
+          "model": "esoterra_core:block/iron_meteorite_upper_north_west_2",
+          "weight": 1
+        },
+        {
+          "model": "esoterra_core:block/iron_meteorite_upper_north_west_3",
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "upper_north_east": "true",
+            "lower_north_west": "false"
+          },
+          {
+            "upper_north_east": "true",
+            "lower_north_east": "false"
+          },
+          {
+            "upper_north_east": "true",
+            "lower_south_west": "false"
+          },
+          {
+            "upper_north_east": "true",
+            "lower_south_east": "false"
+          },
+          {
+            "upper_north_east": "true",
+            "upper_north_west": "false"
+          },
+          {
+            "upper_north_east": "true",
+            "upper_south_west": "false"
+          },
+          {
+            "upper_north_east": "true",
+            "upper_south_east": "false"
+          }
+        ]
+      },
+      "apply": [
+        {
+          "model": "esoterra_core:block/iron_meteorite_upper_north_east_0",
+          "weight": 4
+        },
+        {
+          "model": "esoterra_core:block/iron_meteorite_upper_north_east_1",
+          "weight": 1
+        },
+        {
+          "model": "esoterra_core:block/iron_meteorite_upper_north_east_2",
+          "weight": 1
+        },
+        {
+          "model": "esoterra_core:block/iron_meteorite_upper_north_east_3",
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "upper_south_west": "true",
+            "lower_north_west": "false"
+          },
+          {
+            "upper_south_west": "true",
+            "lower_north_east": "false"
+          },
+          {
+            "upper_south_west": "true",
+            "lower_south_west": "false"
+          },
+          {
+            "upper_south_west": "true",
+            "lower_south_east": "false"
+          },
+          {
+            "upper_south_west": "true",
+            "upper_north_west": "false"
+          },
+          {
+            "upper_south_west": "true",
+            "upper_north_east": "false"
+          },
+          {
+            "upper_south_west": "true",
+            "upper_south_east": "false"
+          }
+        ]
+      },
+      "apply": [
+        {
+          "model": "esoterra_core:block/iron_meteorite_upper_south_west_0",
+          "weight": 4
+        },
+        {
+          "model": "esoterra_core:block/iron_meteorite_upper_south_west_1",
+          "weight": 1
+        },
+        {
+          "model": "esoterra_core:block/iron_meteorite_upper_south_west_2",
+          "weight": 1
+        },
+        {
+          "model": "esoterra_core:block/iron_meteorite_upper_south_west_3",
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "upper_south_east": "true",
+            "lower_north_west": "false"
+          },
+          {
+            "upper_south_east": "true",
+            "lower_north_east": "false"
+          },
+          {
+            "upper_south_east": "true",
+            "lower_south_west": "false"
+          },
+          {
+            "upper_south_east": "true",
+            "lower_south_east": "false"
+          },
+          {
+            "upper_south_east": "true",
+            "upper_north_west": "false"
+          },
+          {
+            "upper_south_east": "true",
+            "upper_north_east": "false"
+          },
+          {
+            "upper_south_east": "true",
+            "upper_south_west": "false"
+          }
+        ]
+      },
+      "apply": [
+        {
+          "model": "esoterra_core:block/iron_meteorite_upper_south_east_0",
+          "weight": 4
+        },
+        {
+          "model": "esoterra_core:block/iron_meteorite_upper_south_east_1",
+          "weight": 1
+        },
+        {
+          "model": "esoterra_core:block/iron_meteorite_upper_south_east_2",
+          "weight": 1
+        },
+        {
+          "model": "esoterra_core:block/iron_meteorite_upper_south_east_3",
+          "weight": 4
+        }
+      ]
+    }
+  ]
+}

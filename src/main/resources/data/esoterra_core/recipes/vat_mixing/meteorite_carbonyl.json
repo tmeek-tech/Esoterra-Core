@@ -1,0 +1,35 @@
+{
+  "type": "esoterra_core:vat_mixing",
+  "processingTime": 200,
+  "ingredients": [
+    {
+      "item": "esoterra_core:meteoritic_iron"
+    },
+    {
+      "item": "esoterra_core:meteoritic_iron"
+    },
+    {
+      "item": "esoterra_core:meteoritic_iron"
+    },
+    {
+      "item": "esoterra_core:meteoritic_iron"
+    },
+    {
+      "fluid": "esoterra_core:carbon_monoxide",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:meteorite_residue"
+    },
+    {
+      "item": "minecraft:iron_nugget",
+      "count": 33
+    },
+    {
+      "fluid": "esoterra_core:nickel_carbonyl",
+      "amount": 25
+    }
+  ]
+}

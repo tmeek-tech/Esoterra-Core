@@ -104,6 +104,14 @@ public abstract class GasCloud extends Entity {
 		return Math.max(0.5f, 1.5f * Mth.sqrt(life / (float) ticksPerBucket()));
 	}
 
+	/**
+	 * How wide {@code buckets} of a gas spread that a little of goes a long way (0.160.0): two and a half blocks for the
+	 * 25 mB a metal powder's worth of a tetroxide comes to, up to six.
+	 */
+	static float strong(float buckets) {
+		return Mth.clamp(16 * Mth.sqrt(buckets), 0.5f, 6);
+	}
+
 	public float radius() {
 		return entityData.get(RADIUS);
 	}

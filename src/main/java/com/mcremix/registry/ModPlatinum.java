@@ -26,9 +26,11 @@ import net.minecraft.world.level.material.PushReaction;
  * <li>Ammonium chloride brings the platinum down as a yellow salt, fired Hot into platinum sponge, hot-pressed nine to an
  * ingot. The liquor left is palladium's: ammonia in a vat brings palladium down as a pale salt, fired to sponge, and
  * leaves rhodium's liquor, boiled down to a dark red salt that hydrogen in a Steel Furnace turns to sponge.</li>
- * <li>The residue, fused with soda ash and saltpetre and stirred into water under chlorine in a vat, gives off osmium
- * and ruthenium tetroxides (card 47: an escaping osmium cloud blinds) and leaves iridium oxide; hydrogen in a Steel
- * Furnace turns the tetroxides to powders and the oxide to sponge (card 48's forms).</li>
+ * <li>The residue, fused with soda ash and saltpetre and stirred into water under chlorine in a vat, gives off ruthenium
+ * tetroxide; hydrogen in a Steel Furnace turns that to a powder (card 48's forms).</li>
+ * <li>Osmium and iridium came out of the residue too until 0.160.0. Now they come only from the moon's meteorites
+ * ({@link ModMoon#METEORITE_RESIDUE}), osmium as its tetroxide (card 47: an escaping cloud of it blinds) and iridium as
+ * its oxide, and hydrogen in a Steel Furnace turns the one to a powder and the other to sponge.</li>
  * <li>Their uses (card 6's table): the {@link ThermocoupleBlock thermocouple}, platinum wire against platinum-rhodium
  * wire, giving a redstone signal by the heat of what it is bolted to (card 50), and the {@link PalladiumMembraneBlock
  * palladium membrane}, parting fuel gas over heat into hydrogen and methane (card 49).</li>
@@ -39,11 +41,11 @@ import net.minecraft.world.level.material.PushReaction;
 public class ModPlatinum {
 	// ------------------------------------------------------------------------------------------------ the parting
 
-	/** What a crude nugget leaves undissolved, one time in four: osmium, iridium and ruthenium, which no acid touches. */
+	/** What a crude nugget leaves undissolved, one time in four: its ruthenium, which no acid touches. */
 	public static final ItemEntry<Item> BLACK_RESIDUE = item("black_residue");
-	/** The residue fused with soda ash and saltpetre: the osmium and ruthenium in it now dissolve in water. */
+	/** The residue fused with soda ash and saltpetre: the ruthenium in it now dissolves in water. */
 	public static final ItemEntry<Item> FUSED_RESIDUE = item("fused_residue");
-	/** What the fused residue leaves once the tetroxides have gone: iridium, as its oxide. */
+	/** What a meteorite's residue leaves, roasted, once its osmium has gone: iridium, as its oxide (0.160.0). */
 	public static final ItemEntry<Item> IRIDIUM_OXIDE = item("iridium_oxide");
 	/** Ammonium chloroplatinate: the yellow salt ammonium chloride brings out of platinum liquor. */
 	public static final ItemEntry<Item> PLATINUM_SALT = item("platinum_salt");

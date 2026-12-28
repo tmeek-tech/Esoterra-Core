@@ -334,6 +334,76 @@
 			x: 7.0d
 			y: -0.875d
 		}
+		{
+			dependencies: [
+				"628BC5128776B07B"
+			]
+			description: [
+				"Most of what strikes the moon goes up as vapour, but the slowest can leave pieces of itself in the crater it dug. Climb a rim and look for dark glass on the floor, dust melted by the blow: there's torn metal in the middle, at the foot of the peak if the crater has one, and more of it lying loose all round."
+				""
+				"The first meteorite ever found anywhere but Earth came home in Apollo 12's moon dust, a speck a few millimetres across."
+			]
+			id: "2F5815BC3F411CFE"
+			rewards: [ ]
+			subtitle: "Look for dark glass"
+			tasks: [
+				{
+					id: "2C29230765F8221A"
+					item: "esoterra_core:meteoritic_iron"
+					type: "item"
+				}
+			]
+			title: "Meteorites"
+			x: 7.0d
+			y: 0.875d
+		}
+		{
+			dependencies: [
+				"2F5815BC3F411CFE"
+				"0BBDB949343F5429"
+			]
+			description: [
+				"Meteoritic iron is about a sixteenth nickel, with a trace of osmium and iridium. Stir four pieces with carbon monoxide in a vat: it carries the nickel off, as it does in the Mond process, and leaves the iron and a dark residue."
+				""
+				"Fire the residue &6Hot&r. Its osmium comes off as the tetroxide: pipe that out of the Furnace into a &6Hot&r Steel Furnace, where hydrogen turns it to metal. If the first Furnace's tank is full, or holds something else, the gas goes up the chimney instead, and blinds whoever is standing by."
+			]
+			id: "0E82A97D63DBF9C5"
+			rewards: [ ]
+			subtitle: "Mind the fumes"
+			tasks: [
+				{
+					id: "345E4BF525A584AE"
+					item: "esoterra_core:osmium_powder"
+					type: "item"
+				}
+			]
+			title: "Osmium"
+			x: 8.75d
+			y: 0.875d
+		}
+		{
+			dependencies: [
+				"0E82A97D63DBF9C5"
+			]
+			description: [
+				"What stays in the Furnace is iridium's oxide. Lay it in a &6Hot&r Steel Furnace and run hydrogen over it for the metal."
+				""
+				"While the Earth was young and molten, nearly all its iridium and osmium sank to the core with its iron. Iron meteorites are bits of smaller worlds' cores, broken open, so they still hold theirs."
+			]
+			id: "367EE7022998F7C3"
+			rewards: [ ]
+			subtitle: "What the fire leaves"
+			tasks: [
+				{
+					id: "0FC48EE92D4FED86"
+					item: "esoterra_core:iridium_sponge"
+					type: "item"
+				}
+			]
+			title: "Iridium"
+			x: 10.5d
+			y: 0.875d
+		}
 	]
 	subtitle: [
 		"Up, across and down again"

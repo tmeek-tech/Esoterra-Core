@@ -828,6 +828,8 @@
     "esoterra_core:nichrome_heater",
     "esoterra_core:tungsten_heater",
     "esoterra_core:sintering_clamp",
+    "esoterra_core:iron_meteorite",
+    "esoterra_core:impact_glass",
     "esoterra_core:polished_pegmatite",
     "esoterra_core:pegmatite_stairs",
     "esoterra_core:pegmatite_slab",

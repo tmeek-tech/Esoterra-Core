@@ -481,14 +481,16 @@ public enum Chemical {
 	/** What ammonia leaves of palladium liquor: rhodium chloride, rose-red, the colour rhodium is named for. */
 	RHODIUM_LIQUOR("rhodium_liquor", 0xFFC4466A, MapColor.COLOR_PINK, 1200, 1100, 300, true),
 	/**
-	 * Osmium tetroxide, which chlorine drives out of the fused black residue: a faintly yellow vapour nine times as
-	 * heavy as air that reeks sharply, as chlorine does. Let loose, it sinks, and what breathes it is blinded a while,
-	 * as it clouds the eye ({@link OsmiumTetroxideCloud}). Hydrogen in a Steel Furnace leaves osmium of it.
+	 * Osmium tetroxide, which a meteorite's residue gives off roasted in air (0.160.0; until then, the fused black
+	 * residue under chlorine): a faintly yellow vapour nine times as heavy as air that reeks sharply, as chlorine does.
+	 * Let loose, it sinks, and what breathes it is blinded a while, as it clouds the eye ({@link OsmiumTetroxideCloud}).
+	 * Hydrogen in a Steel Furnace leaves osmium of it.
 	 */
 	OSMIUM_TETROXIDE("osmium_tetroxide", 0xFFEEE8B8, MapColor.NONE, 9, 12, 300, true, true),
 	/**
-	 * Ruthenium tetroxide, which comes off with osmium's: a golden vapour that stings, and breaks down into black
-	 * ruthenium oxide on what it meets ({@link RutheniumTetroxideCloud}). Hydrogen in a Steel Furnace leaves ruthenium.
+	 * Ruthenium tetroxide, which chlorine drives out of the fused black residue: a golden vapour that stings, and breaks
+	 * down into black ruthenium oxide on what it meets ({@link RutheniumTetroxideCloud}). Hydrogen in a Steel Furnace
+	 * leaves ruthenium.
 	 */
 	RUTHENIUM_TETROXIDE("ruthenium_tetroxide", 0xFFE6B652, MapColor.NONE, 6, 12, 300, true, true),
 	/**
