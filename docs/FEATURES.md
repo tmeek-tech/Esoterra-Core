@@ -921,29 +921,46 @@ off a little butadiene too.
 [Applied Energistics 2](https://modrinth.com/mod/ae2) 15.4 installed (it's optional, and needs
 [GuideME](https://modrinth.com/mod/guideme) beside it), none of its meteorites fall on Earth. Three in ten of the moon's big
 craters hold a **sky stone meteorite** instead of an iron one: a black boulder, split in two as it struck, with certus quartz
-growing in the hollow and in the middle the Mysterious Cube, which breaks into the four presses everything else starts from. Its
-Meteorite Compass finds them up there and only spins on Earth, and its villager no longer sells what's in them. One trip is
-enough, as the crystal is grown at home from then on the way real quartz is. Two nether quartz dissolved in 250 mB of
-hot caustic soda make **water glass**, and that run over a certus crystal in a Steel Furnace at Hot lays two more down on it and
-gives 200 mB of the caustic soda back; a seed lasts eight batches. Budding quartz, its own way, still works.
+growing in the hollow and in the middle the Mysterious Cube, which breaks into three **photomasks**, the patterns its processors
+are printed from. Its Meteorite Compass finds them up there and only spins on Earth, and its villager no longer sells what's in
+them. One trip is enough, as the crystal is grown at home from then on the way real quartz is. Two nether quartz dissolved in
+250 mB of hot caustic soda make **water glass**, and that run over a certus crystal in a Steel Furnace at Hot lays two more down
+on it and gives 200 mB of the caustic soda back; a seed lasts eight batches. Budding quartz, its own way, still works.
 
-Its parts are made as the real ones are, some eighty recipes in all. Its silicon is gone: a processor is one of this mod's Etched
-Dies set in a frame by the silicon press, with a circuit of gold, certus or diamond soldered on. **Quartz glass** wants a
-crystal fired Blazing, or a Certus Quartz Block in the Arc Furnace for four, and a Coil Winder draws it into **fibre**, twice as
-much with a little germanium oxide in its core. Machines are steel, aluminium, copper coils and diodes; an energy cell is
-capacitors; an Energy Acceptor takes Power Grid's current through a Device Connector; and a Crystal Resonance Generator, which
-gives power for nothing, has a Radium Bead in it. The elements come in at the top. A 16k cell takes germanium, antimony and
-tellurium, a 64k ruthenium and a 256k hafnium, each what took real storage that far; a dense energy cell tantalum; a wireless
-receiver gallium and arsenic, and a wireless terminal a lithium cell; a quantum bridge, which joins a base to the moon,
-titanium, niobium-titanium wire and ytterbium; and the three sizes of spatial storage platinum and iridium, krypton, then
-caesium, which are what the metre and the second have been measured by.
+Each of its three **processors** is cut from a semiconductor of its own, worked as the real one is. *Logic* is silicon: an Etched
+Wafer's transistors are joined to nothing yet, so it is coated in aluminium, and photoresist, the photomask and caustic soda leave
+wires between them. *Calculation* is **gallium arsenide**, which electrons cross six times as fast: gallium and arsenic melt together
+in a Crystal Puller at Searing, under molten boron oxide that keeps the arsenic in, and as hardly anything etches gold, its gates go
+on over the resist and acetone floats the rest off. *Engineering* is **silicon carbide**, which stands heat and voltage that kill
+silicon: it grows Blazing out of silicon and a little chromium, in a Carbon Crucible it eats for its carbon; only diamond or boron
+carbide polishes it, and it takes a Fluorine Cylinder to etch it. A saw cuts sixteen wafers from a boule and four dies from a wafer, and
+a die with gold wire, certus quartz to keep time and a Bakelite case pressed shut is a processor. A Deployer holds the photomask
+over each wafer and keeps it, and held over a plain Photomask it prints another, so one set from the moon does for good.
 
-What this mod adds joins in. A fluid cell holds any fluid at any heat, so what no pipe will carry can cross the base through a
-network. The Matter Cannon fires thallium, hafnium and rare earth nuggets as well as its own list, each as hard as its atoms are
-heavy. A P2P Tunnel touched with a pipe carries fluids, with a funnel or a chute items, and with a Device Connector energy.
-Nothing burns on the moon, so a Vibration Chamber's fuel stays unburnt there. The quest book has a chapter of its own for it,
-thirty quests; ten Ponder scenes go from the meteorite to a bridge between worlds; and the pages of its own guide that would be
-wrong here are written anew.
+It runs on **Power Grid**. This mod's own **Energy Acceptor** has two posts on top for its wires, either way round, and joins a
+network on every other side. It draws what the network uses, up to 1,000 W, turns each watt into 5 AE a tick, and shows all of
+it to goggles. Its two capacitors hold 4,000 AE, enough to put a double chest of full stacks away at once, and no more: there are
+no energy cells, so what carries a network through the night is a battery on the wires. A Spatial IO Port, which wanted a wall of
+them, saves up the price of a room by itself, in a few seconds for a small one and two or three minutes for the biggest.
+
+Its other parts are made as the real ones are, too. **Quartz glass** wants a crystal fired Blazing, or a Certus Quartz Block in the
+Arc Furnace for four, and a Coil Winder draws it into **fibre**, twice as much with a little germanium oxide in its core. Machines
+are steel, aluminium, copper coils and diodes. The elements come in at the top. A 16k cell takes germanium, antimony and
+tellurium, a 64k ruthenium and a 256k hafnium, each what took real storage that far; a wireless receiver a wafer of gallium
+arsenide, and a wireless terminal a lithium cell; a quantum bridge, which joins a base to the moon, titanium, niobium-titanium wire
+and ytterbium; and the three sizes of spatial storage platinum and iridium, krypton, then caesium, which are what the metre and
+the second have been measured by.
+
+Its cables, paint balls and glowing paint balls come in the sixteen new colours as well, thirty-two in all, and no two join. Its
+Color Applicator paints cable, wool, glass, carpet and the rest into the new colours and out of them. What this mod adds joins in,
+too. The Matter Cannon fires thallium, hafnium and rare earth nuggets as well as its own list, each as hard as its atoms are
+heavy. A P2P Tunnel touched with a pipe carries fluids, with a funnel or a chute items, and with a Device Connector or an Energy
+Acceptor energy. Nothing burns on the moon, so a Vibration Chamber's fuel stays unburnt there.
+
+Its guide book is gone, and Ponder does its work: twenty-seven scenes, from the meteorite to a bridge between worlds, with a page
+of their own in Ponder's index, Storage Networks. The quest book has a chapter for it, thirty-one quests. Gone with the guide are
+its Inscriber and presses, its energy cells and the generator that made power from nothing, its fluid cells (its buses and
+tunnels still carry fluids) and its sky stone tank.
 
 **Enchanting and XP** are left vanilla for now, while they are redesigned together.
 

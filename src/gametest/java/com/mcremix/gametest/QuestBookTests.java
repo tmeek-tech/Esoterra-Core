@@ -60,6 +60,8 @@ public class QuestBookTests {
 	private static final Pattern DEPENDENCIES = Pattern.compile("dependencies: \\[([^\\]]*)\\]");
 	private static final Pattern QUOTED = Pattern.compile("\"([0-9A-F]{16})\"");
 
+	/** Where Applied Energistics' chapter is in the books that have it. */
+	private static final String ENERGISTICS_CHAPTER = "chapters/energistics.snbt";
 	/** The book of a game with none of the mods that change it, and every book there is. */
 	private static final Set<String> PLAIN = Set.of();
 	private static final List<Set<String>> BOOKS = List.of(PLAIN, Set.of(QuestBook.CAVES), Set.of(QuestBook.ENERGISTICS),
@@ -105,6 +107,16 @@ public class QuestBookTests {
 			|| id.startsWith(Energistics.ID + ":") && !Energistics.there();
 	}
 
+	/**
+	 * Whether an item is one of this mod's that only a game with Applied Energistics has (0.166.0's photomasks and
+	 * crystals), named by that mod's chapter in a game without it: its model shows it is one, and not a slip of the pen.
+	 */
+	private static boolean onlyBesideEnergistics(String chapter, String item) {
+		return !Energistics.there() && chapter.equals(ENERGISTICS_CHAPTER) && item.startsWith(McRemix.ID + ":")
+			&& QuestBook.class.getResource("/assets/" + McRemix.ID + "/models/item/" + item.substring(McRemix.ID.length() + 1)
+				+ ".json") != null;
+	}
+
 	private static void namesThingsThatExist(GameTestHelper h, QuestBook.Book book) throws IOException {
 		h.assertTrue(book.files().keySet().stream().filter(n -> n.startsWith("chapters/")).count() >= 10,
 			"the book should have its chapters");
@@ -117,8 +129,9 @@ public class QuestBookTests {
 				h.assertTrue(!item.contains(":textures/"),
 					name + " names a picture as an item (it goes on a ftbquests:custom_icon): " + item);
 				ResourceLocation id = ResourceLocation.tryParse(item);
-				h.assertTrue(id != null && (elsewhere(item) || ForgeRegistries.ITEMS.containsKey(id)
-					&& ForgeRegistries.ITEMS.getValue(id) != Items.AIR), name + " names an item that doesn't exist: " + item);
+				h.assertTrue(id != null && (elsewhere(item) || onlyBesideEnergistics(name, item)
+					|| ForgeRegistries.ITEMS.containsKey(id) && ForgeRegistries.ITEMS.getValue(id) != Items.AIR),
+					name + " names an item that doesn't exist: " + item);
 			}
 			List<String> types = all(OBSERVE_TYPE, text), targets = all(TO_OBSERVE, text);
 			h.assertTrue(types.size() == targets.size(), name + " should give each observation one thing to look at");
@@ -219,7 +232,7 @@ public class QuestBookTests {
 	 */
 	@GameTest(template = GT.PLATFORM)
 	public static void appliedEnergisticsAddsAChapter(GameTestHelper h) throws IOException {
-		String theirs = "\"" + Energistics.ID + ":", chapter = "chapters/energistics.snbt";
+		String theirs = "\"" + Energistics.ID + ":", chapter = ENERGISTICS_CHAPTER;
 		for (Set<String> without : List.of(PLAIN, Set.of(QuestBook.CAVES))) {
 			Set<String> with = new HashSet<>(without);
 			with.add(QuestBook.ENERGISTICS);

@@ -11,8 +11,8 @@ lying about:
                were made and kept until somebody wanted a chip; aluminium, photoresist, the mask and caustic soda, which
                washes the resist and eats the aluminium under it, wire them up
   calculation  gallium arsenide, electrons in which move six times as freely as in silicon. Arsenic boils out of a melt of
-               it, so it is grown under a lid of molten boron oxide; and gold will not etch, so its gates are left behind by
-               lift-off: resist first, then the gold, then acetone takes the resist away and the gold on it
+               it, so it is grown under a lid of molten boron oxide; and hardly anything etches gold, so its gates are left
+               behind by lift-off: resist first, then the gold, then acetone takes the resist away and the gold on it
   engineering  silicon carbide, which stands heat, volts and current that kill the rest. Nothing melts it: it is grown out
                of molten silicon in a carbon crucible, which it eats for its carbon, with a little chromium in the melt to
                help the carbon in. Only diamond or boron carbide polishes it, and only fluorine etches it

@@ -17,7 +17,7 @@ import net.minecraft.world.level.ItemLike;
 @Mixin(value = Upgrades.class, remap = false)
 public abstract class UpgradesMixin {
 	@Inject(method = "add(Lnet/minecraft/world/level/ItemLike;Lnet/minecraft/world/level/ItemLike;ILjava/lang/String;)V",
-		at = @At("HEAD"), cancellable = true, remap = false)
+		at = @At("HEAD"), cancellable = true, remap = false, require = 0)
 	private static void esoterra_core$notWhatIsGone(ItemLike card, ItemLike upgradable, int most, @Nullable String group,
 		CallbackInfo ci) {
 		if (Retired.is(upgradable))

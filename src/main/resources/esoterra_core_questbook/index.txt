@@ -29,5 +29,5 @@ with_element_caves/chapters/pegmatites.snbt
 with_element_caves/chapters/periodic_table.snbt
 with_element_caves/chapters/radioactivity.snbt
 # and where Applied Energistics is, these as well
-with_energistics d67c6965d271baf9
+with_energistics 6e1ad481b0381c78
 with_energistics/chapters/energistics.snbt

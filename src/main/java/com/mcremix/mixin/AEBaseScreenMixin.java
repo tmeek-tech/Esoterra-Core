@@ -12,7 +12,7 @@ import appeng.client.gui.AEBaseScreen;
 @Pseudo
 @Mixin(value = AEBaseScreen.class, remap = false)
 public abstract class AEBaseScreenMixin {
-	@Inject(method = "getHelpTopic", at = @At("HEAD"), cancellable = true, remap = false)
+	@Inject(method = "getHelpTopic", at = @At("HEAD"), cancellable = true, remap = false, require = 0)
 	private void esoterra_core$noPage(CallbackInfoReturnable<Object> cir) {
 		cir.setReturnValue(null);
 	}

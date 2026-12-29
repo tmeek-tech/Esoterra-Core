@@ -24,12 +24,12 @@ import net.minecraft.world.level.Level;
 @Pseudo
 @Mixin(QuartzCuttingKnifeItem.class)
 public abstract class QuartzCuttingKnifeItemMixin {
-	@Inject(method = "useOn", at = @At("HEAD"), cancellable = true)
+	@Inject(method = "useOn", at = @At("HEAD"), cancellable = true, require = 0)
 	private void esoterra_core$cutsNoNames(UseOnContext context, CallbackInfoReturnable<InteractionResult> cir) {
 		cir.setReturnValue(InteractionResult.PASS);
 	}
 
-	@Inject(method = "use", at = @At("HEAD"), cancellable = true)
+	@Inject(method = "use", at = @At("HEAD"), cancellable = true, require = 0)
 	private void esoterra_core$cutsNoNames(Level level, Player player, InteractionHand hand,
 		CallbackInfoReturnable<InteractionResultHolder<ItemStack>> cir) {
 		cir.setReturnValue(InteractionResultHolder.pass(player.getItemInHand(hand)));

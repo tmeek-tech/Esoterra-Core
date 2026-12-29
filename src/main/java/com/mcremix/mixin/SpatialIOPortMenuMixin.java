@@ -26,13 +26,13 @@ public abstract class SpatialIOPortMenuMixin extends AEBaseMenu {
 	}
 
 	@Redirect(method = "broadcastChanges", at = @At(value = "INVOKE", remap = false,
-		target = "Lappeng/api/networking/energy/IEnergyService;getStoredPower()D"))
+		target = "Lappeng/api/networking/energy/IEnergyService;getStoredPower()D"), require = 0)
 	private double esoterra_core$banked(IEnergyService network) {
 		return getBlockEntity() instanceof SpatialIOPortBlockEntity port ? SpatialBank.of(port) : network.getStoredPower();
 	}
 
 	@Redirect(method = "broadcastChanges", at = @At(value = "INVOKE", remap = false,
-		target = "Lappeng/api/networking/energy/IEnergyService;getMaxStoredPower()D"))
+		target = "Lappeng/api/networking/energy/IEnergyService;getMaxStoredPower()D"), require = 0)
 	private double esoterra_core$price(IEnergyService network) {
 		return getBlockEntity() instanceof SpatialIOPortBlockEntity port && port.getMainNode().getGrid() != null
 			? port.getMainNode().getGrid().getSpatialService().requiredPower() : network.getMaxStoredPower();

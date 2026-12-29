@@ -2493,7 +2493,8 @@ c.q('calculation', 7, -1, 'Gallium Arsenide', 'Quicker than silicon', [
 	"on another crystal and through a mask of its own. The Cray-3 supercomputer was built round gallium arsenide, and "
 	"just one was ever delivered, in 1993.",
 	"Arsenic would sooner boil than melt, so the crystal grows {Searing} under a lid of molten boron oxide that keeps "
-	"it in. And gold won't etch: it goes on over the resist, and acetone floats it off wherever it isn't wanted.",
+	"it in. And hardly anything etches gold, so it goes on over the resist, and acetone floats it off wherever it isn't "
+	"wanted.",
 	"@Ponder: a Calculation Processor.",
 ], [item('esoterra_core:gallium_arsenide_boule'), item('ae2:calculation_processor')],
 	deps=['network', 'aluminium:gallium', 'glass_lab:arsenic', 'glass_lab:spirit_cuts'])

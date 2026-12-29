@@ -309,7 +309,7 @@
 			description: [
 				"A network's cleverer parts want a quicker chip than silicon makes. The line that prints logic prints this one too, on another crystal and through a mask of its own. The Cray-3 supercomputer was built round gallium arsenide, and just one was ever delivered, in 1993."
 				""
-				"Arsenic would sooner boil than melt, so the crystal grows &cSearing&r under a lid of molten boron oxide that keeps it in. And gold won't etch: it goes on over the resist, and acetone floats it off wherever it isn't wanted."
+				"Arsenic would sooner boil than melt, so the crystal grows &cSearing&r under a lid of molten boron oxide that keeps it in. And hardly anything etches gold, so it goes on over the resist, and acetone floats it off wherever it isn't wanted."
 				""
 				"&7Ponder: a Calculation Processor.&r"
 			]

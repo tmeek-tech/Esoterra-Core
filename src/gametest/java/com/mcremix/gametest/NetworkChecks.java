@@ -163,11 +163,12 @@ final class NetworkChecks {
 		h.startSequence()
 			.thenWaitUntil(() -> h.assertTrue(fed.getAECurrentPower() > 3950 && fed.need() < 20, "waiting for its network to fill, "
 				+ "it asks for " + fed.need() + " W and holds " + fed.getAECurrentPower() + " AE"))
-			.thenExecuteAfter(60, () -> {
+			// what it says it gives is an average, which trails the watts until the last of the room is filled
+			.thenWaitUntil(() -> h.assertTrue(fed.fed() > 10 && Math.abs(fed.fed() - fed.watts() * 5) < fed.fed() * .03,
+				"waiting for it to settle at 5 AE a watt: " + fed.watts() + " W, gives " + fed.fed() + " AE a tick"))
+			.thenExecute(() -> {
 				h.assertTrue(most[0] > 20 && most[0] <= EnergyAcceptorBlockEntity.MOST_AMPS * 1.05,
 					"at 12 V it should have drawn all the current it can and no more, drew " + most[0] + " A");
-				h.assertTrue(fed.fed() > 1 && Math.abs(fed.fed() - fed.watts() * 5) < fed.fed() * .15, "it should turn "
-					+ fed.watts() + " W into 5 AE a watt, gives " + fed.fed() + " a tick");
 				h.assertTrue(dark.watts() == 0 && dark.fed() == 0 && !h.getBlockState(alone).getValue(EnergyAcceptorBlock.LIT),
 					"with no wires it should give nothing, draws " + dark.watts() + " W");
 			})

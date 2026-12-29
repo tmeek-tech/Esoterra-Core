@@ -25,12 +25,12 @@ import net.minecraft.world.item.ItemStack;
 @Pseudo
 @Mixin(value = ColorApplicatorItem.class, remap = false)
 public abstract class ColorApplicatorItemMixin {
-	@ModifyConstant(method = "getTotalTypes", constant = @Constant(intValue = 27), remap = false)
+	@ModifyConstant(method = "getTotalTypes", constant = @Constant(intValue = 27), remap = false, require = 0)
 	private int esoterra_core$roomForAll(int kinds) {
 		return kinds + NewColour.values().length;
 	}
 
-	@Inject(method = "createFullColorApplicator", at = @At("RETURN"), remap = false)
+	@Inject(method = "createFullColorApplicator", at = @At("RETURN"), remap = false, require = 0)
 	private static void esoterra_core$fillWithAll(CallbackInfoReturnable<ItemStack> cir) {
 		var held = BasicCellHandler.INSTANCE.getCellInventory(cir.getReturnValue(), null);
 		for (NewColour colour : NewColour.values())

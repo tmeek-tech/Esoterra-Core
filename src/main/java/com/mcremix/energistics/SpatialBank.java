@@ -14,12 +14,12 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * A Spatial IO Port's own store of power (0.166.0). To fold a room away takes 33,750 AE at the least, and six million for
- * one sixteen blocks across, out of the network all at once; networks kept that in Energy Cells, which are gone
- * ({@link Retired}), and without them the smallest room would never go. So the port saves up for itself: while it has a cell
- * to fill and a frame of pylons round a room, it takes what its network can spare until it has the price of that room, and
- * keeps it until it is spent. Folding a room is still a matter of how much power there is, now over time: through one Energy
- * Acceptor the smallest room takes a few seconds, and one of sixteen two or three minutes.
+ * A Spatial IO Port's own store of power (0.166.0). To fold a room away takes 10,000 AE for one a block across, and six
+ * million for one of sixteen, out of the network all at once; networks kept that in Energy Cells, which are gone
+ * ({@link Retired}), and without them few could ever pay for the smallest. So the port saves up for itself: while it has a
+ * cell to fill and a frame of pylons round a room, it takes what its network can spare until it has the price of that room,
+ * and keeps it until it is spent. Folding a room is still a matter of how much power there is, now over time: through one
+ * Energy Acceptor a small room takes a few seconds, and one of sixteen two or three minutes.
  */
 public final class SpatialBank {
 	/** What a {@link SpatialIOPortBlockEntity} keeps, added to it by {@code SpatialIOPortBlockEntityMixin}. */

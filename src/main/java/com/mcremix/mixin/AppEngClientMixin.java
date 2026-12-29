@@ -16,7 +16,7 @@ import appeng.core.AppEngClient;
 @Pseudo
 @Mixin(value = AppEngClient.class, remap = false)
 public abstract class AppEngClientMixin {
-	@Inject(method = "createGuide", at = @At("HEAD"), cancellable = true, remap = false)
+	@Inject(method = "createGuide", at = @At("HEAD"), cancellable = true, remap = false, require = 0)
 	private void esoterra_core$noGuide(CallbackInfoReturnable<Object> cir) {
 		cir.setReturnValue(null);
 	}

@@ -172,6 +172,8 @@ final class ChipChecks {
 			line(h, "engineering_wafer", ModEnergistics.SAWN_SILICON_CARBIDE_WAFER, ModEnergistics.ENGINEERING_WAFER.get(),
 				Step.on(hard), resist, Step.through(ModEnergistics.ENGINEERING_PHOTOMASK), developer,
 				Step.on(ModHardMetals.FLUORINE_CYLINDER));
+		h.assertTrue(ModHardMetals.FLUORINE_CYLINDER.asStack().getCraftingRemainingItem().is(ModHardMetals.NICKEL_CYLINDER.get()),
+			"the cylinder should come back empty from the Deployer that etched with it");
 		Item wire = ForgeRegistries.ITEMS.getValue(new ResourceLocation("powergrid", "golden_wire")),
 			certus = ForgeRegistries.ITEMS.getValue(Energistics.id("certus_quartz_crystal"));
 		for (String kind : KINDS)

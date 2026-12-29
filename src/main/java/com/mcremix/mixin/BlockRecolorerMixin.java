@@ -16,7 +16,7 @@ import net.minecraft.world.level.block.Block;
 @Pseudo
 @Mixin(value = BlockRecolorer.class, remap = false)
 public abstract class BlockRecolorerMixin {
-	@Inject(method = "recolor", at = @At("HEAD"), cancellable = true, remap = false)
+	@Inject(method = "recolor", at = @At("HEAD"), cancellable = true, remap = false, require = 0)
 	private static void esoterra_core$recolour(Block block, AEColor colour, CallbackInfoReturnable<Block> cir) {
 		Block dyed = CableColours.dyed(block, colour.dye);
 		if (dyed != null)

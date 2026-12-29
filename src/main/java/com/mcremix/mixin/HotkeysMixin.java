@@ -12,7 +12,7 @@ import appeng.client.Hotkeys;
 @Pseudo
 @Mixin(value = Hotkeys.class, remap = false)
 public abstract class HotkeysMixin {
-	@Inject(method = "registerHotkey(Ljava/lang/String;)V", at = @At("HEAD"), cancellable = true, remap = false)
+	@Inject(method = "registerHotkey(Ljava/lang/String;)V", at = @At("HEAD"), cancellable = true, remap = false, require = 0)
 	private static void esoterra_core$notWhatIsGone(String id, CallbackInfo ci) {
 		if (id.equals("portable_fluid_cell"))
 			ci.cancel();
