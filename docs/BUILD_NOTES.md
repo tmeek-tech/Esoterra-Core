@@ -14494,3 +14494,7 @@ film in rewritable discs ([RSC](https://edu.rsc.org/news/x-raying-a-dvd/2020972.
 ([Wikipedia](https://en.wikipedia.org/wiki/Tantalum_capacitor)); Moseley's radium battery, 1913
 ([Wikipedia](https://en.wikipedia.org/wiki/Atomic_battery)). Its text is listed by its team under CC0 (read in an older copy of its README);
 none of its art or code is in this mod.
+
+**Checked** on 2026-12-29: `./gradlew assemble`: `esoterra-core-1.20.1-0.165.0.jar`, 16,924,196 bytes, SHA-256
+`abb8fae3…ea12f4f5`. GameTests 1006 of 1006 without Applied Energistics, 1016 with it and FTB Quests, 1024 with it and the companion mods;
+the jar on a real Forge server with that mod and without it. On seed 12345 the meteorite nearest the middle of the moon is at -95, 81, 71.

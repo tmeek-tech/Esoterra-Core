@@ -13,17 +13,20 @@ scenes, recipes that fit Esoterra, and its meteorites on the moon only. Made on 
 
 | Check | Result | How |
 | --- | --- | --- |
-| GameTests | PLAIN | `./gradlew runGameTestServer`, without Applied Energistics |
-| GameTests, Applied Energistics and FTB Quests | AEQ | `-Pae2 -Pquests`: `EnergisticsTests` has eleven of them |
-| GameTests, companions and Applied Energistics | COMP | `-Pcompanions -Pae2` |
+| GameTests | 1006/1006 | `./gradlew runGameTestServer`, without Applied Energistics. One failed at first: `LeftoversTests`, which counts what JEI leaves out, hadn't heard of the water glass that a game without that mod has no use for. It was taught, and it and `EnergisticsTests` were run again |
+| GameTests, Applied Energistics and FTB Quests | 1016/1016 | `-Pae2 -Pquests`: `EnergisticsTests` has eleven of them |
+| GameTests, companions and Applied Energistics | 1024/1024 | `-Pcompanions -Pae2` |
+| GameTests, FTB Quests alone | 5/5 | `-Pquests`, `QuestBookTests` only: the book without the chapter |
 | Generators | Pass | `tools/gen_assets.py`, whole, and `tools/gen_quests.py` give the files that are here |
 | Every recipe of that mod's | Pass | Each of this mod's 77 in place of its own and read without a fault, the four taken out gone, nothing asking for an item no game has; everything of that mod's a player can hold has a source, all but its silicon |
 | Its guide | Pass | All 119 pages checked against the game's recipes and items, and this mod's nine read in the game: its index and names all there, the words this mod's |
 | Ponder | Pass | The audit of the ten scenes: no block, text key or box out of place. All 147 scenes of the game's boards are there |
 | Dev client | Pass | Joined to a dev server with Applied Energistics 15.4.12, GuideME 20.1.15 and FTB Quests, without shaders: the meteorite where the seed puts it, whole, in its glass; the compass pointing to it from two sides, and spinning on Earth; the chapter of thirty after The Moon as one chain; JEI's pages for growing quartz, for the presses and for the generator, and no silicon in its list; the Color Applicator taking none of the sixteen new dyes and coming to no harm |
+| A game without that mod | Pass | A dev client joined to a dev server: both start, and JEI lists no water glass |
+| The jar on a real server | Pass | Forge 47.4.6 with Create 6.0.8 and Create: Power Grid, seed 12345, first without Applied Energistics and then with it: it starts with no error of this mod's either way. With it, the meteorite nearest the middle of the moon stands at -95, 81, 71 with 40 blocks of quartz (19 budding), 22 buds and clusters and its cube, and a Vibration Chamber burns coal on Earth and leaves it alone on the moon |
 | Counts | Pass | Meteorites on four seeds over 8,000 blocks square, and what they cost a chunk: numbers in BUILD_NOTES |
-| Review | FOUND | Read through once |
-| Not checked | — | With shaders or Embeddium; the trip to the moon and a network built by a player in survival; add-ons to Applied Energistics |
+| Review | Pass | The whole change read through once. Fixed: the two mixins into that mod would have stopped the game with a later version of it that had moved what they hold on to, and now they don't; a few words in the guide and the docs |
+| Not checked | — | With shaders or Embeddium; the jar in a client outside the dev runs; the trip to the moon and a network built by a player in survival; add-ons to Applied Energistics |
 
 ## 0.163.0: How the ores look where the land cuts them open
 
