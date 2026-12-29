@@ -1,0 +1,23 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "create:deploying",
+  "ingredients": [
+    {
+      "item": "esoterra_core:photomask"
+    },
+    {
+      "item": "esoterra_core:logic_photomask"
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:logic_photomask"
+    }
+  ],
+  "keepHeldItem": true
+}

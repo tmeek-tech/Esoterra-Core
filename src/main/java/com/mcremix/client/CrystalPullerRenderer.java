@@ -1,5 +1,7 @@
 package com.mcremix.client;
 
+import com.mcremix.energistics.Energistics;
+import com.mcremix.registry.ModEnergistics;
 import com.mcremix.registry.ModRefineryUses;
 import com.mcremix.registry.ModSilicon;
 import com.mcremix.silicon.CrystalPullerBlockEntity;
@@ -47,6 +49,7 @@ public class CrystalPullerRenderer extends SafeBlockEntityRenderer<CrystalPuller
 	public static final float LENGTH = 18 * PX, CROWN = 3 * PX;
 	private static final int P_TINT = 0xF4EAE4, N_TINT = 0xE6EAF8;
 	private static final int GERMANIUM_P_TINT = 0xE8DECE, GERMANIUM_N_TINT = 0xDADBD6;
+	private static final int GALLIUM_ARSENIDE_TINT = 0xB3A6A8, SILICON_CARBIDE_TINT = 0xB9D88C;
 
 	public CrystalPullerRenderer(BlockEntityRendererProvider.Context context) {}
 
@@ -91,9 +94,16 @@ public class CrystalPullerRenderer extends SafeBlockEntityRenderer<CrystalPuller
 
 	/**
 	 * A crystal's tint, a shade warm for P-type and cool for N-type, as their wafers are; germanium's a plainer, darker
-	 * grey than silicon's, without the sky's blue in it.
+	 * grey than silicon's, without the sky's blue in it; and Applied Energistics' two (0.166.0), gallium arsenide darker
+	 * still and silicon carbide bottle green.
 	 */
 	public static int tint(ItemStack boule) {
+		if (Energistics.there()) {
+			if (boule.is(ModEnergistics.GALLIUM_ARSENIDE_BOULE.get()))
+				return GALLIUM_ARSENIDE_TINT;
+			if (boule.is(ModEnergistics.SILICON_CARBIDE_BOULE.get()))
+				return SILICON_CARBIDE_TINT;
+		}
 		if (boule.is(ModRefineryUses.N_TYPE_GERMANIUM_BOULE.get()))
 			return GERMANIUM_N_TINT;
 		if (boule.is(ModRefineryUses.P_TYPE_GERMANIUM_BOULE.get()))

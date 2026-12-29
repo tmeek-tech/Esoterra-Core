@@ -14,10 +14,10 @@ import net.minecraftforge.fml.ModList;
 import net.minecraftforge.resource.PathPackResources;
 
 /**
- * What Applied Energistics says about itself that isn't so here (0.165.0): the pages of its own guide on meteorites,
- * silicon, quartz glass and the like, and a few of its lines in JEI. They are in resourcepacks/energistics, a resource
- * pack laid over every mod's own files, as Forge reads two mods' files of one name in no order that puts this mod's words
- * on top. It is always on where that mod is, and in no list a player sees.
+ * What Applied Energistics says about itself that isn't so here (0.165.0): a few of its lines in JEI, on where its quartz
+ * comes from. (Its guide was laid over here too until 0.166.0, when it went.) They are in resourcepacks/energistics, a
+ * resource pack laid over every mod's own files, as Forge reads two mods' files of one name in no order that puts this
+ * mod's words on top. It is always on where that mod is, and in no list a player sees.
  */
 public final class EnergisticsPack {
 	/** Where it is in this mod's jar. */

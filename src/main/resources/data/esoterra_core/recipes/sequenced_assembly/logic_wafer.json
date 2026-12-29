@@ -1,0 +1,91 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "esoterra_core:etched_wafer"
+  },
+  "transitionalItem": {
+    "item": "esoterra_core:incomplete_logic_wafer"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "item": "esoterra_core:logic_wafer",
+      "chance": 1.0
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "esoterra_core:incomplete_logic_wafer"
+        },
+        {
+          "tag": "forge:nuggets/aluminium"
+        }
+      ],
+      "results": [
+        {
+          "item": "esoterra_core:incomplete_logic_wafer"
+        }
+      ]
+    },
+    {
+      "type": "create:filling",
+      "ingredients": [
+        {
+          "item": "esoterra_core:incomplete_logic_wafer"
+        },
+        {
+          "fluid": "esoterra_core:photoresist",
+          "amount": 25
+        }
+      ],
+      "results": [
+        {
+          "item": "esoterra_core:incomplete_logic_wafer"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "esoterra_core:incomplete_logic_wafer"
+        },
+        {
+          "item": "esoterra_core:logic_photomask"
+        }
+      ],
+      "results": [
+        {
+          "item": "esoterra_core:incomplete_logic_wafer"
+        }
+      ],
+      "keepHeldItem": true
+    },
+    {
+      "type": "create:filling",
+      "ingredients": [
+        {
+          "item": "esoterra_core:incomplete_logic_wafer"
+        },
+        {
+          "fluid": "esoterra_core:caustic_soda",
+          "amount": 25
+        }
+      ],
+      "results": [
+        {
+          "item": "esoterra_core:incomplete_logic_wafer"
+        }
+      ]
+    }
+  ]
+}

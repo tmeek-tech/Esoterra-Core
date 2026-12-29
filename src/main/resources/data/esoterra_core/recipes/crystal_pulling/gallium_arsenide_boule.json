@@ -1,0 +1,35 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "esoterra_core:crystal_pulling",
+  "max_speed": 16,
+  "processingTime": 1200,
+  "heat": "searing",
+  "ingredients": [
+    {
+      "tag": "forge:ingots/gallium"
+    },
+    {
+      "item": "esoterra_core:arsenic"
+    },
+    {
+      "item": "esoterra_core:boron_oxide"
+    },
+    {
+      "item": "esoterra_core:quartz_crucible"
+    },
+    {
+      "fluid": "esoterra_core:argon",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:gallium_arsenide_boule"
+    }
+  ]
+}

@@ -433,6 +433,23 @@
       4
     ]
   ],
+  "energistics/anchor": [
+    [
+      1,
+      1,
+      1
+    ],
+    [
+      2,
+      1,
+      5
+    ],
+    [
+      5,
+      1,
+      5
+    ]
+  ],
   "energistics/autocrafting": [
     [
       0,
@@ -467,7 +484,58 @@
       2
     ]
   ],
+  "energistics/budding": [
+    [
+      0,
+      1,
+      4
+    ],
+    [
+      0,
+      2,
+      4
+    ],
+    [
+      0,
+      3,
+      4
+    ]
+  ],
   "energistics/buses": [
+    [
+      0,
+      1,
+      4
+    ],
+    [
+      0,
+      2,
+      4
+    ],
+    [
+      0,
+      3,
+      4
+    ]
+  ],
+  "energistics/cables": [
+    [
+      0,
+      1,
+      5
+    ],
+    [
+      0,
+      2,
+      5
+    ],
+    [
+      0,
+      3,
+      5
+    ]
+  ],
+  "energistics/cells": [
     [
       0,
       1,
@@ -518,6 +586,57 @@
       4
     ]
   ],
+  "energistics/condenser": [
+    [
+      0,
+      1,
+      4
+    ],
+    [
+      0,
+      2,
+      4
+    ],
+    [
+      0,
+      3,
+      4
+    ]
+  ],
+  "energistics/crystals": [
+    [
+      0,
+      1,
+      5
+    ],
+    [
+      0,
+      2,
+      5
+    ],
+    [
+      0,
+      3,
+      5
+    ]
+  ],
+  "energistics/emitter": [
+    [
+      0,
+      1,
+      4
+    ],
+    [
+      0,
+      2,
+      4
+    ],
+    [
+      0,
+      3,
+      4
+    ]
+  ],
   "energistics/growing": [
     [
       0,
@@ -535,7 +654,31 @@
       4
     ]
   ],
-  "energistics/inscriber": [
+  "energistics/interfaces": [
+    [
+      0,
+      1,
+      5
+    ],
+    [
+      0,
+      2,
+      5
+    ],
+    [
+      0,
+      3,
+      5
+    ]
+  ],
+  "energistics/meteorite": [
+    [
+      6,
+      1,
+      1
+    ]
+  ],
+  "energistics/network": [
     [
       0,
       1,
@@ -552,14 +695,143 @@
       4
     ]
   ],
-  "energistics/meteorite": [
+  "energistics/painting": [
     [
-      6,
+      0,
       1,
-      1
+      5
+    ],
+    [
+      0,
+      2,
+      5
+    ],
+    [
+      0,
+      3,
+      5
     ]
   ],
-  "energistics/network": [
+  "energistics/patterns": [
+    [
+      0,
+      1,
+      5
+    ],
+    [
+      0,
+      2,
+      5
+    ],
+    [
+      0,
+      3,
+      5
+    ]
+  ],
+  "energistics/planes": [
+    [
+      0,
+      1,
+      4
+    ],
+    [
+      0,
+      2,
+      4
+    ],
+    [
+      0,
+      3,
+      4
+    ]
+  ],
+  "energistics/power": [
+    [
+      0,
+      1,
+      4
+    ],
+    [
+      0,
+      2,
+      4
+    ],
+    [
+      0,
+      3,
+      4
+    ]
+  ],
+  "energistics/processors": [
+    [
+      0,
+      1,
+      4
+    ],
+    [
+      0,
+      2,
+      4
+    ],
+    [
+      0,
+      3,
+      4
+    ]
+  ],
+  "energistics/sorting": [
+    [
+      0,
+      1,
+      4
+    ],
+    [
+      0,
+      2,
+      4
+    ],
+    [
+      0,
+      3,
+      4
+    ]
+  ],
+  "energistics/spatial": [
+    [
+      0,
+      1,
+      6
+    ],
+    [
+      0,
+      2,
+      6
+    ],
+    [
+      0,
+      3,
+      6
+    ]
+  ],
+  "energistics/terminals": [
+    [
+      0,
+      1,
+      5
+    ],
+    [
+      0,
+      2,
+      5
+    ],
+    [
+      0,
+      3,
+      5
+    ]
+  ],
+  "energistics/tools": [
     [
       0,
       1,
@@ -591,6 +863,23 @@
       0,
       3,
       5
+    ]
+  ],
+  "energistics/wireless": [
+    [
+      0,
+      1,
+      4
+    ],
+    [
+      0,
+      2,
+      4
+    ],
+    [
+      0,
+      3,
+      4
     ]
   ],
   "field_magnet/intro": [

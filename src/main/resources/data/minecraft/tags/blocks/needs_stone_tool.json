@@ -188,6 +188,10 @@
     "esoterra_core:rough_cadmium",
     "esoterra_core:rough_indium",
     "esoterra_core:rough_thallium",
-    "esoterra_core:uranium_block"
+    "esoterra_core:uranium_block",
+    {
+      "id": "esoterra_core:energy_acceptor",
+      "required": false
+    }
   ]
 }

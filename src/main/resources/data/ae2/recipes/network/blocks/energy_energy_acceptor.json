@@ -1,32 +1,7 @@
 {
   "conditions": [
     {
-      "type": "forge:mod_loaded",
-      "modid": "ae2"
+      "type": "forge:false"
     }
-  ],
-  "type": "minecraft:crafting_shaped",
-  "category": "misc",
-  "pattern": [
-    "SGS",
-    "dOd",
-    "SGS"
-  ],
-  "key": {
-    "G": {
-      "item": "ae2:quartz_glass"
-    },
-    "O": {
-      "tag": "forge:copper_coils"
-    },
-    "S": {
-      "tag": "forge:plates/steel"
-    },
-    "d": {
-      "item": "powergrid:diode"
-    }
-  },
-  "result": {
-    "item": "ae2:energy_acceptor"
-  }
+  ]
 }

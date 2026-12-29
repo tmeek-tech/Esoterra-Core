@@ -145,8 +145,9 @@ public class ModHardMetals {
 	public static final ItemEntry<Item> POTASSIUM_FLUORIDE = item("potassium_fluoride");
 	/** A small nickel bottle, the only thing that holds fluorine. */
 	public static final ItemEntry<Item> NICKEL_CYLINDER = item("nickel_cylinder");
-	/** A Nickel Cylinder with fluorine sealed in it. */
-	public static final ItemEntry<Item> FLUORINE_CYLINDER = item("fluorine_cylinder");
+	/** A Nickel Cylinder with fluorine sealed in it, and empty again once that is used. */
+	public static final ItemEntry<Item> FLUORINE_CYLINDER = REGISTRATE.item("fluorine_cylinder", Item::new)
+		.properties(p -> p.craftRemainder(NICKEL_CYLINDER.get())).register();
 
 	// ------------------------------------------------------------------------------------------------ their uses
 

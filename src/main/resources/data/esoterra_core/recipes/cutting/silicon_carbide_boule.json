@@ -1,0 +1,21 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "create:cutting",
+  "ingredients": [
+    {
+      "item": "esoterra_core:silicon_carbide_boule"
+    }
+  ],
+  "processingTime": 400,
+  "results": [
+    {
+      "item": "esoterra_core:sawn_silicon_carbide_wafer",
+      "count": 16
+    }
+  ]
+}

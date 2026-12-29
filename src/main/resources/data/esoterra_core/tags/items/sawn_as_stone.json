@@ -7,6 +7,26 @@
     "esoterra_core:n_type_wafer",
     "esoterra_core:etched_wafer",
     "esoterra_core:n_type_germanium_boule",
-    "esoterra_core:p_type_germanium_boule"
+    "esoterra_core:p_type_germanium_boule",
+    {
+      "id": "esoterra_core:gallium_arsenide_boule",
+      "required": false
+    },
+    {
+      "id": "esoterra_core:silicon_carbide_boule",
+      "required": false
+    },
+    {
+      "id": "esoterra_core:logic_wafer",
+      "required": false
+    },
+    {
+      "id": "esoterra_core:calculation_wafer",
+      "required": false
+    },
+    {
+      "id": "esoterra_core:engineering_wafer",
+      "required": false
+    }
   ]
 }

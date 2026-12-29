@@ -43,6 +43,11 @@ def asset(*parts):
     return os.path.join(ASSETS, *parts)
 
 
+def asset_of(ns, *parts):
+    """A file among another mod's assets: one it asks for by a name of its own and does not have."""
+    return os.path.join(RES, 'assets', ns, *parts)
+
+
 def data(ns, *parts):
     return os.path.join(DATA, ns, *parts)
 
@@ -801,6 +806,7 @@ def gen_textures():
     import art_pile_uses  # noqa: F401  (the polonium heater, 0.133.0; the RTG and its parts went in 0.139.0)
     import art_uv  # noqa: F401  (the UV Lamp, its tubes and autunite's crust, 0.158.0)
     import art_meteorites  # noqa: F401  (the moon's meteorites, their loose pieces and impact glass, 0.160.0)
+    import art_energistics  # noqa: F401  (Applied Energistics' photomasks, semiconductors and Energy Acceptor, 0.166.0)
     import hand_drawn
     # the woods' shafts, casings, gearboxes, clutches, gearshifts and brackets are still painted (Taran, 9 Dec 2026, of
     # redrawing them: "I think they already look good"). Every metal's kinetic parts are drawn by hand: copper's since
@@ -2938,6 +2944,8 @@ class NBT:
             return struct.pack('>b', value)
         if kind == 'float':
             return struct.pack('>f', value)
+        if kind == 'byte_array':
+            return struct.pack('>i', len(value)) + struct.pack(f'>{len(value)}b', *value)
         if kind == 'compound':
             out = b''
             for name, (k, v) in value.items():
@@ -2956,7 +2964,7 @@ class NBT:
         return bytes([TAG['compound']]) + cls._str('') + cls.payload('compound', root)
 
 
-TAG = {'byte': 1, 'int': 3, 'long': 4, 'float': 5, 'string': 8, 'list': 9, 'compound': 10}
+TAG = {'byte': 1, 'int': 3, 'long': 4, 'float': 5, 'byte_array': 7, 'string': 8, 'list': 9, 'compound': 10}
 
 
 def structure(size, blocks):
@@ -6766,10 +6774,10 @@ def cooling_lang():
 
 
 def clean():
-    """Everything under assets/esoterra_core, data/ and the colours' files in Create's and vanilla's assets is generated;
-    start from nothing so renamed files do not linger (mauve's and rose's did, 0.58.0)."""
+    """Everything under assets/esoterra_core, data/ and the colours' files in Create's, vanilla's and Applied Energistics'
+    assets is generated; start from nothing so renamed files do not linger (mauve's and rose's did, 0.58.0)."""
     import shutil
-    for d in (ASSETS, DATA, os.path.join(RES, 'assets', 'create'), os.path.join(RES, 'assets', 'minecraft')):
+    for d in (ASSETS, DATA, *(asset_of(ns) for ns in ('create', 'minecraft', 'ae2'))):
         if os.path.isdir(d):
             shutil.rmtree(d)
 

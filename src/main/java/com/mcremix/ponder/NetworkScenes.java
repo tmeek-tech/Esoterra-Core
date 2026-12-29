@@ -12,13 +12,18 @@ import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
 
 import net.createmod.catnip.math.Pointing;
 import net.createmod.ponder.api.PonderPalette;
+import net.createmod.ponder.api.element.TextElementBuilder;
 import net.createmod.ponder.api.scene.SceneBuilder;
 import net.createmod.ponder.api.scene.SceneBuildingUtil;
 import net.createmod.ponder.api.scene.Selection;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.world.item.DyeColor;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.StringTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -28,8 +33,10 @@ import net.minecraftforge.fluids.FluidStack;
 
 /**
  * Ponder scenes for Applied Energistics' networks (0.165.0), from a first one wired to Power Grid to a cable to the moon.
- * How that mod's blocks look is kept in their saved data, which these scenes change to light them, fill them and join them up; the builds are
- * tools/gen_energistics_ponder.py's.
+ * What goes on their cables is {@link NetworkPartScenes}', what they store {@link NetworkStorageScenes}', what reaches further
+ * {@link NetworkFarScenes}' and what a player holds {@link NetworkToolScenes}' (0.166.0, when these took the place of that
+ * mod's guide). How its blocks look is kept in their saved data, which the scenes change to light them, fill them and join
+ * them up; the builds are tools/gen_energistics_ponder.py's.
  */
 public class NetworkScenes {
 	public static void first(SceneBuilder builder, SceneBuildingUtil util) {
@@ -39,40 +46,29 @@ public class NetworkScenes {
 		Scenery.showPlate(scene, util, "energistics/network");
 		scene.idle(5);
 
-		BlockPos acceptor = util.grid().at(4, 1, 3), connector = util.grid().at(4, 1, 2), battery = util.grid().at(4, 1, 0);
-		BlockPos cell = util.grid().at(3, 1, 3), drive = util.grid().at(2, 1, 3), terminal = util.grid().at(1, 2, 3);
-		Selection cable = util.select().fromTo(3, 2, 3, 4, 2, 3), all = util.select().fromTo(1, 1, 3, 4, 2, 3);
-		power(scene, all, false);
+		BlockPos acceptor = util.grid().at(4, 1, 3), battery = util.grid().at(4, 1, 0), cable = util.grid().at(3, 1, 3);
+		BlockPos drive = util.grid().at(2, 1, 3), terminal = util.grid().at(1, 2, 3);
+		power(scene, util.select().fromTo(1, 1, 3, 4, 2, 3), false);
 		cells(scene, util, drive, 0);
 
 		scene.world().showSection(util.select().position(acceptor), Direction.DOWN);
 		scene.idle(5);
-		scene.world().showSection(util.select().position(connector), Direction.SOUTH);
 		scene.world().showSection(util.select().position(battery), Direction.DOWN);
 		scene.idle(10);
-		scene.electric().connect(battery, 0, connector, 0, DyeColor.RED);
-		scene.idle(5);
-		scene.electric().connect(battery, 1, connector, 1, DyeColor.BLACK);
-		scene.idle(10);
-		scene.overlay().showText(110)
-			.attachKeyFrame()
-			.text("Applied Energistics runs on power of its own, AE. An Energy Acceptor makes it from what a Device Connector gives: 1 AE a tick for every volt")
-			.pointAt(util.vector().topOf(acceptor))
-			.placeNearTarget();
+		EnergisticsScenes.wire(scene, battery, acceptor);
+		say(scene, 110)
+			.text("Applied Energistics runs on power of its own, AE. Wire an Energy Acceptor to a battery or a generator, either way round, and each watt makes 5 AE a tick")
+			.pointAt(util.vector().blockSurface(acceptor, Direction.NORTH));
 		scene.idle(120);
 
-		scene.world().showSection(util.select().position(cell), Direction.DOWN);
-		scene.idle(5);
-		scene.world().showSection(cable, Direction.DOWN);
+		scene.world().showSection(util.select().fromTo(3, 1, 3, 3, 2, 3), Direction.DOWN);
 		scene.idle(10);
-		power(scene, util.select().fromTo(3, 1, 3, 4, 2, 3), true);
+		power(scene, util.select().fromTo(3, 1, 3, 3, 2, 3), true);
 		scene.idle(5);
-		scene.overlay().showText(100)
-			.attachKeyFrame()
-			.text("Cable joins everything it touches into one network. An Energy Cell keeps some power by, so a dip doesn't put the lights out")
-			.pointAt(util.vector().blockSurface(cell, Direction.NORTH))
-			.placeNearTarget();
-		scene.idle(110);
+		say(scene, 80)
+			.text("Cable joins whatever it touches into one network, power and all")
+			.pointAt(util.vector().centerOf(cable));
+		scene.idle(90);
 
 		scene.world().showSection(util.select().fromTo(2, 1, 3, 2, 2, 3), Direction.DOWN);
 		scene.idle(10);
@@ -83,28 +79,19 @@ public class NetworkScenes {
 			scene.idle(5);
 			cells(scene, util, drive, i);
 		}
-		scene.overlay().showText(110)
-			.attachKeyFrame()
-			.text("An ME Drive holds ten storage cells. An item cell takes 63 kinds of thing whatever its size: big ones suit a lot of a few, small ones a few of a lot")
-			.pointAt(util.vector().blockSurface(drive, Direction.NORTH))
-			.placeNearTarget();
+		say(scene, 110)
+			.text("An ME Drive holds ten storage cells. Each takes 63 kinds of thing whatever its size: big ones suit a lot of a few, small ones a few of a lot")
+			.pointAt(util.vector().blockSurface(drive, Direction.NORTH));
 		scene.idle(120);
-		scene.overlay().showText(80)
-			.text("A fluid cell does the same for 18 fluids, molten metal and liquid helium included")
-			.pointAt(util.vector().blockSurface(drive, Direction.NORTH))
-			.placeNearTarget();
-		scene.idle(90);
 
 		scene.world().showSection(util.select().fromTo(1, 1, 3, 1, 2, 3), Direction.DOWN);
 		scene.idle(10);
 		power(scene, util.select().position(terminal), true);
 		scene.idle(5);
-		scene.overlay().showText(100)
-			.attachKeyFrame()
+		say(scene, 100)
 			.colored(PonderPalette.GREEN)
 			.text("A terminal opens all of it at once, to search, take from and add to. A Storage Monitor beside it keeps count of one thing")
-			.pointAt(util.vector().blockSurface(terminal, Direction.NORTH))
-			.placeNearTarget();
+			.pointAt(util.vector().blockSurface(terminal, Direction.NORTH));
 		scene.idle(110);
 		scene.markAsFinished();
 	}
@@ -117,6 +104,70 @@ public class NetworkScenes {
 				visual.remove("cell" + i);
 			visual.putBoolean("online", count > 0);
 		});
+	}
+
+	public static void power(SceneBuilder builder, SceneBuildingUtil util) {
+		PowerGridSceneBuilder scene = new PowerGridSceneBuilder(builder);
+		scene.title("me_power", "Keeping a network lit");
+		scene.configureBasePlate(0, 0, 5);
+		Scenery.showPlate(scene, util, "energistics/power");
+		scene.idle(5);
+
+		BlockPos acceptor = util.grid().at(4, 1, 3), battery = util.grid().at(4, 1, 0), controller = util.grid().at(2, 1, 3);
+		BlockPos chamber = util.grid().at(1, 1, 3), emitter = util.grid().at(3, 1, 3), lamp = emitter.above();
+		scene.world().showSection(util.select().fromTo(2, 1, 3, 4, 1, 3), Direction.DOWN);
+		scene.idle(5);
+		scene.world().showSection(util.select().position(battery), Direction.DOWN);
+		scene.idle(10);
+		EnergisticsScenes.wire(scene, battery, acceptor);
+		scene.world().modifyBlock(controller, state -> set(state, "state", "online"), false);
+		say(scene, 110)
+			.text("Everything on a network draws a little, and putting things in or taking them out draws more. Two capacitors in the acceptor hold 4,000 AE for the busy moments")
+			.pointAt(util.vector().blockSurface(acceptor, Direction.NORTH));
+		scene.idle(120);
+
+		lit(scene, acceptor, false);
+		scene.world().modifyBlock(controller, state -> set(state, "state", "offline"), false);
+		power(scene, util.select().position(emitter), false);
+		scene.idle(10);
+		say(scene, 80)
+			.colored(PonderPalette.RED)
+			.text("When they run out it all goes dark, and nothing opens until the power's back")
+			.pointAt(util.vector().blockSurface(controller, Direction.NORTH));
+		scene.idle(90);
+		lit(scene, acceptor, true);
+		scene.world().modifyBlock(controller, state -> set(state, "state", "online"), false);
+		power(scene, util.select().position(emitter), true);
+		say(scene, 90)
+			.text("So keep a battery on the wires as well as a generator. It's the only thing that will carry a network through the night")
+			.pointAt(util.vector().topOf(battery));
+		scene.idle(100);
+
+		scene.world().showSection(util.select().position(chamber), Direction.EAST);
+		scene.idle(10);
+		scene.overlay().showControls(util.vector().blockSurface(chamber, Direction.NORTH), Pointing.RIGHT, 40).rightClick()
+			.withItem(new ItemStack(Items.COAL));
+		scene.idle(15);
+		scene.world().modifyBlock(chamber, state -> set(state, "active", "true"), false);
+		say(scene, 100)
+			.text("A Vibration Chamber burns coal and needs no wires at all: up to 40 AE a tick, wherever there's air. That leaves out the moon")
+			.pointAt(util.vector().blockSurface(chamber, Direction.NORTH));
+		scene.idle(110);
+
+		scene.world().showSection(util.select().position(lamp), Direction.DOWN);
+		scene.idle(15);
+		look(scene, util.select().position(emitter), visual -> {
+			if (visual.contains("on"))
+				visual.putBoolean("on", true);
+		});
+		scene.world().modifyBlock(lamp, state -> set(state, "lit", "true"), false);
+		scene.effects().indicateRedstone(lamp);
+		say(scene, 100)
+			.colored(PonderPalette.GREEN)
+			.text("An Energy Level Emitter gives a redstone signal when what's stored falls under a mark you set, to light a lamp or let in a clutch")
+			.pointAt(util.vector().centerOf(emitter).add(0, 0.3, -0.2));
+		scene.idle(110);
+		scene.markAsFinished();
 	}
 
 	public static void channels(SceneBuilder builder, SceneBuildingUtil util) {
@@ -250,6 +301,19 @@ public class NetworkScenes {
 			.pointAt(util.vector().blockSurface(tank, Direction.NORTH))
 			.placeNearTarget();
 		scene.idle(110);
+
+		Vec3 bus = util.vector().centerOf(3, 2, 3).add(0, -0.2, -0.2);
+		String[] cards = { "speed_card", "capacity_card", "inverter_card", "redstone_card" };
+		say(scene, 120)
+			.colored(PonderPalette.GREEN)
+			.text("Cards go inside them. Acceleration moves more at a time, Capacity gives more filter slots, an Inverter takes all but what you list, and Redstone adds a switch")
+			.pointAt(bus);
+		for (String card : cards) {
+			scene.overlay().showControls(util.vector().topOf(3, 2, 3), Pointing.DOWN, 25)
+				.withItem(EnergisticsScenes.stack(card, 1));
+			scene.idle(31);
+		}
+		scene.idle(6);
 		scene.markAsFinished();
 	}
 
@@ -326,12 +390,13 @@ public class NetworkScenes {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
 		scene.title("quantum_bridge", "A cable to the moon");
 		scene.configureBasePlate(0, 0, 7);
-		scene.scaleSceneView(0.8f);
+		scene.scaleSceneView(0.75f);
+		scene.setSceneOffsetY(-0.5f);
 		Scenery.showPlate(scene, util, "energistics/bridge");
 		scene.idle(5);
 
 		Block ring = Energistics.block("quantum_ring");
-				Selection moonCable = util.select().fromTo(1, 1, 2, 1, 1, 3);
+		Selection moonCable = util.select().fromTo(1, 1, 2, 1, 1, 3);
 		BlockPos here = util.grid().at(5, 2, 4), there = util.grid().at(1, 2, 4);
 		for (BlockPos link : new BlockPos[] { here, there })
 			for (int x = -1; x <= 1; x++)
@@ -371,7 +436,7 @@ public class NetworkScenes {
 				.rightClick().withItem(EnergisticsScenes.stack("quantum_entangled_singularity", 1));
 		scene.overlay().showText(110)
 			.attachKeyFrame()
-			.text("Blow up a Singularity with an Ender Pearl beside it and it splits into two, entangled. Each chamber takes one of the pair")
+			.text("Set Tiny TNT off beside a Singularity and an Ender Pearl, and two come back, entangled. Each chamber takes one")
 			.pointAt(util.vector().blockSurface(there, Direction.WEST).add(-1, -0.5, 0))
 			.placeNearTarget();
 		scene.idle(120);
@@ -411,16 +476,13 @@ public class NetworkScenes {
 		scene.idle(5);
 
 		BlockPos full = util.grid().at(5, 1, 3), empty = util.grid().at(0, 1, 3), in = util.grid().at(3, 1, 3);
-		BlockPos out = util.grid().at(1, 1, 3), connector = util.grid().at(2, 1, 2), battery = util.grid().at(3, 1, 0);
+		BlockPos out = util.grid().at(1, 1, 3), acceptor = util.grid().at(2, 1, 3), battery = util.grid().at(2, 1, 0);
 		Selection pump = util.select().position(4, 1, 3), cog = util.select().fromTo(4, 1, 4, 5, 1, 4);
-		scene.world().showSection(util.select().fromTo(1, 1, 3, 3, 2, 3), Direction.DOWN);
+		scene.world().showSection(util.select().fromTo(1, 1, 3, 3, 1, 3), Direction.DOWN);
 		scene.idle(5);
-		scene.world().showSection(util.select().position(connector), Direction.SOUTH);
 		scene.world().showSection(util.select().position(battery), Direction.DOWN);
 		scene.idle(5);
-		scene.electric().connect(battery, 0, connector, 0, DyeColor.RED);
-		scene.electric().connect(battery, 1, connector, 1, DyeColor.BLACK);
-		scene.idle(10);
+		EnergisticsScenes.wire(scene, battery, acceptor);
 		scene.overlay().showText(100)
 			.attachKeyFrame()
 			.text("A P2P Tunnel is a hole through a network: what goes in at one end comes straight out of the other, and is stored nowhere")
@@ -459,13 +521,36 @@ public class NetworkScenes {
 			.attachKeyFrame()
 			.colored(PonderPalette.GREEN)
 			.text("However much flows, each end takes one channel")
-			.pointAt(util.vector().centerOf(2, 2, 3))
+			.pointAt(util.vector().blockSurface(acceptor, Direction.NORTH))
 			.placeNearTarget();
 		scene.idle(110);
 		scene.markAsFinished();
 	}
 
-	// ---- how that mod's blocks look
+	// ---- for the scenes of that mod's
+
+	/** A box of words with a keyframe, beside what it points at. Its text goes straight after, where tools/gen_assets.py finds it. */
+	static TextElementBuilder say(CreateSceneBuilder scene, int ticks) {
+		return scene.overlay().showText(ticks).attachKeyFrame().placeNearTarget();
+	}
+
+	/** Lights an Energy Acceptor's window, or puts it out. */
+	static void lit(CreateSceneBuilder scene, BlockPos acceptor, boolean on) {
+		scene.world().modifyBlock(acceptor, state -> set(state, "lit", Boolean.toString(on)), false);
+	}
+
+	/** Joins the cables at {@code where} on that side, or parts them. */
+	static void join(CreateSceneBuilder scene, Selection where, Direction side, boolean on) {
+		look(scene, where, visual -> {
+			if (!visual.contains("connections"))
+				return;
+			ListTag sides = visual.getList("connections", Tag.TAG_STRING);
+			sides.removeIf(tag -> tag.getAsString().equals(side.getName()));
+			if (on)
+				sides.add(StringTag.valueOf(side.getName()));
+			visual.put("connections", sides);
+		});
+	}
 
 	/** Changes the look kept in the blocks at {@code where}: a machine's own, and a cable's and all its parts'. */
 	static void look(CreateSceneBuilder scene, Selection where, Consumer<CompoundTag> change) {
@@ -502,7 +587,7 @@ public class NetworkScenes {
 	}
 
 	/** Sets a block's property by name, as the schematics do. */
-	private static BlockState set(BlockState state, String property, String value) {
+	static BlockState set(BlockState state, String property, String value) {
 		Property<?> found = state.getBlock().getStateDefinition().getProperty(property);
 		return found == null ? state : with(state, found, value);
 	}

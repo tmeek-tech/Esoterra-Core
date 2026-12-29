@@ -15,16 +15,15 @@ import net.minecraftforge.registries.ForgeRegistries;
 
 /**
  * Applied Energistics' villager, the Fluix Researcher, takes a Charger for a job, and one cured in Esoterra would sell
- * certus quartz, sky stone and all four presses before anyone had flown. What only a meteorite holds is for whoever went
- * and got it: the Researcher no longer sells it, nor asks for the silicon nothing makes any more, and still buys and sells
- * the rest.
+ * certus quartz and sky stone before anyone had flown. What only a meteorite holds is for whoever went and got it: the
+ * Researcher no longer sells it, nor sells or asks for what this mod does without, its presses and its silicon
+ * ({@link Retired}), and still buys and sells the rest.
  */
 @Mod.EventBusSubscriber(modid = McRemix.ID)
 public final class ResearcherTrades {
 	public static final String PROFESSION = "fluix_researcher";
 	/** What comes from a meteorite, or is made of what does. */
-	private static final Set<String> FROM_METEORITES = Set.of("certus_quartz_crystal", "sky_stone_block", "fluix_crystal",
-		"calculation_processor_press", "engineering_processor_press", "logic_processor_press", "silicon_press");
+	private static final Set<String> FROM_METEORITES = Set.of("certus_quartz_crystal", "sky_stone_block", "fluix_crystal");
 
 	private ResearcherTrades() {}
 
@@ -42,7 +41,7 @@ public final class ResearcherTrades {
 			return false; // another mod's might
 		}
 		return offer != null && (FROM_METEORITES.contains(theirs(offer.getResult()))
-			|| theirs(offer.getBaseCostA()).equals("silicon"));
+			|| Retired.is(offer.getResult().getItem()) || Retired.is(offer.getBaseCostA().getItem()));
 	}
 
 	/** An item's name if it is that mod's, or nothing. */

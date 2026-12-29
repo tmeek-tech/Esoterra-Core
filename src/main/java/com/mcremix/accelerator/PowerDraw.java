@@ -9,17 +9,18 @@ import net.minecraft.nbt.CompoundTag;
 
 /**
  * A load that draws what it is asked whatever its supply's voltage, up to a most current, as a power supply does
- * (0.134.0's cyclotron; shared since 0.135.0 by the magnet and its RF cavities, each wired on its own): it feels for the
- * resistance that takes the watts asked, a half step a tick.
+ * (0.134.0's cyclotron; shared since 0.135.0 by the magnet and its RF cavities, each wired on its own, and since 0.166.0
+ * by the Energy Acceptor of Applied Energistics): it feels for the resistance that takes the watts asked, a half step a
+ * tick.
  */
-final class PowerDraw {
-	static final double START_OHMS = 20, LEAST_OHMS = 0.25, MOST_OHMS = 100_000;
+public final class PowerDraw {
+	public static final double START_OHMS = 20, LEAST_OHMS = 0.25, MOST_OHMS = 100_000;
 
 	private double ohms = START_OHMS;
 	private float watts, volts;
 
 	/** Sets the load before Power Grid's tick: on and feeling for {@code need} watts, or off for none. */
-	void set(SwitchedWire load, double need, double mostAmps) {
+	public void set(SwitchedWire load, double need, double mostAmps) {
 		boolean on = need > 0;
 		if (on) {
 			double v = Math.max(volts, 0);
@@ -32,31 +33,31 @@ final class PowerDraw {
 	}
 
 	/** Reads what it drew, after Power Grid's tick, and the voltage across its terminals. */
-	void measure(SwitchedWire load, @Nullable OwnedFloatingNode a, @Nullable OwnedFloatingNode b) {
+	public void measure(SwitchedWire load, @Nullable OwnedFloatingNode a, @Nullable OwnedFloatingNode b) {
 		double power = load.getState() ? load.power() : 0;
 		watts = Double.isFinite(power) && power > 0 ? (float) power : 0;
 		volts = a == null || b == null ? 0 : (float) Math.abs(a.getVoltage() - b.getVoltage());
 	}
 
-	float watts() {
+	public float watts() {
 		return watts;
 	}
 
-	float volts() {
+	public float volts() {
 		return volts;
 	}
 
 	/** What a client is told. */
-	void shown(float watts, float volts) {
+	public void shown(float watts, float volts) {
 		this.watts = watts;
 		this.volts = volts;
 	}
 
-	void write(CompoundTag tag) {
+	public void write(CompoundTag tag) {
 		tag.putDouble("Ohms", ohms);
 	}
 
-	void read(CompoundTag tag) {
+	public void read(CompoundTag tag) {
 		ohms = tag.contains("Ohms") ? tag.getDouble("Ohms") : START_OHMS;
 	}
 }

@@ -1,6 +1,10 @@
 {
-  "replace": false,
+  "replace": true,
   "values": [
-    "powergrid:device_connector"
+    "powergrid:device_connector",
+    {
+      "id": "esoterra_core:energy_acceptor",
+      "required": false
+    }
   ]
 }

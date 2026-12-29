@@ -9,6 +9,7 @@ import org.joml.Matrix4f;
 import com.mcremix.McRemix;
 import com.mcremix.client.CrystalPullerRenderer;
 import com.mcremix.client.ModPartialModels;
+import com.mcremix.registry.ModRefineryUses;
 import com.mcremix.registry.ModSilicon;
 import com.mcremix.silicon.CrystalPullerBlock;
 import com.mcremix.silicon.CrystalPullerHeadBlock;
@@ -61,7 +62,8 @@ public class CrystalPullingCategory extends AbstractRecipeCategory<CrystalPullin
 
 	@Override
 	public void setRecipe(IRecipeLayoutBuilder builder, CrystalPullingRecipe recipe, IFocusGroup focuses) {
-		Component used = Component.translatable("esoterra_core.jei.crystal_pulling.crucible");
+		Component cracks = Component.translatable("esoterra_core.jei.crystal_pulling.crucible"),
+			eaten = Component.translatable("esoterra_core.jei.crystal_pulling.crucible_eaten");
 		List<ProcessingOutput> kept = recipe.kept();
 		List<Pair<Ingredient, MutableInt>> items = ItemHelper.condenseIngredients(recipe.getIngredients());
 		int n = Page.inputCount(recipe), i = 0;
@@ -71,7 +73,10 @@ public class CrystalPullingCategory extends AbstractRecipeCategory<CrystalPullin
 				stacks.add(stack.copyWithCount(item.getSecond().getValue()));
 			IRecipeSlotBuilder slot = Page.input(builder, i++, n).addItemStacks(stacks);
 			if (item.getFirst().test(ModSilicon.QUARTZ_CRUCIBLE.asStack()))
-				slot.addRichTooltipCallback((view, tooltip) -> tooltip.add(used));
+				slot.addRichTooltipCallback((view, tooltip) -> tooltip.add(cracks));
+			// silicon carbide takes its carbon out of the crucible, so none comes back (0.166.0)
+			else if (kept.isEmpty() && item.getFirst().test(ModRefineryUses.CARBON_CRUCIBLE.asStack()))
+				slot.addRichTooltipCallback((view, tooltip) -> tooltip.add(eaten));
 		}
 		FluidIngredient gas = recipe.gas();
 		if (gas != null) {

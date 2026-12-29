@@ -113,9 +113,10 @@ The full guide, with every block, rule and number, is in
   moon: low gravity, no air to breathe, helium-3 in the regolith for a fusion heater, and torn iron meteorites in the
   craters, the only place to find osmium and iridium.
 - **Network storage, brought home from the moon.** With Applied Energistics 2 installed, its sky stone meteorites lie in
-  the moon's craters and nowhere else. One trip brings back the presses and enough certus quartz to grow more at home, and
-  its parts are made as the real ones are: processors on dies you etched, cables of drawn quartz fibre, storage cells of
-  germanium, ruthenium and hafnium. A Quantum Bridge then ties the moon to your base.
+  the moon's craters and nowhere else. One trip brings back three photomasks and enough certus quartz to grow more at home,
+  and its parts are made as the real ones are: processors printed on silicon, gallium arsenide and silicon carbide, cables
+  of drawn quartz fibre in thirty-two colours, storage cells of germanium, ruthenium and hafnium. It runs on Power Grid's
+  wires, and a Quantum Bridge then ties the moon to your base.
 
 ### The world
 
@@ -131,8 +132,8 @@ The full guide, with every block, rule and number, is in
 - **Ponder** scenes for every new machine and rule: hold W over an item.
 - **JEI** tabs for every new kind of recipe, with the heat and time each needs.
 - **A quest book.** With FTB Quests installed, the mod puts its own book in `config/ftbquests/quests`: 440 quests in
-  18 chapters, each saying what to make and why it works, never how to build it, and thirty more where Applied Energistics is
-  installed.
+  18 chapters, each saying what to make and why it works, never how to build it, and thirty-one more where Applied Energistics
+  is installed.
 - **Every element.** The book's last chapter is the periodic table: hold any pure form of an element and its square
   ticks itself off. Gases are sealed in glass ampoules by a Pressurizer. Elements no road reaches yet are faint squares,
   filled in version by version.
@@ -168,8 +169,9 @@ Gameplay settings are per world, in `saves/<world>/serverconfig/esoterra_core-se
   on its badlands and shingle beaches, its Seep Beds fill with this mod's crude oil, and a Chimney Spider Spine from it
   lights an argon tube's whole line in its colour. From its 0.47.0 lithium, rubidium, caesium, uranium, chromium, nickel,
   cobalt, platinum, palladium, rhodium and ruthenium come from caves made of them, down in its deep layers.
-- **Applied Energistics 2** 15.4: its meteorites are on the moon only, some eighty of its recipes are changed, its silicon is
-  replaced by this mod's, and the pages of its guide that would be wrong are rewritten. Everything it can do still works.
+- **Applied Energistics 2** 15.4: its meteorites are on the moon only, over a hundred of its recipes are changed, its processors
+  are made through this mod's silicon line, and its networks take Power Grid's current. Ponder scenes replace its guide. Its
+  Inscriber and presses, energy cells, fluid cells, sky stone tank and Crystal Resonance Generator are left out.
 - **Immersive Weathering**: its iron weathers too, and some ruined houses have burned down to charred shells.
 - **Better Combat**: the flint knife fights as a dagger.
 - **Embeddium and Oculus**: Ponder's fire and fluids still move.
@@ -194,8 +196,8 @@ Esoterra: Core's code and its own art are under the [MIT License](LICENSE.txt). 
 people's work and keep their licences: some pipe, pump and tank textures are recoloured from
 [Create](https://github.com/Creators-of-Create/Create) (MIT), the electric pumps and batteries from Create: Power Grid
 (Apache-2.0), and a few blocks and the new colours' beds and shulker boxes from Minecraft's own textures, which
-belong to Mojang. Nine pages of [Applied Energistics 2](https://github.com/AppliedEnergistics/Applied-Energistics-2)'s guide
-are rewritten from its own, whose text its team gives away freely (CC0); none of its art or code is in this mod.
+belong to Mojang. None of [Applied Energistics 2](https://github.com/AppliedEnergistics/Applied-Energistics-2)'s art or code
+is in this mod: its cables and paint in the new colours are drawn here.
 
 ## Credits
 

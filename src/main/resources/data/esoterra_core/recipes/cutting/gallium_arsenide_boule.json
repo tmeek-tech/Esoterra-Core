@@ -1,0 +1,21 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "create:cutting",
+  "ingredients": [
+    {
+      "item": "esoterra_core:gallium_arsenide_boule"
+    }
+  ],
+  "processingTime": 400,
+  "results": [
+    {
+      "item": "esoterra_core:sawn_gallium_arsenide_wafer",
+      "count": 16
+    }
+  ]
+}
