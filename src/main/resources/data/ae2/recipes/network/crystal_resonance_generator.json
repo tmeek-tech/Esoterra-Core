@@ -1,0 +1,32 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "OfO",
+    "OqO",
+    "SSS"
+  ],
+  "key": {
+    "O": {
+      "tag": "forge:copper_coils"
+    },
+    "S": {
+      "tag": "forge:plates/steel"
+    },
+    "f": {
+      "item": "ae2:fluix_block"
+    },
+    "q": {
+      "item": "ae2:charged_certus_quartz_crystal"
+    }
+  },
+  "result": {
+    "item": "ae2:crystal_resonance_generator"
+  }
+}

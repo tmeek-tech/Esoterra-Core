@@ -1,0 +1,26 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CCC",
+    "CTC",
+    "CCC"
+  ],
+  "key": {
+    "C": {
+      "item": "ae2:energy_cell"
+    },
+    "T": {
+      "item": "esoterra_core:tantalum_powder"
+    }
+  },
+  "result": {
+    "item": "ae2:dense_energy_cell"
+  }
+}

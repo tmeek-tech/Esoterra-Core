@@ -1,0 +1,32 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FE ",
+    "PI ",
+    "  I"
+  ],
+  "key": {
+    "E": {
+      "item": "ae2:energy_cell"
+    },
+    "F": {
+      "tag": "ae2:all_fluix"
+    },
+    "I": {
+      "tag": "forge:ingots/steel"
+    },
+    "P": {
+      "item": "ae2:engineering_processor"
+    }
+  },
+  "result": {
+    "item": "ae2:entropy_manipulator"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GsG",
+    "bEb",
+    "GsG"
+  ],
+  "key": {
+    "E": {
+      "item": "ae2:engineering_processor"
+    },
+    "G": {
+      "item": "ae2:quartz_glass"
+    },
+    "b": {
+      "item": "ae2:spatial_cell_component_16"
+    },
+    "s": {
+      "item": "esoterra_core:caesium_ampoule"
+    }
+  },
+  "result": {
+    "item": "ae2:spatial_cell_component_128"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TLT",
+    "PEW",
+    "TNT"
+  ],
+  "key": {
+    "E": {
+      "item": "ae2:energy_cell"
+    },
+    "L": {
+      "item": "ae2:logic_processor"
+    },
+    "N": {
+      "item": "esoterra_core:niobium_titanium_wire"
+    },
+    "P": {
+      "item": "ae2:engineering_processor"
+    },
+    "T": {
+      "tag": "forge:plates/titanium"
+    },
+    "W": {
+      "tag": "ae2:smart_dense_cable"
+    }
+  },
+  "result": {
+    "item": "ae2:quantum_ring"
+  }
+}

@@ -763,7 +763,13 @@ public enum Chemical {
 	 * An irradiated bismuth target dissolved in hydrochloric acid: bismuth chloride with polonium's in it, pale yellow.
 	 * Polonium plates itself onto silver put in it, as it did for the Curies' successors.
 	 */
-	POLONIUM_LIQUOR("polonium_liquor", 0xFFF2EAB8, MapColor.COLOR_YELLOW, 1200, 1100, 300, true);
+	POLONIUM_LIQUOR("polonium_liquor", 0xFFF2EAB8, MapColor.COLOR_YELLOW, 1200, 1100, 300, true),
+	// growing certus quartz (0.165.0, only made in a game with Applied Energistics)
+	/**
+	 * Water glass, sodium silicate: quartz taken up in hot caustic soda, as clear and as thick as syrup. Run hot over a
+	 * crystal of certus quartz it lays its quartz down on it, as the seed crystals of a quartz works are grown.
+	 */
+	WATER_GLASS("water_glass", 0xFFDCE8E8, MapColor.SNOW, 1400, 2400, 300, true);
 
 	public final String id;
 	/** Its colour as seen through it, from inside. */

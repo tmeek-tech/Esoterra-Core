@@ -6,6 +6,9 @@ import java.util.WeakHashMap;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
 
+import com.mcremix.energistics.Energistics;
+import com.mcremix.energistics.MeteoriteCompass;
+import com.mcremix.energistics.SkyStone;
 import com.mcremix.registry.ModMoon;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -18,6 +21,7 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.NoiseColumn;
 import net.minecraft.world.level.StructureManager;
+import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.biome.BiomeManager;
 import net.minecraft.world.level.biome.BiomeSource;
 import net.minecraft.world.level.block.Blocks;
@@ -36,7 +40,8 @@ import net.minecraft.resources.ResourceLocation;
  * in the highlands, dark regolith over smooth basalt on the plains with beds of ilmenite a few blocks down (armalcolite
  * at their hearts since 0.54.0), bright
  * regolith in and round the plains' young craters, boulders round crater rims, iron meteorites in some of the craters
- * they dug ({@link Meteorite}, 0.160.0), ice under the deepest crater floors and bedrock at the bottom. No caves, no
+ * they dug ({@link Meteorite}, 0.160.0) and, where Applied Energistics is played, sky stone ones in some of the big ones
+ * ({@link SkyStoneMeteorite}, 0.165.0), ice under the deepest crater floors and bedrock at the bottom. No caves, no
  * structures, no water and nothing that lives.
  */
 public class MoonChunkGenerator extends ChunkGenerator {
@@ -121,8 +126,12 @@ public class MoonChunkGenerator extends ChunkGenerator {
 			}
 		for (MoonTerrain.Boulder boulder : terrain.boulders(craters, x0, z0, x0 + 15, z0 + 15))
 			boulder(chunk, boulder, x0, z0, ocean, surface);
-		for (Meteorite meteorite : terrain.meteorites(craters, x0, z0, x0 + 15, z0 + 15))
+		boolean skyStones = Energistics.there();
+		for (Meteorite meteorite : terrain.meteorites(craters, x0, z0, x0 + 15, z0 + 15, skyStones))
 			meteorite(chunk, meteorite, heights, x0, z0, ocean, surface);
+		if (skyStones)
+			for (SkyStoneMeteorite meteorite : terrain.skyStones(craters, x0, z0, x0 + 15, z0 + 15))
+				skyStone(chunk, meteorite, heights, x0, z0, ocean, surface);
 	}
 
 	/**
@@ -195,7 +204,6 @@ public class MoonChunkGenerator extends ChunkGenerator {
 	 */
 	private void meteorite(ChunkAccess chunk, Meteorite meteorite, int[] heights, int x0, int z0, Heightmap ocean,
 		Heightmap surface) {
-		BlockState glass = ModMoon.IMPACT_GLASS.getDefaultState();
 		IronMeteoriteBlock metal = ModMoon.IRON_METEORITE.get();
 		int out = meteorite.lumpReach(), around = (int) Math.ceil(meteorite.reach);
 		int mx = (int) Math.floor(meteorite.x), my = (int) Math.floor(meteorite.y), mz = (int) Math.floor(meteorite.z);
@@ -204,12 +212,7 @@ public class MoonChunkGenerator extends ChunkGenerator {
 			for (int x = Math.max(x0, mx - around); x <= Math.min(x0 + 15, mx + around); x++)
 				for (int z = Math.max(z0, mz - around); z <= Math.min(z0 + 15, mz + around); z++) {
 					int lx = x - x0, lz = z - z0, ground = heights[lx << 4 | lz];
-					for (int depth = meteorite.melted(x, z) - 1; depth >= 0; depth--) {
-						// not the ice, nor the metal of a meteorite that lay here before
-						BlockState there = get(chunk, lx, ground - depth, lz);
-						if (!there.is(BlockTags.ICE) && !there.is(metal))
-							set(chunk, lx, ground - depth, lz, glass);
-					}
+					melt(chunk, lx, ground, lz, meteorite.melted(x, z));
 					if (Math.abs(x - mx) > out || Math.abs(z - mz) > out)
 						continue;
 					for (int y = bottom; y <= top; y++) {
@@ -236,6 +239,34 @@ public class MoonChunkGenerator extends ChunkGenerator {
 				.setValue(MeteoriticIronBlock.FACING, Direction.from2DDataValue(piece.turns()));
 			set(chunk, lx, y, lz, pieces);
 			surface.update(lx, y, lz, pieces);
+		}
+	}
+
+	/** A sky stone meteorite's part in this chunk (0.165.0): the glass round it, its rock and its crystals. */
+	private void skyStone(ChunkAccess chunk, SkyStoneMeteorite meteorite, int[] heights, int x0, int z0, Heightmap ocean,
+		Heightmap surface) {
+		for (int lx = 0; lx < 16; lx++)
+			for (int lz = 0; lz < 16; lz++)
+				melt(chunk, lx, heights[lx << 4 | lz], lz, meteorite.melted(x0 + lx, z0 + lz));
+		for (SkyStoneMeteorite.Placed placed : meteorite.blocks()) {
+			int lx = placed.x() - x0, lz = placed.z() - z0, y = placed.y();
+			if (lx < 0 || lx > 15 || lz < 0 || lz > 15 || y <= chunk.getMinBuildHeight() || y >= chunk.getMaxBuildHeight())
+				continue;
+			BlockState state = SkyStone.state(placed);
+			if (state == null)
+				continue;
+			set(chunk, lx, y, lz, state);
+			ocean.update(lx, y, lz, state);
+			surface.update(lx, y, lz, state);
+		}
+	}
+
+	/** Dust melted to glass this many blocks down from the ground, but not the ice, nor the metal of an iron meteorite. */
+	private static void melt(ChunkAccess chunk, int lx, int ground, int lz, int deep) {
+		for (int depth = deep - 1; depth >= 0; depth--) {
+			BlockState there = get(chunk, lx, ground - depth, lz);
+			if (!there.is(BlockTags.ICE) && !there.is(ModMoon.IRON_METEORITE.get()))
+				set(chunk, lx, ground - depth, lz, ModMoon.IMPACT_GLASS.getDefaultState());
 		}
 	}
 
@@ -275,6 +306,22 @@ public class MoonChunkGenerator extends ChunkGenerator {
 		MoonTerrain terrain = terrain(random);
 		info.add(String.format("Moon: plains %.2f, ground %.1f", terrain.plains(pos.getX(), pos.getZ()),
 			terrain.height(pos.getX() + 0.5, pos.getZ() + 0.5)));
+	}
+
+	/**
+	 * Nothing grows here, so there is nothing to decorate; it is where a chunk knows its world, so where Applied
+	 * Energistics' compass hears of a sky stone meteorite in it.
+	 */
+	@Override
+	public void applyBiomeDecoration(WorldGenLevel level, ChunkAccess chunk, StructureManager structures) {
+		super.applyBiomeDecoration(level, chunk, structures);
+		if (!Energistics.there())
+			return;
+		int x0 = chunk.getPos().getMinBlockX(), z0 = chunk.getPos().getMinBlockZ();
+		MoonTerrain terrain = terrain(level.getLevel().getChunkSource().randomState());
+		for (SkyStoneMeteorite meteorite : terrain.skyStones(terrain.craters(x0, z0, x0 + 15, z0 + 15), x0, z0, x0 + 15, z0 + 15))
+			if (Math.floor(meteorite.x / 16) == chunk.getPos().x && Math.floor(meteorite.z / 16) == chunk.getPos().z)
+				MeteoriteCompass.cubeIn(level.getLevel(), chunk);
 	}
 
 	@Override

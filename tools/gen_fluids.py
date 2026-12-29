@@ -327,6 +327,8 @@ LOOKS = {
     'plutonium_target_liquor': {'kind': 'clear', 'body': 0x8C7444, 'alpha': 210, 'light': 0xC4AC78},
     'curium_target_liquor': {'kind': 'clear', 'body': 0xB4B094, 'alpha': 200, 'light': 0xE2DECA},
     'polonium_liquor': {'kind': 'clear', 'body': 0xF2EAB8, 'alpha': 165, 'light': 0xFFFAE0},
+    # certus quartz grown at home (0.165.0): a syrup as clear as glass, with glass's faint blue-green
+    'water_glass': {'kind': 'oily', 'body': 0xD3E4E2, 'alpha': 150, 'light': 0xFFFFFF},
 }
 
 # drawn with vanilla's water textures, tinted (Chemical.waterTint), so nothing is drawn for them here

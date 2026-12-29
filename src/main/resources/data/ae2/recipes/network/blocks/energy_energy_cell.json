@@ -1,0 +1,29 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "QcQ",
+    "cFc",
+    "QcQ"
+  ],
+  "key": {
+    "F": {
+      "tag": "forge:dusts/fluix"
+    },
+    "Q": {
+      "tag": "forge:gems/certus_quartz"
+    },
+    "c": {
+      "item": "powergrid:capacitor"
+    }
+  },
+  "result": {
+    "item": "ae2:energy_cell"
+  }
+}

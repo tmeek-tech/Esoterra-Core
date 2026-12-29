@@ -192,6 +192,15 @@ dependencies {
         modRuntimeOnly('dev.ftb.mods:ftb-library-forge:2001.2.13') { transitive = false }
         modRuntimeOnly('dev.ftb.mods:ftb-teams-forge:2001.3.2') { transitive = false }
     }
+    // ./gradlew runClient -Pae2 (or runServer, or runGameTestServer) also loads Applied Energistics 2 15.4.12 with GuideME
+    // 20.1.15, which it needs, by Modrinth version id. It stays optional for players: where it is installed its
+    // meteorites lie on the moon alone and its parts are made this mod's way (com.mcremix.energistics,
+    // tools/gen_energistics.py). Only compiled against, and only by what runs where it is
+    modCompileOnly 'maven.modrinth:ae2:QRpVsqDI'
+    if (project.hasProperty('ae2')) {
+        modRuntimeOnly 'maven.modrinth:ae2:QRpVsqDI'
+        modRuntimeOnly 'maven.modrinth:guideme:i7Tp1AHw'
+    }
     // Create: Power Grid 0.6.2 is required since 0.14.0 (electrolysis runs on its current, and its parts take steel
     // and Bakelite), with Architectury 9.2.14, which it needs. By Modrinth version id, as for the companion mods
     modImplementation 'maven.modrinth:power-grid:CBWW1upo'

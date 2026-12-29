@@ -1,0 +1,32 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "AtA",
+    "N M",
+    "AtA"
+  ],
+  "key": {
+    "A": {
+      "tag": "forge:plates/aluminium"
+    },
+    "M": {
+      "item": "ae2:formation_core"
+    },
+    "N": {
+      "item": "ae2:annihilation_core"
+    },
+    "t": {
+      "item": "minecraft:crafting_table"
+    }
+  },
+  "result": {
+    "item": "ae2:pattern_provider"
+  }
+}

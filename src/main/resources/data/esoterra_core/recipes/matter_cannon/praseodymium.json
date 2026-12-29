@@ -1,0 +1,13 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "ae2:matter_cannon",
+  "ammo": {
+    "tag": "forge:nuggets/praseodymium"
+  },
+  "weight": 140.908
+}

@@ -3593,6 +3593,9 @@
   "fluid.esoterra_core.liquid_helium": "Liquid Helium",
   "block.esoterra_core.liquid_helium": "Liquid Helium",
   "item.esoterra_core.liquid_helium_bucket": "Liquid Helium Bucket",
+  "fluid.esoterra_core.water_glass": "Water Glass",
+  "block.esoterra_core.water_glass": "Water Glass",
+  "item.esoterra_core.water_glass_bucket": "Water Glass Bucket",
   "item.esoterra_core.red_mud": "Red Mud",
   "item.esoterra_core.red_mud.tooltip.summary": "What's left when _bauxite_ dissolves: iron-red sludge. _Fire_ it in the Furnace into _red mud bricks_.",
   "item.esoterra_core.red_mud_brick": "Red Mud Brick",
@@ -8202,5 +8205,6 @@
   "block.esoterra_depths.sklodowskite.tooltip.condition1": "Radioactive",
   "block.esoterra_depths.sklodowskite.tooltip.behaviour1": "Weakly: a _Radiation Counter_ clicks fast by it, and _12 stacks_ carried would fill you with radiation in the end.",
   "block.esoterra_depths.reactor_pitchblende.tooltip.condition2": "Under water",
-  "block.esoterra_depths.reactor_pitchblende.tooltip.behaviour2": "Wakes for _50 seconds_ every _5 minutes_ and gives off a thousand times as much. Water stops most of it: stay out of the pool until the blue light goes."
+  "block.esoterra_depths.reactor_pitchblende.tooltip.behaviour2": "Wakes for _50 seconds_ every _5 minutes_ and gives off a thousand times as much. Water stops most of it: stay out of the pool until the blue light goes.",
+  "item.esoterra_core.water_glass_bucket.tooltip.summary": "_Quartz_ taken up in hot _caustic soda_. Run _Hot_ over a _Certus Quartz Crystal_ in a _Steel Furnace_ or a _hot tube_, it lays its quartz down again on the crystal and gives the _caustic soda_ back."
 }
