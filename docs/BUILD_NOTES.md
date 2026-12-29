@@ -14532,3 +14532,19 @@ none of its art or code is in this mod.
 **Checked** on 2026-12-29: `./gradlew assemble`: `esoterra-core-1.20.1-0.165.0.jar`, 16,924,196 bytes, SHA-256
 `abb8fae3…ea12f4f5`. GameTests 1006 of 1006 without Applied Energistics, 1016 with it and FTB Quests, 1024 with it and the companion mods;
 the jar on a real Forge server with that mod and without it. On seed 12345 the meteorite nearest the middle of the moon is at -95, 81, 71.
+
+## 205. The uranium hollows of Esoterra: Depths, moved to its Ash Hollows (0.167.0)
+
+From the thread "Refine the Deep Gardens". Taran (2026-12-29): "Can you please move the Pitchblende Hollow to the Ash Hollows in the
+wasteland?" The move itself is Depths' 0.48.6 (its `docs/REFERENCE.md`, "Caves of the elements"): the hollow, its pool and the
+reactor in it lie in the calm ash of the Wasteland now, y -575 to -610, and are gone from the Deep Gardens. On the same pull
+request as section 203, so built on dev 5858d0d7 (0.165.0) and 0.166.0.
+
+- **Here** only words change, as in section 201: the uranium quest of the caves' quest book says the Pitchblende Hollows in the
+  Wasteland's Ash Hollows. Either version works beside either Depths; an older one only puts the quest a layer off.
+- **What follows from it**: pitchblende, radium and all that comes out of them lie one layer deeper again, past the green vents.
+  Carnotite under the badlands is still the uranium near home.
+
+**Checked** on 2026-12-29: `./gradlew assemble`: `esoterra-core-1.20.1-0.167.0.jar`, 16,934,562 bytes, SHA-256
+`9f305616…9e38a01e`. `QuestBookTests` and `ElementCavesTests` 12 of 12 beside Depths 0.48.6; the jar beside it on a Forge server
+and in a client. To look at it: `/tp -58.5 -600 -552.5 10 14` on seed 8675309, a hollow's pool.
