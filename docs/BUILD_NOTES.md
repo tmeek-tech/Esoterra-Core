@@ -14408,3 +14408,36 @@ cream-coloured fire clay under it, the first thing the eye found.
 `690a8def…805baeb07e`. GameTests 1003 of 1003, and the 39 of the ores, the element caves and the quest book again on top of 0.162.0;
 seen in a client joined to a server with the pack's world generation mods, without shaders, in worlds made before and after. To look at it on
 seed 8675309 with the pack: `/tp 258 71 -144 92 -2` for coal round a hillside, `/tp 59 165 -1592 -84 31` for bauxite in a pit's walls.
+
+## 203. Black light and machine models that cost far less (0.164.0)
+
+From the thread "Add variety to the Deep Gardens" of Depths' project. Taran (2026-12-28), on Depths 0.48.2,
+whose Deep Gardens held several thousand Blacklight Caps within sight: "I get really bad framerate in some places." Built on
+dev e7a1bb64 (0.163.0). Nothing looks different: these are the two causes found in this mod, and what was done about them.
+
+**How they were found.** A small Java agent timed chosen methods, frame by frame, in a client standing in the gardens (Forge 47,
+Embeddium, no shaders, drawing without a graphics card), and `jcmd` counted what lay in memory. In a grove 20 to 25 ms of every
+frame went into the light the caps throw on the rock, and a tick now and then took 0.3 s, once 2.1 s, over looking for it. Besides, the
+game stopped for 1.3 s at a time to clear its memory, of which it held 2.8 GB, 1.7 of that copies of the cyclotron's model.
+
+- **The black light is kept** (`client/uv/UvBlooms`, `UvBeam`). What the lights of a section of 16 blocks throw on the blocks round them
+  is worked out once, written to a buffer on the graphics card (`Grove.keep`), and drawn from there in one go. Before, every
+  corner of every lit face was worked out again for each frame. A look round is done a little at a time (`UvBeam.Round`, `goOn`), a
+  millisecond a tick, up to four while something in sight has not been looked at yet, the nearest first, and the old picture
+  stays until the new one is done.
+- **It looks again when something changes** (`ClientLevelMixin`, `UvBlooms.blockChanged`): a block set or taken within reach, a chunk that
+  comes into sight beside it, or else every half minute. Before, each section was gone through again and again whether anything had
+  happened or not. A light that is taken away fades as it did, and one in the hand or a lamp still sweeps smoothly: those are worked
+  out as before.
+- **A shader pack switched on or off** has the game lay out its buffers another way, so once a second what is kept is checked against that
+  and written again if it differs (`lookOver`).
+- **A machine's block keeps its own parts** (`client/OwnParts`, `mixin/MultiPartMixin`). A blockstate file of `multipart` kind makes the game
+  give each state of the block the whole list of parts with a question to each. The cyclotron has 3136 states and 1616 parts: five million
+  questions, kept for good. The fuel channel, with 273 parts, came next. Now each state of a block of this mod is given the parts that it
+  shows and no others, and asks nothing. Other mods' blocks are left to the game.
+- **Known gaps**: the light on the rock follows the time of day only at the next look, so a cap under the open sky may keep its
+  daytime faintness for up to half a minute after dusk.
+
+**Checked** on 2026-12-29: `./gradlew jar reobfJar`: `esoterra-core-1.20.1-0.164.0.jar`, 16,798,983 bytes, SHA-256 `f5fd97fe…e0c774a852`.
+`UvTests` 8 of 8; the rest is in [TEST_REPORT.md](TEST_REPORT.md). To look at it: a grove of Blacklight Caps in Depths 0.48.3's Deep
+Gardens on seed 8675309, `/tp -445.5 -343 -321.5 330 -8`, and break or place one.
