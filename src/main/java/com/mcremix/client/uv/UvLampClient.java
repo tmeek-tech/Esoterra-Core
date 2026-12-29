@@ -26,6 +26,8 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraftforge.client.event.RenderLevelStageEvent;
 import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.level.ChunkEvent;
+import net.minecraftforge.event.level.LevelEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
@@ -172,6 +174,23 @@ public final class UvLampClient {
 				return true;
 		}
 		return UvLampRenderer.showsGlow(level, pos) || UvBlooms.showsGlow(pos);
+	}
+
+	/** A block changed where the client can see it. */
+	public static void blockChanged(BlockPos pos) {
+		UvBlooms.blockChanged(pos);
+	}
+
+	@SubscribeEvent
+	public static void onChunkLoad(ChunkEvent.Load event) {
+		if (event.getLevel().isClientSide())
+			UvBlooms.chunkCame(event.getChunk().getPos());
+	}
+
+	@SubscribeEvent
+	public static void onLevelUnload(LevelEvent.Unload event) {
+		if (event.getLevel().isClientSide())
+			UvBlooms.clear();
 	}
 
 	@SubscribeEvent

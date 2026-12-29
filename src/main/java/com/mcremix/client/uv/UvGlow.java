@@ -128,6 +128,7 @@ public final class UvGlow {
 		hidden = ores;
 		GLOWS.clear();
 		ItemGlow.forget();
+		UvBlooms.forget();
 	}
 
 	/** What a texture gives off under the lamp, or null if it stays dark. */

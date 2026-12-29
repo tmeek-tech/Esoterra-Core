@@ -1,18 +1,29 @@
 package com.mcremix.client.uv;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
+import javax.annotation.Nullable;
+
+import org.joml.Matrix4f;
+
 import com.mcremix.registry.ModTags;
 import com.mcremix.uv.UvLight;
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.BufferBuilder;
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexBuffer;
+import com.mojang.blaze3d.vertex.VertexFormat;
 
 import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
+import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import it.unimi.dsi.fastutil.objects.ObjectIterator;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -24,6 +35,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkStatus;
 import net.minecraft.world.level.chunk.LevelChunk;
@@ -35,13 +47,21 @@ import net.minecraft.world.phys.Vec3;
  * What gives off ultraviolet by itself, all round it (0.161.0): the blocks of {@code #esoterra_core:gives_ultraviolet}, a
  * glowing mushroom of Esoterra: Depths' above all, where they stand and in a hand. They are only blocks, with nothing of
  * their own to draw by, so those near are looked for a section of the world at a time, and what the ones of a section light
- * between them is found together ({@link UvBeam#scanRound}), again when a block there changes and now and then besides.
+ * between them is found together ({@link UvBeam#round}), again when a block there changes ({@link #blockChanged}).
+ * <p>
+ * A cave may be full of them, thousands within sight, so neither the looking nor the drawing may cost a frame (0.164.0): the
+ * looking is done a millisecond or so a tick, the nearest first, and what it finds lies in a buffer on the graphics card
+ * from then on, drawn in one go. Before that a grove of giants took 20 to 25 milliseconds of every frame.
  */
 final class UvBlooms {
 	/** How many sections of 16 blocks off they are looked for, and over how many ticks all of those are gone through. */
 	private static final int SECTIONS = 3, ROUND = 10;
-	/** Ticks between looks at what a section's light up, unless something there changed. */
-	private static final int LOOK_AGAIN = 60;
+	/** Ticks between looks at what a section's light up where nothing changed, and the fewest where something keeps changing. */
+	private static final int LOOK_AGAIN = 600, SOONEST = 10;
+	/** How long a tick may look round for (nanoseconds), and with some in sight that have not been looked at yet. */
+	private static final long BUDGET = 1_000_000, ARRIVING = 4_000_000;
+	/** Those this near one another (blocks) count as one light: a giant's cap is a hundred of them side by side. */
+	private static final double ALIKE = 2.2;
 	/** How far off their light starts to fade from sight, and has gone. */
 	private static final double FADES = 34, GONE = 46;
 	/** How strongly one in a hand shines, next to one that stands. */
@@ -50,50 +70,164 @@ final class UvBlooms {
 	private static final Long2ObjectMap<Grove> GROVES = new Long2ObjectOpenHashMap<>();
 	private static final Map<UUID, Carried> CARRIED_BY = new HashMap<>();
 
+	/** Sections a block has changed in since they were last gone through for lights. */
+	private static final LongOpenHashSet CHANGED = new LongOpenHashSet();
+	/** What the buffers are filled through, and an empty one to ask what form the game gives them now. */
+	private static final BufferBuilder WRITER = new BufferBuilder(1 << 18), FORM = new BufferBuilder(256);
+	/** Set when the textures are laid out anew, which leaves everything kept showing the wrong ones. */
+	private static volatile boolean forget;
+
 	/** All that stand in one section, and what they light. */
 	private static final class Grove {
-		List<Vec3> lights = List.of();
+		/** Each of them, and the few of them that the rest are as good as beside ({@link #ALIKE}). */
+		List<Vec3> all = List.of(), lights = List.of();
 		final UvBeam beam = new UvBeam();
+		/** A look round that is not done yet. */
+		@Nullable
+		UvBeam.Round looking;
+		/** What was found, ready to draw about the section's lowest corner, or null if nothing was. */
+		@Nullable
+		VertexBuffer drawn;
+		@Nullable
+		VertexFormat form;
+		final BlockPos corner;
 		Vec3 middle = Vec3.ZERO;
 		/** What all of them together can light. */
 		AABB reaches = new AABB(BlockPos.ZERO);
 		/** The game time it was last looked round at, and whether it has to be again. */
-		long looked;
+		long looked = Long.MIN_VALUE;
 		boolean stale;
+
+		Grove(BlockPos corner) {
+			this.corner = corner;
+		}
+
+		boolean due(long now) {
+			return looking != null || looked == Long.MIN_VALUE || now < looked || now - looked >= (stale ? SOONEST : LOOK_AGAIN);
+		}
+
+		/** Puts what the last look round found where the graphics card can draw it by itself. */
+		void keep() {
+			WRITER.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.NEW_ENTITY);
+			beam.write(WRITER, corner);
+			BufferBuilder.RenderedBuffer written = WRITER.endOrDiscardIfEmpty();
+			if (written == null) {
+				drop();
+				return;
+			}
+			if (drawn == null)
+				drawn = new VertexBuffer(VertexBuffer.Usage.STATIC);
+			form = written.drawState().format();
+			drawn.bind();
+			drawn.upload(written);
+			VertexBuffer.unbind();
+		}
+
+		void drop() {
+			if (drawn != null)
+				drawn.close();
+			drawn = null;
+			form = null;
+		}
 	}
 
 	private static final class Carried {
 		final UvBeam beam = new UvBeam();
 		Vec3 at = Vec3.ZERO;
 		boolean on;
+		/** The game time it was last looked round at. */
+		long looked = Long.MIN_VALUE;
 	}
 
 	private UvBlooms() {}
 
 	static void tick(Minecraft mc, ClientLevel level) {
+		if (forget) {
+			clear();
+			forget = false;
+		}
 		Vec3 eye = mc.gameRenderer.getMainCamera().getPosition();
 		long now = level.getGameTime();
 		find(level, SectionPos.of(BlockPos.containing(eye)), Math.floorMod(now, ROUND));
+		if (now % 20 == 0)
+			lookOver();
+		List<Grove> due = new ArrayList<>();
+		boolean arriving = false;
 		for (ObjectIterator<Long2ObjectMap.Entry<Grove>> it = GROVES.long2ObjectEntrySet().iterator(); it.hasNext();) {
-			Long2ObjectMap.Entry<Grove> entry = it.next();
-			Grove grove = entry.getValue();
+			Grove grove = it.next().getValue();
 			if (grove.lights.isEmpty()) {
+				grove.looking = null;
+				grove.drop();
 				grove.beam.fade(level);
 				if (grove.beam.isEmpty())
 					it.remove();
-			} else if (grove.middle.distanceToSqr(eye) < GONE * GONE) {
-				boolean asks = (entry.getLongKey() + now) % 4 == 0;
-				if (grove.stale || now - grove.looked >= LOOK_AGAIN || now < grove.looked || asks && !grove.beam.stillThere(level)) {
-					grove.stale = false;
-					// not every section's in the same tick from then on
-					grove.looked = now - (entry.getLongKey() & 15);
-					List<Vec3> lights = withNeighbours(entry.getLongKey(), grove);
-					grove.beam.scanRound(level, lights, grove.lights.size(), UvLight.ROUND_REACH, 1);
-					grove.beam.settle();
-				}
+			} else if (grove.due(now) && grove.middle.distanceToSqr(eye) < GONE * GONE) {
+				due.add(grove);
+				arriving |= grove.looked == Long.MIN_VALUE;
 			}
 		}
-		carry(mc, level, eye);
+		if (!due.isEmpty()) {
+			// the one begun first, then the nearest
+			due.sort(Comparator.comparingDouble(grove -> grove.looking != null ? -1 : grove.middle.distanceToSqr(eye)));
+			long until = System.nanoTime() + (arriving ? ARRIVING : BUDGET);
+			for (Grove grove : due)
+				if (!look(level, grove, now, until) || System.nanoTime() - until >= 0)
+					break;
+		}
+		carry(mc, level, eye, now);
+	}
+
+	/** Looks round for what a section's lights light, until the clock says {@code until}. Whether it got to the end. */
+	private static boolean look(ClientLevel level, Grove grove, long now, long until) {
+		if (grove.looking == null) {
+			// what changes from here on is for the next look
+			grove.stale = false;
+			grove.looking = grove.beam.round(withNeighbours(SectionPos.asLong(grove.corner), grove), grove.lights.size(), UvLight.ROUND_REACH, 1);
+		}
+		if (!grove.beam.goOn(level, grove.looking, until))
+			return false;
+		grove.looking = null;
+		// not every section's in the same tick from then on
+		grove.looked = now - (grove.corner.asLong() >> 4 & 63);
+		grove.beam.settle();
+		grove.keep();
+		return true;
+	}
+
+	/** A shader pack switched on or off has the game lay its buffers out another way: what was kept is written again in it. */
+	private static void lookOver() {
+		if (GROVES.isEmpty())
+			return;
+		FORM.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.NEW_ENTITY);
+		BufferBuilder.RenderedBuffer empty = FORM.end();
+		VertexFormat form = empty.drawState().format();
+		empty.release();
+		for (Grove grove : GROVES.values())
+			if (grove.drawn != null && grove.looking == null && grove.form != form)
+				grove.keep();
+	}
+
+	/** A block changed: what stands within reach of it is looked round for again. */
+	static void blockChanged(BlockPos pos) {
+		if (GROVES.isEmpty())
+			return;
+		CHANGED.add(SectionPos.asLong(pos));
+		for (Grove grove : GROVES.values())
+			if (grove.reaches.contains(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5))
+				grove.stale = true;
+	}
+
+	/** A chunk came into sight: what lies beside it can now light what is in it. */
+	static void chunkCame(ChunkPos at) {
+		for (Grove grove : GROVES.values())
+			if (Math.abs(SectionPos.blockToSectionCoord(grove.corner.getX()) - at.x) <= 1
+				&& Math.abs(SectionPos.blockToSectionCoord(grove.corner.getZ()) - at.z) <= 1)
+				grove.stale = true;
+	}
+
+	/** The textures were laid out anew. */
+	static void forget() {
+		forget = true;
 	}
 
 	/** Goes through a tenth of the sections round about, for blocks that give off ultraviolet. */
@@ -110,14 +244,29 @@ final class UvBlooms {
 						continue;
 					LevelChunkSection section = chunk.getSection(index);
 					long key = SectionPos.asLong(at.x() + x, at.y() + y, at.z() + z);
-					boolean some = !section.hasOnlyAir() && section.maybeHas(UvBlooms::shines);
-					if (some || GROVES.containsKey(key))
-						take(key, some ? shining(section, SectionPos.of(key)) : List.of());
+					boolean known = GROVES.containsKey(key);
+					// what is known stays as it is until a block there changes
+					if (CHANGED.remove(key) || !known) {
+						boolean some = !section.hasOnlyAir() && section.maybeHas(UvBlooms::shines);
+						if (some || known)
+							take(key, some ? shining(section, SectionPos.of(key)) : List.of());
+					}
 				}
 			}
 		// those left behind
-		GROVES.long2ObjectEntrySet().removeIf(entry -> Math.max(Math.abs(SectionPos.x(entry.getLongKey()) - at.x()),
-			Math.max(Math.abs(SectionPos.y(entry.getLongKey()) - at.y()), Math.abs(SectionPos.z(entry.getLongKey()) - at.z()))) > SECTIONS);
+		GROVES.long2ObjectEntrySet().removeIf(entry -> {
+			if (!behind(entry.getLongKey(), at))
+				return false;
+			entry.getValue().drop();
+			return true;
+		});
+		if (turn == 0)
+			CHANGED.removeIf(key -> behind(key, at));
+	}
+
+	private static boolean behind(long key, SectionPos at) {
+		return Math.max(Math.abs(SectionPos.x(key) - at.x()),
+			Math.max(Math.abs(SectionPos.y(key) - at.y()), Math.abs(SectionPos.z(key) - at.z()))) > SECTIONS;
 	}
 
 	private static boolean shines(BlockState state) {
@@ -146,11 +295,13 @@ final class UvBlooms {
 		if (grove == null) {
 			if (lights.isEmpty())
 				return;
-			GROVES.put(key, grove = new Grove());
+			GROVES.put(key, grove = new Grove(SectionPos.of(key).origin()));
 		}
-		if (grove.lights.equals(lights))
+		if (grove.all.equals(lights))
 			return;
-		grove.lights = lights;
+		grove.all = lights;
+		grove.lights = few(lights);
+		grove.looking = null;
 		grove.stale = true;
 		if (!lights.isEmpty()) {
 			Vec3 sum = Vec3.ZERO;
@@ -164,6 +315,19 @@ final class UvBlooms {
 		}
 		// what stands across the section's edge shares the blocks between
 		around(key, near -> near.stale = true);
+	}
+
+	/** As few of the lights as leave none further than {@link #ALIKE} from one of them. */
+	private static List<Vec3> few(List<Vec3> lights) {
+		List<Vec3> few = new ArrayList<>();
+		for (Vec3 light : lights) {
+			boolean beside = false;
+			for (int i = few.size() - 1; i >= 0 && !beside; i--)
+				beside = few.get(i).distanceToSqr(light) < ALIKE * ALIKE;
+			if (!beside)
+				few.add(light);
+		}
+		return few;
 	}
 
 	private static void around(long key, java.util.function.Consumer<Grove> each) {
@@ -192,7 +356,7 @@ final class UvBlooms {
 	}
 
 	/** One in somebody's hand shines round them, weakly. */
-	private static void carry(Minecraft mc, ClientLevel level, Vec3 eye) {
+	private static void carry(Minecraft mc, ClientLevel level, Vec3 eye, long now) {
 		for (Carried carried : CARRIED_BY.values())
 			carried.on = false;
 		for (Player player : level.players()) {
@@ -201,8 +365,15 @@ final class UvBlooms {
 				continue;
 			Carried carried = CARRIED_BY.computeIfAbsent(player.getUUID(), id -> new Carried());
 			carried.on = true;
-			carried.at = player.getEyePosition().add(0, -0.35, 0);
-			carried.beam.scanRound(level, List.of(carried.at), 1, UvLight.ROUND_REACH, CARRIED);
+			Vec3 at = player.getEyePosition().add(0, -0.35, 0);
+			// whoever stands still sees the same as a moment ago
+			if (at.equals(carried.at) && now >= carried.looked && now - carried.looked < SOONEST) {
+				carried.beam.settle();
+				continue;
+			}
+			carried.at = at;
+			carried.looked = now;
+			carried.beam.scanRound(level, List.of(at), 1, UvLight.ROUND_REACH, CARRIED);
 		}
 		for (Iterator<Carried> it = CARRIED_BY.values().iterator(); it.hasNext();) {
 			Carried carried = it.next();
@@ -219,10 +390,29 @@ final class UvBlooms {
 	}
 
 	static void draw(PoseStack ms, MultiBufferSource buffers, Frustum view, Vec3 eye, float partialTick) {
+		boolean ready = false;
 		for (Grove grove : GROVES.values()) {
 			float much = seenFrom(grove, eye);
-			if (much > 0 && view.isVisible(grove.reaches))
+			if (much <= 0 || !view.isVisible(grove.reaches))
+				continue;
+			if (grove.lights.isEmpty())
 				grove.beam.drawRound(ms, buffers, UvRenderTypes.LIGHT, eye, much, 1);
+			if (grove.drawn == null)
+				continue;
+			if (!ready) {
+				UvRenderTypes.LIGHT.setupRenderState();
+				ready = true;
+			}
+			RenderSystem.setShaderColor(1, 1, 1, much);
+			grove.drawn.bind();
+			grove.drawn.drawWithShader(new Matrix4f(RenderSystem.getModelViewMatrix()).mul(ms.last().pose())
+				.translate((float) (grove.corner.getX() - eye.x), (float) (grove.corner.getY() - eye.y), (float) (grove.corner.getZ() - eye.z)),
+				RenderSystem.getProjectionMatrix(), RenderSystem.getShader());
+		}
+		if (ready) {
+			VertexBuffer.unbind();
+			RenderSystem.setShaderColor(1, 1, 1, 1);
+			UvRenderTypes.LIGHT.clearRenderState();
 		}
 		for (Carried carried : CARRIED_BY.values())
 			carried.beam.drawRound(ms, buffers, UvRenderTypes.LIGHT, eye, 1, partialTick);
@@ -274,7 +464,10 @@ final class UvBlooms {
 	}
 
 	static void clear() {
+		for (Grove grove : GROVES.values())
+			grove.drop();
 		GROVES.clear();
 		CARRIED_BY.clear();
+		CHANGED.clear();
 	}
 }
