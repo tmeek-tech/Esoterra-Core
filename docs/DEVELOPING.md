@@ -13,7 +13,8 @@ Needs JDK 17 (Gradle downloads one through the foojay toolchain resolver if none
 - `maven.parchmentmc.org` (parameter names)
 - `maven.createmod.net` (Create, Ponder, Flywheel), `maven.ithundxr.dev` (Registrate), `maven.blamejared.com` (JEI)
 - `repo.maven.apache.org` (Maven Central), `api.foojay.io` (JDK download, only if no JDK 17 is installed)
-- `api.modrinth.com` (Create: Power Grid and Architectury API, and the companion mods with `-Pcompanions`)
+- `api.modrinth.com` (Create: Power Grid, Architectury API and Applied Energistics 2, which the mod compiles against, and the
+  companion mods with `-Pcompanions`)
 - `maven.ftb.dev` (FTB Quests, FTB Library and FTB Teams, only with `-Pquests`)
 
 ```
@@ -23,6 +24,8 @@ Needs JDK 17 (Gradle downloads one through the foojay toolchain resolver if none
 ./gradlew runGameTestServer   # the GameTests in src/gametest; -Pcompanions also loads IW, Better Combat
                               # and Jade (runClient takes -Pcompanions too)
 ./gradlew runClient -Pquests  # also loads FTB Quests, to see the quest book (/ftbquests open_book)
+./gradlew runClient -Pae2     # also loads Applied Energistics 2 and GuideME (/guidemec ae2:guide open opens its guide);
+                              # runServer and runGameTestServer take -Pae2 and -Pquests too, in any mix
 ./gradlew runClient -PjoinServer=localhost -PponderAudit=check,shots,quit
                               # with runServer up: plays every Ponder scene, checks its blocks and text keys,
                               # and shoots it at 1280x720 into run/ponder-audit (tools/ponder_sheets.py lays
@@ -74,7 +77,7 @@ python3 tools/look_preview.py kiln arc_furnace --textures 'block/kiln_*'
 - `quicktest.py` picks a GameTest class that changed, that names a changed helper of src/gametest, that names a
   changed class of the mod or another class of its package (read from the compiled classes, or from the sources
   before a compile), or that names a changed resource by path or id. It lists the changed files no GameTest names
-  (client code, Ponder scenes, art), says when a picked class needs `--companions` or `--quests`, and when
+  (client code, Ponder scenes, art), says when a picked class needs `--companions`, `--quests` or `--ae2`, and when
   `tools/gen_assets.py` or what it writes changed, runs the generator in a scratch copy beside the tests and lists
   every file it would write differently. The server's log is kept in `build/quicktest/last-run.log`. A class or two take
   a minute to a minute and a half, every test about 200 s; `--warm` keeps a Gradle daemon for about 15 s less a run.
@@ -151,7 +154,18 @@ its element's Bohr model by joining its tag: add it to `WHAT` and rerun the gene
 
 The FTB Quests book is written by `tools/gen_quests.py` into `src/main/resources/esoterra_core_questbook` (outside what
 `gen_assets.py` wipes), with the book as data in the script: change the script and run `python3 tools/gen_quests.py`.
-Quest ids come from each quest's key, so keep keys as they are or players lose that quest's progress.
+Quest ids come from each quest's key, so keep keys as they are or players lose that quest's progress. What only some
+games have goes in a folder of its own beside the book, which `compat/QuestBook` adds where it belongs: what a quest says
+where Depths' element caves are (`caves()`, `with_element_caves`), and Applied Energistics' chapter (`energistics=True`,
+`with_energistics`).
+
+Applied Energistics is one of those mods. What it takes from this one is written by `tools/gen_energistics.py` (its recipes
+changed under `data/ae2`, and the ones added, each asking for the mod first) and `tools/gen_energistics_ponder.py` (its
+Ponder schematics), both run by `gen_assets.py`. `src/main/resources/resourcepacks/energistics` is written by hand and
+wiped by nothing: the pages of its guide that would be wrong here, and a few lines of its words. They can't go under
+`assets/ae2`, because where two mods hold the same file or the same line of a language, Forge gives the client the one from
+the mod loaded first, which is theirs, so `client/EnergisticsPack` lays that folder over both as a pack of its own.
+`EnergisticsTests.itsGuideIsTrueHere` checks that every page there replaces one that exists and links to nothing missing.
 
 ### Hand-drawn textures
 
@@ -220,6 +234,8 @@ src/main/java/com/mcremix/
   lab/          The glass lab: lab glass, the still's pieces, the bench glassware and basin reflux
   column/       The steel fractionating column, where its cuts go, and the steel condenser and its vapour line
   oil/          Oil pockets and the diesel engine
+  energistics/  Applied Energistics, where it is installed: whether it's there (every other place asks here), its sky
+                stone, its Meteorite Compass and its villager's trades (its meteorites are moon/SkyStoneMeteorite)
   electrolysis/ The Electrolyser and Carbon Electrodes, vats, settling and electrolysis recipes, and gases let loose
   heatsink/     The aluminium heat sink and its share of Power Grid's heat model
   cooling/      Water coolers, radiator panels and what each works with
@@ -252,6 +268,7 @@ src/gametest/   GameTests for the gameplay checklist (never packaged into the ja
 docs/           FEATURES.md (the full guide), DESIGN.md (the plan), BUILD_NOTES.md (what to check on the first
                 compile, and each version's notes), TEST_REPORT.md, DEVELOPING.md (this file)
 tools/          gen_assets.py, the UV masks it uses and Create's fluid textures it recolours, gen_colours.py and
-                gen_decor.py, and gen_quests.py (the quest book); hand_drawn.py, sheet.py and the art_*.py drawings;
+                gen_decor.py, gen_energistics.py (Applied Energistics' recipes) and gen_quests.py (the quest book);
+                hand_drawn.py, sheet.py and the art_*.py drawings;
                 quicktest.py (the GameTests a change touches) and look_preview.py (models drawn without the game)
 ```

@@ -917,6 +917,34 @@ ethanol run over a **Zinc Catalyst** in a Hot Steel Furnace comes off as butadie
 touch of molten sodium into **Polybutadiene**, and sulfur and heat cure it into the same rubber. Cracking naphtha gives
 off a little butadiene too.
 
+**Applied Energistics.** Network storage, for a base that has outgrown its chests, waits for the rocket. With
+[Applied Energistics 2](https://modrinth.com/mod/ae2) 15.4 installed (it's optional, and needs
+[GuideME](https://modrinth.com/mod/guideme) beside it), none of its meteorites fall on Earth. Three in ten of the moon's big
+craters hold a **sky stone meteorite** instead of an iron one: a black boulder, split in two as it struck, with certus quartz
+growing in the hollow and in the middle the Mysterious Cube, which breaks into the four presses everything else starts from. Its
+Meteorite Compass finds them up there and only spins on Earth, and its villager no longer sells what's in them. One trip is
+enough, as the crystal is grown at home from then on the way real quartz is. Two nether quartz dissolved in 250 mB of
+hot caustic soda make **water glass**, and that run over a certus crystal in a Steel Furnace at Hot lays two more down on it and
+gives 200 mB of the caustic soda back; a seed lasts eight batches. Budding quartz, its own way, still works.
+
+Its parts are made as the real ones are, about 75 recipes in all. Its silicon is gone: a processor is one of this mod's Etched
+Dies set in a frame by the silicon press, with a circuit of gold, certus or diamond soldered on. **Quartz glass** wants a
+crystal fired Blazing, or a Certus Quartz Block in the Arc Furnace for four, and a Coil Winder draws it into **fibre**, twice as
+much with a little germanium oxide in its core. Machines are steel, aluminium, copper coils and diodes; an energy cell is
+capacitors; an Energy Acceptor takes Power Grid's current through a Device Connector; and a Crystal Resonance Generator, which
+gives power for nothing, has a Radium Bead in it. The elements come in at the top. A 16k cell takes germanium, antimony and
+tellurium, a 64k ruthenium and a 256k hafnium, each what took real storage that far; a dense energy cell tantalum; a wireless
+receiver gallium and arsenic, and a wireless terminal a lithium cell; a quantum bridge, which joins a base to the moon,
+titanium, niobium-titanium wire and ytterbium; and the three sizes of spatial storage platinum and iridium, krypton, then
+caesium, which are what the metre and the second have been measured by.
+
+What this mod adds joins in. A fluid cell holds any fluid at any heat, so what no pipe will carry can cross the base through a
+network. The Matter Cannon fires thallium, hafnium and rare earth nuggets as well as its own list, each as hard as its atoms are
+heavy. A P2P Tunnel touched with a pipe carries fluids, with a funnel or a chute items, and with a Device Connector energy.
+Nothing burns on the moon, so a Vibration Chamber's fuel stays unburnt there. The quest book has a chapter of its own for it,
+thirty quests; ten Ponder scenes go from the meteorite to a bridge between worlds; and the pages of its own guide that would be
+wrong here are written anew.
+
 **Enchanting and XP** are left vanilla for now, while they are redesigned together.
 
 **Ponder.** Every new interaction has a Ponder scene (hold W over the item): knapping flint, furnace basics, heating from below,
@@ -947,7 +975,7 @@ cold, and so are the three furnaces themselves. Raw iron, copper, gold and zinc,
 ores, all gone from the game, are left out too (and out of the creative tabs), with every recipe that makes one.
 
 **Quest book.** With FTB Quests installed, the mod puts its own quest book in `config/ftbquests/quests` the first
-time it starts, unless a book is already there: 433 quests in 18 chapters, each about one thing (the Hearth, Steel,
+time it starts, unless a book is already there: 440 quests in 18 chapters, each about one thing (the Hearth, Steel,
 Electricity, Oil and Air, Acids, the Moon and so on), from the first fire to the moon, each mechanic in the chapter
 where it first matters (the Bellows and supports in the Hearth, the goggles and pipes with the first press, friction
 heat with aluminium), and each chapter one connected chain, every quest in it reached from another in it. Each quest names a goal, an item in hand or a block seen working,

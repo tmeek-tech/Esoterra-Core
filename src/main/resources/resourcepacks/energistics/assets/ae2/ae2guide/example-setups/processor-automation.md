@@ -11,8 +11,8 @@ There are many ways of automating [processors](../items-blocks-machines/processo
 chutes and brass funnels can do the same job. Here it's done with nothing but a network, using
 ["pipe" subnets](pipe-subnet.md).
 
-Note that since this uses a <ItemLink id="pattern_provider" />, it is meant to integrate into your [autocrafting](../ae2-mechanics/autocrafting.md)
-setup. If you just want to automate a processors standalone, replace the pattern provider with another barrel, and directly put the ingredients in the upper barrel.
+It uses a <ItemLink id="pattern_provider" />, so it's meant for [autocrafting](../ae2-mechanics/autocrafting.md). To make
+processors without that, put a second barrel where the provider is, and the ingredients straight into the upper one.
 
 <GameScene zoom="4" interactive={true}>
   <ImportStructure src="../assets/assemblies/processor_automation.snbt" />

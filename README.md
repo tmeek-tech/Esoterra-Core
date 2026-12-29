@@ -6,14 +6,14 @@ Esoterra: Core rebuilds vanilla's progression for Forge 1.20.1 on top of Create.
 stone and a fire rubbed from sticks, dig real ore bodies out of the rock they formed in, and work your way through
 bronze, bloom iron and steel, chemistry and electricity, to titanium, a gasoline off-roader and a rocket that flies to
 the moon. Every machine has a Ponder scene, JEI shows every recipe with the heat it needs, and with FTB Quests a
-433-quest book walks the whole road, toward one goal: every element on the periodic table.
+440-quest book walks the whole road, toward one goal: every element on the periodic table.
 
 | | |
 |---|---|
 | Minecraft | 1.20.1 |
 | Loader | Forge 47.1.3 or later (built on 47.4.6) |
 | Required | [Create](https://modrinth.com/mod/create) 6.0.7 or a later 6.0.x (Ponder comes with it), [Create: Power Grid](https://modrinth.com/mod/power-grid) 0.6.2 or later, [Architectury API](https://modrinth.com/mod/architectury-api) (Power Grid needs it) |
-| Optional | [JEI](https://modrinth.com/mod/jei), [Jade](https://modrinth.com/mod/jade), [FTB Quests](https://www.curseforge.com/minecraft/mc-mods/ftb-quests-forge), [Immersive Weathering](https://modrinth.com/mod/immersive-weathering) |
+| Optional | [JEI](https://modrinth.com/mod/jei), [Jade](https://modrinth.com/mod/jade), [FTB Quests](https://www.curseforge.com/minecraft/mc-mods/ftb-quests-forge), [Immersive Weathering](https://modrinth.com/mod/immersive-weathering), [Applied Energistics 2](https://modrinth.com/mod/ae2) 15.4 with [GuideME](https://modrinth.com/mod/guideme) |
 | Sides | Client and server: both need it |
 | License | MIT, see [License](#license) |
 
@@ -112,6 +112,10 @@ The full guide, with every block, rule and number, is in
 - **The rocket and the moon.** Stack a rocket from sections, fill it with kerosene and liquid oxygen, and fly to the
   moon: low gravity, no air to breathe, helium-3 in the regolith for a fusion heater, and torn iron meteorites in the
   craters, the only place to find osmium and iridium.
+- **Network storage, brought home from the moon.** With Applied Energistics 2 installed, its sky stone meteorites lie in
+  the moon's craters and nowhere else. One trip brings back the presses and enough certus quartz to grow more at home, and
+  its parts are made as the real ones are: processors on dies you etched, cables of drawn quartz fibre, storage cells of
+  germanium, ruthenium and hafnium. A Quantum Bridge then ties the moon to your base.
 
 ### The world
 
@@ -126,8 +130,9 @@ The full guide, with every block, rule and number, is in
 
 - **Ponder** scenes for every new machine and rule: hold W over an item.
 - **JEI** tabs for every new kind of recipe, with the heat and time each needs.
-- **A quest book.** With FTB Quests installed, the mod puts its own book in `config/ftbquests/quests`: 437 quests in
-  18 chapters, each saying what to make and why it works, never how to build it.
+- **A quest book.** With FTB Quests installed, the mod puts its own book in `config/ftbquests/quests`: 440 quests in
+  18 chapters, each saying what to make and why it works, never how to build it, and thirty more where Applied Energistics is
+  installed.
 - **Every element.** The book's last chapter is the periodic table: hold any pure form of an element and its square
   ticks itself off. Gases are sealed in glass ampoules by a Pressurizer. Elements no road reaches yet are faint squares,
   filled in version by version.
@@ -138,7 +143,8 @@ The full guide, with every block, rule and number, is in
 1. Install [Forge](https://files.minecraftforge.net/net/minecraftforge/forge/index_1.20.1.html) for Minecraft 1.20.1
    (47.1.3 or later).
 2. Put Esoterra: Core, Create, Create: Power Grid and Architectury API in your `mods` folder.
-3. Add JEI, Jade, FTB Quests (with FTB Library and FTB Teams) and Immersive Weathering if you want them.
+3. Add JEI, Jade, FTB Quests (with FTB Library and FTB Teams), Immersive Weathering and Applied Energistics 2 (with GuideME)
+   if you want them.
 4. Start a new world. Ores and villages are made as chunks generate, so ground made without the mod keeps vanilla's.
 
 On a server, install the mod on the server and on every player's client.
@@ -162,6 +168,8 @@ Gameplay settings are per world, in `saves/<world>/serverconfig/esoterra_core-se
   on its badlands and shingle beaches, its Seep Beds fill with this mod's crude oil, and a Chimney Spider Spine from it
   lights an argon tube's whole line in its colour. From its 0.47.0 lithium, rubidium, caesium, uranium, chromium, nickel,
   cobalt, platinum, palladium, rhodium and ruthenium come from caves made of them, down in its deep layers.
+- **Applied Energistics 2** 15.4: its meteorites are on the moon only, about 75 of its recipes are changed, its silicon is
+  replaced by this mod's, and the pages of its guide that would be wrong are rewritten. Everything it can do still works.
 - **Immersive Weathering**: its iron weathers too, and some ruined houses have burned down to charred shells.
 - **Better Combat**: the flint knife fights as a dagger.
 - **Embeddium and Oculus**: Ponder's fire and fluids still move.
@@ -186,7 +194,8 @@ Esoterra: Core's code and its own art are under the [MIT License](LICENSE.txt). 
 people's work and keep their licences: some pipe, pump and tank textures are recoloured from
 [Create](https://github.com/Creators-of-Create/Create) (MIT), the electric pumps and batteries from Create: Power Grid
 (Apache-2.0), and a few blocks and the new colours' beds and shulker boxes from Minecraft's own textures, which
-belong to Mojang.
+belong to Mojang. Nine pages of [Applied Energistics 2](https://github.com/AppliedEnergistics/Applied-Energistics-2)'s guide
+are rewritten from its own, whose text its team gives away freely (CC0); none of its art or code is in this mod.
 
 ## Credits
 
@@ -195,5 +204,6 @@ belong to Mojang.
   Registrate.
 - [Create: Power Grid](https://modrinth.com/mod/power-grid) for the electricity everything late-game runs on.
 - [JEI](https://modrinth.com/mod/jei), [Jade](https://modrinth.com/mod/jade),
-  [FTB Quests](https://www.curseforge.com/minecraft/mc-mods/ftb-quests-forge) and
-  [Immersive Weathering](https://modrinth.com/mod/immersive-weathering), which it works with.
+  [FTB Quests](https://www.curseforge.com/minecraft/mc-mods/ftb-quests-forge),
+  [Immersive Weathering](https://modrinth.com/mod/immersive-weathering) and
+  [Applied Energistics 2](https://modrinth.com/mod/ae2), which it works with.

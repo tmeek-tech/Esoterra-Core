@@ -12,7 +12,7 @@ There are two ways to have more certus quartz than you brought home from the moo
 ## In a Furnace
 
 This is how real quartz is grown. Nether quartz dissolved in hot caustic soda, in a heated basin, makes
-<ItemLink id="esoterra_core:water_glass_bucket" />. Pipe that into a Steel Furnace at Hot or more with some
+water glass. Pipe that into a Steel Furnace at Hot or more with some
 <ItemLink id="certus_quartz_crystal" />s in it for seeds, and the quartz settles on them: two new crystals for every
 250 mB, and 200 mB of the caustic soda back.
 
