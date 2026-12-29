@@ -1,0 +1,35 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CSC",
+    "dOd",
+    "SGS"
+  ],
+  "key": {
+    "C": {
+      "tag": "forge:plates/copper"
+    },
+    "G": {
+      "item": "ae2:quartz_glass"
+    },
+    "O": {
+      "tag": "forge:copper_coils"
+    },
+    "S": {
+      "tag": "forge:plates/steel"
+    },
+    "d": {
+      "item": "powergrid:diode"
+    }
+  },
+  "result": {
+    "item": "esoterra_core:energy_acceptor"
+  }
+}

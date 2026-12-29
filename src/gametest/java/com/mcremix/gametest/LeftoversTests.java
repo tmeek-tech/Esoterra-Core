@@ -8,6 +8,7 @@ import java.util.Set;
 import com.mcremix.McRemix;
 import com.mcremix.compat.Leftovers;
 import com.mcremix.energistics.Energistics;
+import com.mcremix.energistics.Retired;
 import com.mcremix.fluids.Chemical;
 import com.mcremix.ores.ElementCaves;
 import com.mcremix.registry.ModFluids;
@@ -41,14 +42,15 @@ public class LeftoversTests {
 		Set<Item> cold = Leftovers.hidden(true), lit = Leftovers.hidden(false);
 		List<Item> raw = List.of(Items.RAW_IRON, Items.RAW_COPPER, Items.RAW_GOLD, AllItems.RAW_ZINC.get(),
 			Items.RAW_IRON_BLOCK, Items.RAW_COPPER_BLOCK, Items.RAW_GOLD_BLOCK, AllBlocks.RAW_ZINC_BLOCK.get().asItem());
-		// Applied Energistics' silicon, which nothing makes here, or without that mod the water glass only it has a use for
-		Item other = Energistics.there() ? BuiltInRegistries.ITEM.get(Energistics.id("silicon"))
-			: ModFluids.chemical(Chemical.WATER_GLASS).bucket().get();
+		// what Taran had taken out of Applied Energistics, or without that mod the water glass only it has a use for
+		List<Item> other = Energistics.there() ? Retired.items()
+			: List.of(ModFluids.chemical(Chemical.WATER_GLASS).bucket().get());
 		// of this mod's own besides, only what Esoterra: Depths' element caves hold instead, where they are (ElementCavesTests)
 		List<Item> own = Leftovers.gone().stream()
-			.filter(i -> i != other && BuiltInRegistries.ITEM.getKey(i).getNamespace().equals(McRemix.ID)).toList();
+			.filter(i -> !other.contains(i) && BuiltInRegistries.ITEM.getKey(i).getNamespace().equals(McRemix.ID)).toList();
 		h.assertTrue(Leftovers.gone().containsAll(raw) && Leftovers.gone().contains(AllItems.CRUSHED_IRON.get())
-			&& Leftovers.gone().contains(other) && Leftovers.gone().size() == raw.size() + 13 + 1 + own.size()
+			&& Leftovers.gone().containsAll(other)
+			&& Leftovers.gone().size() == raw.size() + 13 + other.size() + own.size()
 			&& own.isEmpty() != ElementCaves.there(),
 			"raw ores and their blocks, Create's thirteen crushed ores and " + other + " should be gone, and nothing else: "
 				+ Leftovers.gone());

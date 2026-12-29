@@ -1,0 +1,17 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "esoterra_core:logic_photomask",
+      "required": false
+    },
+    {
+      "id": "esoterra_core:calculation_photomask",
+      "required": false
+    },
+    {
+      "id": "esoterra_core:engineering_photomask",
+      "required": false
+    }
+  ]
+}

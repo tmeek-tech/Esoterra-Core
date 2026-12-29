@@ -1,0 +1,69 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "ae2:plum_covered_dense_cable",
+      "required": false
+    },
+    {
+      "id": "ae2:lilac_covered_dense_cable",
+      "required": false
+    },
+    {
+      "id": "ae2:indigo_covered_dense_cable",
+      "required": false
+    },
+    {
+      "id": "ae2:periwinkle_covered_dense_cable",
+      "required": false
+    },
+    {
+      "id": "ae2:malachite_green_covered_dense_cable",
+      "required": false
+    },
+    {
+      "id": "ae2:mint_covered_dense_cable",
+      "required": false
+    },
+    {
+      "id": "ae2:maroon_covered_dense_cable",
+      "required": false
+    },
+    {
+      "id": "ae2:orchid_covered_dense_cable",
+      "required": false
+    },
+    {
+      "id": "ae2:ochre_covered_dense_cable",
+      "required": false
+    },
+    {
+      "id": "ae2:tan_covered_dense_cable",
+      "required": false
+    },
+    {
+      "id": "ae2:sienna_covered_dense_cable",
+      "required": false
+    },
+    {
+      "id": "ae2:coral_covered_dense_cable",
+      "required": false
+    },
+    {
+      "id": "ae2:teal_covered_dense_cable",
+      "required": false
+    },
+    {
+      "id": "ae2:aqua_covered_dense_cable",
+      "required": false
+    },
+    {
+      "id": "ae2:forest_green_covered_dense_cable",
+      "required": false
+    },
+    {
+      "id": "ae2:sage_covered_dense_cable",
+      "required": false
+    }
+  ]
+}

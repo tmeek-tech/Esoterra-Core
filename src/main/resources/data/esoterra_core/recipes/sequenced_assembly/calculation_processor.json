@@ -1,0 +1,85 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "esoterra_core:calculation_die"
+  },
+  "transitionalItem": {
+    "item": "esoterra_core:incomplete_calculation_processor"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "item": "ae2:calculation_processor",
+      "chance": 1.0
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "esoterra_core:incomplete_calculation_processor"
+        },
+        {
+          "tag": "forge:wires/gold"
+        }
+      ],
+      "results": [
+        {
+          "item": "esoterra_core:incomplete_calculation_processor"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "esoterra_core:incomplete_calculation_processor"
+        },
+        {
+          "tag": "forge:gems/certus_quartz"
+        }
+      ],
+      "results": [
+        {
+          "item": "esoterra_core:incomplete_calculation_processor"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "esoterra_core:incomplete_calculation_processor"
+        },
+        {
+          "item": "esoterra_core:bakelite"
+        }
+      ],
+      "results": [
+        {
+          "item": "esoterra_core:incomplete_calculation_processor"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "esoterra_core:incomplete_calculation_processor"
+        }
+      ],
+      "results": [
+        {
+          "item": "esoterra_core:incomplete_calculation_processor"
+        }
+      ]
+    }
+  ]
+}

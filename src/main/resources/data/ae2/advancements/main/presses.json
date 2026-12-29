@@ -1,0 +1,74 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "parent": "ae2:main/root",
+  "criteria": {
+    "logic": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "esoterra_core:logic_photomask"
+            ]
+          }
+        ]
+      }
+    },
+    "calculation": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "esoterra_core:calculation_photomask"
+            ]
+          }
+        ]
+      }
+    },
+    "engineering": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "esoterra_core:engineering_photomask"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "esoterra_core.advancement.photomasks.desc"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "esoterra_core:logic_photomask"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "achievement.ae2.Presses"
+    }
+  },
+  "requirements": [
+    [
+      "logic"
+    ],
+    [
+      "calculation"
+    ],
+    [
+      "engineering"
+    ]
+  ],
+  "sends_telemetry_event": false
+}

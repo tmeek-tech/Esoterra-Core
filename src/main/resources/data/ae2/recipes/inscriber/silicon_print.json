@@ -1,21 +1,7 @@
 {
   "conditions": [
     {
-      "type": "forge:mod_loaded",
-      "modid": "ae2"
+      "type": "forge:false"
     }
-  ],
-  "type": "ae2:inscriber",
-  "mode": "inscribe",
-  "ingredients": {
-    "top": {
-      "item": "ae2:silicon_press"
-    },
-    "middle": {
-      "item": "esoterra_core:etched_die"
-    }
-  },
-  "result": {
-    "item": "ae2:printed_silicon"
-  }
+  ]
 }

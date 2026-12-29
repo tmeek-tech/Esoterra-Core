@@ -1,0 +1,35 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "esoterra_core:crystal_pulling",
+  "max_speed": 16,
+  "processingTime": 1200,
+  "heat": "blazing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:polysilicon"
+    },
+    {
+      "item": "esoterra_core:polysilicon"
+    },
+    {
+      "item": "esoterra_core:chromium_button"
+    },
+    {
+      "item": "esoterra_core:carbon_crucible"
+    },
+    {
+      "fluid": "esoterra_core:argon",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "item": "esoterra_core:silicon_carbide_boule"
+    }
+  ]
+}

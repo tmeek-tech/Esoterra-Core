@@ -1,0 +1,21 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "create:cutting",
+  "ingredients": [
+    {
+      "item": "esoterra_core:engineering_wafer"
+    }
+  ],
+  "processingTime": 200,
+  "results": [
+    {
+      "item": "esoterra_core:engineering_die",
+      "count": 4
+    }
+  ]
+}

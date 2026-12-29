@@ -3,6 +3,18 @@
   "values": [
     "esoterra_core:p_type_die",
     "esoterra_core:n_type_die",
-    "esoterra_core:etched_die"
+    "esoterra_core:etched_die",
+    {
+      "id": "esoterra_core:logic_die",
+      "required": false
+    },
+    {
+      "id": "esoterra_core:calculation_die",
+      "required": false
+    },
+    {
+      "id": "esoterra_core:engineering_die",
+      "required": false
+    }
   ]
 }

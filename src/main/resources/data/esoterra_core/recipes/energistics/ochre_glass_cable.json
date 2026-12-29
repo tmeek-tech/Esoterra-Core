@@ -1,0 +1,27 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aaa",
+    "aba",
+    "aaa"
+  ],
+  "key": {
+    "a": {
+      "item": "ae2:fluix_glass_cable"
+    },
+    "b": {
+      "tag": "forge:dyes/ochre"
+    }
+  },
+  "result": {
+    "item": "ae2:ochre_glass_cable",
+    "count": 8
+  }
+}

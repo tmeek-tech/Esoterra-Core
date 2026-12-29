@@ -1,0 +1,112 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "esoterra_core:sawn_silicon_carbide_wafer"
+  },
+  "transitionalItem": {
+    "item": "esoterra_core:incomplete_engineering_wafer"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "item": "esoterra_core:engineering_wafer",
+      "chance": 1.0
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "esoterra_core:incomplete_engineering_wafer"
+        },
+        [
+          {
+            "item": "esoterra_core:boron_carbide"
+          },
+          {
+            "tag": "forge:gems/diamond"
+          }
+        ]
+      ],
+      "results": [
+        {
+          "item": "esoterra_core:incomplete_engineering_wafer"
+        }
+      ]
+    },
+    {
+      "type": "create:filling",
+      "ingredients": [
+        {
+          "item": "esoterra_core:incomplete_engineering_wafer"
+        },
+        {
+          "fluid": "esoterra_core:photoresist",
+          "amount": 25
+        }
+      ],
+      "results": [
+        {
+          "item": "esoterra_core:incomplete_engineering_wafer"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "esoterra_core:incomplete_engineering_wafer"
+        },
+        {
+          "item": "esoterra_core:engineering_photomask"
+        }
+      ],
+      "results": [
+        {
+          "item": "esoterra_core:incomplete_engineering_wafer"
+        }
+      ],
+      "keepHeldItem": true
+    },
+    {
+      "type": "create:filling",
+      "ingredients": [
+        {
+          "item": "esoterra_core:incomplete_engineering_wafer"
+        },
+        {
+          "fluid": "esoterra_core:caustic_soda",
+          "amount": 25
+        }
+      ],
+      "results": [
+        {
+          "item": "esoterra_core:incomplete_engineering_wafer"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "esoterra_core:incomplete_engineering_wafer"
+        },
+        {
+          "item": "esoterra_core:fluorine_cylinder"
+        }
+      ],
+      "results": [
+        {
+          "item": "esoterra_core:incomplete_engineering_wafer"
+        }
+      ]
+    }
+  ]
+}

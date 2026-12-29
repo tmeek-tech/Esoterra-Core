@@ -2,6 +2,5 @@
   "achievement.ae2.Root.desc": "When a chest is simply not enough. Bring certus quartz back from the moon to start with.",
   "ae2.rei_jei_integration.budding_quartz_creation_and_worldgen": "Budding quartz lines the meteorites in the moon's craters. A plain block of certus starts budding again in water, with charged quartz.",
   "ae2.rei_jei_integration.flawless_budding_quartz_description": "Flawless budding quartz never wears out, however much grows on it. It's only found in meteorites, on the moon.",
-  "gui.ae2.CertusQuartzObtain": "Certus quartz grows on budding certus, which lines the meteorites on the moon. Bring a few crystals home and you can grow the rest there: run water glass over them in a Steel Furnace.",
-  "gui.ae2.inWorldCraftingPresses": "The presses fall out of a Mysterious Cube when it's broken. There's one in the middle of every sky stone meteorite, and those are only on the moon. A Meteorite Compass points to them."
+  "gui.ae2.CertusQuartzObtain": "Certus quartz grows on budding certus, which lines the meteorites on the moon. Bring a few crystals home and you can grow the rest there: run water glass over them in a Steel Furnace."
 }

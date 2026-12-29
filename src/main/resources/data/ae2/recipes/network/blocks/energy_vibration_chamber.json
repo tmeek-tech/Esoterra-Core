@@ -20,7 +20,7 @@
       "tag": "forge:plates/steel"
     },
     "e": {
-      "item": "ae2:energy_acceptor"
+      "item": "esoterra_core:energy_acceptor"
     },
     "f": {
       "tag": "forge:gems/fluix"

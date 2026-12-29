@@ -4,6 +4,18 @@
     "esoterra_core:p_type_wafer",
     "esoterra_core:n_type_wafer",
     "esoterra_core:oxidized_wafer",
-    "esoterra_core:etched_wafer"
+    "esoterra_core:etched_wafer",
+    {
+      "id": "esoterra_core:logic_wafer",
+      "required": false
+    },
+    {
+      "id": "esoterra_core:calculation_wafer",
+      "required": false
+    },
+    {
+      "id": "esoterra_core:engineering_wafer",
+      "required": false
+    }
   ]
 }
