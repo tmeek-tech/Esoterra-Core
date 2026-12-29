@@ -15,7 +15,9 @@ import com.mcremix.accelerator.PowerDraw;
 import com.mcremix.registry.ModEnergistics;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 
+import appeng.api.config.AccessRestriction;
 import appeng.api.config.Actionable;
+import appeng.api.config.PowerMultiplier;
 import appeng.api.config.PowerUnits;
 import appeng.api.networking.GridHelper;
 import appeng.api.networking.IGrid;
@@ -23,8 +25,11 @@ import appeng.api.networking.IGridNode;
 import appeng.api.networking.IGridNodeListener;
 import appeng.api.networking.IInWorldGridNodeHost;
 import appeng.api.networking.IManagedGridNode;
+import appeng.api.networking.energy.IAEPowerStorage;
 import appeng.api.networking.energy.IEnergyService;
+import appeng.api.networking.events.GridPowerStorageStateChanged;
 import appeng.api.util.AECableType;
+import appeng.me.energy.StoredEnergyAmount;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -43,11 +48,18 @@ import net.minecraft.world.level.block.state.BlockState;
  *
  * <p>A watt is worth as much here as through a Device Connector and that mod's own acceptor, by both mods' settings: 10
  * Forge Energy, so 5 AE. What it draws and finds no room for waits in it for the next tick, so nothing is lost when two of
- * them feed one network. Networks keep little of their own since the Energy Cells went ({@code Leftovers}): what holds the
- * night's power is on Power Grid's side of it, a battery.
+ * them feed one network.
+ *
+ * <p>Behind its rectifier are two capacitors, {@link #STORE}, as a real one has to smooth what comes out of it. The network
+ * draws on them as it did on an Energy Cell, and needs to: putting a thing into storage takes 1 AE at once, and a network has
+ * 25 to each block or part of its own, so a small one went dark whenever a chest was emptied into it. They are no Energy
+ * Cell for all that, as Taran had those taken out: what holds the night's power is on Power Grid's side, a battery.
  */
-public class EnergyAcceptorBlockEntity extends ElectricBlockEntity implements IHaveGoggleInformation, IInWorldGridNodeHost {
+public class EnergyAcceptorBlockEntity extends ElectricBlockEntity
+	implements IHaveGoggleInformation, IInWorldGridNodeHost, IAEPowerStorage {
 	public static final double MOST_WATTS = 1000, MOST_AMPS = 25;
+	/** AE its capacitors hold: half of what a controller does, and a double chest of full stacks goes in on 3,456. */
+	public static final double STORE = 4000;
 	/** Ticks it takes to fill what room its network has, on top of what the network uses meanwhile. */
 	private static final double FILL_TICKS = 20;
 	/** Ticks between telling clients, and ticks its coil glows on after it last fed the network. */
@@ -57,12 +69,16 @@ public class EnergyAcceptorBlockEntity extends ElectricBlockEntity implements IH
 	private final PowerDraw draw = new PowerDraw();
 	private final IManagedGridNode node = GridHelper.createManagedNode(this, Listener.INSTANCE)
 		.setVisualRepresentation(ModEnergistics.ENERGY_ACCEPTOR.get()).setInWorldNode(true).setTagName("proxy")
-		.setIdlePowerUsage(0).setExposedOnSides(EnumSet.complementOf(EnumSet.of(Direction.UP)));
+		.setIdlePowerUsage(0).setExposedOnSides(EnumSet.complementOf(EnumSet.of(Direction.UP)))
+		.addService(IAEPowerStorage.class, this);
+	private final StoredEnergyAmount store = new StoredEnergyAmount(0, STORE, this::tellNetwork);
 
 	/** AE drawn that the network had no room for yet. */
 	private double held;
 	/** Watts it asks for, and the AE a tick its network has had from it of late. */
 	private float need, fed;
+	/** What its capacitors held when its server last said, for its goggles. */
+	private double shownStore;
 	/** Whether it is on a network of more than itself, for its goggles. */
 	private boolean joined;
 	private int glow, syncIn;
@@ -110,6 +126,49 @@ public class EnergyAcceptorBlockEntity extends ElectricBlockEntity implements IH
 	@Override
 	public AECableType getCableConnectionType(Direction side) {
 		return AECableType.COVERED;
+	}
+
+	/** The network asks a store for power only while it has some, and gives it some only while it has room. */
+	private void tellNetwork(GridPowerStorageStateChanged.PowerEventType change) {
+		IGrid grid = node.getGrid();
+		if (grid != null)
+			grid.postEvent(new GridPowerStorageStateChanged(this, change));
+	}
+
+	@Override
+	public double injectAEPower(double amount, Actionable mode) {
+		double in = store.insert(amount, mode == Actionable.MODULATE);
+		if (mode == Actionable.MODULATE && in > 0)
+			setChanged();
+		return amount - in;
+	}
+
+	@Override
+	public double extractAEPower(double amount, Actionable mode, PowerMultiplier multiplier) {
+		double out = store.extract(multiplier.multiply(amount), mode == Actionable.MODULATE);
+		if (mode == Actionable.MODULATE && out > 0)
+			setChanged();
+		return multiplier.divide(out);
+	}
+
+	@Override
+	public double getAEMaxPower() {
+		return store.getMaximum();
+	}
+
+	@Override
+	public double getAECurrentPower() {
+		return store.getAmount();
+	}
+
+	@Override
+	public boolean isAEPublicPowerStorage() {
+		return true;
+	}
+
+	@Override
+	public AccessRestriction getPowerFlow() {
+		return AccessRestriction.READ_WRITE;
 	}
 
 	/** AE a tick that a watt gives, by Power Grid's setting of a watt's worth and that mod's of Forge Energy's. */
@@ -199,19 +258,22 @@ public class EnergyAcceptorBlockEntity extends ElectricBlockEntity implements IH
 		tooltip.add(Component.literal("    ").append(Component.translatable("esoterra_core.goggles.energy_acceptor")));
 		if (!joined)
 			say(tooltip, ChatFormatting.GOLD, "alone");
-		if (volts() < 1) {
-			say(tooltip, ChatFormatting.GOLD, "dead");
-			return true;
-		}
-		if (need <= 0 && fed < 0.05f) {
-			say(tooltip, ChatFormatting.GRAY, "full", one(volts()));
-			return true;
-		}
 		boolean enough = watts() >= need * 0.8f;
-		say(tooltip, enough ? ChatFormatting.GREEN : ChatFormatting.GOLD, enough ? "taking" : "short", one(watts()),
-			one(volts()), one(need));
-		say(tooltip, ChatFormatting.GRAY, "feeding", one(fed));
+		if (volts() < 1)
+			say(tooltip, ChatFormatting.GOLD, "dead");
+		else if (need <= 0 && fed < 0.05f)
+			say(tooltip, ChatFormatting.GRAY, "full", one(volts()));
+		else
+			say(tooltip, enough ? ChatFormatting.GREEN : ChatFormatting.GOLD, enough ? "taking" : "short", one(watts()),
+				one(volts()), one(need));
+		if (fed >= 0.05f)
+			say(tooltip, ChatFormatting.GRAY, "feeding", one(fed));
+		say(tooltip, ChatFormatting.GRAY, "holding", whole(shownStore), whole(STORE));
 		return true;
+	}
+
+	private static String whole(double value) {
+		return String.format(Locale.ROOT, "%,d", Math.round(value));
 	}
 
 	private static void say(List<Component> tooltip, ChatFormatting colour, String line, Object... args) {
@@ -228,6 +290,7 @@ public class EnergyAcceptorBlockEntity extends ElectricBlockEntity implements IH
 		super.write(tag, clientPacket);
 		draw.write(tag);
 		tag.putDouble("Held", held);
+		tag.putDouble("Store", store.getAmount());
 		if (!clientPacket) {
 			node.saveToNBT(tag);
 			return;
@@ -244,7 +307,9 @@ public class EnergyAcceptorBlockEntity extends ElectricBlockEntity implements IH
 		super.read(tag, clientPacket);
 		draw.read(tag);
 		held = tag.getDouble("Held");
+		shownStore = tag.getDouble("Store");
 		if (!clientPacket) {
+			store.setStored(shownStore);
 			node.loadFromNBT(tag);
 			return;
 		}

@@ -12,7 +12,7 @@ import net.minecraftforge.registries.ForgeRegistries;
  * scenes and its tests names a class of it.
  *
  * <p>With it, its meteorites lie in the moon's craters ({@link SkyStone}, {@link com.mcremix.moon.SkyStoneMeteorite}) and
- * nowhere else, so its crystals and presses wait for the rocket: its villager sells neither ({@link ResearcherTrades}),
+ * nowhere else, so its crystals and photomasks wait for the rocket: its villager sells neither ({@link ResearcherTrades}),
  * and its compass finds the moon's ({@link MeteoriteCompass}). Its parts are made this mod's way (tools/
  * gen_energistics.py), the quest book has a chapter for it ({@link com.mcremix.compat.QuestBook}), and its machines have
  * Ponder scenes ({@link com.mcremix.ponder.EnergisticsPonderPlugin}).

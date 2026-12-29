@@ -2944,6 +2944,8 @@ class NBT:
             return struct.pack('>b', value)
         if kind == 'float':
             return struct.pack('>f', value)
+        if kind == 'byte_array':
+            return struct.pack('>i', len(value)) + struct.pack(f'>{len(value)}b', *value)
         if kind == 'compound':
             out = b''
             for name, (k, v) in value.items():
@@ -2962,7 +2964,7 @@ class NBT:
         return bytes([TAG['compound']]) + cls._str('') + cls.payload('compound', root)
 
 
-TAG = {'byte': 1, 'int': 3, 'long': 4, 'float': 5, 'string': 8, 'list': 9, 'compound': 10}
+TAG = {'byte': 1, 'int': 3, 'long': 4, 'float': 5, 'byte_array': 7, 'string': 8, 'list': 9, 'compound': 10}
 
 
 def structure(size, blocks):

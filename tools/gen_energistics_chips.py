@@ -103,7 +103,7 @@ def masks():
 def crystals():
     pull = {'type': 'esoterra_core:crystal_pulling', 'max_speed': 16, 'processingTime': 1200}
     # gallium and arsenic run together as they melt; the boron oxide floats on them, and the arsenic can't boil out
-    # through it. It melts at 1,238 C, cooler than silicon, so Searing will do
+    # through it. It melts cooler than silicon does, so Searing will do
     E.ours('crystal_pulling/gallium_arsenide_boule', {
         **pull, 'heat': 'searing',
         'ingredients': [E.tag('forge:ingots/gallium'), E.mr('arsenic'), E.mr('boron_oxide'), E.mr('quartz_crucible'),

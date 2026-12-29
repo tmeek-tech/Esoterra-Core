@@ -8,16 +8,13 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "GPR",
-    "AQA",
-    " A "
+    " P ",
+    "AWA",
+    " Q "
   ],
   "key": {
     "A": {
       "tag": "forge:plates/aluminium"
-    },
-    "G": {
-      "tag": "forge:ingots/gallium"
     },
     "P": {
       "item": "ae2:fluix_pearl"
@@ -25,8 +22,8 @@
     "Q": {
       "item": "ae2:quartz_fiber"
     },
-    "R": {
-      "item": "esoterra_core:arsenic"
+    "W": {
+      "item": "esoterra_core:sawn_gallium_arsenide_wafer"
     }
   },
   "result": {

@@ -197,15 +197,17 @@ def acceptor():
     D.item_model('energy_acceptor', {'parent': block('energy_acceptor')})
     D.add_tag('minecraft', 'blocks', 'mineable/pickaxe', [ACCEPTOR])
     D.add_tag('minecraft', 'blocks', 'needs_stone_tool', [ACCEPTOR])
-    # a coil and a diode either side of it, in a steel tank with a window; copper studs to bolt the wires to
-    shaped('energy_acceptor', ['CSC', 'dOd', 'SGS'],
-           {**METAL, 'd': G.item('powergrid:diode'), 'G': ae('quartz_glass')}, mr('energy_acceptor'), write=ours)
+    # what's inside a real one: a coil, a diode either side of it to turn the current one way, and two capacitors to
+    # smooth it; in a steel tank with a window, and copper studs to bolt the wires to
+    shaped('energy_acceptor', ['CSC', 'dOd', 'cGc'],
+           {**METAL, 'd': G.item('powergrid:diode'), 'c': G.item('powergrid:capacitor'), 'G': ae('quartz_glass')},
+           mr('energy_acceptor'), write=ours)
     text = {
         'block.esoterra_core.energy_acceptor': 'Energy Acceptor',
         'block.esoterra_core.energy_acceptor.tooltip.summary': (
             'Where an _ME network_ gets its power. Tie _Power Grid_ wires to the two posts on top, either way round, and '
-            'join the network to any other side. It draws what the network uses, up to _1,000 W_ and _25 A_. A network '
-            'stores next to nothing, so keep a _battery_ on the wires.'),
+            'join the network to any other side. It draws what the network uses, up to _1,000 W_ and _25 A_, and holds '
+            '_4,000 AE_ for sudden loads. For the night, keep a _battery_ on the wires.'),
         'esoterra_core.goggles.energy_acceptor': 'Energy Acceptor:',
         'esoterra_core.goggles.energy_acceptor.alone': 'No network on it: join a cable to any side but the top',
         'esoterra_core.goggles.energy_acceptor.dead': 'No voltage across its posts',
@@ -213,6 +215,11 @@ def acceptor():
         'esoterra_core.goggles.energy_acceptor.taking': 'Drawing %s W at %s V',
         'esoterra_core.goggles.energy_acceptor.short': 'Drawing %s W at %s V: the network wants %s W',
         'esoterra_core.goggles.energy_acceptor.feeding': 'Feeding the network %s AE/t',
+        'esoterra_core.goggles.energy_acceptor.holding': 'Holding %s of %s AE in its capacitors',
+        # the page of Ponder's index that stands in for that mod's guide
+        'esoterra_core.ponder.tag.me_networks': 'Storage Networks',
+        'esoterra_core.ponder.tag.me_networks.description':
+            'Applied Energistics, from a meteorite on the moon to a network that stores, sorts and crafts',
     }
     D.merge_json(G.asset('lang', 'en_us.json'), lambda obj: obj.update(text))
 
@@ -434,10 +441,10 @@ def top():
     """Where the elements are for something: density, distance, and room folded away."""
     # ---- wireless: gallium arsenide, the chip that sends a phone's signal; a lithium battery, and a screen that feels a
     # finger through wires of indium tin oxide, too thin to see
-    air = {'G': tag('forge:ingots/gallium'), 'R': mr('arsenic'), 'P': ae('fluix_pearl'), 'A': METAL['A'],
+    air = {'W': mr('sawn_gallium_arsenide_wafer'), 'P': ae('fluix_pearl'), 'A': METAL['A'],
            'Q': ae('quartz_fiber'), 'F': FLUIX_DUST, 'C': tag('ae2:all_certus_quartz'),
            'E': tag('forge:dusts/ender_pearl')}
-    shaped('network/wireless_part', ['GPR', 'AQA', ' A '], air, ae('wireless_receiver'))
+    shaped('network/wireless_part', [' P ', 'AWA', ' Q '], air, ae('wireless_receiver'))
     shaped('network/wireless_booster', ['FCE', 'AAA'], air, ae('wireless_booster', 2))
     for name in ('wireless_terminal', 'wireless_crafting_terminal'):
         shaped(f'network/{name}', ['IRN', ' T ', ' L '],

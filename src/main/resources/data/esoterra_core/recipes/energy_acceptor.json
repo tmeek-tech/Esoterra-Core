@@ -10,7 +10,7 @@
   "pattern": [
     "CSC",
     "dOd",
-    "SGS"
+    "cGc"
   ],
   "key": {
     "C": {
@@ -24,6 +24,9 @@
     },
     "S": {
       "tag": "forge:plates/steel"
+    },
+    "c": {
+      "item": "powergrid:capacitor"
     },
     "d": {
       "item": "powergrid:diode"
