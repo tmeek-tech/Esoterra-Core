@@ -436,7 +436,7 @@ public class NetworkScenes {
 				.rightClick().withItem(EnergisticsScenes.stack("quantum_entangled_singularity", 1));
 		scene.overlay().showText(110)
 			.attachKeyFrame()
-			.text("Blow up a Singularity with an Ender Pearl beside it and it splits into two, entangled. Each chamber takes one of the pair")
+			.text("Set Tiny TNT off beside a Singularity and an Ender Pearl, and two come back, entangled. Each chamber takes one")
 			.pointAt(util.vector().blockSurface(there, Direction.WEST).add(-1, -0.5, 0))
 			.placeNearTarget();
 		scene.idle(120);

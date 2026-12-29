@@ -18,8 +18,8 @@ import net.minecraft.world.item.ItemStack;
  * one sixteen blocks across, out of the network all at once; networks kept that in Energy Cells, which are gone
  * ({@link Retired}), and without them the smallest room would never go. So the port saves up for itself: while it has a cell
  * to fill and a frame of pylons round a room, it takes what its network can spare until it has the price of that room, and
- * keeps it until it is spent. Folding a room is still a matter of how much power there is, now over time: at the 1,000 W of
- * one Energy Acceptor a room of sixteen takes a minute.
+ * keeps it until it is spent. Folding a room is still a matter of how much power there is, now over time: through one Energy
+ * Acceptor the smallest room takes a few seconds, and one of sixteen two or three minutes.
  */
 public final class SpatialBank {
 	/** What a {@link SpatialIOPortBlockEntity} keeps, added to it by {@code SpatialIOPortBlockEntityMixin}. */
@@ -50,7 +50,9 @@ public final class SpatialBank {
 			double wants = room.requiredPower() - of(port);
 			if (wants <= 0 || port.isRemoved() || !port.getMainNode().isActive() || cell(port).isEmpty())
 				continue;
-			double spare = energy.getStoredPower() - energy.getMaxStoredPower() * LEFT;
+			// what it could take out, as the service's own count of its power only hears of what comes in every 90 ticks
+			double most = energy.getMaxStoredPower(),
+				spare = energy.extractAEPower(most, Actionable.SIMULATE, PowerMultiplier.ONE) - most * LEFT;
 			if (spare <= 0)
 				return;
 			double had = energy.extractAEPower(PowerMultiplier.CONFIG.divide(Math.min(spare,

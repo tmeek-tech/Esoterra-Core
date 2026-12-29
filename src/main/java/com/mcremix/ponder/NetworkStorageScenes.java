@@ -202,9 +202,14 @@ public class NetworkStorageScenes {
 		scene.idle(5);
 		EnergisticsScenes.holds(scene, util, charger, stack("wireless_crafting_terminal", 1));
 		say(scene, 80)
-			.text("It runs down as you use it. A Charger fills it again")
+			.text("It runs down as you use it. A Charger fills it again, and Energy Cards make it last")
 			.pointAt(slot);
 		scene.idle(90);
+		scene.overlay().showControls(util.vector().topOf(charger), Pointing.DOWN, 90).withItem(stack("portable_item_cell_1k", 1));
+		say(scene, 100)
+			.text("A Portable Cell is a storage cell with a screen of its own. It needs charging too, but no network")
+			.pointAt(slot);
+		scene.idle(110);
 		say(scene, 100)
 			.colored(PonderPalette.GREEN)
 			.text("Its reach stops at the edge of the world. To use one on the moon, put an access point at that end of a Quantum Bridge too")

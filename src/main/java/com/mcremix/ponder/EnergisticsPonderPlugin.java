@@ -16,10 +16,11 @@ import net.minecraft.resources.ResourceLocation;
 
 /**
  * Ponder scenes for Applied Energistics, added only in a game that has it. Since 0.166.0 they stand in for that mod's guide
- * book, which is gone: whatever the book had a page on, but for what is only decoration, has a scene here, and Ponder's index
- * a page of its own for them, as the book had its contents. They run from a meteorite to a finished network: {@link
- * EnergisticsScenes}, {@link NetworkScenes}, {@link NetworkPartScenes}, {@link NetworkStorageScenes}, {@link
- * NetworkFarScenes} and {@link NetworkToolScenes}. Their schematics are tools/gen_energistics_ponder.py's.
+ * book, which is gone: whatever the book had a page on, but for decoration, dusts and plain tools, has a scene here (a
+ * GameTest holds them to it), and Ponder's index a page of its own for them, as the book had its contents. They run from a
+ * meteorite to a finished network: {@link EnergisticsScenes}, {@link NetworkScenes}, {@link NetworkPartScenes}, {@link
+ * NetworkStorageScenes}, {@link NetworkFarScenes} and {@link NetworkToolScenes}. Their schematics are
+ * tools/gen_energistics_ponder.py's.
  */
 public class EnergisticsPonderPlugin implements PonderPlugin {
 	/** The index's page for them. Its words are in tools/gen_energistics.py. */
@@ -48,7 +49,8 @@ public class EnergisticsPonderPlugin implements PonderPlugin {
 			"small_quartz_bud", "medium_quartz_bud", "large_quartz_bud", "quartz_cluster", "growth_accelerator",
 			"certus_quartz_dust", "certus_quartz_crystal")
 			.addStoryBoard("energistics/budding", EnergisticsScenes::budding, NETWORKS);
-		of(helper, "charger", "crank", "charged_certus_quartz_crystal", "fluix_crystal", "fluix_dust", "certus_quartz_crystal")
+		of(helper, "charger", "crank", "charged_certus_quartz_crystal", "fluix_crystal", "fluix_dust", "certus_quartz_crystal",
+			"charged_staff", "entropy_manipulator", "matter_cannon", "color_applicator")
 			.addStoryBoard("energistics/charger", EnergisticsScenes::charger, NETWORKS);
 		of(helper, PROCESSORS, "esoterra_core:gallium_arsenide_boule", "esoterra_core:sawn_gallium_arsenide_wafer",
 			"esoterra_core:silicon_carbide_boule", "esoterra_core:sawn_silicon_carbide_wafer")
@@ -84,7 +86,7 @@ public class EnergisticsPonderPlugin implements PonderPlugin {
 		// crafting
 		of(helper, named(name -> name.endsWith("_crafting_storage")), "pattern_provider", "cable_pattern_provider",
 			"molecular_assembler", "pattern_encoding_terminal", "blank_pattern", "crafting_unit", "crafting_accelerator",
-			"crafting_monitor", "crafting_card", "crafting_pattern")
+			"crafting_monitor", "crafting_card", "crafting_pattern", "smithing_table_pattern", "stonecutting_pattern")
 			.addStoryBoard("energistics/autocrafting", NetworkScenes::autocrafting, NETWORKS);
 		of(helper, "pattern_provider", "cable_pattern_provider", "pattern_encoding_terminal", "blank_pattern",
 			"processing_pattern")
@@ -99,8 +101,8 @@ public class EnergisticsPonderPlugin implements PonderPlugin {
 		of(helper, "terminal", "crafting_terminal", "pattern_access_terminal", "pattern_encoding_terminal", "storage_monitor",
 			"conversion_monitor", "view_cell", "monitor", "semi_dark_monitor", "dark_monitor")
 			.addStoryBoard("energistics/terminals", NetworkStorageScenes::terminals, NETWORKS);
-		of(helper, "wireless_access_point", "wireless_booster", "wireless_receiver", "wireless_terminal",
-			"wireless_crafting_terminal")
+		of(helper, named(name -> name.startsWith("portable_item_cell_")), "wireless_access_point", "wireless_booster",
+			"wireless_receiver", "wireless_terminal", "wireless_crafting_terminal", "energy_card")
 			.addStoryBoard("energistics/wireless", NetworkStorageScenes::wireless, NETWORKS);
 
 		// what reaches further
@@ -108,7 +110,7 @@ public class EnergisticsPonderPlugin implements PonderPlugin {
 			.addStoryBoard("energistics/tunnel", NetworkScenes::tunnel, NETWORKS);
 		of(helper, "condenser", "matter_ball", "singularity")
 			.addStoryBoard("energistics/condenser", NetworkFarScenes::condenser, NETWORKS);
-		of(helper, "quantum_ring", "quantum_link", "singularity", "quantum_entangled_singularity")
+		of(helper, "quantum_ring", "quantum_link", "singularity", "quantum_entangled_singularity", "tiny_tnt")
 			.addStoryBoard("energistics/bridge", NetworkScenes::bridge, NETWORKS);
 		of(helper, "spatial_anchor").addStoryBoard("energistics/anchor", NetworkFarScenes::anchor, NETWORKS);
 		of(helper, named(name -> name.startsWith("spatial_storage_cell_") || name.startsWith("spatial_cell_component_")),
