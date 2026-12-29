@@ -14572,3 +14572,7 @@ molten silicon in a graphite crucible ([US9951439](https://patents.justia.com/pa
 ([PMC](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8745874/), [NASA](https://ntrs.nasa.gov/citations/20050192408)), and in electric cars' inverters
 ([Hackaday](https://hackaday.com/2019/11/25/new-silicon-carbide-semiconductors-bring-ev-efficiency-gains)); photomasks of chromium on quartz glass (US 6544894); telephone cable's fifty wires told apart
 by ten colours ([Wikipedia](https://en.wikipedia.org/wiki/25-pair_color_code)); disks changed in a running server ([IBM](https://www.ibm.com/support/pages/node/809572)).
+
+**Checked** on 2026-12-29: `./gradlew assemble`: `esoterra-core-1.20.1-0.166.0.jar`, 17,190,502 bytes, SHA-256
+`5afab311…ed9872f0`. GameTests 1006 of 1006 without Applied Energistics, 1030 with it and FTB Quests, 1038 with it and the companion mods;
+the jar on a real Forge server with that mod and without it; and in a dev client joined to a dev server, with 27 scenes, the chapter and JEI looked at.
