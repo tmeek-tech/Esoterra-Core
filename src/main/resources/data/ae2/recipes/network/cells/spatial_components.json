@@ -1,0 +1,35 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GpG",
+    "PEP",
+    "GiG"
+  ],
+  "key": {
+    "E": {
+      "item": "ae2:engineering_processor"
+    },
+    "G": {
+      "item": "ae2:quartz_glass"
+    },
+    "P": {
+      "item": "ae2:fluix_pearl"
+    },
+    "i": {
+      "item": "esoterra_core:iridium_sponge"
+    },
+    "p": {
+      "tag": "forge:ingots/platinum"
+    }
+  },
+  "result": {
+    "item": "ae2:spatial_cell_component_2"
+  }
+}

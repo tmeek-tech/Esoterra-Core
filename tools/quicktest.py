@@ -22,8 +22,8 @@ Usage (from the repo root or anywhere):
   python3 tools/quicktest.py --files A B      as if A and B had changed (repo-relative paths)
   python3 tools/quicktest.py --tests 'Kiln*' FlintTests.flintKnaps   these (simple class names, Class.method, globs)
   python3 tools/quicktest.py --all            every GameTest (as ./gradlew runGameTestServer)
-Options: --companions / --quests (load the companion mods or FTB Quests, as -Pcompanions and -Pquests do; the plan says
-  when a picked class checks them), --no-gen-check, --warm (keep a Gradle daemon between runs: about 15 s less each;
+Options: --companions / --quests / --ae2 (load the companion mods, FTB Quests or Applied Energistics, as -Pcompanions,
+  -Pquests and -Pae2 do; the plan says when a picked class checks them), --no-gen-check, --warm (keep a Gradle daemon between runs: about 15 s less each;
   ./gradlew --stop ends it), --gradle-arg ARG (repeatable).
 Timing in the cloud (4 cores): two small classes 60 s, KilnTests 92 s, every GameTest 196 s; Gradle and the server's
 start are about 50 s of each, the generator check about 70 s (beside the tests).
@@ -55,6 +55,7 @@ RUN_LOG = ROOT / "build/quicktest/last-run.log"
 BASE_BRANCHES = ("origin/dev", "dev", "origin/main", "main")   # work branches from dev, a fix to a release from main
 COMPANION_CLASSES = {"CompanionTests"}       # their generated checks need -Pcompanions
 QUEST_CLASSES = {"QuestBookTests"}           # FTB Quests itself is only there with -Pquests
+AE2_CLASSES = {"EnergisticsTests"}           # Applied Energistics itself is only there with -Pae2
 
 
 def say(*a):
@@ -337,6 +338,8 @@ def run_gametests(patterns, args):
         cmd.append("-Pcompanions")
     if args.quests:
         cmd.append("-Pquests")
+    if args.ae2:
+        cmd.append("-Pae2")
     if args.warm:
         cmd.append("--daemon")
     cmd += args.gradle_arg
@@ -370,6 +373,7 @@ def main(argv=None):
     ap.add_argument("--all", action="store_true", help="every GameTest")
     ap.add_argument("--companions", action="store_true", help="load the companion mods too (-Pcompanions)")
     ap.add_argument("--quests", action="store_true", help="load FTB Quests too (-Pquests)")
+    ap.add_argument("--ae2", action="store_true", help="load Applied Energistics too (-Pae2)")
     ap.add_argument("--no-gen-check", action="store_true", help="skip the generator check")
     ap.add_argument("--warm", action="store_true", help="keep a Gradle daemon for the next run (./gradlew --stop ends it)")
     ap.add_argument("--gradle-arg", action="append", default=[], metavar="ARG", help="pass ARG to Gradle")
@@ -427,6 +431,8 @@ def main(argv=None):
             say("CompanionTests checks the companion mods only when they are loaded: --companions loads them.")
         if picked & QUEST_CLASSES and not args.quests:
             say("QuestBookTests checks the book against FTB Quests only with --quests.")
+        if picked & AE2_CLASSES and not args.ae2:
+            say("EnergisticsTests checks Applied Energistics' recipes and meteorites only with --ae2.")
         build = [f for f in changed if f in ("build.gradle", "settings.gradle") or f.startswith("gradle/")]
         if build:
             say(f"Note: the build changed ({', '.join(build)}); a dependency change can touch any test: --all.")

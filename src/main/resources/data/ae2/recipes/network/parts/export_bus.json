@@ -1,0 +1,28 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "AMA",
+    " p "
+  ],
+  "key": {
+    "A": {
+      "tag": "forge:plates/aluminium"
+    },
+    "M": {
+      "item": "ae2:formation_core"
+    },
+    "p": {
+      "item": "minecraft:piston"
+    }
+  },
+  "result": {
+    "item": "ae2:export_bus"
+  }
+}

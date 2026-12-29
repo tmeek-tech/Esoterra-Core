@@ -80,6 +80,10 @@ otherwise than in a game without them, so the quests about them say so: Chapter.
 quest with caves_only is in that book alone. The chapters that differ go into with_element_caves/, and the mod installs the
 book for the game it is in (compat/QuestBook). A quest keeps its id in both, so progress carries over from one to the
 other.
+
+0.165.0 (Taran, 2026-12-29: "Can you add Applied Energistics to the modpack? Add quests for it to the quest book"): that mod
+is optional too, so a chapter with energistics=True is in the book only where it is. It goes into with_energistics/, to be
+added to either book, and no other chapter's quests may lean on its.
 """
 
 import hashlib
@@ -89,6 +93,7 @@ import sys
 
 OUT = os.path.join('src', 'main', 'resources', 'esoterra_core_questbook')
 CAVES = 'with_element_caves'  # the folder of what the book has instead with Esoterra: Depths' caves (QuestBook.CAVES)
+ENERGISTICS = 'with_energistics'  # and of what it has besides with Applied Energistics (QuestBook.ENERGISTICS)
 SPACING = 1.75  # grid units between neighbouring quests
 
 HEAT = {
@@ -179,9 +184,11 @@ CHAPTERS = []
 
 
 class Chapter:
-	def __init__(self, key, title, subtitle, icon, side=False, spacing=SPACING):
+	def __init__(self, key, title, subtitle, icon, side=False, spacing=SPACING, energistics=False):
+		"""energistics: only in the book of a game with Applied Energistics (0.165.0)."""
 		self.key, self.title, self.subtitle, self.icon, self.side = key, title, subtitle, icon, side
 		self.spacing = spacing
+		self.energistics = energistics
 		self.quests = []
 		self.images = []
 		CHAPTERS.append(self)
@@ -2394,6 +2401,198 @@ c.q('iridium', 6, 0.5, 'Iridium', 'What the fire leaves', [
 	"meteorites are bits of smaller worlds' cores, broken open, so they still hold theirs.",
 ], [item('esoterra_core:iridium_sponge')], deps=['osmium'])
 
+# ---------------------------------------------------------------- Applied Energistics
+# (0.165.0) only in the book of a game with that mod. One chain out of the sky stone boulders in the moon's craters: their
+# crystals along the top make the cable and the power, their presses along the bottom the chips, and the two meet in the
+# first network. What it can grow into fans out from there, the bigger cells along the top each on the element that did the
+# same for real storage, up to the bridge that puts Earth and the moon on one network. The mod's own words for its things
+# stay (drive, cell, channel), and what its tooltips and guide say is left to them
+c = Chapter('energistics', 'Applied Energistics', 'Everything you own, behind one screen', 'ae2:controller',
+	energistics=True)
+c.q('sky_stone', 0, 0, 'Sky Stone', 'A boulder, split open', [
+	"Iron isn't all that lands on the moon: of every twenty meteorites seen to fall on Earth, nineteen are stone. Some of "
+	"the bigger craters hold a black boulder that broke in two as it struck. Nothing like it has ever come down on "
+	"Earth, so everything in this chapter starts up there.",
+	"@Ponder: sky stone.",
+], [item('ae2:sky_stone_block')], deps=['moon:meteorites'])
+c.q('certus', 1, 0, 'Certus Quartz', 'Grown in the dark', [
+	"The boulder was hollow, and certus quartz lines the inside. A crystal that only comes from space isn't so odd: "
+	"the first natural quasicrystal, whose pattern never repeats, turned up in 2009 in a rock that proved to be a "
+	"meteorite.",
+	"Take the crystals and leave the budding blocks they grow on. More come back, slowly, but a pickaxe spoils the "
+	"block.",
+], [item('ae2:certus_quartz_crystal')], deps=['sky_stone'])
+c.q('grown', 1, -1, 'Grown at Home', 'One trip is enough', [
+	"In the Second World War submarines cut America off from Brazil's quartz, and every radio needed a slice, so "
+	"chemists learned to grow it: scrap quartz dissolves in hot caustic soda and settles again on a seed crystal, less "
+	"than a millimetre a day.",
+	"Nether quartz dissolves into water glass the same way. Run that through a {Hot} Steel Furnace with a certus "
+	"crystal in it and more certus grows on the seed, giving most of the caustic soda back.",
+	"@Ponder: a Certus Quartz Crystal.",
+], [item('esoterra_core:water_glass_bucket'), item('ae2:certus_quartz_crystal', 64)],
+	deps=['certus', 'glass_lab:caustic', 'steel:steel_furnace'])
+c.q('charger', 2, 0, 'The Charger', 'Quartz that holds a charge', [
+	"Squeeze quartz and it makes a voltage, as Marie Curie's future husband and his brother found in 1880. Put a "
+	"voltage on it and it flexes, which is how a watch keeps time: a sliver of quartz in it shivers 32,768 times a "
+	"second.",
+	"Certus goes one better and keeps the charge. The Charger runs on Power Grid through a Device Connector, or on a "
+	"crank and some patience.",
+	"@Ponder: the Charger.",
+], [item('ae2:charged_certus_quartz_crystal')], deps=['certus', 'steel:steel', 'electricity:coils'])
+c.q('compass', 2, -1, 'The Meteorite Compass', 'It forgets north', [
+	"Leave a compass in the Charger and it points to the nearest Mysterious Cube instead of north. There are none on "
+	"Earth, so down here it only spins. Up there it knows the ground somebody has been near, so keep walking.",
+], [item('ae2:meteorite_compass')], deps=['charger'], optional=True)
+c.q('fluix', 3, 0, 'Fluix', 'Three things in a puddle', [
+	"Charged certus, nether quartz and redstone thrown into water together come out as fluix, the purple crystal that "
+	"every cable here is made with. A mixer will do it by the basin.",
+	"Do it on Earth. On the moon the puddle boils away first.",
+], [item('ae2:fluix_crystal')], deps=['charger'])
+c.q('quartz_glass', 3, -1, 'Quartz Glass', 'Nothing in it but quartz', [
+	"Soda and lime are what let window glass melt so easily. Quartz with nothing added wants {Blazing} heat, or an "
+	"arc.",
+	"It keeps what you write in it, too, so storage cells are cased in it. In 2019 the whole of Superman, the 1978 "
+	"film, was written into a piece the size of a drinks coaster, to last for centuries.",
+], [item('ae2:quartz_glass')], deps=['steel:blazing'])
+c.q('fibre', 4, 0, 'Quartz Fibre', 'Light on a wire', [
+	"A Coil Winder draws quartz glass out into fibre, and fluix turns fibre into network cable.",
+	"A little germanium in the core keeps the light from leaking out, so the same glass goes twice as far. The cables "
+	"under the oceans are made that way: after fifteen kilometres, half the light is still in them.",
+], [item('ae2:quartz_fiber'), item('ae2:fluix_glass_cable')],
+	deps=['quartz_glass', 'fluix', 'electricity:power_grid'])
+c.q('growth', 4, -1, 'Budding Quartz', 'Or let it grow by itself', [
+	"A block of certus dropped into water with a charged crystal starts to bud. Buds take their time, until Growth "
+	"Accelerators stand round the block.",
+	"Each one wears it out a little, and in the end it's plain certus again, to be charged and dropped back in. Only "
+	"the flawless ones in the boulders last for ever, and no pickaxe brings one home.",
+], [item('ae2:growth_accelerator')], deps=['fibre'], optional=True)
+c.q('cube', 1, 1, 'The Mysterious Cube', 'Nobody grew this', [
+	"The boulder formed round something somebody made. Break it and four presses fall out, the stamps every circuit in "
+	"this chapter is struck with.",
+	"One set will do for good: a press stamps copies of itself into steel.",
+], [item('ae2:silicon_press'), item('ae2:logic_processor_press'), item('ae2:calculation_processor_press'),
+	item('ae2:engineering_processor_press')], deps=['sky_stone'])
+c.q('inscriber', 2, 1, 'The Inscriber', 'What the presses go in', [
+	"It strikes whatever lies between its presses, on power or on a crank. With no press in it, it grinds crystals to "
+	"dust, which a good deal of this asks for.",
+	"@Ponder: the Inscriber.",
+], [item('ae2:inscriber')], deps=['cube', 'steel:steel', 'electricity:coils'])
+c.q('circuits', 3, 1, 'Printed Circuits', 'Gold, certus and diamond', [
+	"Three presses strike three circuits, each out of what its job needs. Gold carries signals and never tarnishes. "
+	"Certus keeps time, as the quartz in every computer does. Diamond draws the heat off, five times better than "
+	"copper.",
+], [item('ae2:printed_logic_processor'), item('ae2:printed_calculation_processor'),
+	item('ae2:printed_engineering_processor')], deps=['inscriber'])
+c.q('processors', 4, 1, 'Processors', 'The thinking part', [
+	"The fourth press frames an etched die, so the silicon is your own. Solder a circuit onto it and that's a "
+	"processor: a logic one to sort, a calculation one to count, an engineering one to run machines.",
+], [item('ae2:logic_processor'), item('ae2:calculation_processor'), item('ae2:engineering_processor')],
+	deps=['circuits', 'electricity:etched', 'electricity:dies', 'electricity:solder'])
+c.q('cannon', 5, 1, 'The Matter Cannon', 'It fires nuggets', [
+	"Coils throw a metal nugget at whatever you point them at, and its weight does the rest, as in the tungsten and "
+	"uranium darts that go through armour. So read down the periodic table: the heavier the atom, the harder it hits.",
+	"It loads like a storage cell, in an ME Chest.",
+], [item('ae2:matter_cannon')], deps=['processors'], optional=True)
+c.q('power', 5, 0, 'Power for It', 'Volts in, network on', [
+	"An Energy Acceptor is where a network drinks. Put a Device Connector on it and wire that to Power Grid. The higher "
+	"the voltage, the more gets through, so step it up.",
+	"Energy Cells anywhere on the cable keep the lights on when the generator stops.",
+], [item('ae2:energy_acceptor'), item('powergrid:device_connector')],
+	deps=['fibre', 'electricity:generator', 'electricity:dies'])
+c.q('network', 6, 0, 'One Screen for Everything', 'Your first network', [
+	"A drive with a cell in it, a terminal and power, all on one cable, and that's a network. The terminal lists "
+	"everything in every cell and finds it by name.",
+	"A cell runs out of kinds before it runs out of room: 63 different things and no more, whatever its size. A chest "
+	"of odds and ends fills one sooner than a hill of cobblestone.",
+	"@Ponder: the ME Drive.",
+], [item('ae2:drive'), item('ae2:item_storage_cell_1k'), item('ae2:terminal')],
+	deps=['power', 'processors', 'aluminium:aluminium'], **MILESTONE)
+c.q('fluid_cells', 6, -1, 'Fluids on File', 'Nothing in it is hot', [
+	"A fluid cell takes any fluid at all, and a thing on file has no temperature: molten steel, liquid nitrogen and "
+	"hydrofluoric acid can share a shelf. What no pipe will carry can cross the base this way.",
+], [item('ae2:fluid_storage_cell_1k')], deps=['network'])
+c.q('cells_16k', 7, -1, 'Melted, Not Magnetised', 'Germanium, antimony and tellurium', [
+	"Three cells' insides make the next one's, four times the size. Past the second, each also wants what took real "
+	"storage that far.",
+	"Here it's the film in a rewritable disc. A laser melts a spot of it in billionths of a second, and the spot "
+	"freezes dull or shiny, which reads as a nought or a one.",
+], [item('ae2:item_storage_cell_16k')],
+	deps=['network', 'acids:germanium', 'hearth:antimony', 'glass_lab:tellurium'])
+c.q('cells_64k', 8, -1, 'Pixie Dust', 'Three atoms thick', [
+	"In 2001 a layer of ruthenium three atoms thick let a hard disk hold four times as much. It makes the magnetic "
+	"layers above and below it pull opposite ways, so they stay put when they're smaller. The engineers called it "
+	"pixie dust, and it does the same for a cell.",
+], [item('ae2:item_storage_cell_64k')], deps=['cells_16k', 'acids:residue'])
+c.q('cells_256k', 9, -1, 'Hafnium', 'Five atoms was too thin', [
+	"By 2007 the insulation inside a chip's transistors was five atoms thick, and current leaked straight through it. "
+	"Hafnium oxide does the same job in a thicker layer, and chips went on shrinking. It goes into the biggest cell "
+	"there is.",
+], [item('ae2:item_storage_cell_256k')], deps=['cells_64k', 'rare_earths:hafnium'])
+c.q('singularity', 9, 0, 'A Singularity', 'A quarter of a million of anything', [
+	"Squeeze the Earth to the size of a marble and it becomes a black hole. A Matter Condenser settles for 256,000 of "
+	"whatever you can spare, with a 64k cell's insides to hold it together until it's done.",
+	"Blow one up beside an ender pearl and two come back, each knowing what the other is up to.",
+], [item('ae2:quantum_entangled_singularity')], deps=['cells_64k'])
+c.q('channels', 7, 0, 'Eight to a Cable', 'And a controller for more', [
+	"Most things on a network take a channel each, and a cable carries eight. Without an ME Controller, eight is all "
+	"the network gets.",
+	"Each face of a controller feeds thirty-two more down a dense cable. Smart cable lights up to show how many are "
+	"taken.",
+	"@Ponder: the ME Controller.",
+], [item('ae2:controller'), item('ae2:fluix_smart_cable')], deps=['network', 'steel:pvc'])
+c.q('tunnels', 8, 0, 'In Here, Out There', 'Tunnels through a cable', [
+	"What goes into one end of a P2P Tunnel comes out of the other, wherever on the network that is. A new one carries "
+	"channels, thirty-two of them through a cable that holds eight.",
+	"Touch it with a pipe, a funnel, a torch or a Device Connector and it carries fluids, items, light or power "
+	"instead.",
+	"@Ponder: the tunnel.",
+], [item('ae2:me_p2p_tunnel')], deps=['channels'], optional=True)
+c.q('bridge', 10, 0, 'The Quantum Bridge', 'Earth and the moon on one network', [
+	"In 2009 the state of one ytterbium atom was carried to another a metre away, with nothing but light passed between "
+	"them. By 2017 it had been done from the ground to a satellite, 1,400 km off.",
+	"Yours goes further. Build a ring at each end, give each one half of an entangled pair, and the moon base has the "
+	"whole of your storage. Both ends have to stay loaded, by you or by a Spatial Anchor.",
+	"@Ponder: the ME Quantum Ring.",
+], [item('ae2:quantum_ring'), item('ae2:quantum_link')],
+	deps=['singularity', 'rare_earths:distilled', 'accelerator:nbti', 'aluminium:titanium'], **MILESTONE)
+c.q('spatial', 7, -2, 'Spatial Storage', 'Cut out a piece of the world', [
+	"Pylons mark out a box, and a Spatial IO Port swaps everything in it, walls, machines and you, for whatever the "
+	"cell held.",
+	"Cutting space takes a good ruler, so each size of cell holds what the metre has been: a bar of platinum and "
+	"iridium from 1889, waves of krypton's orange light from 1960, and since 1983 how far light gets in a slice of a "
+	"second, which caesium keeps.",
+], [item('ae2:spatial_io_port'), item('ae2:spatial_storage_cell_2')],
+	deps=['network', 'acids:pure_platinum', 'moon:iridium', 'aluminium:titanium'], optional=True)
+c.q('buses', 6, 1, 'In, Out and On File', 'Import, export and storage buses', [
+	"An import bus pulls things out of whatever it touches, and an export bus pushes them in. A storage bus moves "
+	"nothing: the vault, chest or tank behind it shows up on the terminal as if it were a cell.",
+	"@Ponder: any of the three.",
+], [item('ae2:import_bus'), item('ae2:export_bus'), item('ae2:storage_bus')], deps=['network'])
+c.q('crafting_terminal', 7, 1, 'The Crafting Terminal', 'A workbench that restocks itself', [
+	"A terminal with a crafting grid. What you use up, it puts back out of storage.",
+], [item('ae2:crafting_terminal')], deps=['network'])
+c.q('autocraft', 8, 1, 'It Makes Itself', 'Patterns, providers and a CPU', [
+	"By 1805 silk looms read their patterns off punched cards, and America counted its 1890 census the same way. Blank "
+	"Patterns are your cards. Write a recipe on one, put it in a Pattern Provider against a Molecular Assembler, and "
+	"ask the terminal for one.",
+	"The Crafting CPU works out what has to be made first. The bigger its storage, the bigger the job it can keep in "
+	"its head.",
+	"@Ponder: the ME Pattern Provider.",
+], [item('ae2:pattern_encoding_terminal'), item('ae2:pattern_provider'), item('ae2:molecular_assembler'),
+	item('ae2:1k_crafting_storage')], deps=['crafting_terminal'], **MILESTONE)
+c.q('machines', 9, 1, 'Any Machine at All', 'Hand it to Create', [
+	"A processing pattern says what goes out and what should come back, and nothing about how. So the provider can "
+	"stand against a basin under a mixer, a belt to a row of presses or a Steel Furnace. As long as the result comes "
+	"back to it, the network never asks.",
+], [item('ae2:processing_pattern')], deps=['autocraft'])
+c.q('wireless', 7, 2, 'A Terminal in Your Pocket', 'Gallium arsenide and a touch of indium', [
+	"A phone talks to its mast through a chip of gallium arsenide, which electrons cross six times faster than silicon, "
+	"and feels your finger through wires of indium tin oxide, clear as glass. An access point and a terminal to carry "
+	"are made of the same, with a lithium cell.",
+	"Put the terminal in the access point once, and they know each other.",
+], [item('ae2:wireless_access_point'), item('ae2:wireless_terminal')],
+	deps=['network', 'aluminium:gallium', 'glass_lab:arsenic', 'acids:indium', 'pegmatites:cell'])
+
 # ---------------------------------------------------------------- 17. Decor, Dyes and Off-Roading
 # Taran, 0.94.0: decor, dyes and off-roaders in one chapter. Decor along the top, the dyes (earth colours, then the
 # coal tar dyes) on the left, the off-roader on the right.
@@ -3100,6 +3299,10 @@ def snbt(v, indent=0):
 	raise TypeError(type(v))
 
 
+# the chapters only a game with Applied Energistics has (0.165.0)
+ONLY_ENERGISTICS = [ch.key for ch in CHAPTERS if ch.energistics]
+
+
 def told(chapter, caves):
 	"""A chapter's quests as the book for a game with the element caves, or the one without, has them."""
 	return [{**q, **(q['caves'] or {})} if caves else q for q in chapter.quests if caves or not q['caves_only']]
@@ -3201,6 +3404,8 @@ def build(caves=False):
 				full = d if ':' in d else ch.key + ':' + d
 				if full not in quest_ids:
 					raise SystemExit('%s depends on unknown %s' % (key, full))
+				if full.split(':')[0] in ONLY_ENERGISTICS and not ch.energistics:
+					raise SystemExit("%s depends on %s, which isn't in every game" % (key, full))
 				deps.append(quest_ids[full])
 			tasks = []
 			for i, t in enumerate(q['tasks']):
@@ -3256,17 +3461,25 @@ def written(files):
 
 
 def main():
-	book, version = written(build())
-	caves_book, caves_version = written(build(caves=True))
-	if set(book) != set(caves_book):
+	files, caves_files = build(), build(caves=True)
+	if set(files) != set(caves_files):
 		raise SystemExit('the two books should have the same chapters')
-	instead = {CAVES + '/' + name: body for name, body in caves_book.items() if body != book[name]}
-	for folder in ('chapters', CAVES + '/chapters'):
+	# Applied Energistics' chapters go into a folder of their own, to be added to either book
+	more = {name: files.pop(name) for name in ['chapters/%s.snbt' % key for key in ONLY_ENERGISTICS]}
+	if more != {name: caves_files.pop(name) for name in more}:
+		raise SystemExit("a chapter of Applied Energistics' can't say anything else where there are element caves")
+	book, version = written(files)
+	caves_book, _ = written(caves_files)
+	caves_book, caves_version = written({name: caves_files[name] for name, body in caves_book.items() if body != book[name]})
+	more, more_version = written(more)
+	folders = {CAVES: caves_book, ENERGISTICS: more}
+	everything = {**book, **{folder + '/' + name: body for folder, had in folders.items() for name, body in had.items()}}
+	for folder in ('chapters', CAVES + '/chapters', ENERGISTICS + '/chapters'):
 		os.makedirs(os.path.join(OUT, folder), exist_ok=True)
 		for name in os.listdir(os.path.join(OUT, folder)):
-			if folder + '/' + name not in {**book, **instead}:
+			if folder + '/' + name not in everything:
 				os.remove(os.path.join(OUT, folder, name))
-	for name, body in {**book, **instead}.items():
+	for name, body in everything.items():
 		with open(os.path.join(OUT, name), 'w', encoding='utf-8', newline='\n') as f:
 			f.write(body)
 	with open(os.path.join(OUT, 'index.txt'), 'w', encoding='utf-8', newline='\n') as f:
@@ -3276,11 +3489,18 @@ def main():
 			f.write(name + '\n')
 		f.write("# where Esoterra: Depths' caves of single elements are, these in the place of those of the same names\n")
 		f.write(CAVES + ' ' + caves_version + '\n')
-		for name in sorted(instead):
-			f.write(name + '\n')
-	for caves, v in ((False, version), (True, caves_version)):
-		print('%d chapters, %d quests, book %s%s' % (len(CHAPTERS), sum(len(told(ch, caves)) for ch in CHAPTERS), v,
-			' with the element caves, %d chapters its own' % len(instead) if caves else ''))
+		for name in sorted(caves_book):
+			f.write(CAVES + '/' + name + '\n')
+		f.write('# and where Applied Energistics is, these as well\n')
+		f.write(ENERGISTICS + ' ' + more_version + '\n')
+		for name in sorted(more):
+			f.write(ENERGISTICS + '/' + name + '\n')
+	plain = [ch for ch in CHAPTERS if not ch.energistics]
+	for caves in (False, True):
+		print('%d chapters, %d quests%s' % (len(plain), sum(len(told(ch, caves)) for ch in plain),
+			' with the element caves, %d chapters its own' % len(caves_book) if caves else ''))
+	print('and with Applied Energistics %s' % ', '.join(
+		'%s, %d quests' % (ch.title, len(ch.quests)) for ch in CHAPTERS if ch.energistics))
 
 
 if __name__ == '__main__':

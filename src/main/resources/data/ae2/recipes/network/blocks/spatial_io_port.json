@@ -1,0 +1,35 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ggg",
+    "WOW",
+    "TET"
+  ],
+  "key": {
+    "E": {
+      "item": "ae2:engineering_processor"
+    },
+    "O": {
+      "item": "ae2:io_port"
+    },
+    "T": {
+      "tag": "forge:plates/titanium"
+    },
+    "W": {
+      "item": "ae2:fluix_glass_cable"
+    },
+    "g": {
+      "tag": "forge:glass"
+    }
+  },
+  "result": {
+    "item": "ae2:spatial_io_port"
+  }
+}

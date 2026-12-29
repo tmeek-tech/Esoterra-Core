@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "create:fluid_pipe",
+    "esoterra_core:iron_fluid_pipe",
+    "esoterra_core:steel_fluid_pipe",
+    "esoterra_core:brass_fluid_pipe",
+    "esoterra_core:aluminium_fluid_pipe",
+    "esoterra_core:nickel_fluid_pipe",
+    "esoterra_core:pvc_pipe"
+  ]
+}

@@ -19,7 +19,18 @@
     "create:rose_quartz_block",
     "create:rose_quartz_tiles",
     "create:small_rose_quartz_tiles",
-    "esoterra_core:quartz_crucible"
+    "esoterra_core:quartz_crucible",
+    "ae2:certus_quartz_crystal",
+    "ae2:charged_certus_quartz_crystal",
+    "ae2:certus_quartz_dust",
+    "ae2:quartz_block",
+    "ae2:cut_quartz_block",
+    "ae2:smooth_quartz_block",
+    "ae2:quartz_bricks",
+    "ae2:chiseled_quartz_block",
+    "ae2:quartz_pillar",
+    "ae2:quartz_glass",
+    "ae2:quartz_fiber"
   ],
   "atoms": [
     {

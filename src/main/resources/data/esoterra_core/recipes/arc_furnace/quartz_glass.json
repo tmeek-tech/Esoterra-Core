@@ -1,0 +1,21 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "esoterra_core:arc_furnace",
+  "energy": 16000,
+  "ingredients": [
+    {
+      "item": "ae2:quartz_block"
+    }
+  ],
+  "results": [
+    {
+      "item": "ae2:quartz_glass",
+      "count": 4
+    }
+  ]
+}

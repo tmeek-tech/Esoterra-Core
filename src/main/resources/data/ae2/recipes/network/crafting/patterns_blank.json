@@ -1,0 +1,29 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GQG",
+    "AAA"
+  ],
+  "key": {
+    "A": {
+      "tag": "forge:plates/aluminium"
+    },
+    "G": {
+      "item": "ae2:quartz_glass"
+    },
+    "Q": {
+      "tag": "ae2:all_certus_quartz"
+    }
+  },
+  "result": {
+    "item": "ae2:blank_pattern",
+    "count": 2
+  }
+}

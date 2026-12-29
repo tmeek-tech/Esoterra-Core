@@ -1,0 +1,38 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TPT",
+    "cGc",
+    "gca"
+  ],
+  "key": {
+    "G": {
+      "item": "ae2:quartz_glass"
+    },
+    "P": {
+      "item": "ae2:calculation_processor"
+    },
+    "T": {
+      "item": "esoterra_core:tellurium"
+    },
+    "a": {
+      "tag": "forge:ingots/antimony"
+    },
+    "c": {
+      "item": "ae2:cell_component_4k"
+    },
+    "g": {
+      "item": "esoterra_core:germanium"
+    }
+  },
+  "result": {
+    "item": "ae2:cell_component_16k"
+  }
+}

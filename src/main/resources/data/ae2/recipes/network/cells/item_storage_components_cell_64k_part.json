@@ -1,0 +1,32 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WPW",
+    "cRc",
+    "WcW"
+  ],
+  "key": {
+    "P": {
+      "item": "ae2:calculation_processor"
+    },
+    "R": {
+      "item": "esoterra_core:ruthenium_powder"
+    },
+    "W": {
+      "tag": "forge:wires/gold"
+    },
+    "c": {
+      "item": "ae2:cell_component_16k"
+    }
+  },
+  "result": {
+    "item": "ae2:cell_component_64k"
+  }
+}

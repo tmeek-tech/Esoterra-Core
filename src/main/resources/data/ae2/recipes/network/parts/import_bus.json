@@ -1,0 +1,28 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " N ",
+    "ApA"
+  ],
+  "key": {
+    "A": {
+      "tag": "forge:plates/aluminium"
+    },
+    "N": {
+      "item": "ae2:annihilation_core"
+    },
+    "p": {
+      "item": "minecraft:sticky_piston"
+    }
+  },
+  "result": {
+    "item": "ae2:import_bus"
+  }
+}

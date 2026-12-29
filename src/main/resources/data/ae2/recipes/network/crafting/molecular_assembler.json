@@ -1,0 +1,35 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SGS",
+    "NmM",
+    "SGS"
+  ],
+  "key": {
+    "G": {
+      "item": "ae2:quartz_glass"
+    },
+    "M": {
+      "item": "ae2:formation_core"
+    },
+    "N": {
+      "item": "ae2:annihilation_core"
+    },
+    "S": {
+      "tag": "forge:plates/steel"
+    },
+    "m": {
+      "item": "create:mechanical_crafter"
+    }
+  },
+  "result": {
+    "item": "ae2:molecular_assembler"
+  }
+}

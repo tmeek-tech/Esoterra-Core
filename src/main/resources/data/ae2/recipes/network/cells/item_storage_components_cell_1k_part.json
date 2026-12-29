@@ -1,0 +1,29 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WQW",
+    "QLQ",
+    "WQW"
+  ],
+  "key": {
+    "L": {
+      "item": "ae2:logic_processor"
+    },
+    "Q": {
+      "tag": "ae2:all_certus_quartz"
+    },
+    "W": {
+      "tag": "forge:wires/gold"
+    }
+  },
+  "result": {
+    "item": "ae2:cell_component_1k"
+  }
+}

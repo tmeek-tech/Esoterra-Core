@@ -1,0 +1,32 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GkG",
+    "aEa",
+    "GkG"
+  ],
+  "key": {
+    "E": {
+      "item": "ae2:engineering_processor"
+    },
+    "G": {
+      "item": "ae2:quartz_glass"
+    },
+    "a": {
+      "item": "ae2:spatial_cell_component_2"
+    },
+    "k": {
+      "item": "esoterra_core:krypton_ampoule"
+    }
+  },
+  "result": {
+    "item": "ae2:spatial_cell_component_16"
+  }
+}

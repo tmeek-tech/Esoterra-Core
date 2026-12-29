@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "create:andesite_funnel",
+    "create:brass_funnel",
+    "create:chute",
+    "create:smart_chute"
+  ]
+}

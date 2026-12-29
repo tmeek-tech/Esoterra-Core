@@ -1,0 +1,33 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GB ",
+    "OPB",
+    "GB "
+  ],
+  "key": {
+    "B": {
+      "item": "esoterra_core:bakelite"
+    },
+    "G": {
+      "tag": "forge:plates/gold"
+    },
+    "O": {
+      "tag": "forge:wires/solder"
+    },
+    "P": {
+      "item": "ae2:calculation_processor"
+    }
+  },
+  "result": {
+    "item": "ae2:basic_card",
+    "count": 2
+  }
+}

@@ -8,13 +8,16 @@ import java.nio.file.Path;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.HexFormat;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.stream.Stream;
 
 import com.mcremix.McRemix;
+import com.mcremix.energistics.Energistics;
 import com.mcremix.ores.ElementCaves;
 
 import net.minecraftforge.fml.ModList;
@@ -32,16 +35,20 @@ import net.minecraftforge.fml.loading.FMLPaths;
  * that came with a modpack (no marker) or one whose marker was deleted. Quest ids come from fixed keys in the
  * generator, so progress carries over when the book is replaced.
  * <p>
- * There are two books since 0.161.0: where Esoterra: Depths' caves of single elements are ({@link ElementCaves}), some
- * elements are found and worked otherwise, and the chapters about them, in the folder {@value #CAVES}, take the places of
- * those of the same names. Each book has a version of its own, so adding that mod to a game, or taking it out, brings the
- * other book as an update does.
+ * The book is not the same in every game. Where Esoterra: Depths' caves of single elements are ({@link ElementCaves},
+ * 0.161.0), some elements are found and worked otherwise, and the chapters about them, in the folder {@value #CAVES}, take
+ * the places of those of the same names. Where Applied Energistics is ({@link Energistics}, 0.165.0) it has a chapter
+ * more, in {@value #ENERGISTICS}. Each folder has a version of its own that is added to the book's, so adding one of those
+ * mods to a game, or taking it out, brings the other book as an update does.
  */
 public final class QuestBook {
 	static final String RESOURCES = "/esoterra_core_questbook/";
 	static final String INDEX = "index.txt";
-	/** The folder of the files a game with the element caves has instead, and, in the index, the word before their version. */
-	static final String CAVES = "with_element_caves";
+	/**
+	 * The folders of the files a game with the element caves has instead, and one with Applied Energistics has besides. In
+	 * the index a folder's version follows its name.
+	 */
+	public static final String CAVES = "with_element_caves", ENERGISTICS = "with_energistics";
 	public static final String MARKER = "esoterra_core_book.txt";
 	/** The marker's name before 0.95.0, when the mod's id was mcremix: such a book is taken as this mod's own. */
 	public static final String OLD_MARKER = "mcremix_book.txt";
@@ -67,7 +74,7 @@ public final class QuestBook {
 			return;
 		Path folder = FMLPaths.CONFIGDIR.get().resolve("ftbquests").resolve("quests");
 		try {
-			switch (install(folder, QuestBook::resource, ElementCaves.there())) {
+			switch (install(folder, QuestBook::resource, here())) {
 				case INSTALLED -> McRemix.LOGGER.info("Installed the Esoterra: Core quest book in {}", folder);
 				case UPDATED -> McRemix.LOGGER.info("Updated the Esoterra: Core quest book in {}", folder);
 				case KEPT_CHANGED -> McRemix.LOGGER.info("The quest book in {} was changed after Esoterra: Core "
@@ -80,6 +87,16 @@ public final class QuestBook {
 		} catch (IOException | RuntimeException e) {
 			McRemix.LOGGER.error("Could not install the Esoterra: Core quest book in {}", folder, e);
 		}
+	}
+
+	/** Which of the folders the book for this game has the files of. */
+	public static Set<String> here() {
+		Set<String> with = new HashSet<>();
+		if (ElementCaves.there())
+			with.add(CAVES);
+		if (Energistics.there())
+			with.add(ENERGISTICS);
+		return with;
 	}
 
 	/** Reads one of the book's files from the mod jar, by its path in the book folder. */
@@ -96,11 +113,11 @@ public final class QuestBook {
 	}
 
 	/**
-	 * Installs or updates the book in {@code folder} from {@code source}, as the class comment says: the one for a game with
-	 * the element caves, or the one without.
+	 * Installs or updates the book in {@code folder} from {@code source}, as the class comment says: the one with the files
+	 * of these of its folders ({@link #here}).
 	 */
-	public static Result install(Path folder, Source source, boolean caves) throws IOException {
-		Book book = Book.read(source, caves);
+	public static Result install(Path folder, Source source, Set<String> with) throws IOException {
+		Book book = Book.read(source, with);
 		Path marker = folder.resolve(MARKER);
 		Path oldMarker = folder.resolve(OLD_MARKER);
 		if (!Files.exists(marker) && Files.isRegularFile(oldMarker))
@@ -126,23 +143,26 @@ public final class QuestBook {
 
 	/** The book's files, by their paths in the book folder, and its version. */
 	public record Book(String version, Map<String, byte[]> files) {
-		/** The book for a game with the element caves, or the one without. */
-		public static Book read(Source source, boolean caves) throws IOException {
+		/** The book with the files of these of its folders. */
+		public static Book read(Source source, Set<String> with) throws IOException {
 			String version = null;
 			Map<String, byte[]> files = new LinkedHashMap<>();
 			for (String line : new String(source.read(INDEX), StandardCharsets.UTF_8).split("\n")) {
 				line = line.strip();
 				if (line.isEmpty() || line.startsWith("#"))
 					continue;
-				boolean instead = line.startsWith(CAVES);
-				if (instead && !caves)
+				// a folder's line is its name and then its version, or a slash and a file of it
+				String folder = line.startsWith("with_") ? line.split("[ /]", 2)[0] : null;
+				if (folder != null && !with.contains(folder))
 					continue;
 				if (line.startsWith("book "))
 					version = line.substring(5).strip();
-				else if (line.startsWith(CAVES + " "))
-					version = line.substring(CAVES.length() + 1).strip();
+				else if (folder == null)
+					files.put(line, source.read(line));
+				else if (line.charAt(folder.length()) == '/')
+					files.put(line.substring(folder.length() + 1), source.read(line));
 				else
-					files.put(instead ? line.substring(CAVES.length() + 1) : line, source.read(line));
+					version += "+" + line.substring(folder.length()).strip();
 			}
 			if (version == null || files.isEmpty())
 				throw new IOException("the quest book's index names no version or no files");

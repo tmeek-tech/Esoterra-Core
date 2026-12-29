@@ -14408,3 +14408,93 @@ cream-coloured fire clay under it, the first thing the eye found.
 `690a8def…805baeb07e`. GameTests 1003 of 1003, and the 39 of the ores, the element caves and the quest book again on top of 0.162.0;
 seen in a client joined to a server with the pack's world generation mods, without shaders, in worlds made before and after. To look at it on
 seed 8675309 with the pack: `/tp 258 71 -144 92 -2` for coal round a hillside, `/tp 59 165 -1592 -84 31` for bauxite in a pit's walls.
+
+## 204. Applied Energistics, brought home from the moon (0.165.0)
+
+From the thread "Add Applied Energistics to the modpack". Taran (2026-12-29): "Can you add Applied Energistics to the modpack?
+Add quests for it to the quest book, ponder scenes, and change recipes to fit Esoterra. Meteorites should be on the moon only."
+Built on dev e7a1bb64 (0.163.0). Section 203 and 0.164.0 are pull request #162's, which waits for Taran's word. Four cards,
+all open, built on Claude's picks: all of the mod waits for the moon; its parts are made as real ones are, with the elements at
+the top; certus quartz is grown at home from the moon's crystals; and its networks carry any fluid.
+
+**Where it is installed.** Applied Energistics 2 is optional, as JEI and FTB Quests are: 15.4 or later of its 15 line (built and
+tried with 15.4.12), which needs GuideME 20.1.7 or later (20.1.15 tried). A game without it has nothing new but a fluid no recipe makes
+and nothing shows (`Leftovers.gone`). `energistics/Energistics.there()` is the one place that asks; only `energistics/`,
+two mixins, its Ponder scenes and its tests name anything of that mod.
+
+- **Its meteorites** (`moon/SkyStoneMeteorite`, `MoonTerrain.skyStones`, `MoonChunkGenerator.skyStone`). The tag of biomes its own
+  generate in is emptied, so there are none anywhere. Of the moon's craters 20 to 48 blocks from middle to rim, three in ten
+  hold one of these, worked out from the crater alone, and hold no iron one. Counted over 8,000 blocks square on each of four seeds:
+  one to every 417 by 417 blocks, the nearest 211 from a spot picked at random. It is two halves cut as the iron ones are
+  (`Meteorite.Slab`), 7 to 9 blocks long, leaning apart 9 to 18 degrees each with 3 to 4 blocks between them, in sky stone, its slabs and
+  its stairs, whichever is nearest to the corners asked for (`SkyStone.Cut`). The walls and floor of the split are certus quartz:
+  41 blocks of it on average, 18 of them budding and one at least flawless, with 21 buds and clusters. Six to ten pieces lie round it as
+  far as the rim. The Impact Glass is the iron ones'.
+- **Its cost**: 0.005 to 0.008 ms a chunk on average, and 5 to 28 ms in the first chunk one is met in, on the threads that make chunks; the
+  last 48 are kept.
+- **Its compass** is told of each as its chunk is decorated (`MoonChunkGenerator.applyBiomeDecoration`, `MeteoriteCompass`). It
+  points only to what has been made already, as in that mod, and in a dimension with none it spins.
+- **Its villager.** The Fluix Researcher takes a Charger for a job, and one cured here would sell certus quartz, sky stone and all four
+  presses. Those trades are gone, and the one that buys silicon (`ResearcherTrades`); every level keeps one.
+- **Recipes** (`tools/gen_energistics.py`): 77 of its own changed, 4 taken out and 12 added.
+  - *Water glass*, 250 mB from two nether quartz and 250 mB of caustic soda in a heated basin; 250 mB of it over a certus crystal in a
+    Steel Furnace at Hot, 600 ticks, gives two crystals and 200 mB of caustic soda. A seed lasts 2,000 mB. So two nether
+    quartz and 50 mB of caustic soda become two certus crystals. That mod's own way to double a crystal, dust and a charged one in
+    water, gives back what goes in.
+  - *Quartz glass* is a crystal (certus or nether) fired Blazing, 200 ticks, or a Certus Quartz Block in the Arc Furnace for four at 16,000 J.
+    *Quartz fibre*: one glass into four on the Coil Winder, or two and a germanium oxide into sixteen.
+  - *Processors*: an Etched Die under the silicon press, gold sheet under the logic press, and solder where redstone was. A press is
+    copied into a Steel Block. Its two ways of smelting silicon are off, and nothing makes or asks for any.
+  - *Power*: an Energy Acceptor is a copper coil and two diodes, an Energy Cell four capacitors, a dense one tantalum powder in eight cells. A
+    Crystal Resonance Generator gives 20 AE a tick for nothing, one to a network, so it takes a Radium Bead, and gives off a tenth of
+    what one does to a Radiation Counter.
+  - *Cells*: 16k takes two tellurium, two germanium and an antimony ingot; 64k a ruthenium powder; 256k a hafnium ingot.
+  - *Wireless, the bridge and spatial storage*: see the table in DESIGN.
+- **Matter Cannon**: weights for hafnium, neodymium, praseodymium and thallium nuggets, by atomic mass, as its own list goes.
+- **Tunnels** take their kind from pipes (Create's copper, and this mod's in every metal and PVC), funnels, chutes and Device Connectors.
+- **On the moon** a Vibration Chamber doesn't burn (`VibrationChamberMixin`), fluix can't be made in open water, as there is none, and
+  everything else works as at home.
+- **Its guide** (`resourcepacks/energistics`, `client/EnergisticsPack`). Nine of its 119 pages are this mod's: getting started,
+  meteorites, certus growth, processors, quartz glass, fibre, the compass, and the furnace and processor setups. Four of its lines in JEI and
+  the guide, and one of its advancements, are worded anew. **Two mods' files of one name**: for recipes, tags and anything listed, Forge takes the
+  last mod loaded, which is this one; for a file asked for by name, the first; and of two language files, the first mod's lines win. So
+  words laid under `assets/ae2` in this mod would have lost to its own, and are in a hidden pack on top instead.
+- **Quests**: a chapter of thirty after The Moon, one connected chain (`with_energistics/` beside the book, added where the mod is,
+  so taking it out of a game takes the chapter out and keeps the rest). The facts in it are below.
+- **Ponder**: ten scenes, on every machine, cable, cell and part they show. That mod's cables and drives draw themselves by what they were last told of their
+  neighbours and know a Ponder scene by where Create kept it before 6.0, so they came up dark and joined to nothing;
+  `EnergisticsPonderMixin` tells it where Ponder is now.
+- **Tests**: `EnergisticsTests` (1 in any game, 10 more with `-Pae2`): where the meteorites lie; one whole across its chunks, with the compass
+  pointing to it; none in the Overworld; the Researcher's trades; every recipe of this mod's loaded in place of its own, with nothing in it no
+  game has; everything of that mod's a player can hold having a source, all but silicon; its guide naming and linking to nothing that isn't
+  there; a crystal grown; a network powered from Power Grid; the Vibration Chamber on Earth and on the moon; and tunnels.
+  `QuestBookTests` reads the book with and without the chapter, and `PonderSchematicTests` its scenes.
+- **For whoever builds next**: `./gradlew ... -Pae2` loads it, `tools/quicktest.py --ae2` too, and `-PgametestDir=` lets two test runs go side
+  by side.
+- **Known gaps.** Radioactive things in a storage cell give off nothing, as `Radiation` looks into chests and tanks but not cells, so a drive does
+  a Lead Pig's work for nothing: Taran's call. Its Color Applicator takes vanilla's sixteen dyes only. One line of its own on JEI's crystal
+  growth page runs out of its box. Moon made before this, or without the mod, has none of its meteorites. No add-on to it was tried.
+
+**The real things**, checked for the quests and the design. Stones are 94.6% of the meteorites seen to fall
+([Wikipedia](https://en.wikipedia.org/wiki/Meteorite_fall_statistics)); the first natural quasicrystal, 2009, out of a meteorite
+([PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC5144682/)); quartz grown from hot alkali under a millimetre a day
+(US patent 4021294, [Roditi](https://roditi.com/SingleCrystal/Quartz/Hydrothermal_Growth.html)), and the wartime want of it
+([Earth](https://www.earthmagazine.org/article/mineral-resource-month-cultured-quartz-crystal/)); piezoelectricity, 1880, and
+32,768 a second ([Wikipedia](https://en.wikipedia.org/wiki/Quartz_clock)); *Superman* on a piece of quartz glass, 2019
+([Microsoft](https://news.microsoft.com/source/features/innovation/ignite-project-silica-superman)); germanium in a fibre's core and 0.18 dB a kilometre (US patents 8798412 and 6697559); the
+film in rewritable discs ([RSC](https://edu.rsc.org/news/x-raying-a-dvd/2020972.article)); IBM's three atoms of ruthenium, 2001
+([ScienceDaily](https://www.sciencedaily.com/releases/2001/05/010523072708.htm)); hafnium in Intel's transistors, 2007
+([IEEE Spectrum](https://spectrum.ieee.org/the-highk-solution)); the state of an ytterbium atom carried a metre, 2009
+([arXiv](https://arxiv.org/abs/0907.5240)), and of a photon to a satellite 1,400 km off, 2017
+([Technology Review](https://www.technologyreview.com/2017/07/10/150547/first-object-teleported-from-earth-to-orbit/)); superconductors catching the light of one sent down 100 km of fibre, 2015
+([NIST](https://www.nist.gov/node/763016)); the metre of 1889, 1960 and 1983
+([Wikipedia](https://en.wikipedia.org/wiki/History_of_the_metre)); looms' cards and the census of 1890
+([Columbia](https://columbia.edu/cu/computinghistory/jacquard.html), [Computer History Museum](https://www.computerhistory.org/revolution/story/4)); gallium arsenide in phones and electrons six times as fast in it
+([IEEE](https://technav.ieee.org/topic/gallium-arsenide/), [Wikipedia](https://en.wikipedia.org/wiki/Gallium_arsenide)); tantalum capacitors holding more for their size
+([Wikipedia](https://en.wikipedia.org/wiki/Tantalum_capacitor)); Moseley's radium battery, 1913
+([Wikipedia](https://en.wikipedia.org/wiki/Atomic_battery)). Its text is listed by its team under CC0 (read in an older copy of its README);
+none of its art or code is in this mod.
+
+**Checked** on 2026-12-29: `./gradlew assemble`: `esoterra-core-1.20.1-0.165.0.jar`, 16,924,196 bytes, SHA-256
+`abb8fae3…ea12f4f5`. GameTests 1006 of 1006 without Applied Energistics, 1016 with it and FTB Quests, 1024 with it and the companion mods;
+the jar on a real Forge server with that mod and without it. On seed 12345 the meteorite nearest the middle of the moon is at -95, 81, 71.

@@ -1,0 +1,22 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "esoterra_core:coiling",
+  "processingTime": 160,
+  "colour": "#cfe6ec",
+  "ingredients": [
+    {
+      "item": "ae2:quartz_glass"
+    }
+  ],
+  "results": [
+    {
+      "item": "ae2:quartz_fiber",
+      "count": 4
+    }
+  ]
+}

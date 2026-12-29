@@ -9,6 +9,7 @@ import java.util.stream.Collectors;
 
 import com.google.common.base.Supplier;
 import com.google.common.base.Suppliers;
+import com.mcremix.energistics.Energistics;
 import com.mcremix.fluids.Chemical;
 import com.mcremix.ores.ElementCaves;
 import com.mcremix.ores.Host;
@@ -42,7 +43,9 @@ public final class Leftovers {
 	 * Gone from the game: vanilla's raw iron, copper and gold and Create's raw zinc, and their blocks, which no ore drops
 	 * since the real minerals took the ores' place, and every one of Create's crushed ores, which nothing makes since
 	 * 0.87.0. Where Esoterra: Depths' caves of single elements hold some of this mod's own minerals (0.161.0), so are
-	 * those. A recipe that makes one, or has a slot only one of them fills, is left out of JEI with them.
+	 * those; and with Applied Energistics (0.165.0) its smelted silicon, as its processors are printed on this mod's dies,
+	 * or without it the water glass that only grows its crystals. A recipe that makes one, or has a slot only one of them
+	 * fills, is left out of JEI with them.
 	 */
 	public static List<Item> gone() {
 		return GONE.get();
@@ -113,6 +116,8 @@ public final class Leftovers {
 		});
 		if (ElementCaves.there())
 			items.addAll(inElementCaves());
+		items.add(Energistics.there() ? ForgeRegistries.ITEMS.getValue(Energistics.id("silicon"))
+			: ModFluids.chemical(Chemical.WATER_GLASS).bucket().get());
 		return List.copyOf(items);
 	});
 

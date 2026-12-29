@@ -1,0 +1,31 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "esoterra_core:steel_furnace",
+  "heat": "hot",
+  "processingTime": 600,
+  "catalyst_lasts": 2000,
+  "ingredients": [
+    {
+      "item": "ae2:certus_quartz_crystal"
+    },
+    {
+      "fluid": "esoterra_core:water_glass",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "item": "ae2:certus_quartz_crystal",
+      "count": 2
+    },
+    {
+      "fluid": "esoterra_core:caustic_soda",
+      "amount": 200
+    }
+  ]
+}

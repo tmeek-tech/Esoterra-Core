@@ -1,0 +1,35 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GtG",
+    "W W",
+    "ACA"
+  ],
+  "key": {
+    "A": {
+      "tag": "forge:plates/aluminium"
+    },
+    "C": {
+      "tag": "forge:plates/copper"
+    },
+    "G": {
+      "item": "ae2:quartz_glass"
+    },
+    "W": {
+      "item": "ae2:fluix_glass_cable"
+    },
+    "t": {
+      "item": "ae2:terminal"
+    }
+  },
+  "result": {
+    "item": "ae2:chest"
+  }
+}

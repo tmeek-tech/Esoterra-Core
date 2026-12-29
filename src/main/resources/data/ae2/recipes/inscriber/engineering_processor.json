@@ -1,0 +1,24 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "ae2:inscriber",
+  "mode": "press",
+  "ingredients": {
+    "top": {
+      "item": "ae2:printed_engineering_processor"
+    },
+    "middle": {
+      "tag": "forge:wires/solder"
+    },
+    "bottom": {
+      "item": "ae2:printed_silicon"
+    }
+  },
+  "result": {
+    "item": "ae2:engineering_processor"
+  }
+}

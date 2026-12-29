@@ -1,7 +1,9 @@
 package com.mcremix.moon;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 import com.mcremix.ores.Hash;
 
@@ -53,6 +55,13 @@ public final class MoonTerrain {
 	public record Boulder(double x, double y, double z, double radius, boolean plains) {}
 
 	private final long seed;
+	/** The last few sky stone meteorites worked out, by their craters: each takes some doing, and dozens of chunks ask. */
+	private final Map<Long, SkyStoneMeteorite> skyStones = new LinkedHashMap<>(64, 0.75f, true) {
+		@Override
+		protected boolean removeEldestEntry(Map.Entry<Long, SkyStoneMeteorite> eldest) {
+			return size() > 48;
+		}
+	};
 
 	public MoonTerrain(long seed) {
 		this.seed = seed;
@@ -250,13 +259,38 @@ public final class MoonTerrain {
 
 	// ---------------------------------------------------------------------------------------------- meteorites
 
-	/** The iron meteorites (0.160.0) in these craters whose metal, glass or pieces reach the box from (x0, z0) to (x1, z1). */
-	public List<Meteorite> meteorites(List<Crater> craters, int x0, int z0, int x1, int z1) {
+	/**
+	 * The iron meteorites (0.160.0) in these craters whose metal, glass or pieces reach the box from (x0, z0) to (x1, z1).
+	 * With {@code skyStones} about, a crater that holds one of those holds no iron one.
+	 */
+	public List<Meteorite> meteorites(List<Crater> craters, int x0, int z0, int x1, int z1, boolean skyStones) {
 		List<Meteorite> found = new ArrayList<>();
 		for (Crater c : craters) {
-			Meteorite meteorite = Meteorite.in(this, c);
+			Meteorite meteorite = skyStones && SkyStoneMeteorite.holdsOne(c) ? null : Meteorite.in(this, c);
 			if (meteorite == null)
 				continue;
+			double r = meteorite.reach;
+			if (meteorite.x + r > x0 && meteorite.x - r < x1 + 1 && meteorite.z + r > z0 && meteorite.z - r < z1 + 1)
+				found.add(meteorite);
+		}
+		return found;
+	}
+
+	/**
+	 * The sky stone meteorites (0.165.0) in these craters that reach the box from (x0, z0) to (x1, z1), for a game that has
+	 * Applied Energistics.
+	 */
+	public List<SkyStoneMeteorite> skyStones(List<Crater> craters, int x0, int z0, int x1, int z1) {
+		List<SkyStoneMeteorite> found = new ArrayList<>();
+		for (Crater c : craters) {
+			double most = SkyStoneMeteorite.mostReach(c);
+			if (c.x + most < x0 || c.x - most > x1 + 1 || c.z + most < z0 || c.z - most > z1 + 1
+				|| !SkyStoneMeteorite.holdsOne(c))
+				continue;
+			SkyStoneMeteorite meteorite;
+			synchronized (skyStones) {
+				meteorite = skyStones.computeIfAbsent(c.id, id -> SkyStoneMeteorite.in(this, c));
+			}
 			double r = meteorite.reach;
 			if (meteorite.x + r > x0 && meteorite.x - r < x1 + 1 && meteorite.z + r > z0 && meteorite.z - r < z1 + 1)
 				found.add(meteorite);

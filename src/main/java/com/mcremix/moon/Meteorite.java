@@ -34,8 +34,7 @@ public final class Meteorite {
 	 * half its size each way, the flat faces it is cut to and the notches broken out of it. A face is a direction and how
 	 * far out it lies; a notch two of them, with everything past both broken away. Both are for a slab one across.
 	 */
-	private record Slab(double x, double y, double z, double[][] axes, double[] half, double[][] faces,
-		double[][] notches) {
+	record Slab(double x, double y, double z, double[][] axes, double[] half, double[][] faces, double[][] notches) {
 
 		boolean holds(double px, double py, double pz) {
 			double[] at = new double[3];
@@ -52,6 +51,15 @@ public final class Meteorite {
 
 		private static boolean past(double[] at, double[] face, int from) {
 			return at[0] * face[from] + at[1] * face[from + 1] + at[2] * face[from + 2] > face[from + 3];
+		}
+
+		/** Which of a block's eight corners are in it, a bit each, as in {@link Meteorite#corners}. */
+		int corners(int bx, int by, int bz) {
+			int corners = 0;
+			for (int i = 0; i < 8; i++)
+				if (holds(bx + 0.25 + 0.5 * (i & 1), by + 0.25 + 0.5 * (i >> 2 & 1), bz + 0.25 + 0.5 * (i >> 1 & 1)))
+					corners |= 1 << i;
+			return corners;
 		}
 
 		/** How far it can reach from its middle. */
@@ -149,17 +157,17 @@ public final class Meteorite {
 	public int corners(int bx, int by, int bz) {
 		int corners = 0;
 		for (Slab slab : slabs)
-			for (int i = 0; i < 8; i++)
-				if ((corners >> i & 1) == 0 && slab.holds(bx + 0.25 + 0.5 * (i & 1), by + 0.25 + 0.5 * (i >> 2 & 1),
-					bz + 0.25 + 0.5 * (i >> 1 & 1)))
-					corners |= 1 << i;
+			corners |= slab.corners(bx, by, bz);
 		return corners;
 	}
 
 	/** How deep the blow melted the ground here, in blocks: a ragged pool round the lump, and splashes out to the rim. */
 	public int melted(int bx, int bz) {
-		if (slabs.isEmpty())
-			return 0;
+		return slabs.isEmpty() ? 0 : melted(crater, x, z, melt, glass, bx, bz);
+	}
+
+	/** The same for anything that struck at (x, z) in this crater and melted the ground {@code melt} blocks round it. */
+	static int melted(Crater crater, double x, double z, double melt, long glass, int bx, int bz) {
 		double dx = bx + 0.5 - x, dz = bz + 0.5 - z;
 		double d = Math.sqrt(dx * dx + dz * dz);
 		double edge = melt * (1 + 0.45 * Hash.noise(glass, bx, bz, 2.6));
