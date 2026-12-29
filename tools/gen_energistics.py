@@ -1,5 +1,5 @@
 """
-Applied Energistics made to fit Esoterra (0.165.0; Taran, 2026-12-28: "Can you add Applied Energistics to the modpack? Add
+Applied Energistics made to fit Esoterra (0.165.0; Taran, 2026-12-29: "Can you add Applied Energistics to the modpack? Add
 quests for it to the quest book, ponder scenes, and change recipes to fit Esoterra. Meteorites should be on the moon
 only."). It is a mod of its own, and optional: every recipe here asks for it first, so a game without it reads none of
 them.
@@ -40,12 +40,24 @@ def run(gen):
     G = gen
     meteorites()
     recipes()
+    tunnels()
     lang()
+    import gen_energistics_ponder
+    gen_energistics_ponder.run(G)
 
 
 def meteorites():
     # its structure is set down only in biomes with this tag, which holds every Overworld one
     G.write_json(G.data(AE2, 'tags', 'worldgen', 'biome', 'has_meteorites.json'), {'replace': True, 'values': []})
+
+
+def tunnels():
+    # a P2P Tunnel carries whatever kind of thing it was last touched with, by these tags of its; this game's own pipes,
+    # funnels and connectors say it as well as a bucket, a chest or an energy cell does
+    pipes = ['create:fluid_pipe'] + [f'esoterra_core:{m}_fluid_pipe' for m in ('iron', 'steel', 'brass', 'aluminium', 'nickel')]
+    for kind, touched in (('fluid', pipes + ['esoterra_core:pvc_pipe']), ('fe', ['powergrid:device_connector']),
+                          ('item', ['create:andesite_funnel', 'create:brass_funnel', 'create:chute', 'create:smart_chute'])):
+        D.add_tag(AE2, 'items', f'p2p_attunements/{kind}_p2p_tunnel', touched)
 
 
 # ------------------------------------------------------------------------------------------------ recipes

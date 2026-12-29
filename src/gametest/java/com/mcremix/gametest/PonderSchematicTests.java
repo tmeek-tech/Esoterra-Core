@@ -16,6 +16,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.mcremix.McRemix;
+import com.mcremix.energistics.Energistics;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -60,7 +61,8 @@ public class PonderSchematicTests {
 
 	/**
 	 * Every block in every schematic exists, and every property it is saved with is one its block has, set to a value
-	 * the property takes: the removed glass pipe, say, or a section core of 0.63.0, would load as air.
+	 * the property takes: the removed glass pipe, say, or a section core of 0.63.0, would load as air. Applied Energistics'
+	 * are read only in a game that has it, down to the cables, buses and cells its blocks keep in their data.
 	 */
 	@GameTest(template = GT.PLATFORM)
 	public static void everyPonderSchematicNamesBlocksThatExist(GameTestHelper h) throws IOException {
@@ -71,7 +73,12 @@ public class PonderSchematicTests {
 		h.assertTrue(files.size() >= 60, "there should be the Ponder schematics, found " + files.size());
 		List<String> wrong = new ArrayList<>();
 		for (Path file : files) {
-			ListTag palette = read(file).getList("palette", Tag.TAG_COMPOUND);
+			if (name(file).startsWith("energistics/") && !Energistics.there())
+				continue;
+			CompoundTag schematic = read(file);
+			for (Tag block : schematic.getList("blocks", Tag.TAG_COMPOUND))
+				partsThatDontExist(((CompoundTag) block).getCompound("nbt")).forEach(id -> wrong.add(name(file) + ": no such part " + id));
+			ListTag palette = schematic.getList("palette", Tag.TAG_COMPOUND);
 			if (palette.isEmpty())
 				wrong.add(name(file) + " has no blocks");
 			for (int i = 0; i < palette.size(); i++) {
@@ -94,6 +101,19 @@ public class PonderSchematicTests {
 		}
 		h.assertTrue(wrong.isEmpty(), "Ponder schematics name blocks the game doesn't have: " + wrong);
 		h.succeed();
+	}
+
+	/** What of Applied Energistics' a block's saved data names that isn't there, a cable's parts and a drive's cells. */
+	private static List<String> partsThatDontExist(CompoundTag nbt) {
+		List<String> missing = new ArrayList<>();
+		ResourceLocation id = ResourceLocation.tryParse(nbt.getString("id"));
+		if (id != null && id.getNamespace().equals(Energistics.ID) && !BuiltInRegistries.ITEM.containsKey(id)
+			&& !BuiltInRegistries.BLOCK_ENTITY_TYPE.containsKey(id))
+			missing.add(id.toString());
+		for (String key : nbt.getAllKeys())
+			if (nbt.get(key) instanceof CompoundTag inside)
+				missing.addAll(partsThatDontExist(inside));
+		return missing;
 	}
 
 	/**

@@ -6,6 +6,7 @@ import com.mcremix.client.fluids.FluidColours;
 import com.mcremix.client.fluids.TintedWater;
 import com.mcremix.client.uv.UvLampClient;
 import com.mcremix.crucible.SandMoldItem;
+import com.mcremix.energistics.Energistics;
 import com.mcremix.fluids.Chemical;
 import com.mcremix.fluids.MoltenMetal;
 import com.mcremix.ponder.ColumnPonderPlugin;
@@ -16,6 +17,7 @@ import com.mcremix.ponder.RocketPonderPlugin;
 import com.mcremix.ponder.OilPonderPlugin;
 import com.mcremix.ponder.DecorPonderPlugin;
 import com.mcremix.ponder.DyePonderPlugin;
+import com.mcremix.ponder.EnergisticsPonderPlugin;
 import com.mcremix.ponder.ModPonderPlugin;
 import com.mcremix.registry.ModBlocks;
 import com.mcremix.registry.ModFluids;
@@ -65,6 +67,8 @@ public class McRemixClient {
 		PonderIndex.addPlugin(new RocketPonderPlugin());
 		PonderIndex.addPlugin(new CarPonderPlugin());
 		PonderIndex.addPlugin(new DyePonderPlugin());
+		if (Energistics.there())
+			PonderIndex.addPlugin(new EnergisticsPonderPlugin());
 	}
 
 	/**

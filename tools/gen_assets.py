@@ -2930,6 +2930,8 @@ class NBT:
     def payload(cls, kind, value):
         if kind == 'int':
             return struct.pack('>i', value)
+        if kind == 'long':
+            return struct.pack('>q', value)
         if kind == 'string':
             return cls._str(value)
         if kind == 'byte':
@@ -2954,7 +2956,7 @@ class NBT:
         return bytes([TAG['compound']]) + cls._str('') + cls.payload('compound', root)
 
 
-TAG = {'byte': 1, 'int': 3, 'float': 5, 'string': 8, 'list': 9, 'compound': 10}
+TAG = {'byte': 1, 'int': 3, 'long': 4, 'float': 5, 'string': 8, 'list': 9, 'compound': 10}
 
 
 def structure(size, blocks):

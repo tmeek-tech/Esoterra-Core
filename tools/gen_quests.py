@@ -2413,6 +2413,7 @@ c.q('sky_stone', 0, 0, 'Sky Stone', 'A boulder, split open', [
 	"Iron isn't all that lands on the moon: of every twenty meteorites seen to fall on Earth, nineteen are stone. Some of "
 	"the bigger craters hold a black boulder that broke in two as it struck. Nothing like it has ever come down on "
 	"Earth, so everything in this chapter starts up there.",
+	"@Ponder: sky stone.",
 ], [item('ae2:sky_stone_block')], deps=['moon:meteorites'])
 c.q('certus', 1, 0, 'Certus Quartz', 'Grown in the dark', [
 	"The boulder was hollow, and certus quartz lines the inside. A crystal that only comes from space isn't so odd: "
@@ -2427,6 +2428,7 @@ c.q('grown', 1, -1, 'Grown at Home', 'One trip is enough', [
 	"than a millimetre a day.",
 	"Nether quartz dissolves into water glass the same way. Run that through a {Hot} Steel Furnace with a certus "
 	"crystal in it and more certus grows on the seed, giving most of the caustic soda back.",
+	"@Ponder: a Certus Quartz Crystal.",
 ], [item('esoterra_core:water_glass_bucket'), item('ae2:certus_quartz_crystal', 64)],
 	deps=['certus', 'glass_lab:caustic', 'steel:steel_furnace'])
 c.q('charger', 2, 0, 'The Charger', 'Quartz that holds a charge', [
@@ -2435,6 +2437,7 @@ c.q('charger', 2, 0, 'The Charger', 'Quartz that holds a charge', [
 	"second.",
 	"Certus goes one better and keeps the charge. The Charger runs on Power Grid through a Device Connector, or on a "
 	"crank and some patience.",
+	"@Ponder: the Charger.",
 ], [item('ae2:charged_certus_quartz_crystal')], deps=['certus', 'steel:steel', 'electricity:coils'])
 c.q('compass', 2, -1, 'The Meteorite Compass', 'It forgets north', [
 	"Leave a compass in the Charger and it points to the nearest Mysterious Cube instead of north. There are none on "
@@ -2472,6 +2475,7 @@ c.q('cube', 1, 1, 'The Mysterious Cube', 'Nobody grew this', [
 c.q('inscriber', 2, 1, 'The Inscriber', 'What the presses go in', [
 	"It strikes whatever lies between its presses, on power or on a crank. With no press in it, it grinds crystals to "
 	"dust, which a good deal of this asks for.",
+	"@Ponder: the Inscriber.",
 ], [item('ae2:inscriber')], deps=['cube', 'steel:steel', 'electricity:coils'])
 c.q('circuits', 3, 1, 'Printed Circuits', 'Gold, certus and diamond', [
 	"Three presses strike three circuits, each out of what its job needs. Gold carries signals and never tarnishes. "
@@ -2500,6 +2504,7 @@ c.q('network', 6, 0, 'One Screen for Everything', 'Your first network', [
 	"everything in every cell and finds it by name.",
 	"A cell runs out of kinds before it runs out of room: 63 different things and no more, whatever its size. A chest "
 	"of odds and ends fills one sooner than a hill of cobblestone.",
+	"@Ponder: the ME Drive.",
 ], [item('ae2:drive'), item('ae2:item_storage_cell_1k'), item('ae2:terminal')],
 	deps=['power', 'processors', 'aluminium:aluminium'], **MILESTONE)
 c.q('fluid_cells', 6, -1, 'Fluids on File', 'Nothing in it is hot', [
@@ -2533,18 +2538,21 @@ c.q('channels', 7, 0, 'Eight to a Cable', 'And a controller for more', [
 	"the network gets.",
 	"Each face of a controller feeds thirty-two more down a dense cable. Smart cable lights up to show how many are "
 	"taken.",
+	"@Ponder: the ME Controller.",
 ], [item('ae2:controller'), item('ae2:fluix_smart_cable')], deps=['network', 'steel:pvc'])
 c.q('tunnels', 8, 0, 'In Here, Out There', 'Tunnels through a cable', [
 	"What goes into one end of a P2P Tunnel comes out of the other, wherever on the network that is. A new one carries "
 	"channels, thirty-two of them through a cable that holds eight.",
 	"Touch it with a pipe, a funnel, a torch or a Device Connector and it carries fluids, items, light or power "
 	"instead.",
+	"@Ponder: the tunnel.",
 ], [item('ae2:me_p2p_tunnel')], deps=['channels'], optional=True)
 c.q('bridge', 10, 0, 'The Quantum Bridge', 'Earth and the moon on one network', [
 	"In 2009 the state of one ytterbium atom was carried to another a metre away, with nothing but light passed between "
 	"them. By 2017 it had been done from the ground to a satellite, 1,400 km off.",
 	"Yours goes further. Build a ring at each end, give each one half of an entangled pair, and the moon base has the "
 	"whole of your storage. Both ends have to stay loaded, by you or by a Spatial Anchor.",
+	"@Ponder: the ME Quantum Ring.",
 ], [item('ae2:quantum_ring'), item('ae2:quantum_link')],
 	deps=['singularity', 'rare_earths:distilled', 'accelerator:nbti', 'aluminium:titanium'], **MILESTONE)
 c.q('spatial', 7, -2, 'Spatial Storage', 'Cut out a piece of the world', [
@@ -2558,6 +2566,7 @@ c.q('spatial', 7, -2, 'Spatial Storage', 'Cut out a piece of the world', [
 c.q('buses', 6, 1, 'In, Out and On File', 'Import, export and storage buses', [
 	"An import bus pulls things out of whatever it touches, and an export bus pushes them in. A storage bus moves "
 	"nothing: the vault, chest or tank behind it shows up on the terminal as if it were a cell.",
+	"@Ponder: any of the three.",
 ], [item('ae2:import_bus'), item('ae2:export_bus'), item('ae2:storage_bus')], deps=['network'])
 c.q('crafting_terminal', 7, 1, 'The Crafting Terminal', 'A workbench that restocks itself', [
 	"A terminal with a crafting grid. What you use up, it puts back out of storage.",
@@ -2568,6 +2577,7 @@ c.q('autocraft', 8, 1, 'It Makes Itself', 'Patterns, providers and a CPU', [
 	"ask the terminal for one.",
 	"The Crafting CPU works out what has to be made first. The bigger its storage, the bigger the job it can keep in "
 	"its head.",
+	"@Ponder: the ME Pattern Provider.",
 ], [item('ae2:pattern_encoding_terminal'), item('ae2:pattern_provider'), item('ae2:molecular_assembler'),
 	item('ae2:1k_crafting_storage')], deps=['crafting_terminal'], **MILESTONE)
 c.q('machines', 9, 1, 'Any Machine at All', 'Hand it to Create', [

@@ -15,6 +15,8 @@
 			]
 			description: [
 				"Iron isn't all that lands on the moon: of every twenty meteorites seen to fall on Earth, nineteen are stone. Some of the bigger craters hold a black boulder that broke in two as it struck. Nothing like it has ever come down on Earth, so everything in this chapter starts up there."
+				""
+				"&7Ponder: sky stone.&r"
 			]
 			id: "6ABA581AA751D984"
 			rewards: [ ]
@@ -63,6 +65,8 @@
 				"In the Second World War submarines cut America off from Brazil's quartz, and every radio needed a slice, so chemists learned to grow it: scrap quartz dissolves in hot caustic soda and settles again on a seed crystal, less than a millimetre a day."
 				""
 				"Nether quartz dissolves into water glass the same way. Run that through a &6Hot&r Steel Furnace with a certus crystal in it and more certus grows on the seed, giving most of the caustic soda back."
+				""
+				"&7Ponder: a Certus Quartz Crystal.&r"
 			]
 			id: "2C6B867245EE48D4"
 			rewards: [ ]
@@ -94,6 +98,8 @@
 				"Squeeze quartz and it makes a voltage, as Marie Curie's future husband and his brother found in 1880. Put a voltage on it and it flexes, which is how a watch keeps time: a sliver of quartz in it shivers 32,768 times a second."
 				""
 				"Certus goes one better and keeps the charge. The Charger runs on Power Grid through a Device Connector, or on a crank and some patience."
+				""
+				"&7Ponder: the Charger.&r"
 			]
 			id: "13205FBA81BEDE30"
 			rewards: [ ]
@@ -277,6 +283,8 @@
 			]
 			description: [
 				"It strikes whatever lies between its presses, on power or on a crank. With no press in it, it grinds crystals to dust, which a good deal of this asks for."
+				""
+				"&7Ponder: the Inscriber.&r"
 			]
 			id: "20574E48BF396D3E"
 			rewards: [ ]
@@ -421,6 +429,8 @@
 				"A drive with a cell in it, a terminal and power, all on one cable, and that's a network. The terminal lists everything in every cell and finds it by name."
 				""
 				"A cell runs out of kinds before it runs out of room: 63 different things and no more, whatever its size. A chest of odds and ends fills one sooner than a hill of cobblestone."
+				""
+				"&7Ponder: the ME Drive.&r"
 			]
 			id: "27173A7C4A789924"
 			rewards: [ ]
@@ -571,6 +581,8 @@
 				"Most things on a network take a channel each, and a cable carries eight. Without an ME Controller, eight is all the network gets."
 				""
 				"Each face of a controller feeds thirty-two more down a dense cable. Smart cable lights up to show how many are taken."
+				""
+				"&7Ponder: the ME Controller.&r"
 			]
 			id: "4B6266860D76E0F3"
 			rewards: [ ]
@@ -599,6 +611,8 @@
 				"What goes into one end of a P2P Tunnel comes out of the other, wherever on the network that is. A new one carries channels, thirty-two of them through a cable that holds eight."
 				""
 				"Touch it with a pipe, a funnel, a torch or a Device Connector and it carries fluids, items, light or power instead."
+				""
+				"&7Ponder: the tunnel.&r"
 			]
 			id: "5C4E58A10D5B4464"
 			optional: true
@@ -626,6 +640,8 @@
 				"In 2009 the state of one ytterbium atom was carried to another a metre away, with nothing but light passed between them. By 2017 it had been done from the ground to a satellite, 1,400 km off."
 				""
 				"Yours goes further. Build a ring at each end, give each one half of an entangled pair, and the moon base has the whole of your storage. Both ends have to stay loaded, by you or by a Spatial Anchor."
+				""
+				"&7Ponder: the ME Quantum Ring.&r"
 			]
 			id: "4429388EABF17E13"
 			rewards: [ ]
@@ -686,6 +702,8 @@
 			]
 			description: [
 				"An import bus pulls things out of whatever it touches, and an export bus pushes them in. A storage bus moves nothing: the vault, chest or tank behind it shows up on the terminal as if it were a cell."
+				""
+				"&7Ponder: any of the three.&r"
 			]
 			id: "7BD6F7D5DCDED06F"
 			rewards: [ ]
@@ -740,6 +758,8 @@
 				"By 1805 silk looms read their patterns off punched cards, and America counted its 1890 census the same way. Blank Patterns are your cards. Write a recipe on one, put it in a Pattern Provider against a Molecular Assembler, and ask the terminal for one."
 				""
 				"The Crafting CPU works out what has to be made first. The bigger its storage, the bigger the job it can keep in its head."
+				""
+				"&7Ponder: the ME Pattern Provider.&r"
 			]
 			id: "18AC0D9C38A522DF"
 			rewards: [ ]
