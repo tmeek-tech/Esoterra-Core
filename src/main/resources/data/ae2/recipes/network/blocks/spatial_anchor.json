@@ -1,0 +1,35 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "YYY",
+    "WCW",
+    "TET"
+  ],
+  "key": {
+    "C": {
+      "item": "ae2:spatial_cell_component_128"
+    },
+    "E": {
+      "item": "ae2:engineering_processor"
+    },
+    "T": {
+      "tag": "forge:plates/titanium"
+    },
+    "W": {
+      "item": "ae2:fluix_glass_cable"
+    },
+    "Y": {
+      "item": "ae2:spatial_pylon"
+    }
+  },
+  "result": {
+    "item": "ae2:spatial_anchor"
+  }
+}

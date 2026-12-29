@@ -1,0 +1,29 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GPG",
+    "PYP",
+    "GPG"
+  ],
+  "key": {
+    "G": {
+      "item": "ae2:quartz_glass"
+    },
+    "P": {
+      "item": "ae2:fluix_pearl"
+    },
+    "Y": {
+      "item": "esoterra_core:ytterbium_crystal"
+    }
+  },
+  "result": {
+    "item": "ae2:quantum_link"
+  }
+}

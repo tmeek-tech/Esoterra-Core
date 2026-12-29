@@ -1,0 +1,32 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "AgA",
+    "N M",
+    "AgA"
+  ],
+  "key": {
+    "A": {
+      "tag": "forge:plates/aluminium"
+    },
+    "M": {
+      "item": "ae2:formation_core"
+    },
+    "N": {
+      "item": "ae2:annihilation_core"
+    },
+    "g": {
+      "tag": "forge:glass"
+    }
+  },
+  "result": {
+    "item": "ae2:interface"
+  }
+}

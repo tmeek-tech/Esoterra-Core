@@ -1,0 +1,24 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "ae2:fluix_covered_dense_cable"
+    },
+    {
+      "item": "powergrid:diode"
+    },
+    {
+      "item": "esoterra_core:phosphor"
+    }
+  ],
+  "result": {
+    "item": "ae2:fluix_smart_dense_cable"
+  }
+}

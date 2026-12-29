@@ -1,0 +1,35 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CfC",
+    "SkS",
+    "SeS"
+  ],
+  "key": {
+    "C": {
+      "tag": "forge:plates/copper"
+    },
+    "S": {
+      "tag": "forge:plates/steel"
+    },
+    "e": {
+      "item": "ae2:energy_acceptor"
+    },
+    "f": {
+      "tag": "forge:gems/fluix"
+    },
+    "k": {
+      "item": "esoterra_core:kiln"
+    }
+  },
+  "result": {
+    "item": "ae2:vibration_chamber"
+  }
+}

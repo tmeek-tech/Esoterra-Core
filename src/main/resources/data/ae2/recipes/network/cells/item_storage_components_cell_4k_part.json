@@ -1,0 +1,32 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WPW",
+    "cGc",
+    "WcW"
+  ],
+  "key": {
+    "G": {
+      "item": "ae2:quartz_glass"
+    },
+    "P": {
+      "item": "ae2:calculation_processor"
+    },
+    "W": {
+      "tag": "forge:wires/gold"
+    },
+    "c": {
+      "item": "ae2:cell_component_1k"
+    }
+  },
+  "result": {
+    "item": "ae2:cell_component_4k"
+  }
+}

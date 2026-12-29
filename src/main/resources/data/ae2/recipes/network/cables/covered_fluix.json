@@ -1,0 +1,31 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "ae2:fluix_glass_cable"
+    },
+    {
+      "item": "ae2:fluix_glass_cable"
+    },
+    {
+      "item": "ae2:fluix_glass_cable"
+    },
+    {
+      "item": "ae2:fluix_glass_cable"
+    },
+    {
+      "item": "esoterra_core:pvc_sheet"
+    }
+  ],
+  "result": {
+    "item": "ae2:fluix_covered_cable",
+    "count": 4
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "rPr",
+    "AcA",
+    "AAA"
+  ],
+  "key": {
+    "A": {
+      "tag": "forge:plates/aluminium"
+    },
+    "P": {
+      "item": "ae2:calculation_processor"
+    },
+    "c": {
+      "tag": "forge:chests/wooden"
+    },
+    "r": {
+      "tag": "forge:rubber"
+    }
+  },
+  "result": {
+    "item": "ae2:cell_workbench"
+  }
+}

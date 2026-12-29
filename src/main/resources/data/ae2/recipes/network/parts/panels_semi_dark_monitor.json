@@ -1,0 +1,33 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " pG",
+    "AdG",
+    " pG"
+  ],
+  "key": {
+    "A": {
+      "tag": "forge:plates/aluminium"
+    },
+    "G": {
+      "item": "ae2:quartz_glass"
+    },
+    "d": {
+      "item": "powergrid:diode"
+    },
+    "p": {
+      "item": "esoterra_core:phosphor"
+    }
+  },
+  "result": {
+    "item": "ae2:semi_dark_monitor",
+    "count": 3
+  }
+}

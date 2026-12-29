@@ -1,0 +1,35 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GPR",
+    "AQA",
+    " A "
+  ],
+  "key": {
+    "A": {
+      "tag": "forge:plates/aluminium"
+    },
+    "G": {
+      "tag": "forge:ingots/gallium"
+    },
+    "P": {
+      "item": "ae2:fluix_pearl"
+    },
+    "Q": {
+      "item": "ae2:quartz_fiber"
+    },
+    "R": {
+      "item": "esoterra_core:arsenic"
+    }
+  },
+  "result": {
+    "item": "ae2:wireless_receiver"
+  }
+}

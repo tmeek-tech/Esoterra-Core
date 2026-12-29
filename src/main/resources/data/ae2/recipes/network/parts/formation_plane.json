@@ -1,0 +1,28 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FFF",
+    "AMA"
+  ],
+  "key": {
+    "A": {
+      "tag": "forge:plates/aluminium"
+    },
+    "F": {
+      "tag": "ae2:all_fluix"
+    },
+    "M": {
+      "item": "ae2:formation_core"
+    }
+  },
+  "result": {
+    "item": "ae2:formation_plane"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SgS",
+    "gFg",
+    "SgS"
+  ],
+  "key": {
+    "F": {
+      "tag": "forge:dusts/fluix"
+    },
+    "S": {
+      "tag": "forge:plates/steel"
+    },
+    "g": {
+      "tag": "forge:glass"
+    }
+  },
+  "result": {
+    "item": "ae2:condenser"
+  }
+}

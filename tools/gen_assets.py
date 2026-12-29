@@ -2930,6 +2930,8 @@ class NBT:
     def payload(cls, kind, value):
         if kind == 'int':
             return struct.pack('>i', value)
+        if kind == 'long':
+            return struct.pack('>q', value)
         if kind == 'string':
             return cls._str(value)
         if kind == 'byte':
@@ -2954,7 +2956,7 @@ class NBT:
         return bytes([TAG['compound']]) + cls._str('') + cls.payload('compound', root)
 
 
-TAG = {'byte': 1, 'int': 3, 'float': 5, 'string': 8, 'list': 9, 'compound': 10}
+TAG = {'byte': 1, 'int': 3, 'long': 4, 'float': 5, 'string': 8, 'list': 9, 'compound': 10}
 
 
 def structure(size, blocks):
@@ -4475,6 +4477,8 @@ CHEMICALS = (
     # the accelerator (0.134.0, gen_accelerator): helium squeezed and chilled by liquid hydrogen through the expansion
     # valve into liquid helium, which keeps the superconducting cyclotron's coils cold
     'hot_compressed_helium', 'compressed_helium', 'liquid_helium',
+    # certus quartz grown at home (0.165.0, gen_energistics): quartz taken up in hot caustic soda
+    'water_glass',
 )
 # gases have no bucket (Chemical.gas)
 GASES = {'chlorine', 'hydrogen', 'ethylene', 'vinyl_chloride', 'hydrogen_chloride', 'pressurized_steam',
@@ -7692,6 +7696,10 @@ def gen_formulas():
     def mr(*ids):
         return ['esoterra_core:' + i for i in ids]
 
+    # Applied Energistics', which a game may be without: a formula finds its items by name
+    def ae(*ids):
+        return ['ae2:' + i for i in ids]
+
     # water, as liquid, ice and snow, and the mod's steam, warm water and cold water
     f = formula('water', 'H2O', mc('ice', 'packed_ice', 'blue_ice', 'snow', 'snow_block', 'snowball',
                                    'powder_snow_bucket'),
@@ -7888,10 +7896,23 @@ def gen_formulas():
                    'quartz_slab', 'quartz_stairs', 'smooth_quartz_slab', 'smooth_quartz_stairs', 'amethyst_shard',
                    'amethyst_block', 'flint')
                 + cr('rose_quartz', 'polished_rose_quartz', 'rose_quartz_block', 'rose_quartz_tiles',
-                     'small_rose_quartz_tiles') + mr('quartz_crucible'))
+                     'small_rose_quartz_tiles') + mr('quartz_crucible')
+                + ae('certus_quartz_crystal', 'charged_certus_quartz_crystal', 'certus_quartz_dust', 'quartz_block',
+                     'cut_quartz_block', 'smooth_quartz_block', 'quartz_bricks', 'chiseled_quartz_block',
+                     'quartz_pillar', 'quartz_glass', 'quartz_fiber'))
     si = f.atom('Si', 0, 0)
     for angle in (0, 90, 180, 270):
         f.stub(f.branch(si, 'O', angle, share=0.5), angle, 0.7)
+
+    # water glass is sodium silicate: quartz taken into hot caustic soda (0.165.0)
+    f = formula('sodium_silicate', 'Na2SiO3 in H2O', fluids=mr('water_glass'))
+    f.atom('Na', 0, 0, charge='+', count='2')
+    si = f.atom('Si', 3.3, 0)
+    f.branch(si, 'O', 0, order=2)
+    f.branch(si, 'O', 120, charge='-')
+    f.branch(si, 'O', 240, charge='-')
+    f.sign('+', 5.6, 0)
+    water_molecule(f, 7.1, -0.3)
 
     # clay is kaolinite: a sheet of silicate, aluminium ions and hydroxide
     f = formula('kaolinite', 'Al2Si2O5(OH)4', mc('clay_ball', 'clay'))
@@ -10501,6 +10522,10 @@ if __name__ == '__main__':
     # sources they stand in for; after every module whose recipes it changes
     import gen_element_caves
     gen_element_caves.run(sys.modules[__name__])
+    # Applied Energistics (0.165.0): its recipes made to fit this mod, read only in a game that has it, its own meteorites
+    # kept out of every biome, and its pages of the guide that said otherwise
+    import gen_energistics
+    gen_energistics.run(sys.modules[__name__])
     # last, once every schematic is written: which of their blocks are props (Scenery.showPlate)
     write_props()
     print('generated', len(VARIANTS), 'kinetic variants')

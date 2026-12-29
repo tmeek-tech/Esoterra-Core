@@ -1,0 +1,28 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FFF",
+    "ANA"
+  ],
+  "key": {
+    "A": {
+      "tag": "forge:plates/aluminium"
+    },
+    "F": {
+      "tag": "ae2:all_fluix"
+    },
+    "N": {
+      "item": "ae2:annihilation_core"
+    }
+  },
+  "result": {
+    "item": "ae2:annihilation_plane"
+  }
+}

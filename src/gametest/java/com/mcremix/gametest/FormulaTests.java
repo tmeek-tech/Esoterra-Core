@@ -93,7 +93,9 @@ public class FormulaTests {
 			for (Bond bond : formula.bonds())
 				h.assertTrue(bond.order() >= 0 && bond.order() <= 3, name + " has a bond of order " + bond.order());
 			for (ResourceLocation id : formula.items())
-				h.assertTrue(ForgeRegistries.ITEMS.containsKey(id), name + " lists " + id + ", which is no item");
+				// Applied Energistics' quartz is listed whether or not a game has that mod (0.165.0)
+				h.assertTrue(ForgeRegistries.ITEMS.containsKey(id) || !ModList.get().isLoaded(id.getNamespace()),
+					name + " lists " + id + ", which is no item");
 			for (ResourceLocation id : formula.fluids())
 				h.assertTrue(ForgeRegistries.FLUIDS.containsKey(id), name + " lists " + id + ", which is no fluid");
 			h.assertTrue(!formula.items().isEmpty() || !formula.fluids().isEmpty(), name + " is shown by nothing");

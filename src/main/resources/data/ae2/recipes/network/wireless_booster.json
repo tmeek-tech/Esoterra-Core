@@ -1,0 +1,32 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FCE",
+    "AAA"
+  ],
+  "key": {
+    "A": {
+      "tag": "forge:plates/aluminium"
+    },
+    "C": {
+      "tag": "ae2:all_certus_quartz"
+    },
+    "E": {
+      "tag": "forge:dusts/ender_pearl"
+    },
+    "F": {
+      "tag": "forge:dusts/fluix"
+    }
+  },
+  "result": {
+    "item": "ae2:wireless_booster",
+    "count": 2
+  }
+}

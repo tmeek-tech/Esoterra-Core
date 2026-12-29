@@ -1,0 +1,22 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "esoterra_core:firing",
+  "ingredient": [
+    {
+      "tag": "forge:gems/certus_quartz"
+    },
+    {
+      "tag": "forge:gems/quartz"
+    }
+  ],
+  "result": {
+    "item": "ae2:quartz_glass"
+  },
+  "heat": "blazing",
+  "time": 200
+}

@@ -1,0 +1,32 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SWS",
+    "GfG",
+    "SWS"
+  ],
+  "key": {
+    "G": {
+      "item": "ae2:quartz_glass"
+    },
+    "S": {
+      "tag": "forge:plates/steel"
+    },
+    "W": {
+      "item": "ae2:fluix_glass_cable"
+    },
+    "f": {
+      "item": "ae2:fluix_block"
+    }
+  },
+  "result": {
+    "item": "ae2:growth_accelerator"
+  }
+}

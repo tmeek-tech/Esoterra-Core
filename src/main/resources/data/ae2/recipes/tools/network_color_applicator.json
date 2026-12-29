@@ -1,0 +1,32 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "MS ",
+    "SK ",
+    "  E"
+  ],
+  "key": {
+    "E": {
+      "item": "ae2:energy_cell"
+    },
+    "K": {
+      "item": "ae2:cell_component_4k"
+    },
+    "M": {
+      "item": "ae2:formation_core"
+    },
+    "S": {
+      "tag": "forge:plates/steel"
+    }
+  },
+  "result": {
+    "item": "ae2:color_applicator"
+  }
+}
