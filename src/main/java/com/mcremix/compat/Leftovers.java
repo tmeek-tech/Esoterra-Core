@@ -44,7 +44,8 @@ public final class Leftovers {
 	 * since the real minerals took the ores' place, and every one of Create's crushed ores, which nothing makes since
 	 * 0.87.0. Where Esoterra: Depths' caves of single elements hold some of this mod's own minerals (0.161.0), so are
 	 * those; and with Applied Energistics (0.165.0) its smelted silicon, as its processors are printed on this mod's dies,
-	 * or without it the water glass that only grows its crystals. A recipe that makes one, or has a slot only one of them fills, is left out of JEI with them.
+	 * or without it the water glass that only grows its crystals. A recipe that makes one, or has a slot only one of them
+	 * fills, is left out of JEI with them.
 	 */
 	public static List<Item> gone() {
 		return GONE.get();

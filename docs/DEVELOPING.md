@@ -74,6 +74,8 @@ python3 tools/look_preview.py kiln arc_furnace --textures 'block/kiln_*'
   registers only those, with their classes' `@BeforeBatch` and `@AfterBatch` methods, and logs how many it found;
   none found fails the run. The tests stand on other spots of the test grid than in a whole run, so one that depends
   on its spot (RuinTests across chunk seams) can differ: the whole runs still go before a build is handed over.
+- `-PgametestDir=run/gametest2` keeps a run's world in another folder, so two runs with different mods can go side by side.
+  Start the second once the first's server is up, as Gradle writes the start files of both to the same place.
 - `quicktest.py` picks a GameTest class that changed, that names a changed helper of src/gametest, that names a
   changed class of the mod or another class of its package (read from the compiled classes, or from the sources
   before a compile), or that names a changed resource by path or id. It lists the changed files no GameTest names

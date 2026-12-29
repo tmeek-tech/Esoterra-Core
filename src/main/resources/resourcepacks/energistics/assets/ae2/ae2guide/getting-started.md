@@ -19,7 +19,7 @@ processor, read them as an <ItemLink id="esoterra_core:etched_die" />, a <ItemLi
   <ImportStructure src="assets/assemblies/meteor_interior.snbt" />
 </GameScene>
 
-A few in ten of the moon's bigger craters hold a black boulder of [sky stone](items-blocks-machines/sky_stone.md), split
+Three in ten of the moon's bigger craters hold a black boulder of [sky stone](items-blocks-machines/sky_stone.md), split
 in two where it struck. That's a [meteorite](ae2-mechanics/meteorites.md), and there are none on Earth. Bring an iron
 pickaxe or better, and take home:
 

@@ -168,7 +168,7 @@ Gameplay settings are per world, in `saves/<world>/serverconfig/esoterra_core-se
   on its badlands and shingle beaches, its Seep Beds fill with this mod's crude oil, and a Chimney Spider Spine from it
   lights an argon tube's whole line in its colour. From its 0.47.0 lithium, rubidium, caesium, uranium, chromium, nickel,
   cobalt, platinum, palladium, rhodium and ruthenium come from caves made of them, down in its deep layers.
-- **Applied Energistics 2** 15.4: its meteorites are on the moon only, about 75 of its recipes are changed, its silicon is
+- **Applied Energistics 2** 15.4: its meteorites are on the moon only, some eighty of its recipes are changed, its silicon is
   replaced by this mod's, and the pages of its guide that would be wrong are rewritten. Everything it can do still works.
 - **Immersive Weathering**: its iron weathers too, and some ruined houses have burned down to charred shells.
 - **Better Combat**: the flint knife fights as a dagger.

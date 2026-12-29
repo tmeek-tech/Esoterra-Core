@@ -927,7 +927,7 @@ enough, as the crystal is grown at home from then on the way real quartz is. Two
 hot caustic soda make **water glass**, and that run over a certus crystal in a Steel Furnace at Hot lays two more down on it and
 gives 200 mB of the caustic soda back; a seed lasts eight batches. Budding quartz, its own way, still works.
 
-Its parts are made as the real ones are, about 75 recipes in all. Its silicon is gone: a processor is one of this mod's Etched
+Its parts are made as the real ones are, some eighty recipes in all. Its silicon is gone: a processor is one of this mod's Etched
 Dies set in a frame by the silicon press, with a circuit of gold, certus or diamond soldered on. **Quartz glass** wants a
 crystal fired Blazing, or a Certus Quartz Block in the Arc Furnace for four, and a Coil Winder draws it into **fibre**, twice as
 much with a little germanium oxide in its core. Machines are steel, aluminium, copper coils and diodes; an energy cell is

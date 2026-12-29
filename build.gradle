@@ -28,6 +28,9 @@ tasks.withType(JavaCompile).configureEach {
     options.release = 17
 }
 
+// where the GameTests keep their world (see gameTestServer below)
+def gametestDir = project.file(project.findProperty('gametestDir') ?: 'run/gametest')
+
 legacyForge {
     version = "${minecraft_version}-${forge_version}"
 
@@ -79,11 +82,12 @@ legacyForge {
             programArgument '--nogui'
         }
         // ./gradlew runGameTestServer runs every test in src/gametest and exits. -Pgametests=KilnTests,Flint*,Class.method
-        // runs only those (src/gametest/.../QuickTests.java; tools/quicktest.py picks them from what changed)
+        // runs only those (src/gametest/.../QuickTests.java; tools/quicktest.py picks them from what changed). -PgametestDir=
+        // keeps its world in another folder, so two runs can go side by side: start the second once the first's server is up
         gameTestServer {
             type = 'gameTestServer'
             sourceSet = sourceSets.gametest
-            gameDirectory = project.file('run/gametest')
+            gameDirectory = gametestDir
             def only = project.findProperty('gametests')
             systemProperty 'forge.enabledGameTestNamespaces', only ? "${mod_id}_quick" : mod_id
             if (only) systemProperty 'esoterra_core.gametests', only
@@ -98,7 +102,7 @@ legacyForge.addModdingDependenciesTo(sourceSets.gametest)
 // after the tests that cleared them.
 tasks.matching { it.name == 'runGameTestServer' }.configureEach {
     doFirst {
-        def dir = project.file('run/gametest')
+        def dir = gametestDir
         project.delete(new File(dir, 'world'))
         def file = new File(dir, 'server.properties')
         def props = new Properties()
