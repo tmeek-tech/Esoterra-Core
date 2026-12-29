@@ -1,0 +1,833 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "energistics"
+	group: ""
+	icon: "ae2:controller"
+	id: "35EFF2C7EE95303B"
+	images: [ ]
+	order_index: 16
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: [
+				"2F5815BC3F411CFE"
+			]
+			description: [
+				"Iron isn't all that lands on the moon: of every twenty meteorites seen to fall on Earth, nineteen are stone. Some of the bigger craters hold a black boulder that broke in two as it struck. Nothing like it has ever come down on Earth, so everything in this chapter starts up there."
+			]
+			id: "6ABA581AA751D984"
+			rewards: [ ]
+			subtitle: "A boulder, split open"
+			tasks: [
+				{
+					id: "36CDFFC536BCDF66"
+					item: "ae2:sky_stone_block"
+					type: "item"
+				}
+			]
+			title: "Sky Stone"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"6ABA581AA751D984"
+			]
+			description: [
+				"The boulder was hollow, and certus quartz lines the inside. A crystal that only comes from space isn't so odd: the first natural quasicrystal, whose pattern never repeats, turned up in 2009 in a rock that proved to be a meteorite."
+				""
+				"Take the crystals and leave the budding blocks they grow on. More come back, slowly, but a pickaxe spoils the block."
+			]
+			id: "6E7F2F173B26B35A"
+			rewards: [ ]
+			subtitle: "Grown in the dark"
+			tasks: [
+				{
+					id: "762F251BB019B2BD"
+					item: "ae2:certus_quartz_crystal"
+					type: "item"
+				}
+			]
+			title: "Certus Quartz"
+			x: 1.75d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"6E7F2F173B26B35A"
+				"2F5032893F65C980"
+				"48D6B6311A24539C"
+			]
+			description: [
+				"In the Second World War submarines cut America off from Brazil's quartz, and every radio needed a slice, so chemists learned to grow it: scrap quartz dissolves in hot caustic soda and settles again on a seed crystal, less than a millimetre a day."
+				""
+				"Nether quartz dissolves into water glass the same way. Run that through a &6Hot&r Steel Furnace with a certus crystal in it and more certus grows on the seed, giving most of the caustic soda back."
+			]
+			id: "2C6B867245EE48D4"
+			rewards: [ ]
+			subtitle: "One trip is enough"
+			tasks: [
+				{
+					id: "23EBACA965C764B8"
+					item: "esoterra_core:water_glass_bucket"
+					type: "item"
+				}
+				{
+					count: 64L
+					id: "685D7F83850A80B3"
+					item: "ae2:certus_quartz_crystal"
+					type: "item"
+				}
+			]
+			title: "Grown at Home"
+			x: 1.75d
+			y: -1.75d
+		}
+		{
+			dependencies: [
+				"6E7F2F173B26B35A"
+				"77A54992179DB0AA"
+				"6AEF9F7DC91405D5"
+			]
+			description: [
+				"Squeeze quartz and it makes a voltage, as Marie Curie's future husband and his brother found in 1880. Put a voltage on it and it flexes, which is how a watch keeps time: a sliver of quartz in it shivers 32,768 times a second."
+				""
+				"Certus goes one better and keeps the charge. The Charger runs on Power Grid through a Device Connector, or on a crank and some patience."
+			]
+			id: "13205FBA81BEDE30"
+			rewards: [ ]
+			subtitle: "Quartz that holds a charge"
+			tasks: [
+				{
+					id: "6119BD2C54437F0F"
+					item: "ae2:charged_certus_quartz_crystal"
+					type: "item"
+				}
+			]
+			title: "The Charger"
+			x: 3.5d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"13205FBA81BEDE30"
+			]
+			description: [
+				"Leave a compass in the Charger and it points to the nearest Mysterious Cube instead of north. There are none on Earth, so down here it only spins. Up there it knows the ground somebody has been near, so keep walking."
+			]
+			id: "2FEFCB8C247A0DB6"
+			optional: true
+			rewards: [ ]
+			subtitle: "It forgets north"
+			tasks: [
+				{
+					id: "6A8771079323A6BC"
+					item: "ae2:meteorite_compass"
+					type: "item"
+				}
+			]
+			title: "The Meteorite Compass"
+			x: 3.5d
+			y: -1.75d
+		}
+		{
+			dependencies: [
+				"13205FBA81BEDE30"
+			]
+			description: [
+				"Charged certus, nether quartz and redstone thrown into water together come out as fluix, the purple crystal that every cable here is made with. A mixer will do it by the basin."
+				""
+				"Do it on Earth. On the moon the puddle boils away first."
+			]
+			id: "2DE77C1B0847F0DE"
+			rewards: [ ]
+			subtitle: "Three things in a puddle"
+			tasks: [
+				{
+					id: "32FFE1570976DC08"
+					item: "ae2:fluix_crystal"
+					type: "item"
+				}
+			]
+			title: "Fluix"
+			x: 5.25d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5AF40633E36AE46C"
+			]
+			description: [
+				"Soda and lime are what let window glass melt so easily. Quartz with nothing added wants &bBlazing&r heat, or an arc."
+				""
+				"It keeps what you write in it, too, so storage cells are cased in it. In 2019 the whole of Superman, the 1978 film, was written into a piece the size of a drinks coaster, to last for centuries."
+			]
+			id: "6DC489EEB74A0FA1"
+			rewards: [ ]
+			subtitle: "Nothing in it but quartz"
+			tasks: [
+				{
+					id: "7C4F285D088CA068"
+					item: "ae2:quartz_glass"
+					type: "item"
+				}
+			]
+			title: "Quartz Glass"
+			x: 5.25d
+			y: -1.75d
+		}
+		{
+			dependencies: [
+				"6DC489EEB74A0FA1"
+				"2DE77C1B0847F0DE"
+				"79D3C636DD73D69C"
+			]
+			description: [
+				"A Coil Winder draws quartz glass out into fibre, and fluix turns fibre into network cable."
+				""
+				"A little germanium in the core keeps the light from leaking out, so the same glass goes twice as far. The cables under the oceans are made that way: after fifteen kilometres, half the light is still in them."
+			]
+			id: "6ADD181CB4164FA1"
+			rewards: [ ]
+			subtitle: "Light on a wire"
+			tasks: [
+				{
+					id: "350CCB85F223F2D5"
+					item: "ae2:quartz_fiber"
+					type: "item"
+				}
+				{
+					id: "6F95948255276C84"
+					item: "ae2:fluix_glass_cable"
+					type: "item"
+				}
+			]
+			title: "Quartz Fibre"
+			x: 7.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"6ADD181CB4164FA1"
+			]
+			description: [
+				"A block of certus dropped into water with a charged crystal starts to bud. Buds take their time, until Growth Accelerators stand round the block."
+				""
+				"Each one wears it out a little, and in the end it's plain certus again, to be charged and dropped back in. Only the flawless ones in the boulders last for ever, and no pickaxe brings one home."
+			]
+			id: "1944CCFCB6A3C69C"
+			optional: true
+			rewards: [ ]
+			subtitle: "Or let it grow by itself"
+			tasks: [
+				{
+					id: "7D6036009B963FA8"
+					item: "ae2:growth_accelerator"
+					type: "item"
+				}
+			]
+			title: "Budding Quartz"
+			x: 7.0d
+			y: -1.75d
+		}
+		{
+			dependencies: [
+				"6ABA581AA751D984"
+			]
+			description: [
+				"The boulder formed round something somebody made. Break it and four presses fall out, the stamps every circuit in this chapter is struck with."
+				""
+				"One set will do for good: a press stamps copies of itself into steel."
+			]
+			id: "44AB0CB0C71C44E1"
+			rewards: [ ]
+			subtitle: "Nobody grew this"
+			tasks: [
+				{
+					id: "40FE87A872627BEA"
+					item: "ae2:silicon_press"
+					type: "item"
+				}
+				{
+					id: "3999841E98D61427"
+					item: "ae2:logic_processor_press"
+					type: "item"
+				}
+				{
+					id: "34B7B645C50C5FB0"
+					item: "ae2:calculation_processor_press"
+					type: "item"
+				}
+				{
+					id: "12C3E25E8DD0A319"
+					item: "ae2:engineering_processor_press"
+					type: "item"
+				}
+			]
+			title: "The Mysterious Cube"
+			x: 1.75d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"44AB0CB0C71C44E1"
+				"77A54992179DB0AA"
+				"6AEF9F7DC91405D5"
+			]
+			description: [
+				"It strikes whatever lies between its presses, on power or on a crank. With no press in it, it grinds crystals to dust, which a good deal of this asks for."
+			]
+			id: "20574E48BF396D3E"
+			rewards: [ ]
+			subtitle: "What the presses go in"
+			tasks: [
+				{
+					id: "1823C105BEC76C92"
+					item: "ae2:inscriber"
+					type: "item"
+				}
+			]
+			title: "The Inscriber"
+			x: 3.5d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"20574E48BF396D3E"
+			]
+			description: [
+				"Three presses strike three circuits, each out of what its job needs. Gold carries signals and never tarnishes. Certus keeps time, as the quartz in every computer does. Diamond draws the heat off, five times better than copper."
+			]
+			id: "6F3432C5EF36052A"
+			rewards: [ ]
+			subtitle: "Gold, certus and diamond"
+			tasks: [
+				{
+					id: "65F47E31BBFD67B9"
+					item: "ae2:printed_logic_processor"
+					type: "item"
+				}
+				{
+					id: "6BED6280104C39BE"
+					item: "ae2:printed_calculation_processor"
+					type: "item"
+				}
+				{
+					id: "2086D02682D5F56D"
+					item: "ae2:printed_engineering_processor"
+					type: "item"
+				}
+			]
+			title: "Printed Circuits"
+			x: 5.25d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"6F3432C5EF36052A"
+				"1C8E70E897579EBD"
+				"5B49BA5A0FC25368"
+				"698AF0BD57A22B9D"
+			]
+			description: [
+				"The fourth press frames an etched die, so the silicon is your own. Solder a circuit onto it and that's a processor: a logic one to sort, a calculation one to count, an engineering one to run machines."
+			]
+			id: "48EC0F25A65EBE88"
+			rewards: [ ]
+			subtitle: "The thinking part"
+			tasks: [
+				{
+					id: "4CDE2A6C786CD135"
+					item: "ae2:logic_processor"
+					type: "item"
+				}
+				{
+					id: "046DA660F723EA30"
+					item: "ae2:calculation_processor"
+					type: "item"
+				}
+				{
+					id: "1687C3EA4751875C"
+					item: "ae2:engineering_processor"
+					type: "item"
+				}
+			]
+			title: "Processors"
+			x: 7.0d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"48EC0F25A65EBE88"
+			]
+			description: [
+				"Coils throw a metal nugget at whatever you point them at, and its weight does the rest, as in the tungsten and uranium darts that go through armour. So read down the periodic table: the heavier the atom, the harder it hits."
+				""
+				"It loads like a storage cell, in an ME Chest."
+			]
+			id: "3845B0748701642B"
+			optional: true
+			rewards: [ ]
+			subtitle: "It fires nuggets"
+			tasks: [
+				{
+					id: "132BB2897CE08457"
+					item: "ae2:matter_cannon"
+					type: "item"
+				}
+			]
+			title: "The Matter Cannon"
+			x: 8.75d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"6ADD181CB4164FA1"
+				"319C7C5E0FF2477D"
+				"5B49BA5A0FC25368"
+			]
+			description: [
+				"An Energy Acceptor is where a network drinks. Put a Device Connector on it and wire that to Power Grid. The higher the voltage, the more gets through, so step it up."
+				""
+				"Energy Cells anywhere on the cable keep the lights on when the generator stops."
+			]
+			id: "411F2D73260B304D"
+			rewards: [ ]
+			subtitle: "Volts in, network on"
+			tasks: [
+				{
+					id: "71D1826EFC94352E"
+					item: "ae2:energy_acceptor"
+					type: "item"
+				}
+				{
+					id: "62687624FEDEF6AC"
+					item: "powergrid:device_connector"
+					type: "item"
+				}
+			]
+			title: "Power for It"
+			x: 8.75d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"411F2D73260B304D"
+				"48EC0F25A65EBE88"
+				"028B0660FD4BDF35"
+			]
+			description: [
+				"A drive with a cell in it, a terminal and power, all on one cable, and that's a network. The terminal lists everything in every cell and finds it by name."
+				""
+				"A cell runs out of kinds before it runs out of room: 63 different things and no more, whatever its size. A chest of odds and ends fills one sooner than a hill of cobblestone."
+			]
+			id: "27173A7C4A789924"
+			rewards: [ ]
+			shape: "hexagon"
+			size: 1.5d
+			subtitle: "Your first network"
+			tasks: [
+				{
+					id: "542F6D4F90D36361"
+					item: "ae2:drive"
+					type: "item"
+				}
+				{
+					id: "6350E4679CB76D58"
+					item: "ae2:item_storage_cell_1k"
+					type: "item"
+				}
+				{
+					id: "1AEAFC814892585F"
+					item: "ae2:terminal"
+					type: "item"
+				}
+			]
+			title: "One Screen for Everything"
+			x: 10.5d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"27173A7C4A789924"
+			]
+			description: [
+				"A fluid cell takes any fluid at all, and a thing on file has no temperature: molten steel, liquid nitrogen and hydrofluoric acid can share a shelf. What no pipe will carry can cross the base this way."
+			]
+			id: "1352BF87B6E915D6"
+			rewards: [ ]
+			subtitle: "Nothing in it is hot"
+			tasks: [
+				{
+					id: "00D290678C4F7A72"
+					item: "ae2:fluid_storage_cell_1k"
+					type: "item"
+				}
+			]
+			title: "Fluids on File"
+			x: 10.5d
+			y: -1.75d
+		}
+		{
+			dependencies: [
+				"27173A7C4A789924"
+				"6B2E7C3837060DB8"
+				"3F6D60D5D7AC6A07"
+				"0E63FC592F5DCD4E"
+			]
+			description: [
+				"Three cells' insides make the next one's, four times the size. Past the second, each also wants what took real storage that far."
+				""
+				"Here it's the film in a rewritable disc. A laser melts a spot of it in billionths of a second, and the spot freezes dull or shiny, which reads as a nought or a one."
+			]
+			id: "3940954FD930713C"
+			rewards: [ ]
+			subtitle: "Germanium, antimony and tellurium"
+			tasks: [
+				{
+					id: "086FDAED99866F06"
+					item: "ae2:item_storage_cell_16k"
+					type: "item"
+				}
+			]
+			title: "Melted, Not Magnetised"
+			x: 12.25d
+			y: -1.75d
+		}
+		{
+			dependencies: [
+				"3940954FD930713C"
+				"6A03E75692A92ED8"
+			]
+			description: [
+				"In 2001 a layer of ruthenium three atoms thick let a hard disk hold four times as much. It makes the magnetic layers above and below it pull opposite ways, so they stay put when they're smaller. The engineers called it pixie dust, and it does the same for a cell."
+			]
+			id: "5F73B9424164C571"
+			rewards: [ ]
+			subtitle: "Three atoms thick"
+			tasks: [
+				{
+					id: "2BD19C93F7CD33CE"
+					item: "ae2:item_storage_cell_64k"
+					type: "item"
+				}
+			]
+			title: "Pixie Dust"
+			x: 14.0d
+			y: -1.75d
+		}
+		{
+			dependencies: [
+				"5F73B9424164C571"
+				"244F47CB4F197B9B"
+			]
+			description: [
+				"By 2007 the insulation inside a chip's transistors was five atoms thick, and current leaked straight through it. Hafnium oxide does the same job in a thicker layer, and chips went on shrinking. It goes into the biggest cell there is."
+			]
+			id: "7DC2F16F2C751A83"
+			rewards: [ ]
+			subtitle: "Five atoms was too thin"
+			tasks: [
+				{
+					id: "03CC2F958A88A90E"
+					item: "ae2:item_storage_cell_256k"
+					type: "item"
+				}
+			]
+			title: "Hafnium"
+			x: 15.75d
+			y: -1.75d
+		}
+		{
+			dependencies: [
+				"5F73B9424164C571"
+			]
+			description: [
+				"Squeeze the Earth to the size of a marble and it becomes a black hole. A Matter Condenser settles for 256,000 of whatever you can spare, with a 64k cell's insides to hold it together until it's done."
+				""
+				"Blow one up beside an ender pearl and two come back, each knowing what the other is up to."
+			]
+			id: "356FE7866DFFC7EC"
+			rewards: [ ]
+			subtitle: "A quarter of a million of anything"
+			tasks: [
+				{
+					id: "41A06D0F606A8CDA"
+					item: "ae2:quantum_entangled_singularity"
+					type: "item"
+				}
+			]
+			title: "A Singularity"
+			x: 15.75d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"27173A7C4A789924"
+				"3F805F9CA871A2D4"
+			]
+			description: [
+				"Most things on a network take a channel each, and a cable carries eight. Without an ME Controller, eight is all the network gets."
+				""
+				"Each face of a controller feeds thirty-two more down a dense cable. Smart cable lights up to show how many are taken."
+			]
+			id: "4B6266860D76E0F3"
+			rewards: [ ]
+			subtitle: "And a controller for more"
+			tasks: [
+				{
+					id: "25B46E09DE46993C"
+					item: "ae2:controller"
+					type: "item"
+				}
+				{
+					id: "217C8E67B13A0C06"
+					item: "ae2:fluix_smart_cable"
+					type: "item"
+				}
+			]
+			title: "Eight to a Cable"
+			x: 12.25d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"4B6266860D76E0F3"
+			]
+			description: [
+				"What goes into one end of a P2P Tunnel comes out of the other, wherever on the network that is. A new one carries channels, thirty-two of them through a cable that holds eight."
+				""
+				"Touch it with a pipe, a funnel, a torch or a Device Connector and it carries fluids, items, light or power instead."
+			]
+			id: "5C4E58A10D5B4464"
+			optional: true
+			rewards: [ ]
+			subtitle: "Tunnels through a cable"
+			tasks: [
+				{
+					id: "00688A9A489984C7"
+					item: "ae2:me_p2p_tunnel"
+					type: "item"
+				}
+			]
+			title: "In Here, Out There"
+			x: 14.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"356FE7866DFFC7EC"
+				"7C79695E501272F2"
+				"22807A6A9E6136D5"
+				"26629077D11A6817"
+			]
+			description: [
+				"In 2009 the state of one ytterbium atom was carried to another a metre away, with nothing but light passed between them. By 2017 it had been done from the ground to a satellite, 1,400 km off."
+				""
+				"Yours goes further. Build a ring at each end, give each one half of an entangled pair, and the moon base has the whole of your storage. Both ends have to stay loaded, by you or by a Spatial Anchor."
+			]
+			id: "4429388EABF17E13"
+			rewards: [ ]
+			shape: "hexagon"
+			size: 1.5d
+			subtitle: "Earth and the moon on one network"
+			tasks: [
+				{
+					id: "28C0F2B66B949E71"
+					item: "ae2:quantum_ring"
+					type: "item"
+				}
+				{
+					id: "512AA016B0162EFF"
+					item: "ae2:quantum_link"
+					type: "item"
+				}
+			]
+			title: "The Quantum Bridge"
+			x: 17.5d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"27173A7C4A789924"
+				"2A222AEE168AC995"
+				"367EE7022998F7C3"
+				"26629077D11A6817"
+			]
+			description: [
+				"Pylons mark out a box, and a Spatial IO Port swaps everything in it, walls, machines and you, for whatever the cell held."
+				""
+				"Cutting space takes a good ruler, so each size of cell holds what the metre has been: a bar of platinum and iridium from 1889, waves of krypton's orange light from 1960, and since 1983 how far light gets in a slice of a second, which caesium keeps."
+			]
+			id: "2B32116312EA0CE6"
+			optional: true
+			rewards: [ ]
+			subtitle: "Cut out a piece of the world"
+			tasks: [
+				{
+					id: "091049BF7BDA99AE"
+					item: "ae2:spatial_io_port"
+					type: "item"
+				}
+				{
+					id: "4784BC25ACCB1898"
+					item: "ae2:spatial_storage_cell_2"
+					type: "item"
+				}
+			]
+			title: "Spatial Storage"
+			x: 12.25d
+			y: -3.5d
+		}
+		{
+			dependencies: [
+				"27173A7C4A789924"
+			]
+			description: [
+				"An import bus pulls things out of whatever it touches, and an export bus pushes them in. A storage bus moves nothing: the vault, chest or tank behind it shows up on the terminal as if it were a cell."
+			]
+			id: "7BD6F7D5DCDED06F"
+			rewards: [ ]
+			subtitle: "Import, export and storage buses"
+			tasks: [
+				{
+					id: "1295E005171088F8"
+					item: "ae2:import_bus"
+					type: "item"
+				}
+				{
+					id: "677FB2F472417D7A"
+					item: "ae2:export_bus"
+					type: "item"
+				}
+				{
+					id: "3EF5C6044D36D599"
+					item: "ae2:storage_bus"
+					type: "item"
+				}
+			]
+			title: "In, Out and On File"
+			x: 10.5d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"27173A7C4A789924"
+			]
+			description: [
+				"A terminal with a crafting grid. What you use up, it puts back out of storage."
+			]
+			id: "3B2041D1C5A85437"
+			rewards: [ ]
+			subtitle: "A workbench that restocks itself"
+			tasks: [
+				{
+					id: "78B5B10066369B6E"
+					item: "ae2:crafting_terminal"
+					type: "item"
+				}
+			]
+			title: "The Crafting Terminal"
+			x: 12.25d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"3B2041D1C5A85437"
+			]
+			description: [
+				"By 1805 silk looms read their patterns off punched cards, and America counted its 1890 census the same way. Blank Patterns are your cards. Write a recipe on one, put it in a Pattern Provider against a Molecular Assembler, and ask the terminal for one."
+				""
+				"The Crafting CPU works out what has to be made first. The bigger its storage, the bigger the job it can keep in its head."
+			]
+			id: "18AC0D9C38A522DF"
+			rewards: [ ]
+			shape: "hexagon"
+			size: 1.5d
+			subtitle: "Patterns, providers and a CPU"
+			tasks: [
+				{
+					id: "1360583FC5D0F691"
+					item: "ae2:pattern_encoding_terminal"
+					type: "item"
+				}
+				{
+					id: "5E4582BBEABBAE9C"
+					item: "ae2:pattern_provider"
+					type: "item"
+				}
+				{
+					id: "2D590188622BABD2"
+					item: "ae2:molecular_assembler"
+					type: "item"
+				}
+				{
+					id: "6243EE2DEF490D24"
+					item: "ae2:1k_crafting_storage"
+					type: "item"
+				}
+			]
+			title: "It Makes Itself"
+			x: 14.0d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"18AC0D9C38A522DF"
+			]
+			description: [
+				"A processing pattern says what goes out and what should come back, and nothing about how. So the provider can stand against a basin under a mixer, a belt to a row of presses or a Steel Furnace. As long as the result comes back to it, the network never asks."
+			]
+			id: "287F2B8535EA9A49"
+			rewards: [ ]
+			subtitle: "Hand it to Create"
+			tasks: [
+				{
+					id: "7BF01AB83F759D8D"
+					item: "ae2:processing_pattern"
+					type: "item"
+				}
+			]
+			title: "Any Machine at All"
+			x: 15.75d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"27173A7C4A789924"
+				"3DB996EEAF7AC215"
+				"625452807CB8E6AD"
+				"4B0C40BB20C3AD2A"
+				"25717381333AB68D"
+			]
+			description: [
+				"A phone talks to its mast through a chip of gallium arsenide, which electrons cross six times faster than silicon, and feels your finger through wires of indium tin oxide, clear as glass. An access point and a terminal to carry are made of the same, with a lithium cell."
+				""
+				"Put the terminal in the access point once, and they know each other."
+			]
+			id: "10CE5E711956575F"
+			rewards: [ ]
+			subtitle: "Gallium arsenide and a touch of indium"
+			tasks: [
+				{
+					id: "267832FD74D4CEB5"
+					item: "ae2:wireless_access_point"
+					type: "item"
+				}
+				{
+					id: "67E0C23C8B3A5228"
+					item: "ae2:wireless_terminal"
+					type: "item"
+				}
+			]
+			title: "A Terminal in Your Pocket"
+			x: 12.25d
+			y: 3.5d
+		}
+	]
+	subtitle: [
+		"Everything you own, behind one screen"
+	]
+	title: "Applied Energistics"
+}
