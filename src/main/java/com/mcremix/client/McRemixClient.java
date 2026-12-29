@@ -69,6 +69,7 @@ public class McRemixClient {
 		PonderIndex.addPlugin(new DyePonderPlugin());
 		if (Energistics.there())
 			PonderIndex.addPlugin(new EnergisticsPonderPlugin());
+		modBus.addListener(EnergisticsPack::add);
 	}
 
 	/**

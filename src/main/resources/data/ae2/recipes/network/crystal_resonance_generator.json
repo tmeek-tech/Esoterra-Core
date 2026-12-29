@@ -9,7 +9,7 @@
   "category": "misc",
   "pattern": [
     "OfO",
-    "OqO",
+    "qrq",
     "SSS"
   ],
   "key": {
@@ -24,6 +24,9 @@
     },
     "q": {
       "item": "ae2:charged_certus_quartz_crystal"
+    },
+    "r": {
+      "item": "esoterra_core:radium_bead"
     }
   },
   "result": {

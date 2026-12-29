@@ -13,10 +13,13 @@ import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.function.Consumer;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
 import com.google.gson.JsonObject;
@@ -34,6 +37,8 @@ import com.mcremix.moon.SkyStoneMeteorite;
 import com.mcremix.registry.ModMoon;
 import com.simibubi.create.content.processing.recipe.ProcessingRecipe;
 
+import appeng.api.features.P2PTunnelAttunement;
+import appeng.blockentity.misc.VibrationChamberBlockEntity;
 import appeng.blockentity.networking.EnergyCellBlockEntity;
 import appeng.server.services.compass.CompassService;
 import net.minecraft.core.BlockPos;
@@ -47,6 +52,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.npc.VillagerTrades;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.trading.MerchantOffer;
@@ -71,8 +77,11 @@ final class EnergisticsChecks {
 		add(tests, "researchersellsnothingfromthemoon", 20, EnergisticsChecks::theResearcherSellsNothingFromTheMoon);
 		add(tests, "energisticsrecipesareours", 60, EnergisticsChecks::itsRecipesAreOurs);
 		add(tests, "everythingofenergisticshasasource", 60, EnergisticsChecks::everythingOfItsCanBeHad);
+		add(tests, "energisticsguideistruehere", 60, EnergisticsChecks::itsGuideIsTrueHere);
 		add(tests, "certusquartzgrowsonaseed", 900, EnergisticsChecks::certusQuartzGrowsOnASeed);
 		add(tests, "deviceconnectorpowersanetwork", 200, EnergisticsChecks::aDeviceConnectorPowersANetwork);
+		add(tests, "vibrationchamberneedsair", 200, EnergisticsChecks::aVibrationChamberNeedsAir);
+		add(tests, "tunnelstaketheirkindfromourpipes", 20, EnergisticsChecks::tunnelsTakeTheirKindFromOurPipes);
 		return tests;
 	}
 
@@ -157,10 +166,7 @@ final class EnergisticsChecks {
 		Map<String, JsonObject> shipped = new TreeMap<>();
 		try (Stream<Path> files = Files.walk(root)) {
 			for (Path file : files.filter(f -> f.toString().endsWith(".json")).toList())
-				try (Reader reader = Files.newBufferedReader(file)) {
-					shipped.put(root.relativize(file).toString().replace('\\', '/').replace(".json", ""),
-						JsonParser.parseReader(reader).getAsJsonObject());
-				}
+				shipped.put(root.relativize(file).toString().replace('\\', '/').replace(".json", ""), json(file));
 		} catch (IOException e) {
 			throw new UncheckedIOException(e);
 		}
@@ -275,6 +281,81 @@ final class EnergisticsChecks {
 		h.succeed();
 	}
 
+	/** What a page of that mod's guide names: a thing by its id, and another page or a picture by where it is. */
+	private static final Pattern NAMED = Pattern.compile("<(\\w+) id=\"([^\"]+)\"|\\bicon: (\\S+)|^- (\\w+:\\S+)$", Pattern.MULTILINE),
+		LINKED = Pattern.compile("\\]\\((?!http)([^)#]+)|src=\"([^\"]+)\"|\\bparent: (\\S+)");
+
+	/**
+	 * Its guide, as it reads with this mod's pages laid over its own (client/EnergisticsPack): each page of this mod's takes
+	 * the place of one of its, every recipe a page shows is there to be shown, and whatever a page of this mod's names or
+	 * links to exists. So does every line of its this mod words anew.
+	 */
+	private static void itsGuideIsTrueHere(GameTestHelper h) {
+		Path mine = ModList.get().getModFileById(McRemix.ID).getFile().findResource("resourcepacks", "energistics", "assets", "ae2"),
+			its = ModList.get().getModFileById(Energistics.ID).getFile().findResource("assets", "ae2");
+		Map<String, String> ours = pages(mine.resolve("ae2guide")), all = pages(its.resolve("ae2guide"));
+		h.assertTrue(ours.size() >= 9 && all.size() > 80, "there should be pages, are " + ours.size() + " over " + all.size());
+		Set<Item> shown = new HashSet<>();
+		for (Recipe<?> recipe : h.getLevel().getRecipeManager().getRecipes())
+			if (Set.of("minecraft", Energistics.ID).contains(ForgeRegistries.RECIPE_TYPES.getKey(recipe.getType()).getNamespace()))
+				shown.addAll(made(h, recipe));
+		List<String> wrong = new ArrayList<>();
+		ours.forEach((page, text) -> {
+			if (all.put(page, text) == null)
+				wrong.add(page + " takes no page's place");
+			Matcher link = LINKED.matcher(text);
+			while (link.find()) {
+				String to = Stream.of(1, 2, 3).map(link::group).filter(Objects::nonNull).findFirst().get();
+				String at = (link.group(3) != null ? Path.of(to) : Path.of(page).resolveSibling(to)).normalize().toString()
+					.replace('\\', '/');
+				if (!Files.exists(its.resolve("ae2guide").resolve(at)))
+					wrong.add(page + " links to " + at + ", which isn't there");
+			}
+		});
+		all.forEach((page, text) -> {
+			Matcher name = NAMED.matcher(text);
+			while (name.find()) {
+				String named = Stream.of(2, 3, 4).map(name::group).filter(Objects::nonNull).findFirst().get();
+				ResourceLocation id = named.contains(":") ? new ResourceLocation(named) : Energistics.id(named);
+				if ("RecipeFor".equals(name.group(1)) && !shown.contains(ForgeRegistries.ITEMS.getValue(id)))
+					wrong.add(page + " shows a recipe for " + id + ", which has none it can show");
+				else if (ours.containsKey(page) && !ForgeRegistries.ITEMS.containsKey(id) && !"Recipe".equals(name.group(1)))
+					wrong.add(page + " names " + id + ", which isn't there");
+				if ("Recipe".equals(name.group(1)) && h.getLevel().getRecipeManager().byKey(id).isEmpty())
+					wrong.add(page + " shows " + id + ", which is gone");
+			}
+		});
+		JsonObject words = json(mine.resolve("lang").resolve("en_us.json")), theirs = json(its.resolve("lang").resolve("en_us.json"));
+		for (String line : words.keySet())
+			if (!theirs.has(line) || theirs.get(line).equals(words.get(line)))
+				wrong.add("it has no such line to word anew: " + line);
+		h.assertTrue(wrong.isEmpty(), wrong.size() + " wrong: " + wrong);
+		h.succeed();
+	}
+
+	/** The English pages of a guide, by where they are in it. */
+	private static Map<String, String> pages(Path root) {
+		Map<String, String> pages = new TreeMap<>();
+		try (Stream<Path> files = Files.walk(root)) {
+			for (Path file : files.filter(f -> f.toString().endsWith(".md")).toList()) {
+				String page = root.relativize(file).toString().replace('\\', '/');
+				if (!page.startsWith("_")) // another language's
+					pages.put(page, Files.readString(file));
+			}
+		} catch (IOException e) {
+			throw new UncheckedIOException(e);
+		}
+		return pages;
+	}
+
+	private static JsonObject json(Path file) {
+		try (Reader reader = Files.newBufferedReader(file)) {
+			return JsonParser.parseReader(reader).getAsJsonObject();
+		} catch (IOException e) {
+			throw new UncheckedIOException(e);
+		}
+	}
+
 	/** Water glass run hot over a certus crystal in a Steel Furnace grows two more and gives the caustic soda back. */
 	private static void certusQuartzGrowsOnASeed(GameTestHelper h) {
 		Item crystal = ForgeRegistries.ITEMS.getValue(Energistics.id("certus_quartz_crystal"));
@@ -314,5 +395,41 @@ final class EnergisticsChecks {
 			double stored = grid.getEnergyService().getStoredPower();
 			h.assertTrue(stored > 500, "waiting for its power, has " + stored);
 		});
+	}
+
+	/** Coal burns in its Vibration Chamber on Earth, and on the moon, where nothing does, it stays coal. */
+	private static void aVibrationChamberNeedsAir(GameTestHelper h) {
+		ServerLevel moon = h.getLevel().getServer().getLevel(Moon.LEVEL);
+		h.assertTrue(moon != null, "the moon should be there");
+		BlockPos here = p(4, 2, 4), there = MoonTests.above(h, moon);
+		h.setBlock(here, Energistics.block("vibration_chamber"));
+		moon.setBlockAndUpdate(there, Energistics.block("vibration_chamber").defaultBlockState());
+		var lit = (VibrationChamberBlockEntity) h.getBlockEntity(here);
+		var out = (VibrationChamberBlockEntity) moon.getBlockEntity(there);
+		lit.getInternalInventory().setItemDirect(0, new ItemStack(Items.COAL, 4));
+		out.getInternalInventory().setItemDirect(0, new ItemStack(Items.COAL, 4));
+		h.startSequence()
+			.thenWaitUntil(() -> h.assertTrue(lit.getRemainingFuelTicks() > 0 && out.getMainNode().isReady(),
+				"waiting for the one on Earth to light and the one on the moon to start: " + lit.getRemainingFuelTicks()))
+			.thenExecuteAfter(40, () -> {
+				ItemStack left = out.getInternalInventory().getStackInSlot(0).copy();
+				double burning = out.getRemainingFuelTicks();
+				MoonTests.leave(moon, there);
+				h.assertTrue(left.is(Items.COAL) && left.getCount() == 4 && burning <= 0,
+					"nothing should burn on the moon, " + left + " is left and " + burning + " burning");
+			})
+			.thenSucceed();
+	}
+
+	/** A P2P Tunnel touched with a pipe, a funnel or a Device Connector carries what those do. */
+	private static void tunnelsTakeTheirKindFromOurPipes(GameTestHelper h) {
+		Map.of("create:fluid_pipe", "fluid", "esoterra_core:steel_fluid_pipe", "fluid", "esoterra_core:pvc_pipe", "fluid",
+			"powergrid:device_connector", "fe", "create:andesite_funnel", "item", "create:chute", "item").forEach((touched, kind) -> {
+				ItemStack with = new ItemStack(ForgeRegistries.ITEMS.getValue(new ResourceLocation(touched)));
+				h.assertTrue(!with.isEmpty(), "there should be " + touched);
+				ItemStack tunnel = P2PTunnelAttunement.getTunnelPartByTriggerItem(with);
+				h.assertTrue(id(tunnel).equals(Energistics.id(kind + "_p2p_tunnel")), touched + " makes it " + tunnel);
+			});
+		h.succeed();
 	}
 }

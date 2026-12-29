@@ -39,6 +39,7 @@ def run(gen):
     global G
     G = gen
     meteorites()
+    advancements()
     recipes()
     tunnels()
     lang()
@@ -49,6 +50,21 @@ def run(gen):
 def meteorites():
     # its structure is set down only in biomes with this tag, which holds every Overworld one
     G.write_json(G.data(AE2, 'tags', 'worldgen', 'biome', 'has_meteorites.json'), {'replace': True, 'values': []})
+
+
+def advancements():
+    # its tab opened with the first copper ingot, where its own way began; here it begins on the moon
+    first = ['certus_quartz_crystal', 'sky_stone_block', 'mysterious_cube']
+    G.write_json(G.data(AE2, 'advancements', 'main', 'root.json'), {
+        'conditions': [HERE],
+        'criteria': {'from_the_moon': {
+            'trigger': 'minecraft:inventory_changed',
+            'conditions': {'items': [{'items': [f'{AE2}:{i}' for i in first]}]}}},
+        'display': {'announce_to_chat': False, 'background': f'{AE2}:textures/block/sky_stone_brick.png',
+                    'description': {'translate': 'achievement.ae2.Root.desc'}, 'frame': 'task', 'hidden': False,
+                    'icon': {'item': f'{AE2}:certus_quartz_crystal'}, 'show_toast': False,
+                    'title': {'translate': 'achievement.ae2.Root'}},
+        'requirements': [['from_the_moon']], 'sends_telemetry_event': False})
 
 
 def tunnels():
@@ -185,8 +201,13 @@ def machines():
             k=mr('kiln'), e=ae('energy_acceptor'))
     # and is kept in capacitors
     machine('blocks/energy_energy_cell', ['QcQ', 'cFc', 'QcQ'], 'energy_cell', c=G.item('powergrid:capacitor'))
-    machine('crystal_resonance_generator', ['OfO', 'OqO', 'SSS'], 'crystal_resonance_generator', f=ae('fluix_block'),
-            q=ae('charged_certus_quartz_crystal'))
+    # a trickle of power for ever, and only from one of them in a network: that comes out of radium, as it did in the first
+    # atomic battery (Moseley, 1913), and a counter hears it through the casing
+    machine('crystal_resonance_generator', ['OfO', 'qrq', 'SSS'], 'crystal_resonance_generator', f=ae('fluix_block'),
+            q=ae('charged_certus_quartz_crystal'), r=mr('radium_bead'))
+    G.write_json(G.data('esoterra_core', 'radioactivity', 'energistics.json'), {
+        'items': {f'{AE2}:crystal_resonance_generator': 0.1}, 'blocks': {f'{AE2}:crystal_resonance_generator': 0.1},
+        'fluids': {}})
     machine('blocks/storage_drive', ['SES', 'W W', 'SES'], 'drive')
     machine('blocks/storage_chest', ['GtG', 'W W', 'ACA'], 'chest', t=ae('terminal'))
     # its mat is rubber, as an electronics bench's is
