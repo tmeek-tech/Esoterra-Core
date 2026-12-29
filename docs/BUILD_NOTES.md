@@ -14409,6 +14409,40 @@ cream-coloured fire clay under it, the first thing the eye found.
 seen in a client joined to a server with the pack's world generation mods, without shaders, in worlds made before and after. To look at it on
 seed 8675309 with the pack: `/tp 258 71 -144 92 -2` for coal round a hillside, `/tp 59 165 -1592 -84 31` for bauxite in a pit's walls.
 
+## 203. Black light and machine models that cost far less (0.164.0, in dev since 0.168.0)
+
+From the thread "Add variety to the Deep Gardens" of Depths' project. Taran (2026-12-28), on Depths 0.48.2,
+whose Deep Gardens held several thousand Blacklight Caps within sight: "I get really bad framerate in some places." Built on
+dev e7a1bb64 (0.163.0). Nothing looks different: these are the two causes found in this mod, and what was done about them.
+
+**How they were found.** A small Java agent timed chosen methods, frame by frame, in a client standing in the gardens (Forge 47,
+Embeddium, no shaders, drawing without a graphics card), and `jcmd` counted what lay in memory. In a grove 20 to 25 ms of every
+frame went into the light the caps throw on the rock, and a tick now and then took 0.3 s, once 2.1 s, over looking for it. Besides, the
+game stopped for 1.3 s at a time to clear its memory, of which it held 2.8 GB, 1.7 of that copies of the cyclotron's model.
+
+- **The black light is kept** (`client/uv/UvBlooms`, `UvBeam`). What the lights of a section of 16 blocks throw on the blocks round them
+  is worked out once, written to a buffer on the graphics card (`Grove.keep`), and drawn from there in one go. Before, every
+  corner of every lit face was worked out again for each frame. A look round is done a little at a time (`UvBeam.Round`, `goOn`), a
+  millisecond a tick, up to four while something in sight has not been looked at yet, the nearest first, and the old picture
+  stays until the new one is done.
+- **It looks again when something changes** (`ClientLevelMixin`, `UvBlooms.blockChanged`): a block set or taken within reach, a chunk that
+  comes into sight beside it, or else every half minute. Before, each section was gone through again and again whether anything had
+  happened or not. A light that is taken away fades as it did, and one in the hand or a lamp still sweeps smoothly: those are worked
+  out as before.
+- **A shader pack switched on or off** has the game lay out its buffers another way, so once a second what is kept is checked against that
+  and written again if it differs (`lookOver`).
+- **A machine's block keeps its own parts** (`client/OwnParts`, `mixin/MultiPartMixin`). A blockstate file of `multipart` kind makes the game
+  give each state of the block the whole list of parts with a question to each. The cyclotron has 3136 states and 1616 parts: five million
+  questions, kept for good. The fuel channel, with 273 parts, came next. Now each state of a block of this mod is given the parts that it
+  shows and no others, and asks nothing. Other mods' blocks are left to the game.
+- **Known gaps**: the light on the rock follows the time of day only at the next look, so a cap under the open sky may keep its
+  daytime faintness for up to half a minute after dusk.
+
+**Checked** on 2026-12-29: `./gradlew jar reobfJar`: `esoterra-core-1.20.1-0.166.0.jar`, 16,934,560 bytes, SHA-256 `7e05dfbb…11af455a`, with
+0.165.0 in it (0.164.0 was the same without).
+`UvTests` 8 of 8; the rest is in [TEST_REPORT.md](TEST_REPORT.md). To look at it: a grove of Blacklight Caps in Depths 0.48.3's Deep
+Gardens on seed 8675309, `/tp -445.5 -343 -321.5 330 -8`, and break or place one.
+
 ## 204. Applied Energistics, brought home from the moon (0.165.0)
 
 From the thread "Add Applied Energistics to the modpack". Taran (2026-12-29): "Can you add Applied Energistics to the modpack?
@@ -14576,3 +14610,22 @@ by ten colours ([Wikipedia](https://en.wikipedia.org/wiki/25-pair_color_code)); 
 **Checked** on 2026-12-29: `./gradlew assemble`: `esoterra-core-1.20.1-0.166.0.jar`, 17,190,502 bytes, SHA-256
 `5afab311…ed9872f0`. GameTests 1006 of 1006 without Applied Energistics, 1030 with it and FTB Quests, 1038 with it and the companion mods;
 the jar on a real Forge server with that mod and without it; and in a dev client joined to a dev server, with 27 scenes, the chapter and JEI looked at.
+
+## 206. The uranium hollows of Esoterra: Depths, moved to its Ash Hollows (0.168.0)
+
+From the thread "Refine the Deep Gardens". Taran (2026-12-29): "Can you please move the Pitchblende Hollow to the Ash Hollows in the
+wasteland?" The move itself is Depths' 0.48.6 (its `docs/REFERENCE.md`, "Caves of the elements"): the hollow, its pool and the
+reactor in it lie in the calm ash of the Wasteland now, y -575 to -610, and are gone from the Deep Gardens. On the same pull
+request as section 203, so first built on dev 5858d0d7 (0.165.0), as 0.167.0. Dev's own 0.166.0 (section 205) is merged in since, which makes it 0.168.0. Depths'
+0.48.8 gives every patch of ash such a pool (Taran, the same day).
+
+- **Here** only words change, as in section 201: the uranium quest of the caves' quest book says the Pitchblende Hollows in the
+  Wasteland's Ash Hollows. Either version works beside either Depths; an older one only puts the quest a layer off.
+- **What follows from it**: pitchblende, radium and all that comes out of them lie one layer deeper again, past the green vents.
+  Carnotite under the badlands is still the uranium near home.
+
+**Checked** on 2026-12-29: `./gradlew assemble`: `esoterra-core-1.20.1-0.168.0.jar`, 17,200,963 bytes, SHA-256
+`ac414b63…4fe7be52`. `QuestBookTests` and `ElementCavesTests` 12 of 12 beside Depths 0.48.6 (as 0.167.0); with dev's 0.166.0 merged
+in, `UvTests`, `QuestBookTests`, `ElementCavesTests` and `EnergisticsTests` 45 of 45 with `-Pquests -Pae2`; the jar beside Depths
+0.48.8 on a Forge server and in a client, a hollow and a grove of Blacklight Caps as before. To look at it: `/tp 336.5 -572 184.5 0 8` on seed 8675309, a
+hollow's pool.

@@ -131,6 +131,7 @@
     "ItemRendererMixin",
     "KineticBlockEntityRendererMixin",
     "LlamaDecorLayerMixin",
+    "MultiPartMixin",
     "MultiPlayerGameModeMixin",
     "OrientedRotatingVisualMixin",
     "PipeConnectionStreamMixin",

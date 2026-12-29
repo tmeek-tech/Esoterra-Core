@@ -15,6 +15,7 @@ import com.mcremix.uv.UvLight;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
+import it.unimi.dsi.fastutil.ints.IntArrayList;
 import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
@@ -180,6 +181,26 @@ final class UvBeam {
 	/** How strongly what gives off ultraviolet glows in its own, which reaches its skin from inside. */
 	private static final float OWN_LIGHT = 0.8f;
 
+	/** Steps of a look round between two glances at the clock, of those that find nothing to light. */
+	private static final int GLANCE = 255;
+
+	/** A look round small lights ({@link #round}), and how far it has got. */
+	static final class Round {
+		private final List<Vec3> lights;
+		private final int own;
+		private final double reach;
+		private final float power;
+		private final LongOpenHashSet met = new LongOpenHashSet();
+		private int light, at;
+
+		private Round(List<Vec3> lights, int own, double reach, float power) {
+			this.lights = lights;
+			this.own = own;
+			this.reach = reach;
+			this.power = power;
+		}
+	}
+
 	/**
 	 * Finds what small lights that shine all round them light between them. Each face takes the light of the one that lights
 	 * it best, so that where a dozen stand together it is no brighter than by one, and is lit all over or not at all.
@@ -188,34 +209,74 @@ final class UvBeam {
 	 *            the rest are its neighbours', which light their own, so that no block is lit twice over
 	 */
 	void scanRound(Level level, List<Vec3> lights, int own, double reach, float power) {
+		goOn(level, round(lights, own, reach, power), Long.MAX_VALUE);
+	}
+
+	/** Starts a {@link #scanRound} that is done a little at a time ({@link #goOn}). */
+	Round round(List<Vec3> lights, int own, double reach, float power) {
 		scans++;
-		int around = Mth.ceil(reach);
-		LongOpenHashSet met = new LongOpenHashSet();
+		return new Round(lights, own, reach, power);
+	}
+
+	/**
+	 * Goes on with a look round until it is done, or until the clock ({@link System#nanoTime}) says {@code until}, Long.MAX_VALUE
+	 * for never. Whether it is done; before that what was found the last time still stands beside what is new.
+	 */
+	boolean goOn(Level level, Round round, long until) {
+		int[] ball = ball(round.reach);
 		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
-		for (Vec3 light : lights.subList(0, own)) {
-			BlockPos at = BlockPos.containing(light);
-			for (int y = -around; y <= around; y++)
-				for (int z = -around; z <= around; z++)
-					for (int x = -around; x <= around; x++) {
-						if (x * x + y * y + z * z > (reach + 0.9) * (reach + 0.9) || !met.add(pos.setWithOffset(at, x, y, z).asLong()))
-							continue;
-						BlockState state = level.getBlockState(pos);
-						if (state.isAir() || state.getRenderShape() != RenderShape.MODEL)
-							continue;
-						int open = open(level, pos, state);
-						if (open == 0 && state.isSolidRender(level, pos) || own < lights.size() && !nearest(lights, own, pos))
-							continue;
-						long key = pos.asLong();
-						Lit block = lit.get(key);
-						if (block == null || block.state != state || block.open != open || scans - block.built >= REBUILD)
-							lit.put(key, block = build(level, pos.immutable(), state, open, block));
-						block.scan = scans;
-						float inside = state.is(ModTags.Blocks.GIVES_ULTRAVIOLET) ? power * OWN_LIGHT : 0;
-						for (Face face : block.faces)
-							shineRound(level, block, face, lights, reach, power, inside);
-					}
+		int steps = 0;
+		for (; round.light < round.own; round.light++, round.at = 0) {
+			BlockPos at = BlockPos.containing(round.lights.get(round.light));
+			while (round.at < ball.length) {
+				int step = ball[round.at++];
+				pos.setWithOffset(at, (step >> 16) - 64, (step >> 8 & 255) - 64, (step & 255) - 64);
+				boolean lights = round.met.add(pos.asLong()) && shineRound(level, pos, round);
+				if ((lights || (++steps & GLANCE) == 0) && until != Long.MAX_VALUE && System.nanoTime() - until >= 0)
+					return false;
+			}
 		}
 		lit.values().removeIf(block -> block.scan != scans && !linger(level, block));
+		return true;
+	}
+
+	private static int[] ball = {};
+	private static double ballReach = -1;
+
+	/** The steps from a block to all those a light in it may reach, x, y and z in a byte each, 64 more than they are. */
+	private static int[] ball(double reach) {
+		if (reach != ballReach) {
+			int around = Mth.ceil(reach);
+			IntArrayList steps = new IntArrayList();
+			for (int y = -around; y <= around; y++)
+				for (int z = -around; z <= around; z++)
+					for (int x = -around; x <= around; x++)
+						if (x * x + y * y + z * z <= (reach + 0.9) * (reach + 0.9))
+							steps.add(x + 64 << 16 | y + 64 << 8 | z + 64);
+			ball = steps.toIntArray();
+			ballReach = reach;
+		}
+		return ball;
+	}
+
+	/** Finds how the lights of a look round light one block. Whether it is one that they do. */
+	private boolean shineRound(Level level, BlockPos.MutableBlockPos pos, Round round) {
+		BlockState state = level.getBlockState(pos);
+		if (state.isAir() || state.getRenderShape() != RenderShape.MODEL)
+			return false;
+		int open = open(level, pos, state);
+		if (open == 0 && state.isSolidRender(level, pos)
+			|| round.own < round.lights.size() && !nearest(round.lights, round.own, pos))
+			return false;
+		long key = pos.asLong();
+		Lit block = lit.get(key);
+		if (block == null || block.state != state || block.open != open || scans - block.built >= REBUILD)
+			lit.put(key, block = build(level, pos.immutable(), state, open, block));
+		block.scan = scans;
+		float inside = state.is(ModTags.Blocks.GIVES_ULTRAVIOLET) ? round.power * OWN_LIGHT : 0;
+		for (Face face : block.faces)
+			shineRound(level, block, face, round.lights, round.reach, round.power, inside);
+		return true;
 	}
 
 	/** Whether the light nearest a block is one of the first few. */
@@ -578,26 +639,46 @@ final class UvBeam {
 				// turned away from the eye, it would be worked out only to be left out
 				if (face.nx * (ox + face.x[0]) + face.ny * (oy + face.y[0]) + face.nz * (oz + face.z[0]) >= 0)
 					continue;
-				float shows = face.shows * much, kept = Mth.lerp(partialTick, face.keptBefore, face.kept) * shows, most = 0, mostGlow = 0, mostAfter = 0;
-				for (int j = 0; j <= 1; j++)
-					for (int i = 0; i <= 1; i++) {
-						int at = j * 2 + i;
-						violet[at] = Mth.lerp(partialTick, at(face.washed, i, j), at(face.wash, i, j)) * shows * face.violet;
-						glow[at] = Mth.lerp(partialTick, at(face.was, i, j), at(face.seen, i, j)) * shows;
-						after[at] = Math.max(0, kept - glow[at]);
-						most = Math.max(most, violet[at]);
-						mostGlow = Math.max(mostGlow, glow[at]);
-						mostAfter = Math.max(mostAfter, after[at]);
-					}
-				if (most > 0.004f)
-					pieces(out, pose, face, face.u, face.v, violet, 1, ox, oy, oz, RED * (face.tint >> 16 & 255) / 255,
-						GREEN * (face.tint >> 8 & 255) / 255, BLUE * (face.tint & 255) / 255);
-				if (mostGlow > 0.004f && face.glowU != null)
-					pieces(out, pose, face, face.glowU, face.glowV, glow, 1, ox, oy, oz, 1, 1, 1);
-				if (mostAfter > 0.004f && face.lingersU != null)
-					pieces(out, pose, face, face.lingersU, face.lingersV, after, 1, ox, oy, oz, 1, 1, 1);
+				layRound(out, pose, face, ox, oy, oz, much, partialTick, 0.004f);
 			}
 		}
+	}
+
+	/**
+	 * Writes the light {@link #scanRound} found, all of it, whichever way its faces are turned, about a corner that stays where
+	 * it is: to be kept and drawn from as often as wanted, where {@link #drawRound} works everything out again for each frame.
+	 */
+	void write(VertexConsumer out, BlockPos corner) {
+		Matrix4f pose = new Matrix4f();
+		for (Lit block : lit.values())
+			for (Face face : block.faces)
+				layRound(out, pose, face, block.pos.getX() - corner.getX(), block.pos.getY() - corner.getY(),
+					block.pos.getZ() - corner.getZ(), 1, 1, FAINTEST);
+	}
+
+	/** The faintest light on a face that is worth keeping: less than this on dark rock is not one step of a screen's colours. */
+	private static final float FAINTEST = 0.02f;
+
+	private void layRound(VertexConsumer out, Matrix4f pose, Face face, float ox, float oy, float oz, float much,
+		float partialTick, float faintest) {
+		float shows = face.shows * much, kept = Mth.lerp(partialTick, face.keptBefore, face.kept) * shows, most = 0, mostGlow = 0, mostAfter = 0;
+		for (int j = 0; j <= 1; j++)
+			for (int i = 0; i <= 1; i++) {
+				int at = j * 2 + i;
+				violet[at] = Mth.lerp(partialTick, at(face.washed, i, j), at(face.wash, i, j)) * shows * face.violet;
+				glow[at] = Mth.lerp(partialTick, at(face.was, i, j), at(face.seen, i, j)) * shows;
+				after[at] = Math.max(0, kept - glow[at]);
+				most = Math.max(most, violet[at]);
+				mostGlow = Math.max(mostGlow, glow[at]);
+				mostAfter = Math.max(mostAfter, after[at]);
+			}
+		if (most > faintest)
+			pieces(out, pose, face, face.u, face.v, violet, 1, ox, oy, oz, RED * (face.tint >> 16 & 255) / 255,
+				GREEN * (face.tint >> 8 & 255) / 255, BLUE * (face.tint & 255) / 255);
+		if (mostGlow > faintest && face.glowU != null)
+			pieces(out, pose, face, face.glowU, face.glowV, glow, 1, ox, oy, oz, 1, 1, 1);
+		if (mostAfter > faintest && face.lingersU != null)
+			pieces(out, pose, face, face.lingersU, face.lingersV, after, 1, ox, oy, oz, 1, 1, 1);
 	}
 
 	/** Lays the dark over what {@link #scanAll} found, but for the faces that shine by themselves. */

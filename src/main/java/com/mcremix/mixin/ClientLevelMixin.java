@@ -8,6 +8,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.mcremix.client.HighSky;
 import com.mcremix.client.VatLook;
+import com.mcremix.client.uv.UvLampClient;
 
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
@@ -20,6 +21,8 @@ import net.minecraft.world.phys.Vec3;
  * next to the one that changed, which leaves the rest of a pipe across the vat as it was.
  * <p>
  * Over Earth, high enough up, the sky goes black and the stars come out ({@link HighSky}).
+ * <p>
+ * What gives off ultraviolet by itself is looked round again when a block near it changes ({@link UvLampClient#blockChanged}).
  */
 @Mixin(ClientLevel.class)
 public abstract class ClientLevelMixin {
@@ -43,5 +46,6 @@ public abstract class ClientLevelMixin {
 	private void esoterra_core$redrawVat(BlockPos pos, BlockState oldState, BlockState newState, int flags,
 		CallbackInfo ci) {
 		VatLook.blockChanged((ClientLevel) (Object) this, pos);
+		UvLampClient.blockChanged(pos);
 	}
 }
