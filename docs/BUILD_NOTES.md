@@ -14547,4 +14547,5 @@ request as section 203, so built on dev 5858d0d7 (0.165.0) and 0.166.0.
 
 **Checked** on 2026-12-29: `./gradlew assemble`: `esoterra-core-1.20.1-0.167.0.jar`, 16,934,562 bytes, SHA-256
 `9f305616…9e38a01e`. `QuestBookTests` and `ElementCavesTests` 12 of 12 beside Depths 0.48.6; the jar beside it on a Forge server
-and in a client. To look at it: `/tp -58.5 -600 -552.5 10 14` on seed 8675309, a hollow's pool.
+and in a client. To look at it: `/tp 336.5 -572 184.5 0 8` on seed 8675309, a hollow's pool
+(with Depths 0.48.7, where every patch of ash has one).
