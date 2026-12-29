@@ -1,29 +1,7 @@
 {
   "conditions": [
     {
-      "type": "forge:mod_loaded",
-      "modid": "ae2"
+      "type": "forge:false"
     }
-  ],
-  "type": "minecraft:crafting_shaped",
-  "category": "misc",
-  "pattern": [
-    "SpS",
-    "O S",
-    "SpS"
-  ],
-  "key": {
-    "O": {
-      "tag": "forge:copper_coils"
-    },
-    "S": {
-      "tag": "forge:plates/steel"
-    },
-    "p": {
-      "item": "minecraft:piston"
-    }
-  },
-  "result": {
-    "item": "ae2:inscriber"
-  }
+  ]
 }

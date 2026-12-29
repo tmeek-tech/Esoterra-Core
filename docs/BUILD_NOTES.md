@@ -14409,7 +14409,7 @@ cream-coloured fire clay under it, the first thing the eye found.
 seen in a client joined to a server with the pack's world generation mods, without shaders, in worlds made before and after. To look at it on
 seed 8675309 with the pack: `/tp 258 71 -144 92 -2` for coal round a hillside, `/tp 59 165 -1592 -84 31` for bauxite in a pit's walls.
 
-## 203. Black light and machine models that cost far less (0.164.0, with 0.165.0 in it 0.166.0)
+## 203. Black light and machine models that cost far less (0.164.0, in dev since 0.168.0)
 
 From the thread "Add variety to the Deep Gardens" of Depths' project. Taran (2026-12-28), on Depths 0.48.2,
 whose Deep Gardens held several thousand Blacklight Caps within sight: "I get really bad framerate in some places." Built on
@@ -14533,19 +14533,99 @@ none of its art or code is in this mod.
 `abb8fae3…ea12f4f5`. GameTests 1006 of 1006 without Applied Energistics, 1016 with it and FTB Quests, 1024 with it and the companion mods;
 the jar on a real Forge server with that mod and without it. On seed 12345 the meteorite nearest the middle of the moon is at -95, 81, 71.
 
-## 205. The uranium hollows of Esoterra: Depths, moved to its Ash Hollows (0.167.0)
+## 205. Applied Energistics, a closer fit (0.166.0)
+
+From the same thread. Taran (2026-12-29): "Can you please remove the guide so that ponder replaces it? Make the presses photo
+masks instead, remove the inscriber, and make the processors crafted using different semiconductor materials. Change the energy
+accepter so that it takes power from Power Grid. Remove the crystal resonance generator, energy cells, fluid cells, and sky stone
+tank. Also add cables and paint balls in every new color." Built on dev 5858d0d7 (0.165.0). One card, open, built on Claude's
+pick: silicon for logic, gallium arsenide for calculation, silicon carbide for engineering. Why each thing is as it is, is in
+[DESIGN](DESIGN.md#applied-energistics-a-closer-fit-01660). Everything here is there only beside that mod: its items, block, recipes
+and scenes are not registered without it.
+
+- **Taken out** (`energistics/Retired`, 31 things): the guide; the Inscriber, its five presses, silicon and what was printed; the three Energy Cells;
+  the Crystal Resonance Generator; the fluid cells, plain, portable and creative, and their housing; the sky stone tank; and that mod's
+  Energy Acceptor, block and cable part. That mod's code names each of them, so they stay registered and one already placed still
+  works, but nothing makes, asks for, drops or sells one, and no tab, JEI page, upgrade card's tooltip or key speaks of one
+  (`compat/Leftovers`, `UpgradesMixin`, `HotkeysMixin`). The quartz cutting knife cut name presses in the hand, and now only cuts cable
+  anchors on a crafting table (`QuartzCuttingKnifeItemMixin`). Of its own recipes 44 are taken out and 64 changed, and 141 added.
+- **Its guide** is never made (`AppEngClientMixin`: `createGuide` gives null), so GuideME reads none of its pages, no tooltip offers one, and its
+  screens have no help button (`AEBaseScreenMixin`). The nine pages of this mod's went with it. GuideME stays a thing to install: that mod names it
+  as required.
+- **Photomasks**: three, in place of the presses, in that mod's own tag for them (`ae2:inscriber_presses`), which its Mysterious Cube's loot reads, so a cube
+  drops one of each. A Deployer holding one prints another on a plain Photomask and keeps it.
+- **Processors** (`tools/gen_energistics_chips.py`). Four dies from a wafer and sixteen wafers from a boule, sawn with any blade but gold, which is
+  too soft. Boules at up to 16 RPM, 1,200 ticks and 250 mB of argon, as this mod's own.
+  - *Logic*: an Etched Wafer; an aluminium nugget, 25 mB of photoresist, the mask, 25 mB of caustic soda, which both develops the resist and eats aluminium.
+  - *Calculation*: a boule from a gallium ingot, arsenic, boron oxide and a Quartz Crucible, Searing; sandpaper, photoresist, the mask, caustic soda, a gold
+    nugget, 25 mB of acetone.
+  - *Engineering*: a boule from two polysilicon, a chromium button and a Carbon Crucible, Blazing, the crucible used up; boron carbide or a diamond, photoresist,
+    the mask, caustic soda, a Fluorine Cylinder, whose empty Nickel Cylinder the Deployer gives back.
+  - *Each*: a die, gold wire, a certus crystal, Bakelite, and a Press.
+- **The Energy Acceptor** (`energistics/EnergyAcceptorBlock`, `EnergyAcceptorBlockEntity`): this mod's own block, a Power Grid device and a node of that mod's network
+  in one. Its load is the cyclotron's (`PowerDraw`), which feels for the resistance that takes the watts asked at whatever voltage there is, up to 1,000 W and
+  25 A. It asks for what the network uses and a twentieth of its room each tick, and turns a watt into 5 AE by both mods' own settings. What it draws
+  and finds no room for waits in it for the next tick, so two on one network lose nothing. Polarity is no matter. Its capacitors, 4,000 AE, are a store of the
+  network's like any other, and saved.
+- **The Spatial IO Port** (`energistics/SpatialBank`, three mixins) saves up the price of the room before it, taking what its network has over half of
+  what it can hold, each tick, and folds the room only once it has it. Its screen shows what it has saved out of what it wants. Seen in
+  the game: a room three blocks each way, 298,620 AE, saved up through one acceptor and folded into its cell on a signal.
+- **Colours** (`AEColorMixin`, `CableColours`, `tools/gen_energistics_colours.py`): this mod's sixteen are added to that mod's own list as soon as the class is
+  made, after its seventeen, so it makes five cables, a paint ball and a glowing one for each by itself. What it had listed or counted by hand is
+  set right: the lists of ids, the dye a cable is recoloured by (its place in the list was used, and past sixteen the two lists part ways), the four bits a
+  splash of paint was saved in, and the 27 kinds a Color Applicator holds. It recolours this mod's glass, panes, wool, carpet, concrete, terracotta
+  and banners as it does vanilla's. The cables' textures are drawn here, 128 of them, from three strengths of each dye.
+- **Ponder**: 27 scenes, eighteen of them new, under a tag of their own, Storage Networks, and every machine, cable, cell and tool that the guide had
+  a page on opens one. The Inscriber's went.
+- **Quests**: 31. The presses' quest is the photomasks', each processor has one of its own, power's is the Energy Acceptor's, and what was about cells and the
+  Inscriber is gone.
+- **What went wrong and is worth knowing.**
+  - `EnergyService.getStoredPower()` falls as power is taken but hears of what comes in only every 90 ticks. The port went by it at first and saved a tenth
+    of what it could. Ask what `extractAEPower` would give, simulated.
+  - With no cells, a small network has only the 25 AE each block or part of it holds. Putting a chest of things into storage at 1 AE each emptied it, and it went
+    dark: hence the capacitors.
+  - A tag that names a thing the game doesn't have is dropped whole, with a line in the log. What only a game with that mod has goes in tags read by every game
+    as `"required": false`.
+  - Those of the mixins that only change what is shown or what a tool does are `require = 0`, so a later version that has moved what they hold on to
+    still starts. The ones a world is saved by, or a network's power hangs on, stop it with an error instead.
+- **Tests**: `EnergisticsTests` has 25 (1 in any game), in three files. New: an acceptor wired backwards feeds a network; it draws no more than its 25 A on 12 V and gives
+  5 AE a watt; its capacitors take a double chest at once and keep their charge; a Spatial IO Port saves up, leaves half and folds only when paid; both
+  crystals grow at their heat and eat what they should; each line's steps; saws, masks copied, and the cube's three; 33 colours with their cables and paint; colours
+  keep networks apart and paint joins them; the applicator on wool, panes and glass; paint kept and sent; nothing made, asked for, sold or
+  worded of what is gone; and a scene for everything the guide had a page on, but plain decoration, simple tools and ingredients.
+- **Known gaps.** Paint thrown on a wall before this version is gone after it, as a splash is saved with a byte more. A drive still does a Lead Pig's work for
+  nothing (section 204). No add-on was tried; one that brings cable of its own would have vanilla's sixteen colours of it.
+
+**The real things**, checked for the quests and the design. Gate arrays, made alike and wired last, and the ZX81's, which did the work of eighteen of the ZX80's chips
+([Wikipedia](https://en.wikipedia.org/wiki/Gate_array), [ZX81](https://en.wikipedia.org/wiki/ZX81)); the Cray-3, built on gallium arsenide, one delivered, 1993
+([NCAR](https://cisl.ucar.edu/supercomputer/graywolf), [Computer History Museum](https://www.computerhistory.org/revolution/supercomputers/10/68/278)); gallium arsenide grown under
+molten boron oxide ([US4585511](https://patents.google.com/patent/US4585511)) at 1,238 °C, where silicon takes 1,412 ([Wikipedia](https://en.wikipedia.org/wiki/Gallium_arsenide));
+gold hard to etch, so left by lift-off ([US5126007](https://patents.google.com/patent/US5126007A/en)), with acetone (US 5766967, US 4621415); silicon carbide found by
+Acheson in 1891 while after diamonds ([Science History Institute](https://www.sciencehistory.org/education/scientific-biographies/edward-goodrich-acheson/)), grown from
+molten silicon in a graphite crucible ([US9951439](https://patents.justia.com/patent/9951439)), etched in a fluorine plasma
+([PMC](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8745874/), [NASA](https://ntrs.nasa.gov/citations/20050192408)), and in electric cars' inverters
+([Hackaday](https://hackaday.com/2019/11/25/new-silicon-carbide-semiconductors-bring-ev-efficiency-gains)); photomasks of chromium on quartz glass (US 6544894); telephone cable's fifty wires told apart
+by ten colours ([Wikipedia](https://en.wikipedia.org/wiki/25-pair_color_code)); disks changed in a running server ([IBM](https://www.ibm.com/support/pages/node/809572)).
+
+**Checked** on 2026-12-29: `./gradlew assemble`: `esoterra-core-1.20.1-0.166.0.jar`, 17,190,502 bytes, SHA-256
+`5afab311…ed9872f0`. GameTests 1006 of 1006 without Applied Energistics, 1030 with it and FTB Quests, 1038 with it and the companion mods;
+the jar on a real Forge server with that mod and without it; and in a dev client joined to a dev server, with 27 scenes, the chapter and JEI looked at.
+
+## 206. The uranium hollows of Esoterra: Depths, moved to its Ash Hollows (0.168.0)
 
 From the thread "Refine the Deep Gardens". Taran (2026-12-29): "Can you please move the Pitchblende Hollow to the Ash Hollows in the
 wasteland?" The move itself is Depths' 0.48.6 (its `docs/REFERENCE.md`, "Caves of the elements"): the hollow, its pool and the
 reactor in it lie in the calm ash of the Wasteland now, y -575 to -610, and are gone from the Deep Gardens. On the same pull
-request as section 203, so built on dev 5858d0d7 (0.165.0) and 0.166.0.
+request as section 203, so first built on dev 5858d0d7 (0.165.0), as 0.167.0. Dev's own 0.166.0 (section 205) is merged in since, which makes it 0.168.0. Depths'
+0.48.8 gives every patch of ash such a pool (Taran, the same day).
 
 - **Here** only words change, as in section 201: the uranium quest of the caves' quest book says the Pitchblende Hollows in the
   Wasteland's Ash Hollows. Either version works beside either Depths; an older one only puts the quest a layer off.
 - **What follows from it**: pitchblende, radium and all that comes out of them lie one layer deeper again, past the green vents.
   Carnotite under the badlands is still the uranium near home.
 
-**Checked** on 2026-12-29: `./gradlew assemble`: `esoterra-core-1.20.1-0.167.0.jar`, 16,934,562 bytes, SHA-256
-`9f305616…9e38a01e`. `QuestBookTests` and `ElementCavesTests` 12 of 12 beside Depths 0.48.6; the jar beside it on a Forge server
-and in a client. To look at it: `/tp 336.5 -572 184.5 0 8` on seed 8675309, a hollow's pool
-(with Depths 0.48.7, where every patch of ash has one).
+**Checked** on 2026-12-29: `./gradlew assemble`: `esoterra-core-1.20.1-0.168.0.jar`, 17,200,963 bytes, SHA-256
+`ac414b63…4fe7be52`. `QuestBookTests` and `ElementCavesTests` 12 of 12 beside Depths 0.48.6 (as 0.167.0); with dev's 0.166.0 merged
+in, `UvTests`, `QuestBookTests`, `ElementCavesTests` and `EnergisticsTests` 45 of 45 with `-Pquests -Pae2`; the jar beside Depths
+0.48.8 on a Forge server and in a client, a hollow and a grove of Blacklight Caps as before. To look at it: `/tp 336.5 -572 184.5 0 8` on seed 8675309, a
+hollow's pool.

@@ -24,7 +24,7 @@ Needs JDK 17 (Gradle downloads one through the foojay toolchain resolver if none
 ./gradlew runGameTestServer   # the GameTests in src/gametest; -Pcompanions also loads IW, Better Combat
                               # and Jade (runClient takes -Pcompanions too)
 ./gradlew runClient -Pquests  # also loads FTB Quests, to see the quest book (/ftbquests open_book)
-./gradlew runClient -Pae2     # also loads Applied Energistics 2 and GuideME (/guidemec ae2:guide open opens its guide);
+./gradlew runClient -Pae2     # also loads Applied Energistics 2, and GuideME, which it won't load without;
                               # runServer and runGameTestServer take -Pae2 and -Pquests too, in any mix
 ./gradlew runClient -PjoinServer=localhost -PponderAudit=check,shots,quit
                               # with runServer up: plays every Ponder scene, checks its blocks and text keys,
@@ -162,12 +162,20 @@ where Depths' element caves are (`caves()`, `with_element_caves`), and Applied E
 `with_energistics`).
 
 Applied Energistics is one of those mods. What it takes from this one is written by `tools/gen_energistics.py` (its recipes
-changed under `data/ae2`, and the ones added, each asking for the mod first) and `tools/gen_energistics_ponder.py` (its
-Ponder schematics), both run by `gen_assets.py`. `src/main/resources/resourcepacks/energistics` is written by hand and
-wiped by nothing: the pages of its guide that would be wrong here, and a few lines of its words. They can't go under
-`assets/ae2`, because where two mods hold the same file or the same line of a language, Forge gives the client the one from
-the mod loaded first, which is theirs, so `client/EnergisticsPack` lays that folder over both as a pack of its own.
-`EnergisticsTests.itsGuideIsTrueHere` checks that every page there replaces one that exists and links to nothing missing.
+changed under `data/ae2`, the ones added, each asking for the mod first, and the Energy Acceptor), which calls the rest:
+`gen_energistics_chips.py` (the three processors, from crystal to case), `gen_energistics_colours.py` (its cables and paint in
+the new colours) and `gen_energistics_ponder.py` (its Ponder schematics). `art_energistics.py` draws the pictures of all of it. Its
+items and block are registered only beside that mod (`registry/ModEnergistics`), so a tag that is read in every game must name them
+with `"required": false`: a tag with one missing thing in it is dropped whole.
+
+`src/main/resources/resourcepacks/energistics` is written by hand and wiped by nothing: a few lines of that mod's words that would be
+wrong here. They can't go under `assets/ae2`, because where two mods hold the same file or the same line of a language, Forge gives the
+client the one from the mod loaded first, which is theirs, so `client/EnergisticsPack` lays that folder over both as a pack of its own.
+
+What a recipe can't take out or change, a mixin does (`mixin/AEColorMixin`, `CableBusBlockMixin`, `SpatialIOPort...` and their like). Those
+that only change what is shown or what a tool does are `require = 0`, so a later version of that mod that has moved something still
+starts. Things done without are listed in `energistics/Retired`, and `EnergisticsTests` fails if anything still makes, asks for or
+sells one of them, if a recipe is left with no source, or if a thing its guide had a page on is in no Ponder scene.
 
 ### Hand-drawn textures
 
@@ -237,7 +245,9 @@ src/main/java/com/mcremix/
   column/       The steel fractionating column, where its cuts go, and the steel condenser and its vapour line
   oil/          Oil pockets and the diesel engine
   energistics/  Applied Energistics, where it is installed: whether it's there (every other place asks here), its sky
-                stone, its Meteorite Compass and its villager's trades (its meteorites are moon/SkyStoneMeteorite)
+                stone, its Meteorite Compass and its villager's trades (its meteorites are moon/SkyStoneMeteorite), the
+                Energy Acceptor on Power Grid's wires, its cables' new colours, how a Spatial IO Port saves up, and what of
+                it is done without
   electrolysis/ The Electrolyser and Carbon Electrodes, vats, settling and electrolysis recipes, and gases let loose
   heatsink/     The aluminium heat sink and its share of Power Grid's heat model
   cooling/      Water coolers, radiator panels and what each works with
@@ -264,13 +274,15 @@ src/main/java/com/mcremix/
                 tiers and wooden movers for its own and drawing them, the drill and
                 saw goggle lines, the random tick every block's weathering passes through, and the hooks into Create's
                 pipes, tanks, boilers and whistles, and basins settling, tanks holding a vat, open pipe ends letting
-                gas go, Power Grid's fans cooling the support they blow on, and the new colours joining vanilla's
-                dye colours (and the places vanilla counts sixteen)
+                gas go, Power Grid's fans cooling the support they blow on, the new colours joining vanilla's
+                dye colours (and the places vanilla counts sixteen), and Applied Energistics' cable colours, guide,
+                Color Applicator and Spatial IO Port
 src/gametest/   GameTests for the gameplay checklist (never packaged into the jar)
 docs/           FEATURES.md (the full guide), DESIGN.md (the plan), BUILD_NOTES.md (what to check on the first
                 compile, and each version's notes), TEST_REPORT.md, DEVELOPING.md (this file)
 tools/          gen_assets.py, the UV masks it uses and Create's fluid textures it recolours, gen_colours.py and
-                gen_decor.py, gen_energistics.py (Applied Energistics' recipes) and gen_quests.py (the quest book);
+                gen_decor.py, gen_energistics.py and its three helpers (Applied Energistics) and gen_quests.py (the
+                quest book);
                 hand_drawn.py, sheet.py and the art_*.py drawings;
                 quicktest.py (the GameTests a change touches) and look_preview.py (models drawn without the game)
 ```

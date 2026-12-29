@@ -1,0 +1,27 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aaa",
+    "aba",
+    "aaa"
+  ],
+  "key": {
+    "a": {
+      "item": "ae2:fluix_covered_dense_cable"
+    },
+    "b": {
+      "tag": "forge:dyes/indigo"
+    }
+  },
+  "result": {
+    "item": "ae2:indigo_covered_dense_cable",
+    "count": 8
+  }
+}

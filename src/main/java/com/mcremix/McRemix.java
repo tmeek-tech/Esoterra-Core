@@ -4,6 +4,7 @@ import com.mcremix.arcfurnace.ArcFurnacePartBlock;
 import com.mcremix.blastfurnace.BlastFurnaceSectionBlock;
 import com.mcremix.blastfurnace.HotBlastStoveBlock;
 import com.mcremix.element.HoldsElementTrigger;
+import com.mcremix.energistics.Energistics;
 import com.mcremix.oven.BeehiveOvenBlock;
 import com.mcremix.client.McRemixClient;
 import com.mcremix.colour.ColourBlocks;
@@ -34,6 +35,7 @@ import com.mcremix.registry.ModDecor;
 import com.mcremix.registry.ModRottedWood;
 import com.mcremix.village.RottedWood;
 import com.mcremix.registry.ModElements;
+import com.mcremix.registry.ModEnergistics;
 import com.mcremix.registry.ModEntities;
 import com.mcremix.registry.ModCreativeTab;
 import com.mcremix.registry.ModFeatures;
@@ -144,6 +146,8 @@ public class McRemix {
 		ModPileUses.register();
 		ModAccelerator.register();
 		ModUv.register();
+		if (Energistics.there())
+			ModEnergistics.register();
 		BronzeTools.register();
 		ModMoon.register(modBus);
 		ModRocket.register(modBus);

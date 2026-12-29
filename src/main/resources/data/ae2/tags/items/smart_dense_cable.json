@@ -1,0 +1,69 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "ae2:plum_smart_dense_cable",
+      "required": false
+    },
+    {
+      "id": "ae2:lilac_smart_dense_cable",
+      "required": false
+    },
+    {
+      "id": "ae2:indigo_smart_dense_cable",
+      "required": false
+    },
+    {
+      "id": "ae2:periwinkle_smart_dense_cable",
+      "required": false
+    },
+    {
+      "id": "ae2:malachite_green_smart_dense_cable",
+      "required": false
+    },
+    {
+      "id": "ae2:mint_smart_dense_cable",
+      "required": false
+    },
+    {
+      "id": "ae2:maroon_smart_dense_cable",
+      "required": false
+    },
+    {
+      "id": "ae2:orchid_smart_dense_cable",
+      "required": false
+    },
+    {
+      "id": "ae2:ochre_smart_dense_cable",
+      "required": false
+    },
+    {
+      "id": "ae2:tan_smart_dense_cable",
+      "required": false
+    },
+    {
+      "id": "ae2:sienna_smart_dense_cable",
+      "required": false
+    },
+    {
+      "id": "ae2:coral_smart_dense_cable",
+      "required": false
+    },
+    {
+      "id": "ae2:teal_smart_dense_cable",
+      "required": false
+    },
+    {
+      "id": "ae2:aqua_smart_dense_cable",
+      "required": false
+    },
+    {
+      "id": "ae2:forest_green_smart_dense_cable",
+      "required": false
+    },
+    {
+      "id": "ae2:sage_smart_dense_cable",
+      "required": false
+    }
+  ]
+}

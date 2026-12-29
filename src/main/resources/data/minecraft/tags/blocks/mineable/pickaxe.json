@@ -893,6 +893,10 @@
     "esoterra_core:waxed_weathered_plate_steel_slab",
     "esoterra_core:waxed_weathered_plate_steel",
     "esoterra_core:uv_lamp",
-    "esoterra_core:autunite_crust"
+    "esoterra_core:autunite_crust",
+    {
+      "id": "esoterra_core:energy_acceptor",
+      "required": false
+    }
   ]
 }

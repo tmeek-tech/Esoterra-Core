@@ -1,0 +1,69 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "ae2:plum_paint_ball",
+      "required": false
+    },
+    {
+      "id": "ae2:lilac_paint_ball",
+      "required": false
+    },
+    {
+      "id": "ae2:indigo_paint_ball",
+      "required": false
+    },
+    {
+      "id": "ae2:periwinkle_paint_ball",
+      "required": false
+    },
+    {
+      "id": "ae2:malachite_green_paint_ball",
+      "required": false
+    },
+    {
+      "id": "ae2:mint_paint_ball",
+      "required": false
+    },
+    {
+      "id": "ae2:maroon_paint_ball",
+      "required": false
+    },
+    {
+      "id": "ae2:orchid_paint_ball",
+      "required": false
+    },
+    {
+      "id": "ae2:ochre_paint_ball",
+      "required": false
+    },
+    {
+      "id": "ae2:tan_paint_ball",
+      "required": false
+    },
+    {
+      "id": "ae2:sienna_paint_ball",
+      "required": false
+    },
+    {
+      "id": "ae2:coral_paint_ball",
+      "required": false
+    },
+    {
+      "id": "ae2:teal_paint_ball",
+      "required": false
+    },
+    {
+      "id": "ae2:aqua_paint_ball",
+      "required": false
+    },
+    {
+      "id": "ae2:forest_green_paint_ball",
+      "required": false
+    },
+    {
+      "id": "ae2:sage_paint_ball",
+      "required": false
+    }
+  ]
+}

@@ -10,6 +10,7 @@ import java.util.stream.Collectors;
 import com.google.common.base.Supplier;
 import com.google.common.base.Suppliers;
 import com.mcremix.energistics.Energistics;
+import com.mcremix.energistics.Retired;
 import com.mcremix.fluids.Chemical;
 import com.mcremix.ores.ElementCaves;
 import com.mcremix.ores.Host;
@@ -43,9 +44,9 @@ public final class Leftovers {
 	 * Gone from the game: vanilla's raw iron, copper and gold and Create's raw zinc, and their blocks, which no ore drops
 	 * since the real minerals took the ores' place, and every one of Create's crushed ores, which nothing makes since
 	 * 0.87.0. Where Esoterra: Depths' caves of single elements hold some of this mod's own minerals (0.161.0), so are
-	 * those; and with Applied Energistics (0.165.0) its smelted silicon, as its processors are printed on this mod's dies,
-	 * or without it the water glass that only grows its crystals. A recipe that makes one, or has a slot only one of them
-	 * fills, is left out of JEI with them.
+	 * those; and with Applied Energistics (0.165.0) what of its this mod does without ({@link Retired}), or without it the
+	 * water glass that only grows its crystals. A recipe that makes one, or has a slot only one of them fills, is left out
+	 * of JEI with them.
 	 */
 	public static List<Item> gone() {
 		return GONE.get();
@@ -60,8 +61,10 @@ public final class Leftovers {
 	 * stone tools are ({@link com.mcremix.flint.OldTools}). The items stay registered, so a world that has them loads.
 	 */
 	public static void fillTabs(BuildCreativeModeTabContentsEvent event) {
-		for (Item item : gone())
-			event.getEntries().remove(new ItemStack(item));
+		// one may be listed with more to it, as a full Energy Cell is
+		for (var entries = event.getEntries().iterator(); entries.hasNext();)
+			if (isGone(entries.next().getKey()))
+				entries.remove();
 	}
 
 	/**
@@ -116,8 +119,10 @@ public final class Leftovers {
 		});
 		if (ElementCaves.there())
 			items.addAll(inElementCaves());
-		items.add(Energistics.there() ? ForgeRegistries.ITEMS.getValue(Energistics.id("silicon"))
-			: ModFluids.chemical(Chemical.WATER_GLASS).bucket().get());
+		if (Energistics.there())
+			items.addAll(Retired.items());
+		else
+			items.add(ModFluids.chemical(Chemical.WATER_GLASS).bucket().get());
 		return List.copyOf(items);
 	});
 

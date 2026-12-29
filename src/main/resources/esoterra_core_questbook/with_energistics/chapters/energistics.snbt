@@ -97,7 +97,7 @@
 			description: [
 				"Squeeze quartz and it makes a voltage, as Marie Curie's future husband and his brother found in 1880. Put a voltage on it and it flexes, which is how a watch keeps time: a sliver of quartz in it shivers 32,768 times a second."
 				""
-				"Certus goes one better and keeps the charge. The Charger runs on Power Grid through a Device Connector, or on a crank and some patience."
+				"Certus goes one better and keeps the charge. A crank and some patience will do to begin with, and later an Energy Acceptor against the Charger's side."
 				""
 				"&7Ponder: the Charger.&r"
 			]
@@ -242,9 +242,9 @@
 				"6ABA581AA751D984"
 			]
 			description: [
-				"The boulder formed round something somebody made. Break it and four presses fall out, the stamps every circuit in this chapter is struck with."
+				"The boulder formed round something somebody made. Break it and three photomasks fall out, each with a circuit drawn on it in chromium on quartz glass, just as a chip maker's are."
 				""
-				"One set will do for good: a press stamps copies of itself into steel."
+				"One of each will do for good: a Deployer never wears them out, and over a plain photomask each prints a copy of itself."
 			]
 			id: "44AB0CB0C71C44E1"
 			rewards: [ ]
@@ -252,22 +252,17 @@
 			tasks: [
 				{
 					id: "40FE87A872627BEA"
-					item: "ae2:silicon_press"
+					item: "esoterra_core:logic_photomask"
 					type: "item"
 				}
 				{
 					id: "3999841E98D61427"
-					item: "ae2:logic_processor_press"
+					item: "esoterra_core:calculation_photomask"
 					type: "item"
 				}
 				{
 					id: "34B7B645C50C5FB0"
-					item: "ae2:calculation_processor_press"
-					type: "item"
-				}
-				{
-					id: "12C3E25E8DD0A319"
-					item: "ae2:engineering_processor_press"
+					item: "esoterra_core:engineering_photomask"
 					type: "item"
 				}
 			]
@@ -278,96 +273,101 @@
 		{
 			dependencies: [
 				"44AB0CB0C71C44E1"
-				"77A54992179DB0AA"
-				"6AEF9F7DC91405D5"
-			]
-			description: [
-				"It strikes whatever lies between its presses, on power or on a crank. With no press in it, it grinds crystals to dust, which a good deal of this asks for."
-				""
-				"&7Ponder: the Inscriber.&r"
-			]
-			id: "20574E48BF396D3E"
-			rewards: [ ]
-			subtitle: "What the presses go in"
-			tasks: [
-				{
-					id: "1823C105BEC76C92"
-					item: "ae2:inscriber"
-					type: "item"
-				}
-			]
-			title: "The Inscriber"
-			x: 3.5d
-			y: 1.75d
-		}
-		{
-			dependencies: [
-				"20574E48BF396D3E"
-			]
-			description: [
-				"Three presses strike three circuits, each out of what its job needs. Gold carries signals and never tarnishes. Certus keeps time, as the quartz in every computer does. Diamond draws the heat off, five times better than copper."
-			]
-			id: "6F3432C5EF36052A"
-			rewards: [ ]
-			subtitle: "Gold, certus and diamond"
-			tasks: [
-				{
-					id: "65F47E31BBFD67B9"
-					item: "ae2:printed_logic_processor"
-					type: "item"
-				}
-				{
-					id: "6BED6280104C39BE"
-					item: "ae2:printed_calculation_processor"
-					type: "item"
-				}
-				{
-					id: "2086D02682D5F56D"
-					item: "ae2:printed_engineering_processor"
-					type: "item"
-				}
-			]
-			title: "Printed Circuits"
-			x: 5.25d
-			y: 1.75d
-		}
-		{
-			dependencies: [
-				"6F3432C5EF36052A"
 				"1C8E70E897579EBD"
 				"5B49BA5A0FC25368"
-				"698AF0BD57A22B9D"
+				"028B0660FD4BDF35"
+				"29CC8F5AB0429C0C"
 			]
 			description: [
-				"The fourth press frames an etched die, so the silicon is your own. Solder a circuit onto it and that's a processor: a logic one to sort, a calculation one to count, an engineering one to run machines."
+				"An etched wafer is thousands of transistors joined up to nothing. Coat it in aluminium, and the logic photomask decides which of them meet. Real chips were sold that way, made alike by the thousand and wired to order: in 1981 one of them did the work of eighteen in the ZX81 home computer."
+				""
+				"Saw it into dies and set one in Bakelite, with gold wire to carry its signals and a sliver of certus to keep time."
+				""
+				"&7Ponder: a Logic Processor.&r"
 			]
-			id: "48EC0F25A65EBE88"
+			id: "3536C28F54766D73"
 			rewards: [ ]
-			subtitle: "The thinking part"
+			subtitle: "Transistors first, wires last"
 			tasks: [
 				{
-					id: "4CDE2A6C786CD135"
+					id: "1908E1E96C6A9CB1"
 					item: "ae2:logic_processor"
 					type: "item"
 				}
+			]
+			title: "Logic in Silicon"
+			x: 8.75d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"27173A7C4A789924"
+				"3DB996EEAF7AC215"
+				"625452807CB8E6AD"
+				"0066D6427AE070DE"
+			]
+			description: [
+				"A network's cleverer parts want a quicker chip than silicon makes. The line that prints logic prints this one too, on another crystal and through a mask of its own. The Cray-3 supercomputer was built round gallium arsenide, and just one was ever delivered, in 1993."
+				""
+				"Arsenic would sooner boil than melt, so the crystal grows &cSearing&r under a lid of molten boron oxide that keeps it in. And hardly anything etches gold, so it goes on over the resist, and acetone floats it off wherever it isn't wanted."
+				""
+				"&7Ponder: a Calculation Processor.&r"
+			]
+			id: "09D2D7978DD5F4FF"
+			rewards: [ ]
+			subtitle: "Quicker than silicon"
+			tasks: [
 				{
-					id: "046DA660F723EA30"
-					item: "ae2:calculation_processor"
+					id: "6FC118245A9D8A5E"
+					item: "esoterra_core:gallium_arsenide_boule"
 					type: "item"
 				}
 				{
-					id: "1687C3EA4751875C"
+					id: "78BD54B7B5A540DB"
+					item: "ae2:calculation_processor"
+					type: "item"
+				}
+			]
+			title: "Gallium Arsenide"
+			x: 12.25d
+			y: -1.75d
+		}
+		{
+			dependencies: [
+				"27173A7C4A789924"
+				"0C5063CF62ED1354"
+				"22EB05065EB4F1B6"
+			]
+			description: [
+				"The heavy end of a network, its drives and controllers, wants a chip that doesn't mind heat or high voltage. Silicon carbide takes what would kill silicon, so electric cars run their motors through it. It prints on the same line as the other two."
+				""
+				"Somebody trying for diamonds made it first, in 1891, and it came out nearly as hard. Only diamond or boron carbide will lap it, no acid touches it, and it takes fluorine to etch it. It grows &bBlazing&r, out of a carbon crucible that feeds it carbon until there's no crucible left."
+				""
+				"&7Ponder: an Engineering Processor.&r"
+			]
+			id: "0B6EE4A225F34C83"
+			rewards: [ ]
+			subtitle: "Next to diamond"
+			tasks: [
+				{
+					id: "15212E7362498CF8"
+					item: "esoterra_core:silicon_carbide_boule"
+					type: "item"
+				}
+				{
+					id: "339A9840AD29C37D"
 					item: "ae2:engineering_processor"
 					type: "item"
 				}
 			]
-			title: "Processors"
-			x: 7.0d
+			title: "Silicon Carbide"
+			x: 12.25d
 			y: 1.75d
 		}
 		{
 			dependencies: [
-				"48EC0F25A65EBE88"
+				"09D2D7978DD5F4FF"
+				"25717381333AB68D"
 			]
 			description: [
 				"Coils throw a metal nugget at whatever you point them at, and its weight does the rest, as in the tungsten and uranium darts that go through armour. So read down the periodic table: the heavier the atom, the harder it hits."
@@ -386,8 +386,35 @@
 				}
 			]
 			title: "The Matter Cannon"
-			x: 8.75d
-			y: 1.75d
+			x: 12.25d
+			y: -3.5d
+		}
+		{
+			dependencies: [
+				"09D2D7978DD5F4FF"
+				"25717381333AB68D"
+			]
+			description: [
+				"Cables of different colours never join, so two networks can run side by side. Telephone engineers keep wires apart the same way: ten colours, two to a pair, are enough to tell twenty-five pairs from each other."
+				""
+				"A Color Applicator has thirty-two, and paints cable where it lies. It fills like a storage cell, in an ME Chest, with dyes or paint balls."
+				""
+				"&7Ponder: the Color Applicator.&r"
+			]
+			id: "1C6824F6F195DAEA"
+			optional: true
+			rewards: [ ]
+			subtitle: "Paint for cable"
+			tasks: [
+				{
+					id: "60012B5D1E9C15DA"
+					item: "ae2:color_applicator"
+					type: "item"
+				}
+			]
+			title: "Thirty-Two Colours"
+			x: 10.5d
+			y: -3.5d
 		}
 		{
 			dependencies: [
@@ -396,22 +423,19 @@
 				"5B49BA5A0FC25368"
 			]
 			description: [
-				"An Energy Acceptor is where a network drinks. Put a Device Connector on it and wire that to Power Grid. The higher the voltage, the more gets through, so step it up."
+				"An Energy Acceptor is where a network drinks. Wire its two posts to Power Grid, either way round. It's watts that count: it takes up to 1,000, and makes each one into 5 AE a tick."
 				""
-				"Energy Cells anywhere on the cable keep the lights on when the generator stops."
+				"Its capacitors cover a busy moment and no more, so leave a battery on the wires for when the generator stops."
+				""
+				"&7Ponder: the Energy Acceptor.&r"
 			]
 			id: "411F2D73260B304D"
 			rewards: [ ]
-			subtitle: "Volts in, network on"
+			subtitle: "Watts in, network on"
 			tasks: [
 				{
 					id: "71D1826EFC94352E"
-					item: "ae2:energy_acceptor"
-					type: "item"
-				}
-				{
-					id: "62687624FEDEF6AC"
-					item: "powergrid:device_connector"
+					item: "esoterra_core:energy_acceptor"
 					type: "item"
 				}
 			]
@@ -422,15 +446,15 @@
 		{
 			dependencies: [
 				"411F2D73260B304D"
-				"48EC0F25A65EBE88"
+				"3536C28F54766D73"
 				"028B0660FD4BDF35"
 			]
 			description: [
-				"A drive with a cell in it, a terminal and power, all on one cable, and that's a network. The terminal lists everything in every cell and finds it by name."
+				"An ME Chest with a cell in it, a terminal and power, all on one cable, and that's a network. The terminal lists everything in the cell and finds it by name."
 				""
 				"A cell runs out of kinds before it runs out of room: 63 different things and no more, whatever its size. A chest of odds and ends fills one sooner than a hill of cobblestone."
 				""
-				"&7Ponder: the ME Drive.&r"
+				"&7Ponder: the ME Terminal.&r"
 			]
 			id: "27173A7C4A789924"
 			rewards: [ ]
@@ -440,7 +464,7 @@
 			tasks: [
 				{
 					id: "542F6D4F90D36361"
-					item: "ae2:drive"
+					item: "ae2:chest"
 					type: "item"
 				}
 				{
@@ -460,28 +484,7 @@
 		}
 		{
 			dependencies: [
-				"27173A7C4A789924"
-			]
-			description: [
-				"A fluid cell takes any fluid at all, and a thing on file has no temperature: molten steel, liquid nitrogen and hydrofluoric acid can share a shelf. What no pipe will carry can cross the base this way."
-			]
-			id: "1352BF87B6E915D6"
-			rewards: [ ]
-			subtitle: "Nothing in it is hot"
-			tasks: [
-				{
-					id: "00D290678C4F7A72"
-					item: "ae2:fluid_storage_cell_1k"
-					type: "item"
-				}
-			]
-			title: "Fluids on File"
-			x: 10.5d
-			y: -1.75d
-		}
-		{
-			dependencies: [
-				"27173A7C4A789924"
+				"09D2D7978DD5F4FF"
 				"6B2E7C3837060DB8"
 				"3F6D60D5D7AC6A07"
 				"0E63FC592F5DCD4E"
@@ -502,7 +505,7 @@
 				}
 			]
 			title: "Melted, Not Magnetised"
-			x: 12.25d
+			x: 14.0d
 			y: -1.75d
 		}
 		{
@@ -524,7 +527,7 @@
 				}
 			]
 			title: "Pixie Dust"
-			x: 14.0d
+			x: 15.75d
 			y: -1.75d
 		}
 		{
@@ -546,8 +549,8 @@
 				}
 			]
 			title: "Hafnium"
-			x: 15.75d
-			y: -1.75d
+			x: 17.5d
+			y: -3.5d
 		}
 		{
 			dependencies: [
@@ -569,12 +572,37 @@
 				}
 			]
 			title: "A Singularity"
-			x: 15.75d
-			y: 0.0d
+			x: 17.5d
+			y: -1.75d
 		}
 		{
 			dependencies: [
-				"27173A7C4A789924"
+				"0B6EE4A225F34C83"
+			]
+			description: [
+				"An ME Drive has bays for ten cells where the chest has one. They go in and come out with the network running, as the disks in a data centre do, and each keeps what's in it."
+				""
+				"When you move up to bigger cells, an ME IO Port empties the old ones into the network."
+				""
+				"&7Ponder: the ME IO Port.&r"
+			]
+			id: "786047E17F263E95"
+			rewards: [ ]
+			subtitle: "The ME Drive"
+			tasks: [
+				{
+					id: "65337284AC73F88C"
+					item: "ae2:drive"
+					type: "item"
+				}
+			]
+			title: "Ten Cells at Once"
+			x: 12.25d
+			y: 3.5d
+		}
+		{
+			dependencies: [
+				"0B6EE4A225F34C83"
 				"3F805F9CA871A2D4"
 			]
 			description: [
@@ -600,8 +628,8 @@
 				}
 			]
 			title: "Eight to a Cable"
-			x: 12.25d
-			y: 0.0d
+			x: 14.0d
+			y: 1.75d
 		}
 		{
 			dependencies: [
@@ -626,12 +654,13 @@
 				}
 			]
 			title: "In Here, Out There"
-			x: 14.0d
-			y: 0.0d
+			x: 15.75d
+			y: 3.5d
 		}
 		{
 			dependencies: [
 				"356FE7866DFFC7EC"
+				"4B6266860D76E0F3"
 				"7C79695E501272F2"
 				"22807A6A9E6136D5"
 				"26629077D11A6817"
@@ -661,18 +690,18 @@
 				}
 			]
 			title: "The Quantum Bridge"
-			x: 17.5d
-			y: 0.0d
+			x: 19.25d
+			y: 1.75d
 		}
 		{
 			dependencies: [
-				"27173A7C4A789924"
+				"0B6EE4A225F34C83"
 				"2A222AEE168AC995"
 				"367EE7022998F7C3"
 				"26629077D11A6817"
 			]
 			description: [
-				"Pylons mark out a box, and a Spatial IO Port swaps everything in it, walls, machines and you, for whatever the cell held."
+				"Pylons mark out a box, and a Spatial IO Port swaps everything in it, walls, machines and you, for whatever the cell held. It saves up the power for that by itself, so a big box takes a while."
 				""
 				"Cutting space takes a good ruler, so each size of cell holds what the metre has been: a bar of platinum and iridium from 1889, waves of krypton's orange light from 1960, and since 1983 how far light gets in a slice of a second, which caesium keeps."
 			]
@@ -693,8 +722,8 @@
 				}
 			]
 			title: "Spatial Storage"
-			x: 12.25d
-			y: -3.5d
+			x: 10.5d
+			y: 3.5d
 		}
 		{
 			dependencies: [
@@ -726,12 +755,12 @@
 				}
 			]
 			title: "In, Out and On File"
-			x: 10.5d
-			y: 1.75d
+			x: 12.25d
+			y: 0.0d
 		}
 		{
 			dependencies: [
-				"27173A7C4A789924"
+				"09D2D7978DD5F4FF"
 			]
 			description: [
 				"A terminal with a crafting grid. What you use up, it puts back out of storage."
@@ -747,12 +776,13 @@
 				}
 			]
 			title: "The Crafting Terminal"
-			x: 12.25d
-			y: 1.75d
+			x: 14.0d
+			y: 0.0d
 		}
 		{
 			dependencies: [
 				"3B2041D1C5A85437"
+				"0B6EE4A225F34C83"
 			]
 			description: [
 				"By 1805 silk looms read their patterns off punched cards, and America counted its 1890 census the same way. Blank Patterns are your cards. Write a recipe on one, put it in a Pattern Provider against a Molecular Assembler, and ask the terminal for one."
@@ -789,8 +819,8 @@
 				}
 			]
 			title: "It Makes Itself"
-			x: 14.0d
-			y: 1.75d
+			x: 15.75d
+			y: 0.0d
 		}
 		{
 			dependencies: [
@@ -810,14 +840,12 @@
 				}
 			]
 			title: "Any Machine at All"
-			x: 15.75d
-			y: 1.75d
+			x: 17.5d
+			y: 0.0d
 		}
 		{
 			dependencies: [
-				"27173A7C4A789924"
-				"3DB996EEAF7AC215"
-				"625452807CB8E6AD"
+				"09D2D7978DD5F4FF"
 				"4B0C40BB20C3AD2A"
 				"25717381333AB68D"
 			]
@@ -842,8 +870,8 @@
 				}
 			]
 			title: "A Terminal in Your Pocket"
-			x: 12.25d
-			y: 3.5d
+			x: 14.0d
+			y: -3.5d
 		}
 	]
 	subtitle: [

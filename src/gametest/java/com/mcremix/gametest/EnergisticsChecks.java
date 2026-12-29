@@ -5,6 +5,7 @@ import static com.mcremix.gametest.GT.p;
 import java.io.IOException;
 import java.io.Reader;
 import java.io.UncheckedIOException;
+import java.lang.reflect.Proxy;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -13,7 +14,6 @@ import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.TreeSet;
@@ -27,6 +27,7 @@ import com.google.gson.JsonParser;
 import com.mcremix.McRemix;
 import com.mcremix.energistics.Energistics;
 import com.mcremix.energistics.ResearcherTrades;
+import com.mcremix.energistics.Retired;
 import com.mcremix.energistics.SkyStone;
 import com.mcremix.fluids.Chemical;
 import com.mcremix.kiln.SteelFurnaceBlockEntity;
@@ -34,13 +35,13 @@ import com.mcremix.moon.Moon;
 import com.mcremix.moon.MoonChunkGenerator;
 import com.mcremix.moon.MoonTerrain;
 import com.mcremix.moon.SkyStoneMeteorite;
+import com.mcremix.ponder.EnergisticsPonderPlugin;
 import com.mcremix.registry.ModMoon;
 import com.simibubi.create.content.processing.recipe.ProcessingRecipe;
 
-import appeng.api.features.P2PTunnelAttunement;
-import appeng.blockentity.misc.VibrationChamberBlockEntity;
-import appeng.blockentity.networking.EnergyCellBlockEntity;
 import appeng.server.services.compass.CompassService;
+import net.createmod.ponder.api.registration.MultiSceneBuilder;
+import net.createmod.ponder.api.registration.PonderSceneRegistrationHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
@@ -52,7 +53,6 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.npc.VillagerTrades;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.trading.MerchantOffer;
@@ -77,15 +77,15 @@ final class EnergisticsChecks {
 		add(tests, "researchersellsnothingfromthemoon", 20, EnergisticsChecks::theResearcherSellsNothingFromTheMoon);
 		add(tests, "energisticsrecipesareours", 60, EnergisticsChecks::itsRecipesAreOurs);
 		add(tests, "everythingofenergisticshasasource", 60, EnergisticsChecks::everythingOfItsCanBeHad);
-		add(tests, "energisticsguideistruehere", 60, EnergisticsChecks::itsGuideIsTrueHere);
+		add(tests, "energisticswordsareours", 20, EnergisticsChecks::itsWordsAreOursWhereTheyDiffer);
+		add(tests, "ponderteacheswhattheguidedid", 40, EnergisticsChecks::ponderTeachesWhatItsGuideDid);
 		add(tests, "certusquartzgrowsonaseed", 900, EnergisticsChecks::certusQuartzGrowsOnASeed);
-		add(tests, "deviceconnectorpowersanetwork", 200, EnergisticsChecks::aDeviceConnectorPowersANetwork);
-		add(tests, "vibrationchamberneedsair", 200, EnergisticsChecks::aVibrationChamberNeedsAir);
-		add(tests, "tunnelstaketheirkindfromourpipes", 20, EnergisticsChecks::tunnelsTakeTheirKindFromOurPipes);
+		NetworkChecks.addTo(tests);
+		ChipChecks.addTo(tests);
 		return tests;
 	}
 
-	private static void add(List<TestFunction> tests, String name, int ticks, Consumer<GameTestHelper> test) {
+	static void add(List<TestFunction> tests, String name, int ticks, Consumer<GameTestHelper> test) {
 		tests.add(new TestFunction("defaultBatch", name, McRemix.ID + ":" + GT.PLATFORM, ticks, 0, true, test));
 	}
 
@@ -137,7 +137,10 @@ final class EnergisticsChecks {
 		h.succeed();
 	}
 
-	/** The Fluix Researcher sells nothing a meteorite holds, wants no silicon, and has a trade left at every level. */
+	/**
+	 * The Fluix Researcher sells nothing a meteorite holds, neither sells nor wants anything this mod does without, and has a
+	 * trade left at every level.
+	 */
 	private static void theResearcherSellsNothingFromTheMoon(GameTestHelper h) {
 		var profession = ForgeRegistries.VILLAGER_PROFESSIONS.getValue(Energistics.id(ResearcherTrades.PROFESSION));
 		var levels = VillagerTrades.TRADES.get(profession);
@@ -147,16 +150,17 @@ final class EnergisticsChecks {
 			h.assertTrue(listings != null && listings.length > 0, "it should have a trade left at level " + level);
 			for (VillagerTrades.ItemListing listing : listings) {
 				MerchantOffer offer = listing.getOffer(null, RandomSource.create(1));
-				String sold = id(offer.getResult()).toString(), wanted = id(offer.getBaseCostA()).toString();
-				h.assertTrue(!sold.endsWith("_press") && !sold.equals("ae2:certus_quartz_crystal")
-					&& !sold.equals("ae2:sky_stone_block") && !sold.equals("ae2:fluix_crystal"), "it sells " + sold);
-				h.assertTrue(!wanted.equals("ae2:silicon"), "nothing makes the silicon it asks for");
+				String sold = id(offer.getResult()).toString();
+				h.assertTrue(!Set.of("ae2:certus_quartz_crystal", "ae2:sky_stone_block", "ae2:fluix_crystal").contains(sold),
+					"it sells " + sold);
+				for (ItemStack traded : List.of(offer.getResult(), offer.getBaseCostA(), offer.getCostB()))
+					h.assertTrue(!Retired.is(traded.getItem()), "it still deals in " + traded);
 			}
 		}
 		h.succeed();
 	}
 
-	private static ResourceLocation id(ItemStack stack) {
+	static ResourceLocation id(ItemStack stack) {
 		return ForgeRegistries.ITEMS.getKey(stack.getItem());
 	}
 
@@ -175,7 +179,8 @@ final class EnergisticsChecks {
 
 	/**
 	 * This mod's copies of its recipes win over its own, all of them read without a fault: each is there with what this mod
-	 * makes it of, and each switched off is gone. Nothing makes its silicon, and nothing asks for it.
+	 * makes it of, and each switched off is gone. Nothing makes any of what this mod does without, nor asks for it, and no
+	 * recipe is left for the Inscriber.
 	 */
 	private static void itsRecipesAreOurs(GameTestHelper h) {
 		var recipes = h.getLevel().getRecipeManager();
@@ -210,15 +215,18 @@ final class EnergisticsChecks {
 				}
 			}
 		});
-		Item silicon = ForgeRegistries.ITEMS.getValue(Energistics.id("silicon"));
+		Set<Item> retired = new HashSet<>(Retired.items());
 		for (Recipe<?> recipe : recipes.getRecipes()) {
-			if (made(h, recipe).contains(silicon))
-				wrong.add(recipe.getId() + " makes silicon");
+			for (Item item : made(h, recipe))
+				if (retired.contains(item))
+					wrong.add(recipe.getId() + " makes " + item);
 			for (Ingredient ingredient : recipe.getIngredients()) {
 				ItemStack[] items = ingredient.getItems();
-				if (items.length > 0 && Stream.of(items).allMatch(i -> i.is(silicon)))
-					wrong.add(recipe.getId() + " asks for silicon");
+				if (items.length > 0 && Stream.of(items).allMatch(i -> retired.contains(i.getItem())))
+					wrong.add(recipe.getId() + " asks for " + items[0]);
 			}
+			if (Energistics.id("inscriber").equals(ForgeRegistries.RECIPE_TYPES.getKey(recipe.getType())))
+				wrong.add(recipe.getId() + " wants an Inscriber");
 		}
 		h.assertTrue(wrong.isEmpty(), wrong.size() + " wrong: " + wrong);
 		h.succeed();
@@ -234,7 +242,7 @@ final class EnergisticsChecks {
 	}
 
 	/** What a recipe can make. */
-	private static Set<Item> made(GameTestHelper h, Recipe<?> recipe) {
+	static Set<Item> made(GameTestHelper h, Recipe<?> recipe) {
 		Set<Item> made = new HashSet<>();
 		try {
 			if (recipe instanceof ProcessingRecipe<?> processing)
@@ -250,102 +258,119 @@ final class EnergisticsChecks {
 
 	/** What the moon's meteorites hold, and what is broken out of them. */
 	private static final Set<String> FROM_METEORITES = Set.of("sky_stone_block", "certus_quartz_crystal", "mysterious_cube",
-		"small_quartz_bud", "medium_quartz_bud", "large_quartz_bud", "quartz_cluster", "flawless_budding_quartz",
-		"silicon_press", "logic_processor_press", "calculation_processor_press", "engineering_processor_press");
+		"small_quartz_bud", "medium_quartz_bud", "large_quartz_bud", "quartz_cluster", "flawless_budding_quartz");
 	/**
-	 * What its own machines and tools make with no recipe: the condenser's two, what a terminal writes a pattern on, a
-	 * tunnel given its kind by hand and the press a cutting knife names. And what no one holds: blocks that are only a place
-	 * for something, and the creative ones.
+	 * What its own machines and tools make with no recipe: the condenser's two, what a terminal writes a pattern on and a
+	 * tunnel given its kind by hand. And what no one holds: blocks that are only a place for something, and the creative one.
 	 */
 	private static final Set<String> MADE_INSIDE = Set.of("matter_ball", "singularity", "crafting_pattern",
 		"processing_pattern", "smithing_table_pattern", "stonecutting_pattern", "facade", "wrapped_generic_stack",
-		"fe_p2p_tunnel", "fluid_p2p_tunnel", "item_p2p_tunnel", "light_p2p_tunnel", "redstone_p2p_tunnel", "name_press",
-		"cable_bus", "matrix_frame", "paint", "creative_energy_cell", "creative_fluid_cell", "creative_item_cell");
+		"fe_p2p_tunnel", "fluid_p2p_tunnel", "item_p2p_tunnel", "light_p2p_tunnel", "redstone_p2p_tunnel", "cable_bus",
+		"matrix_frame", "paint", "creative_item_cell");
 
 	/**
 	 * Everything of its a player can hold can be had: made by some recipe, dug out of a meteorite on the moon or made
-	 * inside one of its own machines. All but its silicon.
+	 * inside one of its own machines. All but what this mod does without, which can't be.
 	 */
 	private static void everythingOfItsCanBeHad(GameTestHelper h) {
 		Set<Item> made = new HashSet<>();
 		for (Recipe<?> recipe : h.getLevel().getRecipeManager().getRecipes())
 			made.addAll(made(h, recipe));
-		Set<String> sourceless = new TreeSet<>();
+		Set<String> sourceless = new TreeSet<>(), retired = new TreeSet<>();
 		for (Item item : ForgeRegistries.ITEMS) {
 			ResourceLocation id = ForgeRegistries.ITEMS.getKey(item);
 			if (id.getNamespace().equals(Energistics.ID) && !made.contains(item) && !FROM_METEORITES.contains(id.getPath())
 				&& !MADE_INSIDE.contains(id.getPath()) && !id.getPath().startsWith("debug_"))
 				sourceless.add(id.getPath());
+			if (Retired.is(item))
+				retired.add(id.getPath());
 		}
-		h.assertTrue(sourceless.equals(Set.of("silicon")), "nothing gives " + sourceless);
+		Set<String> lost = new TreeSet<>(sourceless), back = new TreeSet<>(retired);
+		lost.removeAll(retired);
+		back.removeAll(sourceless);
+		h.assertTrue(retired.size() == Retired.items().size() && retired.size() > 25, "retired should be " + Retired.items());
+		h.assertTrue(lost.isEmpty() && back.isEmpty(), "nothing gives " + lost + ", and something still gives " + back);
 		h.succeed();
 	}
 
-	/** What a page of that mod's guide names: a thing by its id, and another page or a picture by where it is. */
-	private static final Pattern NAMED = Pattern.compile("<(\\w+) id=\"([^\"]+)\"|\\bicon: (\\S+)|^- (\\w+:\\S+)$", Pattern.MULTILINE),
-		LINKED = Pattern.compile("\\]\\((?!http)([^)#]+)|src=\"([^\"]+)\"|\\bparent: (\\S+)");
+	private static Path its(String... path) {
+		return ModList.get().getModFileById(Energistics.ID).getFile().findResource(path);
+	}
+
+	/** Every line of its this mod words anew (client/EnergisticsPack) is one it has, and says something else. */
+	private static void itsWordsAreOursWhereTheyDiffer(GameTestHelper h) {
+		JsonObject words = json(ModList.get().getModFileById(McRemix.ID).getFile()
+			.findResource("resourcepacks", "energistics", "assets", "ae2", "lang", "en_us.json")),
+			theirs = json(its("assets", "ae2", "lang", "en_us.json"));
+		h.assertTrue(!words.keySet().isEmpty(), "there should be some");
+		for (String line : words.keySet())
+			h.assertTrue(theirs.has(line) && !theirs.get(line).equals(words.get(line)), "it has no such line to word anew: " + line);
+		h.succeed();
+	}
 
 	/**
-	 * Its guide, as it reads with this mod's pages laid over its own (client/EnergisticsPack): each page of this mod's takes
-	 * the place of one of its, every recipe a page shows is there to be shown, and whatever a page of this mod's names or
-	 * links to exists. So does every line of its this mod words anew.
+	 * What its guide had a page on and Ponder has no scene for: decoration, dusts, plain tools and what is only an ingredient.
 	 */
-	private static void itsGuideIsTrueHere(GameTestHelper h) {
-		Path mine = ModList.get().getModFileById(McRemix.ID).getFile().findResource("resourcepacks", "energistics", "assets", "ae2"),
-			its = ModList.get().getModFileById(Energistics.ID).getFile().findResource("assets", "ae2");
-		Map<String, String> ours = pages(mine.resolve("ae2guide")), all = pages(its.resolve("ae2guide"));
-		h.assertTrue(ours.size() >= 9 && all.size() > 80, "there should be pages, are " + ours.size() + " over " + all.size());
-		Set<Item> shown = new HashSet<>();
-		for (Recipe<?> recipe : h.getLevel().getRecipeManager().getRecipes())
-			if (Set.of("minecraft", Energistics.ID).contains(ForgeRegistries.RECIPE_TYPES.getKey(recipe.getType()).getNamespace()))
-				shown.addAll(made(h, recipe));
-		List<String> wrong = new ArrayList<>();
-		ours.forEach((page, text) -> {
-			if (all.put(page, text) == null)
-				wrong.add(page + " takes no page's place");
-			Matcher link = LINKED.matcher(text);
-			while (link.find()) {
-				String to = Stream.of(1, 2, 3).map(link::group).filter(Objects::nonNull).findFirst().get();
-				String at = (link.group(3) != null ? Path.of(to) : Path.of(page).resolveSibling(to)).normalize().toString()
-					.replace('\\', '/');
-				if (!Files.exists(its.resolve("ae2guide").resolve(at)))
-					wrong.add(page + " links to " + at + ", which isn't there");
-			}
-		});
-		all.forEach((page, text) -> {
-			Matcher name = NAMED.matcher(text);
-			while (name.find()) {
-				String named = Stream.of(2, 3, 4).map(name::group).filter(Objects::nonNull).findFirst().get();
-				ResourceLocation id = named.contains(":") ? new ResourceLocation(named) : Energistics.id(named);
-				if ("RecipeFor".equals(name.group(1)) && !shown.contains(ForgeRegistries.ITEMS.getValue(id)))
-					wrong.add(page + " shows a recipe for " + id + ", which has none it can show");
-				else if (ours.containsKey(page) && !ForgeRegistries.ITEMS.containsKey(id) && !"Recipe".equals(name.group(1)))
-					wrong.add(page + " names " + id + ", which isn't there");
-				if ("Recipe".equals(name.group(1)) && h.getLevel().getRecipeManager().byKey(id).isEmpty())
-					wrong.add(page + " shows " + id + ", which is gone");
-			}
-		});
-		JsonObject words = json(mine.resolve("lang").resolve("en_us.json")), theirs = json(its.resolve("lang").resolve("en_us.json"));
-		for (String line : words.keySet())
-			if (!theirs.has(line) || theirs.get(line).equals(words.get(line)))
-				wrong.add("it has no such line to word anew: " + line);
-		h.assertTrue(wrong.isEmpty(), wrong.size() + " wrong: " + wrong);
-		h.succeed();
-	}
+	private static final Pattern PLAIN = Pattern.compile(".*_(stairs|slab|wall|bricks|pillar)|(cut|smooth|chiseled)_.*"
+		+ "|.*sky_stone_(small_)?brick|(certus|nether)_quartz_(axe|hoe|shovel|pickaxe|sword|cutting_knife)|fluix_(axe|hoe|shovel"
+		+ "|pickaxe|sword|upgrade_smithing_template)|ender_dust|sky_dust|sky_stone_chest|smooth_sky_stone_chest|fluix_block"
+		+ "|fluix_pearl|quartz_glass|quartz_vibrant_glass|quartz_fixture|light_detector|not_so_mysterious_cube");
 
-	/** The English pages of a guide, by where they are in it. */
-	private static Map<String, String> pages(Path root) {
-		Map<String, String> pages = new TreeMap<>();
-		try (Stream<Path> files = Files.walk(root)) {
-			for (Path file : files.filter(f -> f.toString().endsWith(".md")).toList()) {
-				String page = root.relativize(file).toString().replace('\\', '/');
-				if (!page.startsWith("_")) // another language's
-					pages.put(page, Files.readString(file));
+	/**
+	 * Its guide book is gone and Ponder stands in for it (Taran: "remove the guide so that ponder replaces it"): all it had a
+	 * page on has a scene, but for what is plain to see or was taken out with it, and every scene is on something there is.
+	 */
+	private static void ponderTeachesWhatItsGuideDid(GameTestHelper h) {
+		Set<String> taught = new TreeSet<>();
+		try (Stream<Path> pages = Files.walk(its("assets", "ae2", "ae2guide"))) {
+			for (Path page : pages.filter(f -> f.toString().endsWith(".md") && !f.toString().contains("/_")).toList()) {
+				boolean listed = false; // the front matter's item_ids, a line to each
+				for (String line : Files.readAllLines(page)) {
+					Matcher item = Pattern.compile("\\s*- ae2:(\\w+)\\s*").matcher(line);
+					if (listed && item.matches())
+						taught.add(item.group(1));
+					else
+						listed = line.startsWith("item_ids:");
+				}
 			}
 		} catch (IOException e) {
 			throw new UncheckedIOException(e);
 		}
-		return pages;
+		h.assertTrue(taught.size() > 200, "its guide should have pages on a couple of hundred things, has " + taught.size());
+
+		Set<ResourceLocation> shown = new HashSet<>();
+		new EnergisticsPonderPlugin().registerScenes(notingDown(shown));
+		h.assertTrue(shown.size() > 200, "there should be scenes for a couple of hundred things, are " + shown.size());
+		List<String> wrong = new ArrayList<>();
+		for (ResourceLocation id : shown)
+			if (!ForgeRegistries.ITEMS.containsKey(id))
+				wrong.add("a scene for " + id + ", which isn't there");
+			else if (Retired.is(ForgeRegistries.ITEMS.getValue(id)))
+				wrong.add("a scene for " + id + ", which this mod does without");
+		for (String item : taught)
+			if (!shown.contains(Energistics.id(item)) && !PLAIN.matcher(item).matches()
+				&& !Retired.is(ForgeRegistries.ITEMS.getValue(Energistics.id(item))))
+				wrong.add("no scene for " + item);
+		h.assertTrue(wrong.isEmpty(), wrong.size() + " wrong: " + wrong);
+		h.succeed();
+	}
+
+	/**
+	 * What Ponder hands a plugin to register scenes with, which only notes down what each scene is for: the real one is the
+	 * client's.
+	 */
+	@SuppressWarnings("unchecked")
+	private static PonderSceneRegistrationHelper<ResourceLocation> notingDown(Set<ResourceLocation> shown) {
+		ClassLoader loader = EnergisticsChecks.class.getClassLoader();
+		Object scenes = Proxy.newProxyInstance(loader, new Class<?>[] { MultiSceneBuilder.class }, (self, method, args) -> self);
+		return (PonderSceneRegistrationHelper<ResourceLocation>) Proxy.newProxyInstance(loader,
+			new Class<?>[] { PonderSceneRegistrationHelper.class }, (self, method, args) -> {
+				if (!method.getName().equals("forComponents") || !(args[0] instanceof Object[] components))
+					throw new UnsupportedOperationException(method.toString());
+				for (Object component : components)
+					shown.add((ResourceLocation) component);
+				return scenes;
+			});
 	}
 
 	private static JsonObject json(Path file) {
@@ -378,58 +403,5 @@ final class EnergisticsChecks {
 					+ furnace.job() + " at " + furnace.getHeat());
 			h.assertTrue(furnace.getChamberItem(0).is(crystal), "the seed should stay for the next");
 		});
-	}
-
-	/**
-	 * A Device Connector on an Energy Acceptor turns Power Grid's current into a network's power: at 28 V an energy cell
-	 * beside it fills. (Power Grid's FE Inverter goes the other way, out of a network.)
-	 */
-	private static void aDeviceConnectorPowersANetwork(GameTestHelper h) {
-		BlockPos acceptor = p(3, 2, 4), cell = acceptor.north();
-		h.setBlock(acceptor, Energistics.block("energy_acceptor"));
-		h.setBlock(cell, Energistics.block("energy_cell"));
-		ElectricPumpTests.wiredUp(h, acceptor, acceptor.east(5), 28);
-		h.succeedWhen(() -> {
-			var grid = ((EnergyCellBlockEntity) h.getBlockEntity(cell)).getMainNode().getGrid();
-			h.assertTrue(grid != null, "waiting for the network");
-			double stored = grid.getEnergyService().getStoredPower();
-			h.assertTrue(stored > 500, "waiting for its power, has " + stored);
-		});
-	}
-
-	/** Coal burns in its Vibration Chamber on Earth, and on the moon, where nothing does, it stays coal. */
-	private static void aVibrationChamberNeedsAir(GameTestHelper h) {
-		ServerLevel moon = h.getLevel().getServer().getLevel(Moon.LEVEL);
-		h.assertTrue(moon != null, "the moon should be there");
-		BlockPos here = p(4, 2, 4), there = MoonTests.above(h, moon);
-		h.setBlock(here, Energistics.block("vibration_chamber"));
-		moon.setBlockAndUpdate(there, Energistics.block("vibration_chamber").defaultBlockState());
-		var lit = (VibrationChamberBlockEntity) h.getBlockEntity(here);
-		var out = (VibrationChamberBlockEntity) moon.getBlockEntity(there);
-		lit.getInternalInventory().setItemDirect(0, new ItemStack(Items.COAL, 4));
-		out.getInternalInventory().setItemDirect(0, new ItemStack(Items.COAL, 4));
-		h.startSequence()
-			.thenWaitUntil(() -> h.assertTrue(lit.getRemainingFuelTicks() > 0 && out.getMainNode().isReady(),
-				"waiting for the one on Earth to light and the one on the moon to start: " + lit.getRemainingFuelTicks()))
-			.thenExecuteAfter(40, () -> {
-				ItemStack left = out.getInternalInventory().getStackInSlot(0).copy();
-				double burning = out.getRemainingFuelTicks();
-				MoonTests.leave(moon, there);
-				h.assertTrue(left.is(Items.COAL) && left.getCount() == 4 && burning <= 0,
-					"nothing should burn on the moon, " + left + " is left and " + burning + " burning");
-			})
-			.thenSucceed();
-	}
-
-	/** A P2P Tunnel touched with a pipe, a funnel or a Device Connector carries what those do. */
-	private static void tunnelsTakeTheirKindFromOurPipes(GameTestHelper h) {
-		Map.of("create:fluid_pipe", "fluid", "esoterra_core:steel_fluid_pipe", "fluid", "esoterra_core:pvc_pipe", "fluid",
-			"powergrid:device_connector", "fe", "create:andesite_funnel", "item", "create:chute", "item").forEach((touched, kind) -> {
-				ItemStack with = new ItemStack(ForgeRegistries.ITEMS.getValue(new ResourceLocation(touched)));
-				h.assertTrue(!with.isEmpty(), "there should be " + touched);
-				ItemStack tunnel = P2PTunnelAttunement.getTunnelPartByTriggerItem(with);
-				h.assertTrue(id(tunnel).equals(Energistics.id(kind + "_p2p_tunnel")), touched + " makes it " + tunnel);
-			});
-		h.succeed();
 	}
 }

@@ -142,17 +142,7 @@ public class SiliconScenes {
 		scene.world().setKineticSpeed(turning, 16);
 		state(scene, util, furnace, nbt -> nbt.putByte("Status", (byte) Status.PULLING.ordinal()));
 		grow(scene, util, furnace, 0, 1, 80);
-		state(scene, util, furnace, nbt -> {
-			nbt.remove("Loaded");
-			nbt.putFloat("Melt", 0);
-			nbt.putFloat("Pull", 0);
-			nbt.putBoolean("Hot", false);
-			nbt.putByte("Status", (byte) Status.IDLE.ordinal());
-			ItemStackHandler made = new ItemStackHandler(1);
-			made.setStackInSlot(0, ModSilicon.P_TYPE_BOULE.asStack());
-			nbt.put("Made", made.serializeNBT());
-		});
-		scene.world().modifyBlock(furnace, s -> s.setValue(CrystalPullerBlock.LIT, false), false);
+		made(scene, util, furnace, ModSilicon.P_TYPE_BOULE.asStack());
 		scene.overlay().showControls(window, Pointing.LEFT, 50).withItem(ModSilicon.P_TYPE_BOULE.asStack());
 		scene.overlay().showText(110)
 			.attachKeyFrame()
@@ -171,7 +161,7 @@ public class SiliconScenes {
 	}
 
 	/** Draws the crystal from {@code from} to {@code to} of its length over {@code ticks}, a step every other tick. */
-	private static void grow(CreateSceneBuilder scene, SceneBuildingUtil util, BlockPos furnace, float from, float to,
+	static void grow(CreateSceneBuilder scene, SceneBuildingUtil util, BlockPos furnace, float from, float to,
 		int ticks) {
 		int steps = ticks / 2;
 		for (int i = 1; i <= steps; i++) {
@@ -181,7 +171,22 @@ public class SiliconScenes {
 		}
 	}
 
-	private static void state(CreateSceneBuilder scene, SceneBuildingUtil util, BlockPos furnace,
+	/** Leaves the finished crystal in the pull chamber, and the furnace cold. */
+	static void made(CreateSceneBuilder scene, SceneBuildingUtil util, BlockPos furnace, ItemStack boule) {
+		state(scene, util, furnace, nbt -> {
+			nbt.remove("Loaded");
+			nbt.putFloat("Melt", 0);
+			nbt.putFloat("Pull", 0);
+			nbt.putBoolean("Hot", false);
+			nbt.putByte("Status", (byte) Status.IDLE.ordinal());
+			ItemStackHandler made = new ItemStackHandler(1);
+			made.setStackInSlot(0, boule);
+			nbt.put("Made", made.serializeNBT());
+		});
+		scene.world().modifyBlock(furnace, s -> s.setValue(CrystalPullerBlock.LIT, false), false);
+	}
+
+	static void state(CreateSceneBuilder scene, SceneBuildingUtil util, BlockPos furnace,
 		Consumer<CompoundTag> change) {
 		scene.world().modifyBlockEntityNBT(util.select().position(furnace), CrystalPullerBlockEntity.class, change);
 	}

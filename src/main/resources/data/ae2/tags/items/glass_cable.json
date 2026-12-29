@@ -1,0 +1,69 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "ae2:plum_glass_cable",
+      "required": false
+    },
+    {
+      "id": "ae2:lilac_glass_cable",
+      "required": false
+    },
+    {
+      "id": "ae2:indigo_glass_cable",
+      "required": false
+    },
+    {
+      "id": "ae2:periwinkle_glass_cable",
+      "required": false
+    },
+    {
+      "id": "ae2:malachite_green_glass_cable",
+      "required": false
+    },
+    {
+      "id": "ae2:mint_glass_cable",
+      "required": false
+    },
+    {
+      "id": "ae2:maroon_glass_cable",
+      "required": false
+    },
+    {
+      "id": "ae2:orchid_glass_cable",
+      "required": false
+    },
+    {
+      "id": "ae2:ochre_glass_cable",
+      "required": false
+    },
+    {
+      "id": "ae2:tan_glass_cable",
+      "required": false
+    },
+    {
+      "id": "ae2:sienna_glass_cable",
+      "required": false
+    },
+    {
+      "id": "ae2:coral_glass_cable",
+      "required": false
+    },
+    {
+      "id": "ae2:teal_glass_cable",
+      "required": false
+    },
+    {
+      "id": "ae2:aqua_glass_cable",
+      "required": false
+    },
+    {
+      "id": "ae2:forest_green_glass_cable",
+      "required": false
+    },
+    {
+      "id": "ae2:sage_glass_cable",
+      "required": false
+    }
+  ]
+}

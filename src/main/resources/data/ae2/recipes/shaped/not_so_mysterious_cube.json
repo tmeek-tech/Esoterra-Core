@@ -1,0 +1,36 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SlS",
+    "cCe",
+    "SSS"
+  ],
+  "key": {
+    "C": {
+      "item": "ae2:controller"
+    },
+    "S": {
+      "item": "ae2:smooth_sky_stone_block"
+    },
+    "c": {
+      "item": "esoterra_core:calculation_photomask"
+    },
+    "e": {
+      "item": "esoterra_core:engineering_photomask"
+    },
+    "l": {
+      "item": "esoterra_core:logic_photomask"
+    }
+  },
+  "result": {
+    "item": "ae2:not_so_mysterious_cube",
+    "count": 4
+  }
+}

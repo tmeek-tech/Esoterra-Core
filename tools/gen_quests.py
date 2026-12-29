@@ -84,6 +84,11 @@ other.
 0.165.0 (Taran, 2026-12-29: "Can you add Applied Energistics to the modpack? Add quests for it to the quest book"): that mod
 is optional too, so a chapter with energistics=True is in the book only where it is. It goes into with_energistics/, to be
 added to either book, and no other chapter's quests may lean on its.
+
+0.166.0 (Taran, 2026-12-29: "Make the presses photo masks instead, remove the inscriber, and make the processors crafted
+using different semiconductor materials"): that chapter stands on its three processors, one to a crystal. Silicon's logic
+is all a first network needs, and gallium arsenide's and silicon carbide's each open a row of what comes after it. The
+quests for the Inscriber, its circuits and the fluid cells went with them.
 """
 
 import hashlib
@@ -2403,10 +2408,12 @@ c.q('iridium', 6, 0.5, 'Iridium', 'What the fire leaves', [
 
 # ---------------------------------------------------------------- Applied Energistics
 # (0.165.0) only in the book of a game with that mod. One chain out of the sky stone boulders in the moon's craters: their
-# crystals along the top make the cable and the power, their presses along the bottom the chips, and the two meet in the
-# first network. What it can grow into fans out from there, the bigger cells along the top each on the element that did the
-# same for real storage, up to the bridge that puts Earth and the moon on one network. The mod's own words for its things
-# stay (drive, cell, channel), and what its tooltips and guide say is left to them
+# crystals along the top make the cable and the power, their photomasks along the bottom the chips, and the two meet in the
+# first network, which wants only logic processors (0.166.0). The other two crystals' processors open what it can grow into:
+# gallium arsenide's, above, the bigger cells, each on the element that did the same for real storage, and what is carried
+# in the hand; silicon carbide's, below, the drive and the controller; and crafting to order, between them, takes both, as
+# the bridge does that puts Earth and the moon on one network. The mod's own words for its things stay (drive, cell,
+# channel), and what its tooltips and Ponder say is left to them
 c = Chapter('energistics', 'Applied Energistics', 'Everything you own, behind one screen', 'ae2:controller',
 	energistics=True)
 c.q('sky_stone', 0, 0, 'Sky Stone', 'A boulder, split open', [
@@ -2435,8 +2442,8 @@ c.q('charger', 2, 0, 'The Charger', 'Quartz that holds a charge', [
 	"Squeeze quartz and it makes a voltage, as Marie Curie's future husband and his brother found in 1880. Put a "
 	"voltage on it and it flexes, which is how a watch keeps time: a sliver of quartz in it shivers 32,768 times a "
 	"second.",
-	"Certus goes one better and keeps the charge. The Charger runs on Power Grid through a Device Connector, or on a "
-	"crank and some patience.",
+	"Certus goes one better and keeps the charge. A crank and some patience will do to begin with, and later an Energy "
+	"Acceptor against the Charger's side.",
 	"@Ponder: the Charger.",
 ], [item('ae2:charged_certus_quartz_crystal')], deps=['certus', 'steel:steel', 'electricity:coils'])
 c.q('compass', 2, -1, 'The Meteorite Compass', 'It forgets north', [
@@ -2467,111 +2474,134 @@ c.q('growth', 4, -1, 'Budding Quartz', 'Or let it grow by itself', [
 	"the flawless ones in the boulders last for ever, and no pickaxe brings one home.",
 ], [item('ae2:growth_accelerator')], deps=['fibre'], optional=True)
 c.q('cube', 1, 1, 'The Mysterious Cube', 'Nobody grew this', [
-	"The boulder formed round something somebody made. Break it and four presses fall out, the stamps every circuit in "
-	"this chapter is struck with.",
-	"One set will do for good: a press stamps copies of itself into steel.",
-], [item('ae2:silicon_press'), item('ae2:logic_processor_press'), item('ae2:calculation_processor_press'),
-	item('ae2:engineering_processor_press')], deps=['sky_stone'])
-c.q('inscriber', 2, 1, 'The Inscriber', 'What the presses go in', [
-	"It strikes whatever lies between its presses, on power or on a crank. With no press in it, it grinds crystals to "
-	"dust, which a good deal of this asks for.",
-	"@Ponder: the Inscriber.",
-], [item('ae2:inscriber')], deps=['cube', 'steel:steel', 'electricity:coils'])
-c.q('circuits', 3, 1, 'Printed Circuits', 'Gold, certus and diamond', [
-	"Three presses strike three circuits, each out of what its job needs. Gold carries signals and never tarnishes. "
-	"Certus keeps time, as the quartz in every computer does. Diamond draws the heat off, five times better than "
-	"copper.",
-], [item('ae2:printed_logic_processor'), item('ae2:printed_calculation_processor'),
-	item('ae2:printed_engineering_processor')], deps=['inscriber'])
-c.q('processors', 4, 1, 'Processors', 'The thinking part', [
-	"The fourth press frames an etched die, so the silicon is your own. Solder a circuit onto it and that's a "
-	"processor: a logic one to sort, a calculation one to count, an engineering one to run machines.",
-], [item('ae2:logic_processor'), item('ae2:calculation_processor'), item('ae2:engineering_processor')],
-	deps=['circuits', 'electricity:etched', 'electricity:dies', 'electricity:solder'])
-c.q('cannon', 5, 1, 'The Matter Cannon', 'It fires nuggets', [
+	"The boulder formed round something somebody made. Break it and three photomasks fall out, each with a circuit drawn "
+	"on it in chromium on quartz glass, just as a chip maker's are.",
+	"One of each will do for good: a Deployer never wears them out, and over a plain photomask each prints a copy of "
+	"itself.",
+], [item('esoterra_core:logic_photomask'), item('esoterra_core:calculation_photomask'),
+	item('esoterra_core:engineering_photomask')], deps=['sky_stone'])
+c.q('logic', 5, 1, 'Logic in Silicon', 'Transistors first, wires last', [
+	"An etched wafer is thousands of transistors joined up to nothing. Coat it in aluminium, and the logic photomask "
+	"decides which of them meet. Real chips were sold that way, made alike by the thousand and wired to order: in 1981 "
+	"one of them did the work of eighteen in the ZX81 home computer.",
+	"Saw it into dies and set one in Bakelite, with gold wire to carry its signals and a sliver of certus to keep time.",
+	"@Ponder: a Logic Processor.",
+], [item('ae2:logic_processor')],
+	deps=['cube', 'electricity:etched', 'electricity:dies', 'aluminium:aluminium', 'glass_lab:bakelite'])
+c.q('calculation', 7, -1, 'Gallium Arsenide', 'Quicker than silicon', [
+	"A network's cleverer parts want a quicker chip than silicon makes. The line that prints logic prints this one too, "
+	"on another crystal and through a mask of its own. The Cray-3 supercomputer was built round gallium arsenide, and "
+	"just one was ever delivered, in 1993.",
+	"Arsenic would sooner boil than melt, so the crystal grows {Searing} under a lid of molten boron oxide that keeps "
+	"it in. And hardly anything etches gold, so it goes on over the resist, and acetone floats it off wherever it isn't "
+	"wanted.",
+	"@Ponder: a Calculation Processor.",
+], [item('esoterra_core:gallium_arsenide_boule'), item('ae2:calculation_processor')],
+	deps=['network', 'aluminium:gallium', 'glass_lab:arsenic', 'glass_lab:spirit_cuts'])
+c.q('engineering', 7, 1, 'Silicon Carbide', 'Next to diamond', [
+	"The heavy end of a network, its drives and controllers, wants a chip that doesn't mind heat or high voltage. "
+	"Silicon carbide takes what would kill silicon, so electric cars run their motors through it. It prints on the same "
+	"line as the other two.",
+	"Somebody trying for diamonds made it first, in 1891, and it came out nearly as hard. Only diamond or boron carbide "
+	"will lap it, no acid touches it, and it takes fluorine to etch it. It grows {Blazing}, out of a carbon crucible "
+	"that feeds it carbon until there's no crucible left.",
+	"@Ponder: an Engineering Processor.",
+], [item('esoterra_core:silicon_carbide_boule'), item('ae2:engineering_processor')],
+	deps=['network', 'hard_metals:chromium', 'hard_metals:fluorine'])
+c.q('cannon', 7, -2, 'The Matter Cannon', 'It fires nuggets', [
 	"Coils throw a metal nugget at whatever you point them at, and its weight does the rest, as in the tungsten and "
 	"uranium darts that go through armour. So read down the periodic table: the heavier the atom, the harder it hits.",
 	"It loads like a storage cell, in an ME Chest.",
-], [item('ae2:matter_cannon')], deps=['processors'], optional=True)
-c.q('power', 5, 0, 'Power for It', 'Volts in, network on', [
-	"An Energy Acceptor is where a network drinks. Put a Device Connector on it and wire that to Power Grid. The higher "
-	"the voltage, the more gets through, so step it up.",
-	"Energy Cells anywhere on the cable keep the lights on when the generator stops.",
-], [item('ae2:energy_acceptor'), item('powergrid:device_connector')],
+], [item('ae2:matter_cannon')], deps=['calculation', 'pegmatites:cell'], optional=True)
+c.q('painting', 6, -2, 'Thirty-Two Colours', 'Paint for cable', [
+	"Cables of different colours never join, so two networks can run side by side. Telephone engineers keep wires apart "
+	"the same way: ten colours, two to a pair, are enough to tell twenty-five pairs from each other.",
+	"A Color Applicator has thirty-two, and paints cable where it lies. It fills like a storage cell, in an ME Chest, "
+	"with dyes or paint balls.",
+	"@Ponder: the Color Applicator.",
+], [item('ae2:color_applicator')], deps=['calculation', 'pegmatites:cell'], optional=True)
+c.q('power', 5, 0, 'Power for It', 'Watts in, network on', [
+	"An Energy Acceptor is where a network drinks. Wire its two posts to Power Grid, either way round. It's watts that "
+	"count: it takes up to 1,000, and makes each one into 5 AE a tick.",
+	"Its capacitors cover a busy moment and no more, so leave a battery on the wires for when the generator stops.",
+	"@Ponder: the Energy Acceptor.",
+], [item('esoterra_core:energy_acceptor')],
 	deps=['fibre', 'electricity:generator', 'electricity:dies'])
 c.q('network', 6, 0, 'One Screen for Everything', 'Your first network', [
-	"A drive with a cell in it, a terminal and power, all on one cable, and that's a network. The terminal lists "
-	"everything in every cell and finds it by name.",
+	"An ME Chest with a cell in it, a terminal and power, all on one cable, and that's a network. The terminal lists "
+	"everything in the cell and finds it by name.",
 	"A cell runs out of kinds before it runs out of room: 63 different things and no more, whatever its size. A chest "
 	"of odds and ends fills one sooner than a hill of cobblestone.",
-	"@Ponder: the ME Drive.",
-], [item('ae2:drive'), item('ae2:item_storage_cell_1k'), item('ae2:terminal')],
-	deps=['power', 'processors', 'aluminium:aluminium'], **MILESTONE)
-c.q('fluid_cells', 6, -1, 'Fluids on File', 'Nothing in it is hot', [
-	"A fluid cell takes any fluid at all, and a thing on file has no temperature: molten steel, liquid nitrogen and "
-	"hydrofluoric acid can share a shelf. What no pipe will carry can cross the base this way.",
-], [item('ae2:fluid_storage_cell_1k')], deps=['network'])
-c.q('cells_16k', 7, -1, 'Melted, Not Magnetised', 'Germanium, antimony and tellurium', [
+	"@Ponder: the ME Terminal.",
+], [item('ae2:chest'), item('ae2:item_storage_cell_1k'), item('ae2:terminal')],
+	deps=['power', 'logic', 'aluminium:aluminium'], **MILESTONE)
+c.q('cells_16k', 8, -1, 'Melted, Not Magnetised', 'Germanium, antimony and tellurium', [
 	"Three cells' insides make the next one's, four times the size. Past the second, each also wants what took real "
 	"storage that far.",
 	"Here it's the film in a rewritable disc. A laser melts a spot of it in billionths of a second, and the spot "
 	"freezes dull or shiny, which reads as a nought or a one.",
 ], [item('ae2:item_storage_cell_16k')],
-	deps=['network', 'acids:germanium', 'hearth:antimony', 'glass_lab:tellurium'])
-c.q('cells_64k', 8, -1, 'Pixie Dust', 'Three atoms thick', [
+	deps=['calculation', 'acids:germanium', 'hearth:antimony', 'glass_lab:tellurium'])
+c.q('cells_64k', 9, -1, 'Pixie Dust', 'Three atoms thick', [
 	"In 2001 a layer of ruthenium three atoms thick let a hard disk hold four times as much. It makes the magnetic "
 	"layers above and below it pull opposite ways, so they stay put when they're smaller. The engineers called it "
 	"pixie dust, and it does the same for a cell.",
 ], [item('ae2:item_storage_cell_64k')], deps=['cells_16k', 'acids:residue'])
-c.q('cells_256k', 9, -1, 'Hafnium', 'Five atoms was too thin', [
+c.q('cells_256k', 10, -2, 'Hafnium', 'Five atoms was too thin', [
 	"By 2007 the insulation inside a chip's transistors was five atoms thick, and current leaked straight through it. "
 	"Hafnium oxide does the same job in a thicker layer, and chips went on shrinking. It goes into the biggest cell "
 	"there is.",
 ], [item('ae2:item_storage_cell_256k')], deps=['cells_64k', 'rare_earths:hafnium'])
-c.q('singularity', 9, 0, 'A Singularity', 'A quarter of a million of anything', [
+c.q('singularity', 10, -1, 'A Singularity', 'A quarter of a million of anything', [
 	"Squeeze the Earth to the size of a marble and it becomes a black hole. A Matter Condenser settles for 256,000 of "
 	"whatever you can spare, with a 64k cell's insides to hold it together until it's done.",
 	"Blow one up beside an ender pearl and two come back, each knowing what the other is up to.",
 ], [item('ae2:quantum_entangled_singularity')], deps=['cells_64k'])
-c.q('channels', 7, 0, 'Eight to a Cable', 'And a controller for more', [
+c.q('drive', 7, 2, 'Ten Cells at Once', 'The ME Drive', [
+	"An ME Drive has bays for ten cells where the chest has one. They go in and come out with the network running, as the "
+	"disks in a data centre do, and each keeps what's in it.",
+	"When you move up to bigger cells, an ME IO Port empties the old ones into the network.",
+	"@Ponder: the ME IO Port.",
+], [item('ae2:drive')], deps=['engineering'])
+c.q('channels', 8, 1, 'Eight to a Cable', 'And a controller for more', [
 	"Most things on a network take a channel each, and a cable carries eight. Without an ME Controller, eight is all "
 	"the network gets.",
 	"Each face of a controller feeds thirty-two more down a dense cable. Smart cable lights up to show how many are "
 	"taken.",
 	"@Ponder: the ME Controller.",
-], [item('ae2:controller'), item('ae2:fluix_smart_cable')], deps=['network', 'steel:pvc'])
-c.q('tunnels', 8, 0, 'In Here, Out There', 'Tunnels through a cable', [
+], [item('ae2:controller'), item('ae2:fluix_smart_cable')], deps=['engineering', 'steel:pvc'])
+c.q('tunnels', 9, 2, 'In Here, Out There', 'Tunnels through a cable', [
 	"What goes into one end of a P2P Tunnel comes out of the other, wherever on the network that is. A new one carries "
 	"channels, thirty-two of them through a cable that holds eight.",
 	"Touch it with a pipe, a funnel, a torch or a Device Connector and it carries fluids, items, light or power "
 	"instead.",
 	"@Ponder: the tunnel.",
 ], [item('ae2:me_p2p_tunnel')], deps=['channels'], optional=True)
-c.q('bridge', 10, 0, 'The Quantum Bridge', 'Earth and the moon on one network', [
+c.q('bridge', 11, 1, 'The Quantum Bridge', 'Earth and the moon on one network', [
 	"In 2009 the state of one ytterbium atom was carried to another a metre away, with nothing but light passed between "
 	"them. By 2017 it had been done from the ground to a satellite, 1,400 km off.",
 	"Yours goes further. Build a ring at each end, give each one half of an entangled pair, and the moon base has the "
 	"whole of your storage. Both ends have to stay loaded, by you or by a Spatial Anchor.",
 	"@Ponder: the ME Quantum Ring.",
 ], [item('ae2:quantum_ring'), item('ae2:quantum_link')],
-	deps=['singularity', 'rare_earths:distilled', 'accelerator:nbti', 'aluminium:titanium'], **MILESTONE)
-c.q('spatial', 7, -2, 'Spatial Storage', 'Cut out a piece of the world', [
+	deps=['singularity', 'channels', 'rare_earths:distilled', 'accelerator:nbti', 'aluminium:titanium'], **MILESTONE)
+c.q('spatial', 6, 2, 'Spatial Storage', 'Cut out a piece of the world', [
 	"Pylons mark out a box, and a Spatial IO Port swaps everything in it, walls, machines and you, for whatever the "
-	"cell held.",
+	"cell held. It saves up the power for that by itself, so a big box takes a while.",
 	"Cutting space takes a good ruler, so each size of cell holds what the metre has been: a bar of platinum and "
 	"iridium from 1889, waves of krypton's orange light from 1960, and since 1983 how far light gets in a slice of a "
 	"second, which caesium keeps.",
 ], [item('ae2:spatial_io_port'), item('ae2:spatial_storage_cell_2')],
-	deps=['network', 'acids:pure_platinum', 'moon:iridium', 'aluminium:titanium'], optional=True)
-c.q('buses', 6, 1, 'In, Out and On File', 'Import, export and storage buses', [
+	deps=['engineering', 'acids:pure_platinum', 'moon:iridium', 'aluminium:titanium'], optional=True)
+c.q('buses', 7, 0, 'In, Out and On File', 'Import, export and storage buses', [
 	"An import bus pulls things out of whatever it touches, and an export bus pushes them in. A storage bus moves "
 	"nothing: the vault, chest or tank behind it shows up on the terminal as if it were a cell.",
 	"@Ponder: any of the three.",
 ], [item('ae2:import_bus'), item('ae2:export_bus'), item('ae2:storage_bus')], deps=['network'])
-c.q('crafting_terminal', 7, 1, 'The Crafting Terminal', 'A workbench that restocks itself', [
+c.q('crafting_terminal', 8, 0, 'The Crafting Terminal', 'A workbench that restocks itself', [
 	"A terminal with a crafting grid. What you use up, it puts back out of storage.",
-], [item('ae2:crafting_terminal')], deps=['network'])
-c.q('autocraft', 8, 1, 'It Makes Itself', 'Patterns, providers and a CPU', [
+], [item('ae2:crafting_terminal')], deps=['calculation'])
+c.q('autocraft', 9, 0, 'It Makes Itself', 'Patterns, providers and a CPU', [
 	"By 1805 silk looms read their patterns off punched cards, and America counted its 1890 census the same way. Blank "
 	"Patterns are your cards. Write a recipe on one, put it in a Pattern Provider against a Molecular Assembler, and "
 	"ask the terminal for one.",
@@ -2579,19 +2609,19 @@ c.q('autocraft', 8, 1, 'It Makes Itself', 'Patterns, providers and a CPU', [
 	"its head.",
 	"@Ponder: the ME Pattern Provider.",
 ], [item('ae2:pattern_encoding_terminal'), item('ae2:pattern_provider'), item('ae2:molecular_assembler'),
-	item('ae2:1k_crafting_storage')], deps=['crafting_terminal'], **MILESTONE)
-c.q('machines', 9, 1, 'Any Machine at All', 'Hand it to Create', [
+	item('ae2:1k_crafting_storage')], deps=['crafting_terminal', 'engineering'], **MILESTONE)
+c.q('machines', 10, 0, 'Any Machine at All', 'Hand it to Create', [
 	"A processing pattern says what goes out and what should come back, and nothing about how. So the provider can "
 	"stand against a basin under a mixer, a belt to a row of presses or a Steel Furnace. As long as the result comes "
 	"back to it, the network never asks.",
 ], [item('ae2:processing_pattern')], deps=['autocraft'])
-c.q('wireless', 7, 2, 'A Terminal in Your Pocket', 'Gallium arsenide and a touch of indium', [
+c.q('wireless', 8, -2, 'A Terminal in Your Pocket', 'Gallium arsenide and a touch of indium', [
 	"A phone talks to its mast through a chip of gallium arsenide, which electrons cross six times faster than silicon, "
 	"and feels your finger through wires of indium tin oxide, clear as glass. An access point and a terminal to carry "
 	"are made of the same, with a lithium cell.",
 	"Put the terminal in the access point once, and they know each other.",
 ], [item('ae2:wireless_access_point'), item('ae2:wireless_terminal')],
-	deps=['network', 'aluminium:gallium', 'glass_lab:arsenic', 'acids:indium', 'pegmatites:cell'])
+	deps=['calculation', 'acids:indium', 'pegmatites:cell'])
 
 # ---------------------------------------------------------------- 17. Decor, Dyes and Off-Roading
 # Taran, 0.94.0: decor, dyes and off-roaders in one chapter. Decor along the top, the dyes (earth colours, then the
