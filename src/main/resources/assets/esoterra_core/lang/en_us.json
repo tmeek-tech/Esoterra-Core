@@ -7102,7 +7102,7 @@
   "advancements.esoterra_core.pockets.root.description": "Pick up a loose crystal. Prospectors call them float, and whatever this one came from is uphill",
   "advancements.esoterra_core.pockets.all.title": "The Full Octave",
   "advancements.esoterra_core.pockets.all.description": "Find a pocket of each of the eight minerals, and with their showpieces, a note for each",
-  "esoterra_core.jei.info.crystal_pockets": "Crystals like these fill sealed pockets under the ground. The weather breaks a few off where the vein comes to the surface, and they roll downhill: follow loose ones uphill to a stained outcrop, then dig after the thread of rock that leads down from it. In caves, stains and loose crystals mean a pocket is within twenty blocks. Rock near one rings when you break it, higher the closer you are. The finest crystal in each is its showpiece, which rings a note when struck.",
+  "esoterra_core.jei.info.crystal_pockets": "Crystals like these fill sealed pockets under the ground. The weather breaks a few off where the vein comes to the surface, and they roll downhill: follow loose ones uphill to a stained outcrop, then dig after the thread of rock that leads down from it. In caves, stains and loose crystals mean a pocket is close by. Rock near one rings when you break it, higher the closer you are. The finest crystal in each is its showpiece, which rings a note when struck.",
   "block.esoterra_core.native_bismuth_cluster": "Native Bismuth Cluster",
   "block.esoterra_core.native_bismuth_cluster.tooltip.summary": "Grows on the walls of _crystal pockets_, and breaks into _native bismuth_. Whole with _Silk Touch_, and one used on another makes it _bigger_, twice over.",
   "block.esoterra_core.calaverite_cluster": "Calaverite Cluster",

@@ -216,7 +216,8 @@ public class PocketStructure extends Structure {
 		long seed = Hash.mix(context.seed(), middle.getX(), middle.getY(), middle.getZ(), kind.ordinal());
 		double dx = shows.getX() - middle.getX(), dz = shows.getZ() - middle.getZ(), aside = Math.hypot(dx, dz);
 		double strike = dice.range(0, Math.PI), fromX = dx / aside, fromZ = dz / aside;
-		PocketPieces.Cavity cavity = new PocketPieces.Cavity(kind, seed, middle, strike, fromX, fromZ);
+		PocketPieces.Cavity cavity = new PocketPieces.Cavity(kind, seed, middle, strike, fromX, fromZ,
+			deep ? PocketPieces.Cavity.DEEP_CLUES : PocketPieces.Cavity.CLUES);
 		if (!deep) {
 			trails(pieces, new Land(context), seed, shows, context.chunkGenerator().getSeaLevel());
 			pieces.addPiece(new PocketPieces.Outcrop(kind, Hash.mix(seed, 1, 0, 0), shows, strike));

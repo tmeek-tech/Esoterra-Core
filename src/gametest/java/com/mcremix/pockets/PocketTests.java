@@ -582,7 +582,8 @@ public class PocketTests {
 	public static void theRockRingsAndThePocketOpensOnce(GameTestHelper h) {
 		ServerLevel level = h.getLevel();
 		BlockPos middle = h.absolutePos(new BlockPos(8, 0, 8)).offset(-3000, 40, 5000);
-		PocketPieces.Cavity cavity = new PocketPieces.Cavity(PocketKind.STIBNITE, SEED, middle, 0.4, 1, 0);
+		PocketPieces.Cavity cavity = new PocketPieces.Cavity(PocketKind.STIBNITE, SEED, middle, 0.4, 1, 0,
+			PocketPieces.Cavity.CLUES);
 		ServerPlayer miner = player(h, "miner"), friend = player(h, "friend");
 		BlockState stone = Blocks.STONE.defaultBlockState();
 		BlockPos wall = middle.offset(Hollow.offset(cavity.entry().wall())), inside = middle.offset(Hollow.offset(cavity.entry().inside()));
@@ -643,7 +644,7 @@ public class PocketTests {
 	public static void beingInAPocketOpensIt(GameTestHelper h) {
 		ServerLevel level = h.getLevel();
 		PocketPieces.Cavity cavity = new PocketPieces.Cavity(PocketKind.BARITE, SEED + 1, h.absolutePos(BlockPos.ZERO).offset(-3500,
-			40, 5000), 1, 0, 1);
+			40, 5000), 1, 0, 1, PocketPieces.Cavity.CLUES);
 		ServerPlayer player = player(h, "caver");
 		BlockPos wall = cavity.middle().offset(Hollow.offset(cavity.entry().wall()));
 		PocketFinds.look(player, cavity, wall);

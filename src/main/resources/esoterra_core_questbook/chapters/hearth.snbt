@@ -726,7 +726,7 @@
 				""
 				"Dig after the thread. Rock near a pocket rings when it breaks, higher the closer you are."
 				""
-				"&7Underground, stains and loose crystals mean a pocket is within twenty blocks. Each of the eight minerals' tooltips says which lands it lies under.&r"
+				"&7Underground, stains and loose crystals mean a pocket is close by. Each of the eight minerals' tooltips says which lands it lies under.&r"
 			]
 			icon: "esoterra_core:celestine_cluster"
 			id: "1D8FFB77E7F031C5"

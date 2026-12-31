@@ -469,8 +469,10 @@ public final class PocketPieces {
 
 	/** The pocket, and what is to be seen of it in the caves about it. */
 	public static class Cavity extends Piece {
-		/** How far from its middle there are clues to it in caves: loose crystals and stains, and nearer, crusts of crystals. */
-		private static final int CLUES = 20, SPROUTS = 11;
+		/** How far from its middle there are clues to it in caves, stains and loose crystals; further for one no trail leads to. */
+		static final int CLUES = 20, DEEP_CLUES = 30;
+		/** How near there are crusts of crystals too. */
+		private static final int SPROUTS = 11;
 
 		private final BlockPos middle;
 		private final double strike;
@@ -479,8 +481,8 @@ public final class PocketPieces {
 		private volatile Hollow hollow;
 		private volatile Lining lining;
 
-		Cavity(PocketKind kind, long seed, BlockPos middle, double strike, double fromX, double fromZ) {
-			super(ModPockets.CAVITY.get(), kind, seed, round(middle, CLUES, CLUES - 4, CLUES));
+		Cavity(PocketKind kind, long seed, BlockPos middle, double strike, double fromX, double fromZ, int clues) {
+			super(ModPockets.CAVITY.get(), kind, seed, round(middle, clues, clues - 4, clues));
 			this.middle = middle;
 			this.strike = strike;
 			this.fromX = fromX;
@@ -571,15 +573,15 @@ public final class PocketPieces {
 
 		/** What an empty block of a cave near by holds, if anything. */
 		private void clue(WorldGenLevel level, BlockPos pos) {
-			double far = Math.sqrt(pos.distSqr(middle));
-			if (far > CLUES || out(pos) < 2)
+			double far = Math.sqrt(pos.distSqr(middle)), reach = boundingBox.getXSpan() / 2;
+			if (far > reach || out(pos) < 2)
 				return;
 			double grow = chance(GROW, pos.getX(), pos.getY(), pos.getZ());
-			if (grow < 0.02 + 0.09 * (1 - far / CLUES) && drop(level, pos, grow < 0.03 ? 2 : 1))
+			if (grow < 0.02 + 0.09 * (1 - far / reach) && drop(level, pos, grow < 0.03 ? 2 : 1))
 				return;
 			if (far < SPROUTS && grow > 0.96 && sprout(level, pos, false))
 				return;
-			if (Hash.noise(seed ^ STAIN, pos.getX(), pos.getY(), pos.getZ(), 4.5) > 0.22 + 0.4 * far / CLUES)
+			if (Hash.noise(seed ^ STAIN, pos.getX(), pos.getY(), pos.getZ(), 4.5) > 0.22 + 0.4 * far / reach)
 				stain(level, pos, false);
 		}
 	}

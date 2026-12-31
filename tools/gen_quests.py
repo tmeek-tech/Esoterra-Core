@@ -472,8 +472,8 @@ c.q('float', 3, 4, 'Crystal Pockets', 'Loose crystals point uphill', [
 	"the weather breaks crystals off and they roll downhill. Prospectors call them float, and follow them uphill to where "
 	"they lie thickest: a stained outcrop, with a thread of rock leading down from it.",
 	"Dig after the thread. Rock near a pocket rings when it breaks, higher the closer you are.",
-	"@Underground, stains and loose crystals mean a pocket is within twenty blocks. Each of the eight minerals' tooltips "
-	"says which lands it lies under.",
+	"@Underground, stains and loose crystals mean a pocket is close by. Each of the eight minerals' tooltips says which "
+	"lands it lies under.",
 ], [{'type': 'advancement', 'advancement': 'esoterra_core:pockets/any', 'criterion': '', 'title': 'Open a crystal pocket',
 	'icon': 'esoterra_core:celestine_cluster'}], deps=['ores'], icon='esoterra_core:celestine_cluster')
 c.q('octave', 4, 4, 'The Full Octave', 'One pocket of each', [

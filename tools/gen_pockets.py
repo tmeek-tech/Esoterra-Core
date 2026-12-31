@@ -375,9 +375,9 @@ def lang():
         'esoterra_core.jei.info.crystal_pockets': (
             'Crystals like these fill sealed pockets under the ground. The weather breaks a few off where the vein comes to '
             'the surface, and they roll downhill: follow loose ones uphill to a stained outcrop, then dig after the thread of '
-            'rock that leads down from it. In caves, stains and loose crystals mean a pocket is within twenty blocks. Rock '
-            'near one rings when you break it, higher the closer you are. The finest crystal in each is its showpiece, which '
-            'rings a note when struck.'),
+            'rock that leads down from it. In caves, stains and loose crystals mean a pocket is close by. Rock near one rings '
+            'when you break it, higher the closer you are. The finest crystal in each is its showpiece, which rings a note '
+            'when struck.'),
     }
     for mineral in CLUSTERS:
         drop = f'_{name_of(mineral).lower()}_' if mineral in KIND else '_quartz_'
