@@ -1,0 +1,18 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:barite_cluster"
+    }
+  ],
+  "processingTime": 150,
+  "results": [
+    {
+      "item": "esoterra_core:barite"
+    },
+    {
+      "item": "esoterra_core:barite",
+      "chance": 0.75
+    }
+  ]
+}

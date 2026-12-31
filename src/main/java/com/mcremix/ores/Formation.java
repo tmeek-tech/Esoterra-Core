@@ -274,6 +274,8 @@ enum Formation {
 		.biomes("willemite", 0.4, 0.15).y(-40, 48).below(1).size(10, 18, 5, 9, 8, 14).fill(0.36)),
 
 	// ------------------------ what used to come out of other minerals' ores, each where the real one is dug (0.169.0)
+	// (since 0.170.0 only those a player wants a mine of; barite, celestine, native bismuth, wolframite, molybdenite,
+	// arsenopyrite, stibnite and calaverite lie in crystal pockets of their own, to be hunted for: com.mcremix.pockets)
 	/**
 	 * Fluorspar: steep veins of purple fluorite along faults, in limestone best of all, as those of Derbyshire, where Blue
 	 * John is cut, and of southern Illinois and Kentucky.
@@ -281,64 +283,12 @@ enum Formation {
 	FLUORITE(new Spec(Shape.VEIN, Pattern.SPECKS, Mineral.FLUORITE).cell(208).chance(0.5).y(-48, 56).below(1)
 		.size(12, 24, 10, 20, 0.9, 1.7).dip(70, 90).fill(0.7)),
 	/**
-	 * Barite roses: barite grown in the pores of a bed of red sandstone in rosettes of blades, sand and all, as
-	 * central Oklahoma's rose rocks are. A few blocks under deserts, badlands, savannas and plains, and now and then elsewhere.
-	 */
-	BARITE(new Spec(Shape.BED, Pattern.SPECKS, Mineral.BARITE).in(OwnRock.RED_SANDSTONE).cell(192)
-		.biomes("barite", 0.7, 0.25).depth(5, 24).size(14, 26, 1.5, 3, 12, 22).undulate(2).dip(8).fill(0.3)),
-	/**
-	 * Celestine geodes: low rough hollows that water dissolved out of the limestone, their walls set with pale blue
-	 * crystals ({@link CelestineCrystals}), as Crystal Cave on an island in Lake Erie, the biggest geode known, dug for the
-	 * strontium that makes fireworks red.
-	 */
-	CELESTINE(new Spec(Shape.GEODE, Pattern.SPECKS, Mineral.CELESTINE).in(OwnRock.LIMESTONE).cell(112).chance(0.55)
-		.y(-44, 52).below(4).size(4.5, 7.5, 2.6, 4.2, 4, 6.5).rough(0.45).fill(0.47)),
-	/**
-	 * Native bismuth: thin steep veins in the rock round tin's granite, as at Tasna in Bolivia, a mine worked for its
-	 * bismuth above all.
-	 */
-	NATIVE_BISMUTH(new Spec(Shape.VEIN, Pattern.SPECKS, Mineral.NATIVE_BISMUTH).cell(208).biomes("native_bismuth", 0.65, 0.4)
-		.y(-56, 24).below(1).size(10, 20, 10, 18, 0.7, 1.3).dip(65, 90).fill(0.65)),
-	/**
-	 * Wolframite: flat veins of quartz one over another above a granite that never reached the surface, black blades of
-	 * wolframite standing across them, as at Panasqueira in Portugal.
-	 */
-	WOLFRAMITE(new Spec(Shape.SEAMS, Pattern.SPECKS, Mineral.WOLFRAMITE).cell(208).biomes("wolframite", 0.6, 0.35)
-		.y(-48, 32).below(1).size(12, 20, 0.5, 0.8, 9, 15).seams(2, 4, 3, 6).undulate(1.5).fill(0.56)),
-	/**
 	 * Heavy sand: the heaviest grains of a beach's sand, left in dark layers where the waves carry the light ones off, as
 	 * along Kerala's coast. A block or two under the sand, planned anywhere and drawn only under the beach it reaches, as
 	 * stream tin is under its rivers.
 	 */
 	HEAVY_SAND(new Spec(Shape.BLANKET, Pattern.SPECKS, Mineral.HEAVY_SAND).cell(64).biomes("heavy_sand", 0.6, 0.6)
 		.columns().soft().depth(1, 2).size(12, 22, 0.6, 1.2, 8, 14).fill(0.5)),
-	/**
-	 * Molybdenite: a stock of granite shot through with veinlets of it, as at Climax in Colorado, a mountain dug away for
-	 * its molybdenum. Under mountains and hills most.
-	 */
-	MOLYBDENITE(new Spec(Shape.STOCK, Pattern.STOCKWORK, Mineral.MOLYBDENITE).in(OwnRock.GRANITE).cell(224)
-		.biomes("molybdenite", 0.65, 0.3).y(-48, 28).below(1).size(8, 13, 12, 19, 8, 13)),
-	/**
-	 * Arsenopyrite: thick steep lodes, as the one Devon Great Consols followed for miles, a copper mine that ended up the
-	 * world's biggest maker of arsenic. Under mountains and hills most.
-	 */
-	ARSENOPYRITE(new Spec(Shape.VEIN, Pattern.SPECKS, Mineral.ARSENOPYRITE).cell(208).biomes("arsenopyrite", 0.55, 0.3)
-		.y(-48, 40).below(1).size(12, 22, 10, 18, 0.9, 1.6).dip(60, 90).fill(0.6)),
-	/** Stibnite: veins of grey needles, in limestone best of all, as at Xikuangshan in China, the biggest of them all. */
-	STIBNITE(new Spec(Shape.VEIN, Pattern.SPECKS, Mineral.STIBNITE).cell(208).chance(0.45).y(-44, 56).below(1)
-		.size(12, 22, 10, 18, 0.8, 1.5).dip(50, 90).fill(0.65)),
-	/**
-	 * Calaverite: an old volcano's throat, filled with the ash that fell back into it and set as tuff, threaded with gold's
-	 * telluride, as at Cripple Creek in Colorado. This one is for a world without Esoterra: Depths' deep layers: with them
-	 * no gold lies in the Upper Caves (Taran, 2026-11-30), and it is in the volcanic Wasteland
-	 * ({@link #CALAVERITE_DEEP}).
-	 */
-	CALAVERITE(new Spec(Shape.PIPE, Pattern.STOCKWORK, Mineral.CALAVERITE).in(OwnRock.TUFF).cell(224)
-		.biomes("calaverite", 0.6, 0.3).y(-30, 4).onlyWhereBottomAbove(UpperCaves.FLOOR - 1).below(4)
-		.size(6, 10, 26, 38, 5, 9).taper(0.4).dip(10).fill(0.6)),
-	/** The Wasteland's old volcanoes' throats, wider, with more calaverite: pale tuff through its basalt and scoria. */
-	CALAVERITE_DEEP(new Spec(Shape.PIPE, Pattern.STOCKWORK, Mineral.CALAVERITE).in(OwnRock.TUFF).cell(176).chance(0.6)
-		.y(-588, -549).size(8, 13, 36, 50, 7, 11).taper(0.45).dip(10).fill(0.8)),
 	/**
 	 * Borax: the bed of a desert lake that dried up, clay with white crystals grown all through it, as at Boron and Searles
 	 * Lake in California. A few blocks under deserts and badlands.
@@ -373,9 +323,7 @@ enum Formation {
 		/** Several thin flat sheets, one over another. */
 		SEAMS,
 		/** An upright carrot, narrow at its root and widening to its top, leaning a little and wandering. */
-		PIPE,
-		/** A low rough hollow, its walls lined with ore, in a shell of its own rock ({@link Body#SHELL}). */
-		GEODE
+		PIPE
 	}
 
 	/** How a body's ore fills it. */
@@ -623,12 +571,6 @@ enum Formation {
 			return this;
 		}
 
-		/** How far a body's edge wanders in and out, as a share of its size. */
-		Spec rough(double share) {
-			rough = share;
-			return this;
-		}
-
 		Spec fill(double share) {
 			fill = share;
 			return this;
@@ -704,7 +646,6 @@ enum Formation {
 				case VEIN -> Math.hypot(aMax, bMax + cMax * 2 + 2);
 				case PODS -> aMax + podMax;
 				case PIPE -> Math.max(aMax, cMax) + Math.tan(Math.toRadians(dipMax)) * bMax + Body.PIPE_WANDER;
-				case GEODE -> Math.max(aMax, cMax) + Body.SHELL;
 				default -> Math.max(aMax, cMax) * (1 + fray);
 			};
 			return (int) Math.ceil(r * (1 + rough) + 1);

@@ -287,9 +287,10 @@
 		{
 			dependencies: [
 				"2F5032893F65C980"
+				"1D8FFB77E7F031C5"
 			]
 			description: [
-				"Down in the Wasteland, the pale tuff that plugs an old volcano's throat is often threaded with calaverite, a gold telluride. Colorado's biggest gold camp, Cripple Creek, sits on one."
+				"Down in the Wasteland, old volcanoes hide crystal pockets of calaverite, a gold telluride, in their tuff. In 1914 miners at Cripple Creek in Colorado broke into one as tall as a house, hung steel doors on it, and took out $1.2 million of gold in four weeks."
 				""
 				"Fuse it with soda ash and charcoal in a heated basin into a frit, and water leaches the tellurium out, leaving the gold as nuggets. Left in an open basin, or a vat fed oxygen, the liquor gives up its tellurium to the air and its caustic soda back."
 			]
@@ -531,9 +532,10 @@
 		{
 			dependencies: [
 				"05AB9648C2B564F3"
+				"1D8FFB77E7F031C5"
 			]
 			description: [
-				"Silver-white arsenopyrite fills thick steep lodes, most of them under mountains and hills. Roast it &6Hot&r into hematite and its arsenic fumes off into the Furnace's tank."
+				"Silver-white arsenopyrite lines crystal pockets under mountains, hills, savannas and jungles. Struck, it smells of garlic, which is the arsenic in it. Roast it &6Hot&r into hematite and its arsenic fumes off into the Furnace's tank."
 				""
 				"Piped through a Steel Condenser, the fumes settle on its tubes as white arsenic, for an empty hand or a funnel to take, as they settled in the brick flues of a Devon mine that for a while in the 1880s made half the world's arsenic. Fired &6Hot&r, white arsenic leaves grey."
 				""

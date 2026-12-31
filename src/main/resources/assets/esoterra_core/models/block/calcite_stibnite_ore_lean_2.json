@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:block/cube_all",
-  "textures": {
-    "all": "esoterra_core:block/ore/calcite_stibnite_ore_lean_2"
-  }
-}

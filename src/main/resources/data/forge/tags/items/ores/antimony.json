@@ -1,10 +1,6 @@
 {
   "replace": false,
   "values": [
-    "esoterra_core:stibnite_ore",
-    "esoterra_core:deepslate_stibnite_ore",
-    "esoterra_core:limestone_stibnite_ore",
-    "esoterra_core:calcite_stibnite_ore",
-    "esoterra_core:dripstone_stibnite_ore"
+    "esoterra_core:vein_quartz_stibnite_ore"
   ]
 }

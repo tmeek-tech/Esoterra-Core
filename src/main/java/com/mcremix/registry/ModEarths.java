@@ -5,6 +5,7 @@ import static com.mcremix.McRemix.REGISTRATE;
 import com.mcremix.earths.AnodeMetal;
 import com.mcremix.earths.SacrificialAnodeBlock;
 import com.mcremix.earths.SacrificialAnodeBlockEntity;
+import com.mcremix.pockets.PocketKind;
 import com.tterrag.registrate.util.entry.BlockEntityEntry;
 import com.tterrag.registrate.util.entry.BlockEntry;
 import com.tterrag.registrate.util.entry.ItemEntry;
@@ -27,8 +28,8 @@ import net.minecraft.world.level.material.MapColor;
  * split by an Electrolyser, as Dow's seawater plant made it from 1941.</li>
  * <li><b>Calcium</b> comes from limestone, calcite or chalk dissolved in hydrochloric acid, and its chloride split the
  * same way.</li>
- * <li><b>Barium</b> and <b>strontium</b> come from barite, roses of it in beds of red sandstone, and celestine, lining
- * hollows in limestone: fired Searing, the fire's carbon takes their oxygen and leaves the sulfides, which hydrochloric
+ * <li><b>Barium</b> and <b>strontium</b> come from barite and celestine, out of crystal pockets in red sandstone and in
+ * limestone: fired Searing, the fire's carbon takes their oxygen and leaves the sulfides, which hydrochloric
  * acid turns into chlorides for the Electrolyser, giving off hydrogen sulfide.</li>
  * <li><b>Potassium</b> comes from sylvite, a red seam near the top of the rock salt beds: molten sodium run over it in a
  * Steel Furnace at Searing takes its chlorine and boils its potassium off, which a steel condenser turns into molten
@@ -46,10 +47,10 @@ public class ModEarths {
 
 	/** Potassium chloride, salmon-red cubes high in rock salt beds: molten sodium in a Steel Furnace frees its potassium. */
 	public static final ItemEntry<Item> SYLVITE = item("sylvite");
-	/** Barium sulfate, heavy cream blades grown into roses in red sandstone: fired Searing, it leaves barium sulfide. */
-	public static final ItemEntry<Item> BARITE = item("barite");
-	/** Strontium sulfate, pale blue blades lining geodes: fired Searing, it leaves strontium sulfide. */
-	public static final ItemEntry<Item> CELESTINE = item("celestine");
+	/** Barium sulfate, heavy cream blades grown into roses, out of crystal pockets in red sandstone: fired Searing, it leaves barium sulfide. */
+	public static final ItemEntry<Item> BARITE = ModPockets.mineral(PocketKind.BARITE);
+	/** Strontium sulfate, pale blue blades out of crystal pockets in limestone: fired Searing, it leaves strontium sulfide. */
+	public static final ItemEntry<Item> CELESTINE = ModPockets.mineral(PocketKind.CELESTINE);
 
 	// ------------------------------------------------------------------------------------------------ the chlorides
 

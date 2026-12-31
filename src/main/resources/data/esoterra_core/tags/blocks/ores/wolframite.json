@@ -1,11 +1,6 @@
 {
   "replace": false,
   "values": [
-    "esoterra_core:wolframite_ore",
-    "esoterra_core:deepslate_wolframite_ore",
-    "esoterra_core:tuff_wolframite_ore",
-    "esoterra_core:granite_wolframite_ore",
-    "esoterra_core:diorite_wolframite_ore",
-    "esoterra_core:andesite_wolframite_ore"
+    "esoterra_core:vein_quartz_wolframite_ore"
   ]
 }

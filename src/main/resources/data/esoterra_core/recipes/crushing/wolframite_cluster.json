@@ -1,0 +1,18 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:wolframite_cluster"
+    }
+  ],
+  "processingTime": 150,
+  "results": [
+    {
+      "item": "esoterra_core:wolframite"
+    },
+    {
+      "item": "esoterra_core:wolframite",
+      "chance": 0.75
+    }
+  ]
+}

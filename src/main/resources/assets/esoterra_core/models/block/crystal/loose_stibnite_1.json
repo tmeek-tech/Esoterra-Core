@@ -1,0 +1,13 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "esoterra_core:block/crystal/stibnite",
+    "crystal": "esoterra_core:block/crystal/stibnite"
+  },
+  "elements": [
+    {"from":[7.0,0.0,4.0],"to":[9.0,2.0,11.0],"faces":{"up":{"uv":[0.5,0.5,1.5,4.0],"texture":"#crystal"},"down":{"uv":[8.0,0.5,9.0,4.0],"texture":"#crystal"},"north":{"uv":[0.5,0.5,1.5,1.5],"texture":"#crystal"},"south":{"uv":[8.0,0.5,9.0,1.5],"texture":"#crystal"},"east":{"uv":[8.0,0.5,9.0,4.0],"texture":"#crystal","rotation":90},"west":{"uv":[0.5,0.5,1.5,4.0],"texture":"#crystal","rotation":90}},"rotation":{"origin":[8,0,8],"axis":"y","angle":22.5}},
+    {"from":[7.5,0.5,11.0],"to":[8.5,1.5,12.0],"faces":{"up":{"uv":[0.0,0.0,0.5,0.5],"texture":"#crystal"},"down":{"uv":[7.5,0.0,8.0,0.5],"texture":"#crystal"},"north":{"uv":[0.0,0.0,0.5,0.5],"texture":"#crystal"},"south":{"uv":[7.5,0.0,8.0,0.5],"texture":"#crystal"},"east":{"uv":[7.5,0.0,8.0,0.5],"texture":"#crystal","rotation":90},"west":{"uv":[0.0,0.0,0.5,0.5],"texture":"#crystal","rotation":90}},"rotation":{"origin":[8,0,8],"axis":"y","angle":22.5}},
+    {"from":[6.6,0.0,8.0],"to":[12.6,1.0,9.0],"faces":{"up":{"uv":[0.0,0.5,0.5,3.5],"texture":"#crystal","rotation":90},"down":{"uv":[7.5,0.5,8.0,3.5],"texture":"#crystal","rotation":90},"north":{"uv":[0.0,0.5,0.5,3.5],"texture":"#crystal","rotation":90},"south":{"uv":[7.5,0.5,8.0,3.5],"texture":"#crystal","rotation":90},"east":{"uv":[7.5,0.5,8.0,1.0],"texture":"#crystal"},"west":{"uv":[0.0,0.5,0.5,1.0],"texture":"#crystal"}},"rotation":{"origin":[9.6,0,8.5],"axis":"y","angle":-22.5}}
+  ]
+}

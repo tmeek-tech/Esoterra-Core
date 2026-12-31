@@ -349,15 +349,15 @@ Taran, 2026-12-10: "I'm thinking about making the goal of the modpack be to coll
 The goal's first stage: five elements known since antiquity or the Middle Ages, each won from something the world already holds, built on Claude's picks of cards 17 to 23 while they wait.
 
 - **Silver by the cupel.** Bones fired Hot are bone ash; four make a Cupel, which on anything Searing soaks molten lead away into itself as litharge, an ingot's worth in ten seconds, and leaves a nugget of silver an ingot in a bead that flashes as the last lead goes. A cupel lasts sixteen ingots, then it's spent.
-- **Roasted out.** Cinnabar, now a tenth of the crust round deep lava, and arsenopyrite, from gold quartz veins (from lodes of its own since 0.169.0), roast Hot in a Furnace into mercury vapour and arsenic fumes. A Steel Condenser cools the vapour into mercury and settles the fumes out as white arsenic, which fired Hot leaves grey arsenic. What escapes is a poison cloud; mercury's sinks, arsenic's kills plants.
-- **Freed by iron, grown slowly.** Stibnite, also from gold quartz until 0.169.0, melts Hot with three iron nuggets into antimony, the iron taking its sulfur. Native bismuth, from tin lodes until then, melts Warm, and 360 mB of it set slowly in a basin with no heat grows a placeable stepped crystal under a rainbow film of oxide.
+- **Roasted out.** Cinnabar, now a tenth of the crust round deep lava, and arsenopyrite, from gold quartz veins (from [crystal pockets](#crystal-pockets-a-treasure-hunt-01700) since 0.170.0), roast Hot in a Furnace into mercury vapour and arsenic fumes. A Steel Condenser cools the vapour into mercury and settles the fumes out as white arsenic, which fired Hot leaves grey arsenic. What escapes is a poison cloud; mercury's sinks, arsenic's kills plants.
+- **Freed by iron, grown slowly.** Stibnite, also from gold quartz then and crystal pockets now, melts Hot with three iron nuggets into antimony, the iron taking its sulfur. Native bismuth, from tin lodes then and crystal pockets now, melts Warm, and 360 mB of it set slowly in a basin with no heat grows a placeable stepped crystal under a rainbow film of oxide.
 - **Forms.** Silver, antimony and bismuth come as ingots, nuggets and blocks; arsenic as crystals; mercury as a liquid. The quests that teach them sit in the chapters they fit, the Hearth and, beside the Steel Column, Tar, Spirit and Glass (the Steel Column's own chapter until 0.138.0).
 
 ### The light metals (0.122.0)
 
 The goal's second stage: seven metals out of what chemists called earths and alkalis, which no fire parts from their oxygen, so most come by the Electrolyser, as sodium does. Built on Claude's picks of cards 24 to 30 while they wait.
 
-- **Split from their chlorides.** Salt water boiled down leaves bittern beside its salt, which runs off when there's no room for it. Slaked lime brings magnesium hydroxide out of bittern; hydrochloric acid makes chlorides of that, of limestone, and of the sulfides that barite and celestine (new, out of lead and zinc veins until 0.169.0) leave fired Searing. Each chloride melts Hot in a crucible and an Electrolyser splits it into its molten metal and chlorine.
+- **Split from their chlorides.** Salt water boiled down leaves bittern beside its salt, which runs off when there's no room for it. Slaked lime brings magnesium hydroxide out of bittern; hydrochloric acid makes chlorides of that, of limestone, and of the sulfides that barite and celestine (new, out of lead and zinc veins until 0.169.0, out of crystal pockets since 0.170.0) leave fired Searing. Each chloride melts Hot in a crucible and an Electrolyser splits it into its molten metal and chlorine.
 - **Boiled out by sodium.** Sylvite, red salt from the rock salt beds (a seam of its own in them since 0.169.0), lies in a Steel Furnace at Searing while molten sodium runs over it; the potassium boils off as vapour, which a Steel Condenser turns into molten potassium. In water it goes off harder than sodium, in a lilac flame, breaking nothing.
 - **Freed by magnesium.** Boron oxide burnt with magnesium leaves crude boron, washed to a brown powder with hydrochloric acid. Emerald fused with soda ash at Blazing makes a frit; water, hydrofluoric acid and molten magnesium take it on to beryllium pebbles.
 - **Sacrificial anodes.** A bar of magnesium or zinc bolted to iron or steel rusts in its place: the iron and steel joined to it stay bright out to 16 blocks along for magnesium and 8 for zinc, and the anode is eaten away as it works, magnesium twice as fast.
@@ -381,7 +381,7 @@ The goal's fourth stage: eight elements nobody mines for, found in what the big 
 - **Gallium, which crumbles aluminium.** The Bayer liquor that has settled out its aluminium hydroxide is spent liquor, still caustic enough to dissolve bauxite; an Electrolyser draws gallium out of it, as most gallium is made. Liquid gallium gets in between aluminium's grains, so an aluminium pipe, pump or tank holding it falls to pieces.
 - **The zinc liquor's leftovers.** The wet road to zinc (calcine in sulfuric acid, zinc dust to purify the liquor, an Electrolyser to win the zinc) gives cadmium as a sponge out of the liquor, and a residue whose hydrochloric liquor boils off germanium chloride first and leaves indium for aluminium to bring down.
 - **Selenium and thallium out of acid sludge.** A sulfuric acid vat settles out a sludge now and then, as Berzelius found selenium in one in 1817; fired, it gives off selenium dioxide, which sulfur dioxide brings down as red selenium (grey once warmed), and leaves a calcine whose thallium zinc dust cements out.
-- **Tellurium out of gold.** Calaverite, a gold telluride (out of crushed gold quartz now and then until 0.169.0, an ore of its own since), gives its tellurium to a frit when fused with soda ash and charcoal; water leaches it out, leaving the gold, and air blown through the liquor brings it down.
+- **Tellurium out of gold.** Calaverite, a gold telluride (out of crushed gold quartz now and then until 0.169.0, out of crystal pockets since 0.170.0), gives its tellurium to a frit when fused with soda ash and charcoal; water leaches it out, leaving the gold, and air blown through the liquor brings it down.
 - **Forms and quests.** Gallium, cadmium, indium and thallium come as ingots, nuggets and blocks, vanadium as buttons, germanium and tellurium as lumps, selenium as a red powder that turns grey. The quests sit in Steel (vanadium and thermite), Aluminium (gallium), Acids (cadmium, germanium, indium, selenium, thallium) and Tar, Spirit and Glass (tellurium).
 
 ### The refinery leftovers put to use (0.125.0)
@@ -413,7 +413,7 @@ The goal's sixth stage: fluorine, chromium, manganese, cobalt, nickel, molybdenu
 - **Nickel by the Mond process** (cards 53 and 54). Pentlandite from the base of the deep layered rock, roasted and taken down by hydrogen to crude nickel; carbon monoxide, carbon dioxide run over hot coke, carries the nickel off in a vat as nickel carbonyl and leaves the iron and copper (and now and then a cobalt residue), and the carbonyl piped over a warm nickel pellet lays its nickel down and gives its carbon monoxide back, as Mond's works at Clydach have done since 1902. Escaped carbonyl seems harmless and strikes later, with a long Wither.
 - **Fluorine and the vessels that hold it** (card 55). Chemists tried for some seventy years to free fluorine, and it poisoned many of them, until Moissan split it out of potassium bifluoride in hydrofluoric acid in 1886. An Electrolyser on a nickel vat does the same, the acid fed in and the melt wearing slowly. Fluorine eats every pipe, pump and tank but nickel's, which a skin of fluoride protects, so a fluorine line is a nickel line: nickel pipes, windowed pipes, pumps and tanks, which never weather, and nickel cylinders to keep it in.
 - **Tungsten sintered by its own current** (card 56). Tungsten melts at 3,422 °C, past any furnace, so, as Coolidge did in 1910, its powder is pressed into a bar and a heavy current through the bar heats it from within until its grains weld: a Sintering Clamp on a Power Grid circuit, 2 kW for a minute, a molybdenum bar half that. The sintered bar is drawn into filaments.
-- **Where the rest come from** (cards 57 to 59). Chromite in thin black seams in the deep layered rock, roasted with soda ash and burnt as thermite into chromium buttons; manganese nodules loose on the floors of the deep oceans, leached in acid into manganese buttons, with a cobalt residue in about one in four; molybdenite, out of crushed copper ore until 0.169.0, and rhenium out of its roasting fumes, as it is still won; wolframite, out of tin ore until then. Chromium and manganese come as buttons, nickel as pellets, ingots and blocks, cobalt and rhenium as powders, molybdenum and tungsten as bars, and fluorine in a cylinder.
+- **Where the rest come from** (cards 57 to 59). Chromite in thin black seams in the deep layered rock, roasted with soda ash and burnt as thermite into chromium buttons; manganese nodules loose on the floors of the deep oceans, leached in acid into manganese buttons, with a cobalt residue in about one in four; molybdenite, out of crushed copper ore until 0.169.0 and crystal pockets since 0.170.0, and rhenium out of its roasting fumes, as it is still won; wolframite, out of tin ore until then and crystal pockets now. Chromium and manganese come as buttons, nickel as pellets, ingots and blocks, cobalt and rhenium as powders, molybdenum and tungsten as bars, and fluorine in a cylinder.
 - **Quests** (card 60). A chapter of their own, The Hard Metals, after Acids, 12 quests; eight more squares in the periodic table, 58 in all.
 
 ### The pegmatites (0.128.0)
@@ -770,28 +770,54 @@ Taran, 2026-12-31: "Can you make sphalerite the only mineral that comes out of s
   | Mineral | Source | Where | Real one |
   | --- | --- | --- | --- |
   | Fluorite | Steep purple veins | Any land, y -48 to 56 | Derbyshire's Blue John; Illinois and Kentucky |
-  | Barite | Roses in beds of red sandstone | 5 to 24 blocks under deserts, badlands, savannas and plains, elsewhere now and then | Oklahoma's rose rocks |
-  | Celestine | Geodes in limestone, crystals growing from their walls | Any land, y -44 to 52 | Crystal Cave, Ohio, the biggest geode known |
-  | Native bismuth | Thin steep veins | Hills, mountains and cold woods most, y -56 to 24 | Tasna, Bolivia |
-  | Wolframite | Flat quartz veins, one over another, dark blades across them | The same, y -48 to 32 | Panasqueira, Portugal |
-  | Molybdenite | Veinlets all through a stock of granite | Mountains and hills most, y -48 to 28 | Climax, Colorado |
-  | Arsenopyrite | Thick steep lodes | Mountains and hills most, y -48 to 40 | Devon Great Consols |
-  | Stibnite | Veins of grey needles | Any land, y -44 to 56 | Xikuangshan, China |
-  | Calaverite | Veinlets in an old volcano's throat, filled with tuff | Badlands, mountains and hills most, y -30 to 4 | Cripple Creek, Colorado |
+  | Barite* | Roses in beds of red sandstone | 5 to 24 blocks under deserts, badlands, savannas and plains, elsewhere now and then | Oklahoma's rose rocks |
+  | Celestine* | Geodes in limestone, crystals growing from their walls | Any land, y -44 to 52 | Crystal Cave, Ohio, the biggest geode known |
+  | Native bismuth* | Thin steep veins | Hills, mountains and cold woods most, y -56 to 24 | Tasna, Bolivia |
+  | Wolframite* | Flat quartz veins, one over another, dark blades across them | The same, y -48 to 32 | Panasqueira, Portugal |
+  | Molybdenite* | Veinlets all through a stock of granite | Mountains and hills most, y -48 to 28 | Climax, Colorado |
+  | Arsenopyrite* | Thick steep lodes | Mountains and hills most, y -48 to 40 | Devon Great Consols |
+  | Stibnite* | Veins of grey needles | Any land, y -44 to 56 | Xikuangshan, China |
+  | Calaverite* | Veinlets in an old volcano's throat, filled with tuff | Badlands, mountains and hills most, y -30 to 4 | Cripple Creek, Colorado |
   | Heavy sand | Dark layers in the sand | A block or two under beaches, and with the tin under rivers | Kerala's coast |
   | Columbite | Black grains through pegmatite dikes | Where the dikes are | Tanco, Manitoba |
   | Borax | White crystals in a bed of clay | 4 to 14 blocks under deserts and badlands | Boron and Searles Lake, California |
   | Sylvite | A red seam near the top of rock salt | Where the rock salt is | Saskatchewan |
   | Emerald | Vanilla's own emerald ore, as before | Mountains | |
 
+  The eight with a star left these veins, beds and geodes a day later, for [crystal pockets](#crystal-pockets-a-treasure-hunt-01700).
+
 - **What refining gives stays**, since each was checked against how the real one is made and each is: sulfur dioxide off roasted sulfides; selenium and thallium out of an acid works' sludge; cadmium, germanium and indium out of zinc's liquor; gallium out of bauxite's; rhenium out of molybdenite's fumes; cobalt out of nickel's residue; vanadium out of a converter's slag; the platinum metals out of what aqua regia leaves; and the rest of its kind.
 - **As rare as the ores beside them.** Each new kind of body is about as common as gold's, lead's or uranium's, more so in the land it favours, and together they add about a tenth to the ore that shows in caves. Nothing on flat ground gives one away, as with every ore (card); hillsides and caves cut them open.
-- **Geodes are the one new shape.** A low, rough, closed hollow in limestone lined with celestine, crystals on its floor, walls and roof. Nothing outside says it is there but the limestone where a cave cuts close, so breaking into one is a find. Its hollow is rough and flat rather than round (Taran: no spheres), and always shut, so neither water nor sand has got in before the player.
+- **Geodes are the one new shape** (gone in 0.170.0, when celestine's crystal pockets took their place). A low, rough, closed hollow in limestone lined with celestine, crystals on its floor, walls and roof. Nothing outside says it is there but the limestone where a cave cuts close, so breaking into one is a find. Its hollow is rough and flat rather than round (Taran: no spheres), and always shut, so neither water nor sand has got in before the player.
 - **No tin, lead or gold needed first.** A mineral that came out of another's ore made its quest wait on that ore's. Those quests now wait only on what their own steps need.
 - **Nothing in what somebody built.** Ore bodies leave out temples, strongholds, mineshafts and villages. They used to run on through a temple's sandstone.
-- **With Esoterra: Depths**, no gold lies in the Upper Caves, so calaverite's throats are in its volcanic Wasteland instead, bigger; and the pegmatite dikes, barren until now where Depths' caves hold the lithium, have columbite in them and nothing else. The rest are the same with it or without.
+- **With Esoterra: Depths**, no gold lies in the Upper Caves, so calaverite's throats are in its volcanic Wasteland instead, bigger (its crystal pocket is, since 0.170.0); and the pegmatite dikes, barren until now where Depths' caves hold the lithium, have columbite in them and nothing else. The rest are the same with it or without.
 
 Known gaps: only new chunks have the new ores; barite's and borax's beds are hard to find but by digging down or where a cave or a hillside cuts them; and nothing but the tooltips and quests tells a player what a stock of granite or a throat of tuff may hold.
+
+### Crystal pockets: a treasure hunt (0.170.0)
+
+Taran, 2026-12-31, on 0.169.0's thirteen new ores: "I think the biggest problem is that I didn't want to add ore that the player wouldn't care about, with pyrite maybe being the exception because it adds to the atmosphere. Are you able to make the useless ores like a treasure hunt? Maybe give them things that indicate their presence and finding them should feel like a satisfying discovery."
+
+- **Which ones** (card; pick: the eight with little use). Every mineral's uses were traced to the end. Eight are needed for next to nothing but their own element, once, or have another ore that does the same work: barite, celestine, native bismuth, wolframite, molybdenite, arsenopyrite, stibnite and calaverite. They are in no ordinary vein any more, so nobody mines through another grey ore in a cave wall and wonders what it is for. Fluorite, borax and heavy sand are needed by the stack, and columbite and sylvite come with a rock that is dug anyway, so those stay ores. Pyrite stays for the atmosphere.
+- **A hunt, by the clues real prospectors use**, each of which answers "which way now?" once the one before it has been understood:
+
+  | Clue | What it says | The real thing |
+  | --- | --- | --- |
+  | Loose crystals on the ground, in lines that thicken | uphill | Float: what the weather broke off a vein, followed uphill to where it stops |
+  | An outcrop, stained | here, and which mineral | Gossan and ochres: each ore rusts to a powder of its own colour |
+  | A thread of quartz, richer as it goes | down this | Veins swell and sweeten toward a pocket |
+  | Rock that rings, higher the closer | almost | Ours: a miner's way to know a hollow is near without a tool, a number or a word on the screen |
+
+- **Clues for these alone.** Ordinary ores keep the rule of 27 November that nothing on flat ground gives a body away. These are not needed to get anywhere, so telling where they are takes nothing from anyone's mining.
+- **It starts above ground** (card; pick: above ground, then down). Somebody who never goes looking still comes on a line of pale roses in the grass, and that is the invitation. Caves have clues of their own, for whoever comes from below.
+- **The find is an event**, not one more block in a wall: the last block gives way, a chime plays, a glint runs from the hole through every crystal in the room, and the crystals light it, so the first look is through a gap at something bright. The room is always shut until then, whatever cave or spring runs past it, so whoever opens it is the first to see it.
+- **Something to take home.** One showpiece to a pocket, the finest crystal in it, rings a note of its own when struck, used or given redstone; the eight make a scale from C to C, the heaviest mineral the lowest. That gives a reason to look for the other seven, and to look for one kind twice. And a pocket is enough: a hundred to four hundred minerals, more than its chain of recipes asks for, so nobody has to find a second one to finish an element.
+- **Each room is a real place.** Barite roses in Oklahoma's red sandstone; Crystal Cave in Ohio, found by men digging a well for a winery; the Cresson Vug at Cripple Creek, a room of gold tellurides that was put behind a steel door in 1914; flat veins at Panasqueira; Ichinokawa's stibnite swords, up to a metre long. Four shapes between them, a crack, a chamber, a low room and a pipe, all rough and uneven (Taran: no domes, no spheres).
+- **With Esoterra: Depths** calaverite, being half gold, keeps to the Wasteland, as gold keeps out of the Upper Caves (Taran, 2026-11-30). No land lies over it to walk uphill on, so it lies beside a cave there with a thread that comes out in it, and its stains and loose crystals reach half as far again.
+- **One to every 256 by 256 blocks of dry land**, of whichever kind the land can have, each land having two or more. That is an outcrop every thousand blocks or so of walking: often enough to be known for what it is, seldom enough to be worth a detour.
+
+Known gaps: only new chunks have them. The sounds were checked by their waveforms and in tests, not by ear. The trail is laid by the shape of the land before trees and buildings, so a heap can lie under a bush. Nothing in the game tells a player who doesn't read tooltips, quests or JEI that the eight exist, until they come on a trail.
 
 ### The rocket and the moon (0.46.0)
 

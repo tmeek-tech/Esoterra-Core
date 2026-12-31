@@ -46,9 +46,12 @@ The full guide, with every block, rule and number, is in
   quartz veins, cassiterite, galena and sphalerite, bauxite, rock salt, coal seams that fray out at their edges, lapis
   in marble and diamonds in kimberlite pipes. Each ore is drawn in every rock it turns up in. Cliffs and river banks
   cut some of them open, in patches that fade into the rock; nothing on flat ground gives a body away.
-- **One ore, one mineral.** An ore gives the mineral it shows and nothing else, and each lies where the real one is dug.
-  Pale blue celestine lines closed geodes, borax whitens the clay of dried-up desert lakes, heavy sand bands the beaches,
-  and calaverite, gold and tellurium in one, threads the throats of old volcanoes.
+- **One ore, one mineral.** An ore gives the mineral it shows and nothing else, and each lies where the real one is dug:
+  borax whitens the clay of dried-up desert lakes, and heavy sand bands the beaches.
+- **Crystal pockets.** The eight minerals you'd never go mining for are a treasure hunt instead. Loose crystals on a hillside
+  point uphill to a stained outcrop, a thread of quartz leads down from that, the rock starts to ring hollow, and the last
+  block opens on a sealed cave of crystals nobody has seen. Each has one showpiece in it, and each showpiece rings a note:
+  collect all eight and you have a scale.
 - **Ores that hide.** Scheelite and powellite, tungsten's and molybdenum's, look exactly like plain stone until a UV Lamp
   shines on them. Down a dark cave the lamp turns up blue-white, yellow and blazing green in the walls, and calcite glows
   red, each as the real mineral does.

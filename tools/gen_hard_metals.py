@@ -19,11 +19,11 @@ them for, heaters that go hotter than iron wire and vessels that hold fluorine.
               coke at Searing. Escaping carbonyl is a slow, hard poison (card 54; NickelCarbonylCloud). Pellets melt
               Blazing and cast as ingots, nuggets and blocks (card 57); four of nickel to one button of chromium, melted
               together, is nichrome
-  molybdenum  molybdenite, flakes in veinlets through stocks of granite (gen_ores), roasted Hot into pale
+  molybdenum  molybdenite, leaves out of crystal pockets (gen_pockets), roasted Hot into pale
   rhenium     molybdenum oxide; its rhenium goes off in the fumes, which a vat scrubs with water into rhenium liquor,
               and ammonium chloride brings that down as ammonium perrhenate. Hydrogen reduces the oxide to powder at
               Blazing and the perrhenate at Searing
-  tungsten    wolframite, black blades in flat quartz veins (gen_ores), fused with soda ash; hydrochloric acid brings down the
+  tungsten    wolframite, black blades out of crystal pockets, fused with soda ash; hydrochloric acid brings down the
               yellow oxide, and hydrogen at Blazing reduces it to powder. Its powder and molybdenum's are pressed into
               bars, and the bars sintered by current in a Sintering Clamp (card 56; SinteringClampBlockEntity)
   fluorine    potassium fluoride (molten potassium and hydrofluoric acid) stirred into more acid in a vat makes the
@@ -576,14 +576,14 @@ def lang():
             "dioxide_."),
         'item.esoterra_core.molybdenite': 'Molybdenite',
         'item.esoterra_core.molybdenite.tooltip.summary': (
-            'Soft lead-grey flakes, as greasy as graphite and long mistaken for it, in veinlets through stocks of '
-            '_granite_, most of them under _mountains_ and _hills_. _Fire_ it _Hot_ for its oxide: the _fumes_ carry off '
-            'its rhenium, so pipe them to a tank.'),
+            'Soft lead-grey leaves, as greasy as graphite and long mistaken for it, from _crystal pockets_ under '
+            '_mountains_, _hills_ and _snowy plains_: follow loose ones _uphill_. _Fire_ it _Hot_ for its oxide: the _fumes_ '
+            'carry off its rhenium, so pipe them to a tank.'),
         'item.esoterra_core.wolframite': 'Wolframite',
         'item.esoterra_core.wolframite.tooltip.summary': (
-            "Tungsten's ore, black blades across flat _quartz_ veins, under the _hills_, _mountains_ and _taiga_ that hold "
-            "_tin_. Smelters named it wolf's froth, for the way it ate their tin; tungsten is W after it. _Fuse_ it with "
-            '_soda ash_ in a heated basin.'),
+            "Tungsten's ore, black blades from _crystal pockets_ under _hills_, _mountains_, _taiga_ and _birch forests_: "
+            "follow loose ones _uphill_. Smelters named it wolf's froth, for the way it ate their tin; tungsten is W after "
+            'it. _Fuse_ it with _soda ash_ in a heated basin.'),
         'block.esoterra_core.manganese_nodule': 'Manganese Nodule',
         'block.esoterra_core.manganese_nodule.tooltip.summary': (
             'Lies loose on the floor of the _deep ocean_, grown a few millimetres in a million years round a shark\'s '

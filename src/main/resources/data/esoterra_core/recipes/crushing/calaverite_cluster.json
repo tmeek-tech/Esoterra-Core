@@ -1,0 +1,18 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:calaverite_cluster"
+    }
+  ],
+  "processingTime": 150,
+  "results": [
+    {
+      "item": "esoterra_core:calaverite"
+    },
+    {
+      "item": "esoterra_core:calaverite",
+      "chance": 0.75
+    }
+  ]
+}

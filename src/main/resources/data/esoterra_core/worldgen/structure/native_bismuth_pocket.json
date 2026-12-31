@@ -1,0 +1,7 @@
+{
+  "type": "esoterra_core:crystal_pocket",
+  "mineral": "native_bismuth",
+  "biomes": "#esoterra_core:has_structure/native_bismuth_pocket",
+  "spawn_overrides": {},
+  "step": "vegetal_decoration"
+}

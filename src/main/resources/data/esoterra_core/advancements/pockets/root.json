@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "item": "esoterra_core:stibnite"
+    },
+    "title": {
+      "translate": "advancements.esoterra_core.pockets.root.title"
+    },
+    "description": {
+      "translate": "advancements.esoterra_core.pockets.root.description"
+    },
+    "frame": "task",
+    "background": "minecraft:textures/block/deepslate.png"
+  },
+  "criteria": {
+    "crystal": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "esoterra_core:crystal_pocket_minerals"
+          }
+        ]
+      }
+    },
+    "pocket": {
+      "trigger": "esoterra_core:found_pocket"
+    }
+  },
+  "requirements": [
+    [
+      "crystal",
+      "pocket"
+    ]
+  ]
+}

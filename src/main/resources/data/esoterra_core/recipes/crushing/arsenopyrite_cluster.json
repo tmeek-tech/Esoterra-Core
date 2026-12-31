@@ -1,0 +1,18 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:arsenopyrite_cluster"
+    }
+  ],
+  "processingTime": 150,
+  "results": [
+    {
+      "item": "esoterra_core:arsenopyrite"
+    },
+    {
+      "item": "esoterra_core:arsenopyrite",
+      "chance": 0.75
+    }
+  ]
+}

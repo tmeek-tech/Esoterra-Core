@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:native_bismuth_showpiece",
+    "esoterra_core:calaverite_showpiece",
+    "esoterra_core:wolframite_showpiece",
+    "esoterra_core:arsenopyrite_showpiece",
+    "esoterra_core:molybdenite_showpiece",
+    "esoterra_core:stibnite_showpiece",
+    "esoterra_core:barite_showpiece",
+    "esoterra_core:celestine_showpiece"
+  ]
+}

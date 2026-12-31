@@ -674,9 +674,10 @@
 		{
 			dependencies: [
 				"4378878CA9F22A01"
+				"1D8FFB77E7F031C5"
 			]
 			description: [
-				"Stibnite grows as bundles of steel-grey needles in steep veins, through limestone, stone and deepslate. Melt it &6Hot&r in a crucible with iron nuggets and the iron takes its sulfur, leaving antimony to cast: Isaac Newton made it the same way for his alchemy."
+				"Stibnite's long steel-grey blades fill crystal pockets under forests, taiga, plains and swamps. Melt it &6Hot&r in a crucible with iron nuggets and the iron takes its sulfur, leaving antimony to cast: Isaac Newton made it the same way for his alchemy."
 			]
 			id: "3F6D60D5D7AC6A07"
 			rewards: [ ]
@@ -695,9 +696,10 @@
 		{
 			dependencies: [
 				"4378878CA9F22A01"
+				"1D8FFB77E7F031C5"
 			]
 			description: [
-				"Native bismuth is the metal just as the ground made it, in thin steep veins under the hills, mountains and taiga that hold tin. It melts &eWarm&r."
+				"Native bismuth is the metal just as the ground made it, grown into silver-pink feathers in crystal pockets under hills, mountains and taiga. It melts &eWarm&r."
 				""
 				"Pour it into a basin with no heat and nothing working it and it sets slowly, into a stepped crystal coloured like a soap bubble by a film of oxide."
 			]
@@ -714,6 +716,61 @@
 			title: "Bismuth"
 			x: 7.0d
 			y: 5.25d
+		}
+		{
+			dependencies: [
+				"044997E51492AF72"
+			]
+			description: [
+				"Eight minerals keep to crystal pockets, sealed rooms grown over with them. Where a pocket's vein reaches the surface, the weather breaks crystals off and they roll downhill. Prospectors call them float, and follow them uphill to where they lie thickest: a stained outcrop, with a thread of rock leading down from it."
+				""
+				"Dig after the thread. Rock near a pocket rings when it breaks, higher the closer you are."
+				""
+				"&7Underground, stains and loose crystals mean a pocket is close by. Each of the eight minerals' tooltips says which lands it lies under.&r"
+			]
+			icon: "esoterra_core:celestine_cluster"
+			id: "1D8FFB77E7F031C5"
+			rewards: [ ]
+			subtitle: "Loose crystals point uphill"
+			tasks: [
+				{
+					advancement: "esoterra_core:pockets/any"
+					criterion: ""
+					icon: "esoterra_core:celestine_cluster"
+					id: "43E603CD1BC62DFC"
+					title: "Open a crystal pocket"
+					type: "advancement"
+				}
+			]
+			title: "Crystal Pockets"
+			x: 5.25d
+			y: 7.0d
+		}
+		{
+			dependencies: [
+				"1D8FFB77E7F031C5"
+			]
+			description: [
+				"The finest crystal in a pocket is its showpiece, and it rings a note when it's struck, used or powered by redstone. The heavier the mineral, the lower the note, so one of each makes a scale."
+			]
+			icon: "esoterra_core:barite_showpiece"
+			id: "5EB5A8872018C988"
+			optional: true
+			rewards: [ ]
+			subtitle: "One pocket of each"
+			tasks: [
+				{
+					advancement: "esoterra_core:pockets/all"
+					criterion: ""
+					icon: "esoterra_core:barite_showpiece"
+					id: "683D95996D944D86"
+					title: "Open a pocket of each of the eight minerals"
+					type: "advancement"
+				}
+			]
+			title: "The Full Octave"
+			x: 7.0d
+			y: 7.0d
 		}
 		{
 			dependencies: [

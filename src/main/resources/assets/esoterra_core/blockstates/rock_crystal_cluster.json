@@ -1,0 +1,358 @@
+{
+  "variants": {
+    "facing=up,size=1": [
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_1_0"
+      },
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_1_0",
+        "y": 90
+      },
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_1_0",
+        "y": 180
+      },
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_1_0",
+        "y": 270
+      },
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_1_1"
+      },
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_1_1",
+        "y": 90
+      },
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_1_1",
+        "y": 180
+      },
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_1_1",
+        "y": 270
+      }
+    ],
+    "facing=up,size=2": [
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_2_0"
+      },
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_2_0",
+        "y": 90
+      },
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_2_0",
+        "y": 180
+      },
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_2_0",
+        "y": 270
+      },
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_2_1"
+      },
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_2_1",
+        "y": 90
+      },
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_2_1",
+        "y": 180
+      },
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_2_1",
+        "y": 270
+      }
+    ],
+    "facing=up,size=3": [
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_3_0"
+      },
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_3_0",
+        "y": 90
+      },
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_3_0",
+        "y": 180
+      },
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_3_0",
+        "y": 270
+      },
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_3_1"
+      },
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_3_1",
+        "y": 90
+      },
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_3_1",
+        "y": 180
+      },
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_3_1",
+        "y": 270
+      }
+    ],
+    "facing=down,size=1": [
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_1_0",
+        "x": 180
+      },
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_1_0",
+        "x": 180,
+        "y": 90
+      },
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_1_0",
+        "x": 180,
+        "y": 180
+      },
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_1_0",
+        "x": 180,
+        "y": 270
+      },
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_1_1",
+        "x": 180
+      },
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_1_1",
+        "x": 180,
+        "y": 90
+      },
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_1_1",
+        "x": 180,
+        "y": 180
+      },
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_1_1",
+        "x": 180,
+        "y": 270
+      }
+    ],
+    "facing=down,size=2": [
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_2_0",
+        "x": 180
+      },
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_2_0",
+        "x": 180,
+        "y": 90
+      },
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_2_0",
+        "x": 180,
+        "y": 180
+      },
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_2_0",
+        "x": 180,
+        "y": 270
+      },
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_2_1",
+        "x": 180
+      },
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_2_1",
+        "x": 180,
+        "y": 90
+      },
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_2_1",
+        "x": 180,
+        "y": 180
+      },
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_2_1",
+        "x": 180,
+        "y": 270
+      }
+    ],
+    "facing=down,size=3": [
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_3_0",
+        "x": 180
+      },
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_3_0",
+        "x": 180,
+        "y": 90
+      },
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_3_0",
+        "x": 180,
+        "y": 180
+      },
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_3_0",
+        "x": 180,
+        "y": 270
+      },
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_3_1",
+        "x": 180
+      },
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_3_1",
+        "x": 180,
+        "y": 90
+      },
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_3_1",
+        "x": 180,
+        "y": 180
+      },
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_3_1",
+        "x": 180,
+        "y": 270
+      }
+    ],
+    "facing=north,size=1": [
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_1_0",
+        "x": 90
+      },
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_1_1",
+        "x": 90
+      }
+    ],
+    "facing=north,size=2": [
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_2_0",
+        "x": 90
+      },
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_2_1",
+        "x": 90
+      }
+    ],
+    "facing=north,size=3": [
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_3_0",
+        "x": 90
+      },
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_3_1",
+        "x": 90
+      }
+    ],
+    "facing=east,size=1": [
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_1_0",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_1_1",
+        "x": 90,
+        "y": 90
+      }
+    ],
+    "facing=east,size=2": [
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_2_0",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_2_1",
+        "x": 90,
+        "y": 90
+      }
+    ],
+    "facing=east,size=3": [
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_3_0",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_3_1",
+        "x": 90,
+        "y": 90
+      }
+    ],
+    "facing=south,size=1": [
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_1_0",
+        "x": 90,
+        "y": 180
+      },
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_1_1",
+        "x": 90,
+        "y": 180
+      }
+    ],
+    "facing=south,size=2": [
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_2_0",
+        "x": 90,
+        "y": 180
+      },
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_2_1",
+        "x": 90,
+        "y": 180
+      }
+    ],
+    "facing=south,size=3": [
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_3_0",
+        "x": 90,
+        "y": 180
+      },
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_3_1",
+        "x": 90,
+        "y": 180
+      }
+    ],
+    "facing=west,size=1": [
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_1_0",
+        "x": 90,
+        "y": 270
+      },
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_1_1",
+        "x": 90,
+        "y": 270
+      }
+    ],
+    "facing=west,size=2": [
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_2_0",
+        "x": 90,
+        "y": 270
+      },
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_2_1",
+        "x": 90,
+        "y": 270
+      }
+    ],
+    "facing=west,size=3": [
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_3_0",
+        "x": 90,
+        "y": 270
+      },
+      {
+        "model": "esoterra_core:block/crystal/rock_crystal_cluster_3_1",
+        "x": 90,
+        "y": 270
+      }
+    ]
+  }
+}

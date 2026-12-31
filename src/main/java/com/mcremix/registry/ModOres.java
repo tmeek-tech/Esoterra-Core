@@ -14,20 +14,16 @@ import com.mcremix.ores.OreBlock;
 import com.tterrag.registrate.util.entry.BlockEntry;
 import com.tterrag.registrate.util.entry.ItemEntry;
 
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.EmptyBlockGetter;
-import net.minecraft.world.level.block.AmethystClusterBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DropExperienceBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
-import net.minecraft.world.level.material.PushReaction;
 
 /**
  * Realistic ores (Taran's ask and cards, 2026-11-27): an ore block for every mineral in every rock it occurs in, the
@@ -136,14 +132,13 @@ public class ModOres {
 		.register();
 
 	/**
-	 * A cluster of celestine's crystals (0.169.0), pale blue, on the wall, floor or roof of the hollows in limestone they
-	 * grow in ({@link com.mcremix.ores.CelestineCrystals}): it breaks into celestine, and chimes as amethyst's does.
+	 * Vein quartz (0.170.0), milky white: what hot water leaves in a crack as it cools. The threads that lead to most
+	 * crystal pockets and the pockets' walls are of it, and nothing else in the world is, so a streak of it means one is
+	 * near ({@link ModPockets}).
 	 */
-	public static final BlockEntry<AmethystClusterBlock> CELESTINE_CLUSTER = REGISTRATE
-		.block("celestine_cluster", p -> new AmethystClusterBlock(7, 3, p))
-		.properties(p -> p.mapColor(MapColor.COLOR_LIGHT_BLUE).sound(SoundType.AMETHYST_CLUSTER).strength(1.5f)
-			.forceSolidOn().noOcclusion().pushReaction(PushReaction.DESTROY))
-		.addLayer(() -> RenderType::cutout)
+	public static final BlockEntry<Block> VEIN_QUARTZ = REGISTRATE.block("vein_quartz", Block::new)
+		.initialProperties(() -> Blocks.CALCITE)
+		.properties(p -> p.mapColor(MapColor.QUARTZ).strength(1.5f, 6f).requiresCorrectToolForDrops())
 		.simpleItem()
 		.register();
 
