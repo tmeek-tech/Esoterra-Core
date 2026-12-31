@@ -14,16 +14,20 @@ import com.mcremix.ores.OreBlock;
 import com.tterrag.registrate.util.entry.BlockEntry;
 import com.tterrag.registrate.util.entry.ItemEntry;
 
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.EmptyBlockGetter;
+import net.minecraft.world.level.block.AmethystClusterBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DropExperienceBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
 
 /**
  * Realistic ores (Taran's ask and cards, 2026-11-27): an ore block for every mineral in every rock it occurs in, the
@@ -31,7 +35,9 @@ import net.minecraft.world.level.material.MapColor;
  * drop and what roasting makes of the sulfides. There are no signs and no pan (Taran's card: no hints): ore bodies are
  * found in caves and by digging. Where they go is {@link com.mcremix.ores.OreBodies}; models, textures, loot, tags,
  * recipes and text come from tools/gen_ores.py. Since 0.44.0 coal, lapis and diamonds are real ores too (Taran's answer
- * on which minerals), and kimberlite, the rock diamonds come up in, is a rock of this mod's own.
+ * on which minerals), and kimberlite, the rock diamonds come up in, is a rock of this mod's own. Since 0.169.0 an ore
+ * gives its own mineral and no other, and the minerals that used to turn up beside one have ores of their own; their
+ * items are registered with what they are made into ({@link ModSilicon}, {@link ModEarths} and the rest).
  */
 public class ModOres {
 	private static final Map<Mineral, Map<Host, BlockEntry<? extends Block>>> ORES = new EnumMap<>(Mineral.class);
@@ -126,6 +132,18 @@ public class ModOres {
 	public static final BlockEntry<Block> PEGMATITE = REGISTRATE.block("pegmatite", Block::new)
 		.initialProperties(() -> Blocks.GRANITE)
 		.properties(p -> p.mapColor(MapColor.TERRACOTTA_WHITE))
+		.simpleItem()
+		.register();
+
+	/**
+	 * A cluster of celestine's crystals (0.169.0), pale blue, on the wall, floor or roof of the hollows in limestone they
+	 * grow in ({@link com.mcremix.ores.CelestineCrystals}): it breaks into celestine, and chimes as amethyst's does.
+	 */
+	public static final BlockEntry<AmethystClusterBlock> CELESTINE_CLUSTER = REGISTRATE
+		.block("celestine_cluster", p -> new AmethystClusterBlock(7, 3, p))
+		.properties(p -> p.mapColor(MapColor.COLOR_LIGHT_BLUE).sound(SoundType.AMETHYST_CLUSTER).strength(1.5f)
+			.forceSolidOn().noOcclusion().pushReaction(PushReaction.DESTROY))
+		.addLayer(() -> RenderType::cutout)
 		.simpleItem()
 		.register();
 

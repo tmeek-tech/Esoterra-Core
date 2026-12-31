@@ -27,11 +27,12 @@ import net.minecraft.world.level.material.MapColor;
  * split by an Electrolyser, as Dow's seawater plant made it from 1941.</li>
  * <li><b>Calcium</b> comes from limestone, calcite or chalk dissolved in hydrochloric acid, and its chloride split the
  * same way.</li>
- * <li><b>Barium</b> and <b>strontium</b> come from barite and celestine, heavy spars in lead and zinc veins: fired
- * Searing, the fire's carbon takes their oxygen and leaves the sulfides, which hydrochloric acid turns into chlorides
- * for the Electrolyser, giving off hydrogen sulfide.</li>
- * <li><b>Potassium</b> comes from sylvite, red salt in the rock salt beds: molten sodium run over it in a Steel Furnace
- * at Searing takes its chlorine and boils its potassium off, which a steel condenser turns into molten potassium.</li>
+ * <li><b>Barium</b> and <b>strontium</b> come from barite, roses of it in beds of red sandstone, and celestine, lining
+ * hollows in limestone: fired Searing, the fire's carbon takes their oxygen and leaves the sulfides, which hydrochloric
+ * acid turns into chlorides for the Electrolyser, giving off hydrogen sulfide.</li>
+ * <li><b>Potassium</b> comes from sylvite, a red seam near the top of the rock salt beds: molten sodium run over it in a
+ * Steel Furnace at Searing takes its chlorine and boils its potassium off, which a steel condenser turns into molten
+ * potassium.</li>
  * <li><b>Boron</b> comes from boron oxide fired with magnesium, as Henri Moissan made it, and washed in acid.</li>
  * <li><b>Beryllium</b> comes from emerald, which is beryl: fused with soda ash at Blazing, leached, turned into the
  * fluoride with hydrofluoric acid, and reduced with molten magnesium into pebbles.</li>
@@ -43,11 +44,11 @@ import net.minecraft.world.level.material.MapColor;
 public class ModEarths {
 	// ------------------------------------------------------------------------------------------------ minerals
 
-	/** Potassium chloride, salmon-red cubes in rock salt beds: molten sodium in a Steel Furnace frees its potassium. */
+	/** Potassium chloride, salmon-red cubes high in rock salt beds: molten sodium in a Steel Furnace frees its potassium. */
 	public static final ItemEntry<Item> SYLVITE = item("sylvite");
-	/** Barium sulfate, heavy white blades in lead and zinc veins: fired Searing, it leaves barium sulfide. */
+	/** Barium sulfate, heavy cream blades grown into roses in red sandstone: fired Searing, it leaves barium sulfide. */
 	public static final ItemEntry<Item> BARITE = item("barite");
-	/** Strontium sulfate, pale blue blades in lead and zinc veins: fired Searing, it leaves strontium sulfide. */
+	/** Strontium sulfate, pale blue blades lining geodes: fired Searing, it leaves strontium sulfide. */
 	public static final ItemEntry<Item> CELESTINE = item("celestine");
 
 	// ------------------------------------------------------------------------------------------------ the chlorides

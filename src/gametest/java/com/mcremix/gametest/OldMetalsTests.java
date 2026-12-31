@@ -55,7 +55,8 @@ import net.minecraftforge.items.IItemHandler;
  * The old metals (0.121.0), the first stage of collecting every element, on the picks of cards 17 to 23: silver parted
  * from lead in a Cupel on Searing heat, mercury roasted out of cinnabar and cooled in a steel condenser, arsenic's fumes
  * settling there as white arsenic, antimony freed from stibnite by iron in a crucible, and bismuth set slowly into a
- * crystal in a basin; the poison clouds what escapes makes, and the gangue the ores give up.
+ * crystal in a basin; and the poison clouds what escapes makes. (Where their ores lie: {@link
+ * com.mcremix.ores.SourceTests}.)
  */
 @GameTestHolder(McRemix.ID)
 @PrefixGameTestTemplate(false)
@@ -336,38 +337,10 @@ public class OldMetalsTests {
 		});
 	}
 
-	/**
-	 * Mined, gold quartz now and then gives arsenopyrite and stibnite, and cassiterite native bismuth, never with Silk
-	 * Touch; cinnabar ore mines into cinnabar with any pickaxe, flint's too.
-	 */
+	/** Cinnabar ore mines into cinnabar with any pickaxe, flint's too, in every rock round lava. */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 60)
-	public static void veinsGiveTheOldMetalsOres(GameTestHelper h) {
+	public static void cinnabarOreMinesIntoCinnabar(GameTestHelper h) {
 		BlockPos at = p(4, 2, 4);
-		ItemStack pickaxe = new ItemStack(Items.IRON_PICKAXE), silk = new ItemStack(Items.IRON_PICKAXE);
-		silk.enchant(net.minecraft.world.item.enchantment.Enchantments.SILK_TOUCH, 1);
-		Block gold = ModOres.ore(Mineral.GOLD_QUARTZ, Host.STONE), tin = ModOres.ore(Mineral.CASSITERITE, Host.GRANITE);
-		int arsenopyrite = 0, stibnite = 0, bismuth = 0, silky = 0;
-		// 200 of each at 6%: none at all would be a chance in a hundred thousand
-		for (int i = 0; i < 200; i++) {
-			h.setBlock(at, gold);
-			List<ItemStack> drops = GT.breakWith(h, at, pickaxe.copy());
-			arsenopyrite += count(drops, ModOldMetals.ARSENOPYRITE.get());
-			stibnite += count(drops, ModOldMetals.STIBNITE.get());
-			h.setBlock(at, tin);
-			bismuth += count(GT.breakWith(h, at, pickaxe.copy()), ModOldMetals.NATIVE_BISMUTH.get());
-		}
-		for (int i = 0; i < 50; i++)
-			for (Block block : List.of(gold, tin)) {
-				h.setBlock(at, block);
-				List<ItemStack> drops = GT.breakWith(h, at, silk.copy());
-				silky += count(drops, ModOldMetals.ARSENOPYRITE.get())
-					+ count(drops, ModOldMetals.STIBNITE.get())
-					+ count(drops, ModOldMetals.NATIVE_BISMUTH.get());
-			}
-		h.assertTrue(arsenopyrite > 0 && stibnite > 0, "gold quartz should now and then give arsenopyrite and stibnite, gave "
-			+ arsenopyrite + " and " + stibnite);
-		h.assertTrue(bismuth > 0, "cassiterite should now and then give native bismuth");
-		h.assertTrue(silky == 0, "Silk Touch should leave the gangue in the block, it gave " + silky);
 		for (Host host : List.of(Host.BASALT, Host.STONE, Host.BLACKSTONE)) {
 			Block ore = ModOres.ore(Mineral.CINNABAR, host);
 			h.assertTrue(ore != null, "cinnabar should occur in " + host);

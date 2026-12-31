@@ -89,6 +89,11 @@ added to either book, and no other chapter's quests may lean on its.
 using different semiconductor materials"): that chapter stands on its three processors, one to a crystal. Silicon's logic
 is all a first network needs, and gallium arsenide's and silicon carbide's each open a row of what comes after it. The
 quests for the Inscriber, its circuits and the fluid cells went with them.
+
+0.169.0 (Taran, 2026-12-31: "Can you make sphalerite the only mineral that comes out of sphalerite ore? Give the secondary
+minerals their own ores"): an ore gives one mineral and nothing else, so the quests that start from a mineral that used to
+turn up in another's ore say where it lies, and no longer wait on that other ore's quest (bismuth, tungsten, molybdenum,
+tellurium and hydrofluoric acid; the heavy sand waits on Real Ores, as the pegmatites do).
 """
 
 import hashlib
@@ -272,7 +277,7 @@ c.q('ores', 1, 1, 'Real Ores', 'A few big bodies, not specks everywhere', [
 	"Nothing on the surface gives one away. A shovel turns up tin pebbles under some rivers, and bog iron in swamp "
 	"mud, which kept the Vikings in iron: a thousand years ago they smelted it in Newfoundland, at North America's "
 	"first known ironworks. Gold quartz and diamonds want an iron pickaxe.",
-	"@Each mineral's tooltip says where it's found.",
+	"@An ore gives one mineral and nothing else, and each mineral's tooltip says where it's found.",
 ], [check()], deps=['flint'], icon='esoterra_core:hematite')
 c.q('campfire', 2, -1, 'Food Goes on the Fire', "Vanilla's furnaces have gone cold", [
 	"Vanilla's furnace, smoker and blast furnace have gone cold: no menus, no smelting.",
@@ -441,17 +446,19 @@ c.q('big', 3, 2, 'The Big Crucible', 'Twenty-seven as one', [
 ], [look('esoterra_core:crucible[formed=true]', 'Look at a big crucible', 'esoterra_core:crucible')], deps=['crucible'],
 	optional=True)
 # (0.121.0) the old metals, the element goal's first stage, along the row under the crucible's: antimony cast from what
-# the crucible frees (molds: a sand mold casts it), bismuth from tin ore (tin_lead) poured into a basin to grow
-# (molds: a crucible pours into a basin), and silver out of the lead tin_lead makes
+# the crucible frees (molds: a sand mold casts it), bismuth poured into a basin to grow (molds: a crucible pours into a
+# basin), and silver out of the lead tin_lead makes
 c.q('antimony', 3, 3, 'Antimony', 'Iron takes the sulfur', [
-	"Stibnite turns up in gold quartz now and then. Melt it {Hot} in a crucible with iron nuggets and the iron takes "
-	"its sulfur, leaving antimony to cast: Isaac Newton made it the same way for his alchemy.",
+	"Stibnite grows as bundles of steel-grey needles in steep veins, through limestone, stone and deepslate. Melt it "
+	"{Hot} in a crucible with iron nuggets and the iron takes its sulfur, leaving antimony to cast: Isaac Newton made "
+	"it the same way for his alchemy.",
 ], [item('esoterra_core:antimony_ingot')], deps=['molds'])
 c.q('bismuth', 4, 3, 'Bismuth', 'A crystal in steps', [
-	"Mining or crushing cassiterite now and then turns up a grain of native bismuth, which melts {Warm}.",
+	"Native bismuth is the metal just as the ground made it, in thin steep veins under the hills, mountains and taiga "
+	"that hold tin. It melts {Warm}.",
 	"Pour it into a basin with no heat and nothing working it and it sets slowly, into a stepped crystal coloured like "
 	"a soap bubble by a film of oxide.",
-], [item('esoterra_core:bismuth_crystal')], deps=['tin_lead', 'molds'])
+], [item('esoterra_core:bismuth_crystal')], deps=['molds'])
 c.q('silver', 5, 3, 'Silver from Lead', 'Soak the lead away', [
 	"Galena's lead carries a little silver. Fire bones {Hot} into bone ash and press it into a Cupel, set that on "
 	"anything {Searing}, and pour or pipe in molten lead: the lead burns to litharge and soaks into the cupel, leaving "
@@ -749,10 +756,14 @@ c.q('iodine', 3, -3, 'Iodine', 'A violet vapour', [
 # (0.124.0) tellurium, the element goal's fourth stage (gen_refinery): fused with soda ash, beside Caustic Soda, whose
 # kelp ash gives it
 c.q('tellurium', 2, -2, 'Tellurium', 'Fused out of calaverite', [
-	"Gold quartz holds calaverite now and then, a gold telluride. Fuse it with soda ash and charcoal in a heated basin "
-	"into a frit, and water leaches the tellurium out, leaving the gold as nuggets. Left in an open basin, or a vat "
-	"fed oxygen, the liquor gives up its tellurium to the air and its caustic soda back.",
-], [item('esoterra_core:tellurium')], deps=['caustic', 'hearth:ores'])
+	"Under mountains, hills and badlands, the tuff that plugs an old volcano's throat can be threaded with calaverite, a "
+	"gold telluride. Colorado's biggest gold camp, Cripple Creek, sits on one.",
+	"Fuse it with soda ash and charcoal in a heated basin into a frit, and water leaches the tellurium out, leaving the "
+	"gold as nuggets. Left in an open basin, or a vat fed oxygen, the liquor gives up its tellurium to the air and its "
+	"caustic soda back.",
+], [item('esoterra_core:tellurium')], deps=['caustic'])
+c.caves('tellurium', swap=[("Under mountains, hills and badlands, the tuff that plugs an old volcano's throat can be",
+	"Down in the Wasteland, the pale tuff that plugs an old volcano's throat is often")])
 c.q('vat', 4, -2, 'A Vat', 'Closed tanks on scaffolding', [
 	"Stand tanks on a full layer of Create's andesite scaffolding and they form a vat. It's closed, so it keeps the "
 	"gases a basin would lose, and it holds up to four fluids at once in layers.",
@@ -814,8 +825,8 @@ c.q('mercury', 0, -4, 'Mercury', 'Roasted out of cinnabar', [
 	"Vapour that escapes the chimney sinks as a poison cloud. It's seven times heavier than air.",
 ], [item('esoterra_core:mercury_bucket')], deps=['hot_cuts'], was='steel_column')
 c.q('arsenic', 1, -4, 'Arsenic', 'Fumes that settle', [
-	"Arsenopyrite turns up in gold quartz. Roast it {Hot} into hematite and its arsenic fumes off into the Furnace's "
-	"tank.",
+	"Silver-white arsenopyrite fills thick steep lodes, most of them under mountains and hills. Roast it {Hot} into "
+	"hematite and its arsenic fumes off into the Furnace's tank.",
 	"Piped through a Steel Condenser, the fumes settle on its tubes as white arsenic, for an empty hand or a funnel to "
 	"take, as they settled in the brick flues of a Devon mine that for a while in the 1880s made half the world's "
 	"arsenic. Fired {Hot}, white arsenic leaves grey.",
@@ -823,10 +834,10 @@ c.q('arsenic', 1, -4, 'Arsenic', 'Fumes that settle', [
 ], [item('esoterra_core:arsenic')], deps=['hot_cuts'], was='steel_column')
 # (0.122.0) potassium, boiled out of sylvite by molten sodium in a Steel Furnace and caught by a Steel Condenser
 c.q('potassium', 2, -4, 'Potassium', 'Boiled out by sodium', [
-	"Rock salt holds red sylvite now and then, and crushing it turns up more. Lay sylvite in a Steel Furnace at "
-	"{Searing} and pump in molten sodium: the sodium takes its chlorine as molten salt, and potassium boils off into "
-	"the Furnace's tank. Pipe that vapour through a Steel Condenser and it runs out as molten potassium, which is how "
-	"most potassium is still made.",
+	"Red sylvite runs near the top of the rock salt beds, as it's among the last things a drying sea lets go of. Lay it "
+	"in a Steel Furnace at {Searing} and pump in molten sodium: the sodium takes its chlorine as molten salt, and "
+	"potassium boils off into the Furnace's tank. Pipe that vapour through a Steel Condenser and it runs out as molten "
+	"potassium, which is how most potassium is still made.",
 	"Keep it out of water. It goes off harder than sodium, in a lilac flame.",
 ], [item('esoterra_core:molten_potassium_bucket')],
 	deps=['hot_cuts', 'steel:flow', 'electrolysis:sodium'], was='steel_column')
@@ -961,8 +972,8 @@ c.q('crystal_puller', 3, 3, 'The Crystal Puller', 'One crystal, every atom in li
 ], [item('esoterra_core:crystal_puller')], deps=['polysilicon', 'steel:blazing', 'oil_and_air:argon'],
 	**MILESTONE)
 c.q('boron', 5, 3, 'Boron', 'For P-type silicon', [
-	"Rock salt from dried-up desert seas holds borax, as the salt flats of Death Valley did when twenty-mule teams "
-	"hauled it out in the 1880s. Mining rock salt turns some up now and then, and crushing it more often.",
+	"Lakes that dried up left borax in their clay, white crystals for a shovel a few blocks under deserts and badlands. "
+	"In the 1880s teams of twenty mules hauled it out of Death Valley, 165 miles to the nearest railway.",
 	"Hot sulfuric acid turns borax into boric acid, which fires {Hot} into boron oxide.",
 ], [item('esoterra_core:boron_oxide')], deps=['acids:sulfuric'])
 c.q('phosphorus', 4, 2, 'Red Phosphorus', 'For N-type silicon', [
@@ -980,11 +991,10 @@ c.q('wafers', 4, 3, 'Silicon Wafers', 'P-type and N-type', [
 ], [item('esoterra_core:p_type_wafer'), item('esoterra_core:n_type_wafer')],
 	deps=['crystal_puller', 'boron', 'phosphorus', 'aluminium:alumina', 'glass_lab:caustic'])
 c.q('hydrofluoric', 6, 4, 'Hydrofluoric Acid', 'The acid that eats glass', [
-	"Lead and zinc veins hold fluorite: mining galena or sphalerite turns some up now and then, and crushing their "
-	"ores more often. Hot sulfuric acid turns it into hydrofluoric acid, which glassmakers have frosted glass with "
-	"since the 1670s.",
+	"Violet cubes of fluorite fill steep veins through limestone and most other rock. Hot sulfuric acid turns it into "
+	"hydrofluoric acid, which glassmakers have frosted glass with since the 1670s.",
 	"It etches through glass just as happily: keep it out of windowed pipes and lab glass.",
-], [item('esoterra_core:hydrofluoric_acid_bucket')], deps=['acids:sulfuric', 'hearth:tin_lead'])
+], [item('esoterra_core:hydrofluoric_acid_bucket')], deps=['acids:sulfuric'])
 c.q('photoresist', 5, 5, 'Photoresist', 'Undone by light', [
 	"Naphthol stirred into phenol and formaldehyde gives photoresist: Bakelite's resin, with something from the "
 	"naphthol that light breaks down. Wherever light falls on it, caustic soda washes it off. It was made for "
@@ -1081,16 +1091,18 @@ c.q('calcium', 3, 0, 'Calcium', 'Out of limestone', [
 	"It's the salt spread on roads too cold for ordinary salt to melt the ice.",
 ], [item('esoterra_core:calcium_ingot')], deps=['sodium', 'acids:hydrochloric'])
 c.q('barium', 3, -1, 'Barium', 'The heavy one', [
-	"Lead and zinc veins hold barite, a stone heavy for its size. Fired {Searing}, the fire's carbon takes its oxygen "
-	"and leaves barium sulfide. Hydrochloric acid turns that into barium chloride, giving off hydrogen sulfide, and the "
-	"chloride melts {Hot} and splits like molten salt.",
+	"Barite, a stone heavy for its size, grows into roses in beds of red sandstone, as Oklahoma's state rock does, a few "
+	"blocks under deserts, badlands, savannas and plains. Fired {Searing}, the fire's carbon takes its oxygen and leaves "
+	"barium sulfide. Hydrochloric acid turns that into barium chloride, giving off hydrogen sulfide, and the chloride "
+	"melts {Hot} and splits like molten salt.",
 	"Barite is barium sulfate, the chalky drink given before an X-ray of the gut: it shows up white, and it's too "
 	"insoluble for any of its poisonous barium to get in.",
 ], [item('esoterra_core:barium_ingot')], deps=['sodium', 'acids:hydrochloric', 'hearth:searing'])
 c.q('strontium', 4, -1, 'Strontium', 'Fireworks red', [
-	"The same veins hold celestine, more rarely. It goes the way barite does: fired {Searing} to a sulfide, turned to "
-	"a chloride by hydrochloric acid, melted {Hot} and split.",
-	"Strontium is what burns crimson in fireworks and road flares.",
+	"Geodes, low hollows sealed in limestone, are lined with pale blue celestine. It goes the way barite does: fired "
+	"{Searing} to a sulfide, turned to a chloride by hydrochloric acid, melted {Hot} and split.",
+	"Strontium is what burns crimson in fireworks. The biggest geode known, found in 1897 by a man digging a well for his "
+	"Ohio winery, lost much of its celestine to them.",
 ], [item('esoterra_core:strontium_ingot')], deps=['barium'])
 c.q('boron', 4, 1, 'Pure Boron', 'Its oxygen taken by magnesium', [
 	"Boron oxide stirred with magnesium over {Searing} heat gives its oxygen up, leaving crude boron. Hydrochloric "
@@ -1525,12 +1537,13 @@ c.q('membrane', 0, -3, 'The Palladium Membrane', 'Only hydrogen gets through', [
 # cobalt, each out of a reef of its own
 c = Chapter('hard_metals', 'The Hard Metals', 'Metals that harden steel and stand the heat',
 	'esoterra_core:tungsten_heater')
-c.q('molybdenum', 0, -1, 'Molybdenum', 'Hiding in copper ore', [
-	"Mining or crushing chalcopyrite now and then turns up molybdenite, soft grey flakes. Fire it {Hot} and the oxide "
-	"stays behind, while fumes carrying its rhenium go into the Furnace's tank: pipe them off and keep them.",
+c.q('molybdenum', 0, -1, 'Molybdenum', 'Grey flakes in granite', [
+	"Molybdenite, soft and grey, runs in veinlets through stocks of granite, most of them under mountains and hills. Fire "
+	"it {Hot} and the oxide stays behind, while fumes carrying its rhenium go into the Furnace's tank: pipe them off and "
+	"keep them.",
 	"Lay the oxide in a {Blazing} Steel Furnace's chamber and run hydrogen through for molybdenum powder. It melts at "
 	"2,623 °C, past any fire here, so the powder never gets cast.",
-], [item('esoterra_core:molybdenum_powder')], deps=['hearth:copper', 'steel:blazing', 'electrolysis:chlorine'])
+], [item('esoterra_core:molybdenum_powder')], deps=['steel:blazing', 'electrolysis:chlorine'])
 c.q('rhenium', 0, -2, 'Rhenium', 'Caught in the fumes', [
 	"Scrub the molybdenite fumes with water in a vat and their rhenium stays in the water as rhenium liquor. Ammonium "
 	"chloride, ammonia meeting hydrogen chloride in a vat, brings it down as a white salt, and hydrogen in a {Searing} "
@@ -1544,14 +1557,14 @@ c.q('sintering', 1, -1, 'The Sintering Clamp', 'Welded by a current', [
 	"@Ponder: the Sintering Clamp.",
 ], [item('esoterra_core:molybdenum_bar')], deps=['molybdenum', 'electricity:generator'])
 c.q('tungsten', 2, -1, 'Tungsten', 'Too hot to melt', [
-	"Mining or crushing cassiterite now and then turns up black wolframite. Fuse it with soda ash in a heated basin, "
-	"stir that with hydrochloric acid for yellow tungsten oxide, and hydrogen in a {Blazing} Steel Furnace leaves the "
-	"powder.",
+	"Black blades of wolframite stand across flat veins of quartz, under the hills, mountains and taiga that hold tin. "
+	"Fuse it with soda ash in a heated basin, stir that with hydrochloric acid for yellow tungsten oxide, and hydrogen "
+	"in a {Blazing} Steel Furnace leaves the powder.",
 	"Tungsten melts at 3,422 °C, hotter than any other metal, so its bars come out of the Sintering Clamp too, at 2 kW. "
 	"Lamp filaments began just so, around 1910: powder pressed into bars, sintered by a current through them, then "
 	"drawn into wire.",
 ], [item('esoterra_core:tungsten_bar')],
-	deps=['sintering', 'hearth:tin_lead', 'glass_lab:caustic', 'acids:hydrochloric'])
+	deps=['sintering', 'glass_lab:caustic', 'acids:hydrochloric'])
 # (0.158.0) the ores that only a UV Lamp shows (gen_uv): a second source of both metals, whose oxides go on as the
 # first ones' do
 c.q('hidden_ores', 3, -1, 'Hidden in Plain Stone', 'Tungsten and molybdenum, by the lampful', [
@@ -1651,8 +1664,8 @@ c = Chapter('pegmatites', 'The Pegmatites', 'Lithium, rubidium and caesium', 'es
 c.q('pegmatite', 0, 0, 'Pegmatite', 'Granite with giant crystals', [
 	"Pegmatite cuts the rock in steep pale dikes a few blocks thick, from y -32 up to 64, most often under hills, "
 	"mountains and cold uplands. It's granite's last melt, so wet and slow to cool that its crystals grew huge.",
-	"Pale green spodumene grows all through a dike, lilac lepidolite here and there, and white pollucite along its "
-	"middle where it's thickest. The rock itself polishes and cuts like granite.",
+	"Pale green spodumene grows all through a dike, lilac lepidolite here and there, the odd black columbite, and white "
+	"pollucite along its middle where it's thickest. The rock itself polishes and cuts like granite.",
 	"Australia's Greenbushes pegmatite, dug for tin from 1888, is now the biggest lithium mine in hard rock anywhere.",
 ], [item('esoterra_core:spodumene')], deps=['hearth:ores'])
 c.caves('pegmatite', title='The Kunzite Halls', subtitle='Crystals as thick as tree trunks', desc=[
@@ -1750,13 +1763,13 @@ c.q('battery', 4, -2, 'The Lithium Battery', 'Eight Batteries in one', [
 # the bank, between them. Monazite's thorium over it and its cast metals to its right; xenotime's buttons to its right,
 # and the distilled four between the cast metals (their lanthanum) and xenotime (three of their oxides)
 c = Chapter('rare_earths', 'The Rare Earths', 'Too alike to part in one step', 'esoterra_core:separation_cell')
-c.q('heavy_sand', 0, 0, 'Heavy Sand', 'What settles with stream tin', [
-	"Stream tin, the cassiterite pebbles under rivers, lies with every other grain heavy enough to settle out with it: "
-	"heavy sand. Digging stream tin turns some up a fifth of the time, more with Fortune, and crushing the block half "
-	"the time. Black columbite comes up now and then too.",
-	"In the 1880s monazite sand turned up in ships' ballast from Brazil, and the thorium in it, wanted for gas lamps, "
-	"started the whole rare earth industry.",
-], [item('esoterra_core:heavy_sand'), item('esoterra_core:columbite')], deps=['hearth:tin_lead'])
+c.q('heavy_sand', 0, 0, 'Heavy Sand', 'What the waves leave behind', [
+	"Waves carry off a beach's light sand and leave its heaviest grains in dark layers, a block or two down. That's heavy "
+	"sand, and rivers leave some among their stream tin. In the 1880s ships came home from Brazil ballasted with it, "
+	"and its thorium, wanted for gas lamps, started the whole rare earth industry.",
+	"Columbite, for niobium and tantalum, is the odd black crystal in a pegmatite dike, the pale rock that cuts up "
+	"through hills and mountains.",
+], [item('esoterra_core:heavy_sand'), item('esoterra_core:columbite')], deps=['hearth:ores'])
 c.q('grains', 1, 0, 'Three Grains', 'Sorted by a magnet', [
 	"Run heavy sand under Power Grid's Electromagnet, on a depot or belt, and it pulls out the grains that are only "
 	"faintly magnetic: honey-brown monazite and xenotime. What's left is zircon, which no magnet tugs at all.",
@@ -2947,14 +2960,13 @@ ELEMENT_QUESTS = {
 		"two deep red lines in the light of lepidolite's salts in a flame, and it's named for the Latin for deep red.",
 	]),
 	'strontium': ('esoterra_core:strontium_ingot', [
-		"Fired out of celestine from the lead veins, as the first strontium ore came out of the lead mines at "
-		"Strontian, the Scottish village it's named for. Its salts are what burn red in fireworks.",
+		"Fired out of celestine. The first strontium ore came out of the lead mines at Strontian, the Scottish village "
+		"it's named for, and its salts are what burn red in fireworks.",
 	]),
 	# (0.127.0) the hard metals, the goal's sixth stage (gen_hard_metals)
 	'molybdenum': ('esoterra_core:molybdenum_bar', [
-		"Molybdenite in copper ore roasts to its oxide, hydrogen takes that to powder, and a current sinters the powder "
-		"into bars. Its name is the Greek for lead: molybdenite, graphite and lead ore were taken for each other until "
-		"1778.",
+		"Molybdenite roasts to its oxide, hydrogen takes that to powder, and a current sinters the powder into bars. Its "
+		"name is the Greek for lead: molybdenite, graphite and lead ore were taken for each other until 1778.",
 	]),
 	# (0.126.0) the platinum metals, the goal's fifth stage (gen_platinum)
 	'ruthenium': ('esoterra_core:ruthenium_powder', [
@@ -3034,8 +3046,8 @@ ELEMENT_QUESTS = {
 		"Romans piped their water through lead, plumbum, which gave us both plumbing and lead's symbol.",
 	]),
 	'bismuth': ('esoterra_core:bismuth_crystal', [
-		"Native bismuth turns up in tin ore. It was taken for tin or lead until 1753, and only in 2003 was it found to be "
-		"radioactive, barely: half of it will decay in over a billion times the age of the universe.",
+		"Native bismuth comes out of the ground as metal. It was taken for tin or lead until 1753, and only in 2003 was it "
+		"found to be radioactive, barely: half of it will decay in over a billion times the age of the universe.",
 	]),
 	# (0.129.0) the rare earths, the goal's eighth stage (gen_rare_earths)
 	'scandium': ('esoterra_core:scandium_button', [

@@ -42,6 +42,20 @@ fire into a bloom, the rest melt in the crucible and are cast, and sulfides roas
 layers hold the biggest bodies, but no copper or tin ore in the first of them, the Blue Reaches, and the caves above
 them, its Upper Caves, more tin lodes.
 
+**One ore, one mineral.** An ore block gives the mineral it shows and nothing else, mined or crushed, and the minerals that
+used to turn up in other minerals' ores each lie where the real one is dug. **Fluorite** runs in steep purple veins under any
+land; **barite** grows as sandy roses in beds of red sandstone 5 to 24 blocks under deserts, badlands, savannas and plains; and pale
+blue **celestine** lines **geodes**, low closed hollows in limestone, its crystals growing out of their walls: each lies in
+wait behind plain rock, and a crystal comes away with any pickaxe for one celestine. **Native bismuth** is in
+thin pink-silver veins and **wolframite** in flat dark ones, one over another, under hills, mountains and cold woods most, where the tin
+is. **Molybdenite** shoots a stock of granite through with grey veinlets, and **arsenopyrite** fills thick silver-white
+lodes, both under mountains and hills most; **stibnite** lies in veins of grey needles under any land. **Calaverite**, gold and tellurium
+in one, threads the tuff in the throats of old volcanoes, under badlands and mountains most, and takes an iron pickaxe; with Esoterra: Depths those throats are in
+its Wasteland instead. **Borax** is white crystals in beds of clay 4 to 14 blocks under deserts and badlands, and red
+**sylvite** a seam near the top of the rock salt. **Heavy sand** is dark bands in the sand a block or two under beaches,
+and lies with the tin under rivers, where a Radiation Counter clicks a few times faster over it; and black **columbite** is
+scattered through the pegmatite dikes. Emeralds come from vanilla's own emerald ore alone.
+
 **Tin, lead and bronze.** Cassiterite melts Hot in a crucible into tin; galena roasts Hot into litharge, giving off
 sulfur dioxide, and the litharge melts Hot into lead. Both come as ingots, nuggets and blocks, lead as pressed sheets too, and both melt
 Warm, so a campfire under a crucible melts them. Three copper and one tin packed in clay are a **Bronze Mix**, fired
@@ -54,23 +68,20 @@ Searing it takes molten lead, poured or piped in, four ingots' worth at a time, 
 ingot's worth in ten seconds (five Blazing), leaving a silver nugget for every ingot in a bead that flashes as the last
 of the lead goes. An empty hand or a funnel takes the bead; after sixteen ingots the cupel is spent, and a spent one
 crushes into two bone ash. **Cinnabar**, about a tenth of the crust round deep lava, roasts Hot into mercury vapour,
-and **arsenopyrite**, from gold quartz, roasts Hot into hematite and arsenic fumes; a Steel Condenser cools the vapour
+and **arsenopyrite** roasts Hot into hematite and arsenic fumes; a Steel Condenser cools the vapour
 into **mercury** and settles the fumes on its tubes as **white arsenic**, a powder for every 100 mB, which fired Hot
 leaves grey **arsenic**. Escaped vapour sinks as a cloud of Poison and Nausea, and escaped fumes are Poison II and kill
-plants. **Stibnite**, from gold quartz too, melts Hot in a crucible with three iron nuggets into **antimony**, and
-**native bismuth**, from tin ore, melts Warm into **bismuth**, whose 360 mB left in a basin with no heat or work sets in
-half a minute into a placeable **Bismuth Crystal**. Arsenopyrite and stibnite come out of 6% of gold quartz mined (12%
-with Fortune III) and 15% crushed, native bismuth out of tin ore the same. Silver, antimony and bismuth come as ingots,
-nuggets and blocks.
+plants. **Stibnite** melts Hot in a crucible with three iron nuggets into **antimony**, and
+**native bismuth** melts Warm into **bismuth**, whose 360 mB left in a basin with no heat or work sets in
+half a minute into a placeable **Bismuth Crystal**. Silver, antimony and bismuth come as ingots, nuggets and blocks.
 
 **The light metals.** Salt water boiled down in a heated basin leaves 25 mB of **bittern** beside each salt, which runs
 off when the basin has no room for it. Slaked lime stirred into bittern brings down magnesium hydroxide, and
 hydrochloric acid turns it into magnesium chloride; limestone, calcite or chalk in hydrochloric acid gives calcium
-chloride; **barite** and, half as often, **celestine**, out of galena and sphalerite as fluorite is, fire Searing into
+chloride; **barite** and **celestine** fire Searing into
 sulfides that hydrochloric acid turns into barium and strontium chloride, giving off hydrogen sulfide. Each chloride
 melts Hot in a crucible and an Electrolyser splits it as it does molten salt, into its molten metal and chlorine:
-**magnesium**, **calcium**, **strontium** and **barium**, as ingots, nuggets and blocks. **Sylvite**, red salt out of
-rock salt, lies in a Steel Furnace at Searing while molten sodium runs over it, and the potassium boils off into the
+**magnesium**, **calcium**, **strontium** and **barium**, as ingots, nuggets and blocks. **Sylvite** lies in a Steel Furnace at Searing while molten sodium runs over it, and the potassium boils off into the
 Furnace's tank as vapour, which a Steel Condenser cools into **molten potassium**; in water it goes off harder than
 sodium, in a lilac flame, and breaks nothing. Boron oxide burnt with magnesium over Searing heat and washed in
 hydrochloric acid leaves **boron**, a brown powder; emerald fused with soda ash at Blazing, leached with water, turned
@@ -117,8 +128,7 @@ liquor**, out of which an aluminium nugget brings down an **indium sponge**. A s
 sludge** a quarter of its batches, which fired Hot gives off **selenium dioxide** (a sinking yellow-green vapour that
 poisons and sickens whatever breathes it, where the Furnace can't hold it) and leaves a calcine out of which zinc dust
 and sulfuric acid bring down a **thallium sponge**; selenium dioxide, sulfur dioxide and water in a vat bring down **red
-selenium**, which turns **grey** fired Warm. Gold quartz now and then gives **calaverite**, a gold telluride, mined or
-crushed; fused with soda ash and charcoal in a heated basin it gives a **telluride frit** that water leaches, leaving
+selenium**, which turns **grey** fired Warm. **Calaverite**, a gold telluride, fused with soda ash and charcoal in a heated basin gives a **telluride frit** that water leaches, leaving
 three gold nuggets, and air blown through the liquor brings down **tellurium**. Sponges melt in a crucible a third of an
 ingot each; gallium, cadmium, indium and thallium cast as ingots, nuggets and blocks.
 
@@ -153,8 +163,7 @@ acid in a heated basin gives **manganese liquor** (and one time in four a cobalt
 **manganese carbonate**, fired Hot to **manganese oxide**, and the cobalt residue goes the same way to **cobalt oxide**,
 which hydrogen at Hot takes down to **cobalt powder**. Chromite roasted with soda ash is **sodium chromate**, and heated
 with sulfur, **chromium oxide**. Two chromium or manganese oxides and an aluminium powder are a **thermite** the
-Thermite Crucible burns into a **chromium** or **manganese button**. Crushed copper ore gives **molybdenite** now and
-then, and crushed tin ore **wolframite**. Molybdenite fired Hot leaves **molybdenum oxide** and gives off **molybdenite
+Thermite Crucible burns into a **chromium** or **manganese button**. **Molybdenite** fired Hot leaves **molybdenum oxide** and gives off **molybdenite
 fumes**, which a vat scrubs with water into **rhenium liquor**, and ammonium chloride brings down **ammonium
 perrhenate**; wolframite fused with soda ash is **sodium tungstate**, and hydrochloric acid brings down **tungsten
 oxide**. Hydrogen in a Steel Furnace takes the two oxides down to **molybdenum** and **tungsten powder** at Blazing and
@@ -169,7 +178,7 @@ that burns under it.
 **The pegmatites.** **Pegmatite**, the coarsest pale granite, cuts the rock in steep dikes two to five blocks thick
 from y -32 up to 64, most under hills, mountains and cold uplands, and stops a block under the ground. It polishes and
 cuts as granite does (stairs, slab and wall; polished, stairs and slab). **Spodumene**, pale green laths, grows all
-through a dike, lilac **lepidolite** with it, and white **pollucite** only along its heart. Spodumene fired Searing is
+through a dike, lilac **lepidolite** with it and the odd black **columbite**, and white **pollucite** only along its heart. Spodumene fired Searing is
 **roasted spodumene**, which leaches in sulfuric acid in a heated basin into **lithium liquor**; soda ash, heated,
 brings down **lithium carbonate**, and hydrochloric acid turns that into two **lithium chloride** (giving off carbon
 dioxide), which melts Hot into **molten lithium chloride**. An Electrolyser splits it, 100 mB into 45 of **molten
@@ -194,7 +203,7 @@ lets out and window glass stops. Four aluminium sheets, a copper coil, Bakelite 
 down on a floor, a wall or a ceiling, where a bare hand or redstone switches it and a wrench turns it or lays it on its
 back. It needs no power. What shows of the light itself is a faint violet, out to twelve blocks, and what glows in it
 does so out to sixteen: autunite the brightest green, scheelite blue-white, powellite yellow, willemite green and the
-calcite round it red (Create's cut calcite too), zircon orange, fluorite violet, half of all spodumene ore orange-pink and
+calcite round it red (Create's cut calcite too), zircon orange (in heavy sand's ore too), fluorite and its ore violet, half of all spodumene ore orange-pink and
 one diamond ore in four blue. The ores of iron, copper, tin, lead, chromium, nickel and gold stay dark. Minerals glow in
 the rock, dropped, in item frames, on belts and depots, and in the other hand, and willemite goes on glowing for a second
 or two once the lamp has moved. Daylight and torches drown a glow, down to a tenth of it at noon, and anything solid stops
@@ -506,12 +515,11 @@ into bars and drawn into **Solder Wire** on the Coil Winder. Chips, transistors,
 panels are made on **silicon wafers**: quartz reduced with coke in the Arc Furnace, worked into trichlorosilane with
 hydrogen chloride in a Steel Furnace, distilled and laid down as polysilicon by hydrogen at Blazing. A **Crystal
 Puller** melts polysilicon with a dopant in a quartz crucible over Blazing heat and, under argon, draws one crystal up
-out of the melt as its shaft turns, at 16 RPM at most (faster, the crystal melts back): boron oxide, from the borax in
-rock salt, grows **P-type** silicon, and red phosphorus, from bone meal in the Arc Furnace, **N-type**. Sawn, lapped,
+out of the melt as its shaft turns, at 16 RPM at most (faster, the crystal melts back): boron oxide, from borax, grows **P-type** silicon, and red phosphorus, from bone meal in the Arc Furnace, **N-type**. Sawn, lapped,
 etched and polished on the belt, the wafers are diced by a saw into the four whole **dies** inside each one's rim, and
 Power Grid's parts are built of dies by junction: a diode is a P die and an N die, transistors N-P-N or P-N-P; a solar
 panel takes whole wafers, N on P, as real cells do. Fired with an oxide and taken three times through photoresist, a
-photomask, caustic developer and **hydrofluoric acid** (fluorite from lead and zinc veins, in sulfuric acid), a wafer
+photomask, caustic developer and **hydrofluoric acid** (fluorite in sulfuric acid), a wafer
 becomes an **Etched Wafer**, drawn in a drifting rainbow sheen, which a saw dices into the **etched dies** chips and
 static induction transistors are built on. A gold saw blade, too soft for stone, is too soft for silicon.
 Hydrofluoric acid eats glass: it etches through windowed pipes and cracks lab glass. The **Sodium-Sulfur Battery** holds four times what Power Grid's Battery does at a steadier voltage, and comes

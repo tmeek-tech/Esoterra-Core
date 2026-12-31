@@ -17,10 +17,6 @@
     {
       "item": "create:experience_nugget",
       "chance": 0.75
-    },
-    {
-      "item": "esoterra_core:molybdenite",
-      "chance": 0.15
     }
   ]
 }

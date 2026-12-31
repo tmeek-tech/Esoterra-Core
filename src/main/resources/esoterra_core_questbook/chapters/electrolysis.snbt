@@ -252,7 +252,7 @@
 				"5CF0F2FE999D2187"
 			]
 			description: [
-				"Lead and zinc veins hold barite, a stone heavy for its size. Fired &cSearing&r, the fire's carbon takes its oxygen and leaves barium sulfide. Hydrochloric acid turns that into barium chloride, giving off hydrogen sulfide, and the chloride melts &6Hot&r and splits like molten salt."
+				"Barite, a stone heavy for its size, grows into roses in beds of red sandstone, as Oklahoma's state rock does, a few blocks under deserts, badlands, savannas and plains. Fired &cSearing&r, the fire's carbon takes its oxygen and leaves barium sulfide. Hydrochloric acid turns that into barium chloride, giving off hydrogen sulfide, and the chloride melts &6Hot&r and splits like molten salt."
 				""
 				"Barite is barium sulfate, the chalky drink given before an X-ray of the gut: it shows up white, and it's too insoluble for any of its poisonous barium to get in."
 			]
@@ -275,9 +275,9 @@
 				"5BDA0566C0331515"
 			]
 			description: [
-				"The same veins hold celestine, more rarely. It goes the way barite does: fired &cSearing&r to a sulfide, turned to a chloride by hydrochloric acid, melted &6Hot&r and split."
+				"Geodes, low hollows sealed in limestone, are lined with pale blue celestine. It goes the way barite does: fired &cSearing&r to a sulfide, turned to a chloride by hydrochloric acid, melted &6Hot&r and split."
 				""
-				"Strontium is what burns crimson in fireworks and road flares."
+				"Strontium is what burns crimson in fireworks. The biggest geode known, found in 1897 by a man digging a well for his Ohio winery, lost much of its celestine to them."
 			]
 			id: "5B7D0E9B9B2EF07E"
 			rewards: [ ]

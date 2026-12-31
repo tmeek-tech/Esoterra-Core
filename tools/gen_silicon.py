@@ -4,7 +4,7 @@ for silicon wafers and add p and n type doping? Give etched wafers a shiny rainb
 nine cards that came with it (project memory, silicon-wafer-cards). 0.40.0's purification (gen_powergrid: crude
 silicon, trichlorosilane, polysilicon) is kept; after it:
 
-  dopants     borax (mined or crushed out of rock salt, gen_ores) + sulfuric acid -> boric acid, fired Hot -> boron
+  dopants     borax (out of the clay of dried-up lakes, gen_ores) + sulfuric acid -> boric acid, fired Hot -> boron
               oxide; bone meal, quartz and coke pressed with pitch -> phosphate briquette, in the Arc Furnace -> red
               phosphorus (the electric furnace's way, since 1888)
   crystal     the Crystal Puller (registry/ModSilicon, silicon/CrystalPuller*): 2 polysilicon + a dopant + a quartz
@@ -393,8 +393,9 @@ def lang():
         # dopants
         'item.esoterra_core.borax': 'Borax',
         'item.esoterra_core.borax.tooltip.summary': (
-            'Left in the _rock salt_ by the seas that dried up into it: mining or crushing rock salt now and then '
-            'turns up a lump. With _sulfuric acid_ in a heated basin, it gives _boric acid_.'),
+            'White crystals in the _clay_ of dried-up lakes, a few blocks under _deserts_ and _badlands_. Teams of twenty '
+            'mules hauled it out of California\'s in the 1880s. With _sulfuric acid_ in a heated basin, it gives _boric '
+            'acid_.'),
         'item.esoterra_core.boric_acid': 'Boric Acid',
         'item.esoterra_core.boric_acid.tooltip.summary': '_Fired Hot_, it dries into _boron oxide_.',
         'item.esoterra_core.boron_oxide': 'Boron Oxide',
@@ -411,8 +412,8 @@ def lang():
             'an N-type boule. The red kind, which keeps its temper in air.'),
         'item.esoterra_core.fluorite': 'Fluorite',
         'item.esoterra_core.fluorite.tooltip.summary': (
-            'Out of the same veins as _galena_ and _sphalerite_: mining or crushing their ores now and then turns up '
-            'a cube. With _sulfuric acid_ in a heated basin, it gives _hydrofluoric acid_.'),
+            'Violet cubes in steep veins through _limestone_ and most other rock. _Fluorescence_ is named after it, and a '
+            '_UV Lamp_ shows why. With _sulfuric acid_ in a heated basin, it gives _hydrofluoric acid_.'),
         # the crystal
         'item.esoterra_core.quartz_crucible': 'Quartz Crucible',
         'item.esoterra_core.quartz_crucible.tooltip.summary': (

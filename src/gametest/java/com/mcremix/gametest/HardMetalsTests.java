@@ -267,14 +267,6 @@ public class HardMetalsTests {
 		for (Chemical gas : List.of(Chemical.CARBON_MONOXIDE, Chemical.NICKEL_CARBONYL, Chemical.FLUORINE,
 			Chemical.MOLYBDENITE_FUMES))
 			h.assertTrue(Chemical.isGas(gas.stack(1)), gas + " is a gas");
-		// the ores
-		h.assertTrue(chance((ProcessingRecipe<?>) ours(h, "crushing/chalcopyrite_ore"), ModHardMetals.MOLYBDENITE.get())
-			== .15f, "crushed copper ore should turn up molybdenite now and then");
-		Recipe<?> tin = h.getLevel().getRecipeManager().byKey(new ResourceLocation("create", "crushing/tin_ore"))
-			.orElseThrow();
-		h.assertTrue(chance((ProcessingRecipe<?>) tin, ModHardMetals.WOLFRAMITE.get()) == .15f
-			&& chance((ProcessingRecipe<?>) tin, item("esoterra_core:native_bismuth")) == .15f,
-			"crushed tin ore should turn up wolframite as it does native bismuth");
 		h.succeed();
 	}
 

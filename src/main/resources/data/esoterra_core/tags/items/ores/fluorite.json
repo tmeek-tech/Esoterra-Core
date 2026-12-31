@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:fluorite_ore",
+    "esoterra_core:deepslate_fluorite_ore",
+    "esoterra_core:tuff_fluorite_ore",
+    "esoterra_core:granite_fluorite_ore",
+    "esoterra_core:diorite_fluorite_ore",
+    "esoterra_core:andesite_fluorite_ore",
+    "esoterra_core:limestone_fluorite_ore",
+    "esoterra_core:calcite_fluorite_ore",
+    "esoterra_core:dripstone_fluorite_ore"
+  ]
+}

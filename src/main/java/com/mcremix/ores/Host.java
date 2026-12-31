@@ -51,7 +51,7 @@ public enum Host {
 	MAGENTA_TERRACOTTA("magenta_terracotta", "minecraft:magenta_terracotta", () -> Blocks.MAGENTA_TERRACOTTA, Look.CUBE),
 	LIGHT_BLUE_TERRACOTTA("light_blue_terracotta", "minecraft:light_blue_terracotta", () -> Blocks.LIGHT_BLUE_TERRACOTTA,
 		Look.CUBE),
-	// soft ground, for bog iron (and gravel for stream tin): dug with a shovel
+	// soft ground, for bog iron (and gravel for stream tin, and clay for borax): dug with a shovel
 	MUD("mud", "minecraft:mud", () -> Blocks.MUD, Look.CUBE, true),
 	CLAY("clay", "minecraft:clay", () -> Blocks.CLAY, Look.CUBE, true),
 	DIRT("dirt", "minecraft:dirt", () -> Blocks.DIRT, Look.CUBE, true),
@@ -67,13 +67,21 @@ public enum Host {
 	SCORIA("scoria", "create:scoria", () -> Blocks.BLACKSTONE, Look.CUBE, MapColor.COLOR_BROWN),
 	/** Kimberlite, the dark rock of the pipes diamonds come up in: a rock of this mod's own ({@link OwnRock}). */
 	KIMBERLITE("kimberlite", "esoterra_core:kimberlite", () -> Blocks.STONE, Look.CUBE, MapColor.TERRACOTTA_CYAN),
-	/** Sand, soft ground (0.45.0): stream tin lies in the sand and gravel under rivers, dug with a shovel. */
+	/**
+	 * Sand, soft ground (0.45.0): stream tin lies in the sand and gravel under rivers, dug with a shovel, and since 0.169.0
+	 * heavy sand under beaches.
+	 */
 	SAND("sand", "minecraft:sand", () -> Blocks.SAND, Look.CUBE, true),
 	/**
 	 * Pegmatite (0.128.0), the coarsest granite, in steep dikes through the rock: the rock spodumene, lepidolite and
 	 * pollucite grow in, lithium's, rubidium's and caesium's ores. A rock of this mod's own ({@link OwnRock}).
 	 */
-	PEGMATITE("pegmatite", "esoterra_core:pegmatite", () -> Blocks.GRANITE, Look.CUBE, MapColor.TERRACOTTA_WHITE);
+	PEGMATITE("pegmatite", "esoterra_core:pegmatite", () -> Blocks.GRANITE, Look.CUBE, MapColor.TERRACOTTA_WHITE),
+	/**
+	 * Rock salt (0.169.0), the halite a dried-up sea left, for the red sylvite near the top of its beds: this mod's own
+	 * rock and an ore itself ({@link OwnRock}).
+	 */
+	ROCK_SALT("rock_salt", "esoterra_core:rock_salt", () -> Blocks.CALCITE, Look.CUBE, MapColor.TERRACOTTA_WHITE);
 
 	/** How the rock's texture covers a block: one texture, sides and ends, or sandstone's top, side and bottom. */
 	public enum Look { CUBE, COLUMN, PILLAR, SANDSTONE }

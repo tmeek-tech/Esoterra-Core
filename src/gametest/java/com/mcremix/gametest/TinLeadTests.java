@@ -96,10 +96,7 @@ public class TinLeadTests {
 			new Dig(ModOres.ore(Mineral.GALENA, Host.LIMESTONE), pick, ModOres.GALENA.get()),
 			new Dig(ModOres.ore(Mineral.GALENA, Host.DEEPSLATE), pick, ModOres.GALENA.get()))) {
 			h.setBlock(pos, dig.ore());
-			// galena's veins now and then give a fluorite beside it (0.116.0, SiliconTests) and cassiterite's native
-			// bismuth (0.121.0, OldMetalsTests), left out here
-			List<ItemStack> drops = GT.breakWith(h, pos, dig.tool().copy()).stream()
-				.filter(drop -> !com.mcremix.ores.OreTests.gangue(drop)).toList();
+			List<ItemStack> drops = GT.breakWith(h, pos, dig.tool().copy());
 			h.assertTrue(drops.size() == 1 && drops.get(0).is(dig.drop()) && drops.get(0).getCount() == 1,
 				dig.ore() + " mined with " + dig.tool() + " should drop one " + dig.drop() + ", drops " + drops);
 		}

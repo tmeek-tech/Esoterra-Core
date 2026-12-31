@@ -39,9 +39,9 @@ import net.minecraft.world.level.material.PushReaction;
  * carried off as nickel carbonyl by carbon monoxide in a vat (card 53) and laid down pure on pellets in a Steel
  * Furnace. Escaping carbonyl is a slow, hard poison (card 54). Nickel holds fluorine, so it makes pipes, pumps, tanks
  * and vats, and nickel with a quarter of chromium is nichrome.</li>
- * <li><b>Molybdenum</b> and <b>rhenium</b> from molybdenite, out of crushed copper ore: roasted, its rhenium goes off
+ * <li><b>Molybdenum</b> and <b>rhenium</b> from molybdenite, through stocks of granite: roasted, its rhenium goes off
  * in the fumes, scrubbed out by water in a vat; hydrogen at Blazing reduces both.</li>
- * <li><b>Tungsten</b> from wolframite, out of crushed tin ore (card 59): fused with soda ash, the acid brings down its
+ * <li><b>Tungsten</b> from wolframite, across flat veins of quartz: fused with soda ash, the acid brings down its
  * yellow oxide, hydrogen at Blazing reduces it to powder, and the powder, pressed into a bar, is sintered by a heavy
  * current in a {@link SinteringClampBlock Sintering Clamp} (card 56), as molybdenum is.</li>
  * <li><b>Fluorine</b>, split from potassium bifluoride in hydrofluoric acid by the Electrolyser in a nickel vat, eats
@@ -59,9 +59,9 @@ public class ModHardMetals {
 	public static final ItemEntry<Item> CHROMITE = item("chromite");
 	/** Nickel's ore, a bronze-yellow nickel iron sulfide, in pods at the base of the deep layered rock. */
 	public static final ItemEntry<Item> PENTLANDITE = item("pentlandite");
-	/** Molybdenum's ore, soft greasy grey flakes of its sulfide, found when chalcopyrite is crushed. */
+	/** Molybdenum's ore, soft greasy grey flakes of its sulfide in granite. */
 	public static final ItemEntry<Item> MOLYBDENITE = item("molybdenite");
-	/** Tungsten's ore, black blades of iron manganese tungstate, found when cassiterite is crushed (card 59). */
+	/** Tungsten's ore, black blades of iron manganese tungstate in quartz. */
 	public static final ItemEntry<Item> WOLFRAMITE = item("wolframite");
 	/** Manganese nodules on a deep ocean floor: a block of one to three, each its own item (card 58). */
 	public static final BlockEntry<ManganeseNoduleBlock> MANGANESE_NODULE = REGISTRATE
