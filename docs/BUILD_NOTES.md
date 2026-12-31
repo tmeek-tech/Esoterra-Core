@@ -14730,3 +14730,76 @@ its 273 ore blocks mined with and without Fortune gave one mineral and no other,
 `-Pcompanions` and no Depths, as a spectator: `/tp @s -354.2 -15.9 -623.5 facing -350.5 -11 -622.4` a geode from inside, `/tp @s -266.2 -16.1 -945 facing -263.3 -18.3 -947.7` fluorite,
 `/tp @s -292.4 -4.5 -820.9 facing -291.4 0.5 -817` stibnite, `/tp @s -17.7 -23.8 -618.3 facing -14.1 -21.9 -620.6` wolframite, `/tp @s -130 -7.4 -541.6 facing -132.3 2.1 -535.7`
 calaverite. Pictures of all thirteen are in the project's `builds/screenshots/0.169.0`.
+
+## 208. Crystal pockets: a treasure hunt (0.170.0)
+
+From the thread "Make useless ores a treasure hunt". Taran (2026-12-31), on 0.169.0's thirteen new ores: "I think the biggest problem is that I didn't want to
+add ore that the player wouldn't care about, with pyrite maybe being the exception because it adds to the atmosphere. Are you able to make the useless ores like a
+treasure hunt? Maybe give them things that indicate their presence and finding them should feel like a satisfying discovery." Built on dev 74d82d39 (0.169.0), on the
+recommended pick of two cards. Why each part is as it is is in [DESIGN](DESIGN.md#crystal-pockets-a-treasure-hunt-01700).
+
+- **Which are useless** was found by following every recipe that takes one of the 42 minerals to what it ends in. Eight end in little but their own element, or in what
+  another ore gives as well: those are the eight below. Fluorite, borax and heavy sand are used by the stack; columbite and sylvite are few and in rock that is dug for more.
+- **The eight kinds** (`pockets/PocketKind`), in the order of the notes their showpieces ring, the heaviest mineral lowest:
+
+  | Kind | Rock | Room | Grows among | Rusts to, crafts into | Note | After |
+  | --- | --- | --- | --- | --- | --- | --- |
+  | native bismuth | vein quartz | pipe | rock crystal, a fifth | bismuth ochre, yellow dye | C | Schneeberg, Saxony |
+  | calaverite | tuff | chamber | purple fluorite at its feet | mustard gold, a gold nugget | D | the Cresson Vug, Colorado |
+  | wolframite | vein quartz | low | rock crystal, a third | tungstic ochre, yellow dye | E | Panasqueira, Portugal |
+  | arsenopyrite | vein quartz | cleft | rock crystal, a quarter | scorodite, mint dye | F | Freiberg, Saxony |
+  | molybdenite | vein quartz | pipe | rock crystal, a third | molybdic ochre, yellow dye | G | Kingsgate, New South Wales |
+  | stibnite | vein quartz | cleft | rock crystal, a seventh | antimony ochre, ochre dye | A | Ichinokawa, Japan |
+  | barite | red sandstone | low | | | B | Noble, Oklahoma |
+  | celestine | limestone | low | | | high C | Crystal Cave, Ohio |
+
+- **Out of the ordinary ores**: nine kinds of deposit went from `Formation`, with the geode in `Body`, the red sandstone, limestone, granite and tuff in `OwnRock`, and
+  `CelestineCrystals`. Each of the eight has its ore in one rock now, its pocket's: what shows in an outcrop, a thread and a wall. Deposits listed after them moved up, so in chunks
+  made from now on borax, heavy sand and the rest lie in other places than in 0.169.0.
+- **A pocket is a structure** (`PocketStructure`, type `esoterra_core:crystal_pocket`), so `/locate` finds one, and so that a pocket still knows what it is years later. One set of the eight,
+  a try to every 16 by 16 chunks, 7 at least between two and 6 from a village; a kind is only tried where the land over it is its own (`LANDS` in `tools/gen_pockets.py`; every land has two or
+  more, the sea and the shores none). Laid at `vegetal_decoration`, after ores and springs, over them. In order (`PocketPieces`):
+  - **Trail**: three lines of loose crystals down the slope from the outcrop, one 63 blocks long and two of 27 to 47, in heaps further apart and smaller the further off. A line that comes to water at once tries
+    other ways to go. The slope is read off the generator's own heights on a grid of 8 blocks, so no chunk has to be made for it.
+  - **Outcrop**: a jagged fin of quartz up to nine blocks tall with a lower rib beside it, a craggy neck of tuff, or stepped ledges; ore in it, the ochre on its faces, crystals still on it and at its
+    foot, and round arsenopyrite's a patch where nothing grows.
+  - **Thread**: a crooked vein 2 to 3 blocks thick from the outcrop's root to the room, a tenth ore at the top and four tenths at the foot. It ends beside a spot of floor, at eye level. Two or
+    three more run off the room's other sides, for a cave to cut.
+  - **Cavity**: the room and its lining, and what caves within 20 blocks show of it, stains and loose crystals, with crusts of small crystals within 11.
+- **The room** (`Hollow`, `Lining`) is worked out from its kind and its seed alone, so each chunk writes its part of the same one and nothing about it is saved. Four shapes, roughened by noise; what can't be
+  reached from the middle is filled in, and one of under 150 blocks is drawn again. Its rock is solid where it touches the room, water and caves or not, and ragged to three blocks out. Crystals go
+  in biggest first, where there is room for them, and they light the room: 4, 7 and 10 by size, 12 for the showpiece. The showpiece stands where a player can walk to from the thread's end, and the
+  way there is kept clear.
+- **Blocks**: vein quartz, four looks, crushed for a little quartz; nine clusters in three sizes (rock crystal's gives quartz); eight showpieces; six ochres; eight loose crystals, set down with the mineral's own item, one
+  to three to a block. The celestine cluster of 0.169.0 is one of the nine. Crushing Wheels take a cluster for a mineral, and a second three times in four.
+- **Shapes and textures**: each mineral has its own habit (`tools/shape_pockets.py`), built of boxes at the game's own grain from two small sheets of tones a mineral (`tools/art_pockets.py`): swords, roses, leaves,
+  feathers, wedges, blades. Two looks to each size, 86 models in all.
+- **The find** (`PocketFinds`): rock a player breaks within 9 blocks of a shut pocket's room rings, at 0.8 of its pitch and softly from nine blocks off, at 1.3 and three times as loud from one. The first player to break its wall, or to
+  get in at all, opens it: a chime, and glints that run out from the hole a block every 2.4 ticks across every crystal. Saved by dimension (`esoterra_core_pockets`), so it happens once. A drill, a
+  deployer, a spectator and an explosion open nothing.
+- **Glints** (`crystal_glint`): small four-pointed stars that open and close on crystals' faces, coloured by the mineral. Loose ones glint by day, which is how one is noticed in grass.
+- **Sounds** (`tools/gen_pocket_sounds.py`), made from nothing: a glass bar's partials, 2.76, 5.40 and 8.93 times its note. The showpiece's is one sample, sped up for the other seven.
+- **Advancements and quests**: a tab of ten, "Float" first, one for each kind, and "The Full Octave" for all eight. In the Hearth's chapter a quest for following a trail, which the quests that start from the eight
+  wait on, and an optional one for all eight. The eight's own quests and tooltips say which lands they lie under. Keys, titles and tasks of older quests are as they were.
+- **With Esoterra: Depths** calaverite has no pocket under the land; `calaverite_pocket_deep` lies at y -600 to -520 in the Wasteland instead, a try to every 12 by 12 chunks, wherever solid rock has a cave
+  within 16 blocks. Its thread comes out in that cave, four more run off it, and clues reach 30 blocks. No Depths file changes.
+- **How much and how often.** A pocket holds between 110 and 420 minerals on average, by its kind, before Fortune. In three worlds 75 of 160 squares of 16 by 16 chunks had one, seas and all: about one to every 256 by 256 blocks of dry land.
+  Looking for a place takes 8 ms a try, laying a pocket 7 to 90 ms over the 9 to 16 chunks it lies in: under a hundredth of the time spent making chunks.
+- **What went wrong and is worth knowing.**
+  - Depths' deep layers are told to nothing but the density function: the biome source and `getBaseColumn` both give the land over them, so the first deep pocket passed its tests on a stand-in and never grew in a world.
+    `randomState().router().finalDensity()` at a block, over 0 for rock, does tell. A structure's start has to be given at sea level there, as Depths turns away those below y -64.
+  - `NoiseBasedChunkGenerator.fillFromNoise` asks the structure manager from another thread, so a test that waits for it on the server's thread hangs. Give it a manager that knows of no structure.
+  - A `FakePlayer` earns no advancements. A test that needs one makes a `ServerPlayer` with a connection to nowhere.
+  - `#forge:is_snowy` holds the frozen oceans.
+- **Tests**: `PocketTests` (13): rooms are shut, one piece, and big enough; crystals have the space and the hold they need, and the showpiece can be walked to, in 12 rooms of each kind; every kind finds its places in a world's
+  own land, with a trail that runs down and a thread that joins; a pocket laid chunk by chunk in real ground comes out whole and dry; every land has two kinds and the sea none; calaverite keeps to the Wasteland with Depths and
+  shows in a cave there; the rock rings and a pocket opens once; the scale; what clusters give and how they grow; loose crystals. `SourceTests` lost its geode and throat tests (3), and says now that no deposit holds one of the eight.
+- **Known gaps**: only chunks made from now on have pockets. In 8 of 1,200 rooms the thread came in on a nook the rest of the room can't be walked to from. A trail is laid by the lie of the land before trees and villages, so a
+  heap can be under a bush. Nobody has listened to the sounds: they were checked by their waveforms, and by what a test hears played. Shaders, and a hunt from spawn by a player in survival, weren't tried.
+
+**The real things**, checked before building. Float, followed uphill to where it thickens and stops ([Rockhound Resource](https://rockhoundresource.com/how-to-find-quartz-crystals-and-where-to-look/), [a collector's account](https://rockhoundingkw.blogspot.com/2013/06/quartz-float.html)); ochres on ore: antimony
+([Wikipedia](https://en.wikipedia.org/wiki/Antimony_ochre)), tungstite ([Wikipedia](https://en.wikipedia.org/wiki/Tungstite)), ferrimolybdite ([Wikipedia](https://en.wikipedia.org/wiki/Ferrimolybdite)), and bismuth's at Kingsgate; mustard gold, the
+sponge of pure gold that weathered tellurides leave ([MDPI](https://www.mdpi.com/2075-163X/9/8/489)); Crystal Cave, found in 1897 by men digging a winery's well, its crystals sold for fireworks
+([Wikipedia](https://en.wikipedia.org/wiki/Crystal_Cave_(Ohio))); stibnite up to a metre long from Ichinokawa ([Wikipedia](https://en.wikipedia.org/wiki/Ichinokawa_Mine)); the Cresson Vug of November 1914, 1.2 million dollars' worth of gold
+tellurides taken out in a month behind steel doors and guards ([NMT](https://geoinfo.nmt.edu/museum/nmms/abstracts/view.cfm?aid=553), [Rock & Gem](https://www.rockngem.com/the-saga-of-colorado-gold-part-ii/), [Show Mines](https://www.showcaves.com/english/usa/mines/Cresson.html)); arsenopyrite's smell of garlic when struck ([Wikipedia](https://en.wikipedia.org/wiki/Arsenopyrite)); Oklahoma's rose rocks, its state rock since 1968 ([OHS](https://www.okhistory.org/publications/enc/entry?entry=RO030)). That rock rings
+near a hollow is ours: no source said that miners find pockets so.
