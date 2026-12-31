@@ -94,10 +94,14 @@ gives its own mineral, mined or crushed, and nothing else. From 0.116.0 to 0.168
 odd one that came up with another's ore, as real veins hold them together (fluorite, barite and celestine with zinc and
 lead, bismuth and wolframite with tin, heavy sand and columbite with stream tin, molybdenite with copper, arsenopyrite,
 stibnite and calaverite with gold quartz, borax and sylvite with rock salt). Each has an ore of its own now, in the rock
-the real one is dug from, and a kind of body of its own in Formation.java; and celestine, whose crystals line hollows in
-limestone, grows on their walls too (celestine_cluster). Their items are drawn and named where they are used
-(gen_silicon, gen_old_metals, gen_earths, gen_refinery, gen_hard_metals, gen_rare_earths). Emeralds, which spodumene's ore
-gave now and then, have vanilla's own ore.
+the real one is dug from, and a kind of body of its own in Formation.java. Their items are drawn and named where they are
+used (gen_silicon, gen_old_metals, gen_earths, gen_refinery, gen_hard_metals, gen_rare_earths). Emeralds, which spodumene's
+ore gave now and then, have vanilla's own ore.
+
+0.170.0 (Taran, 2026-12-31: "I didn't want to add ore that the player wouldn't care about ... Are you able to make the
+useless ores like a treasure hunt?"): the eight of the thirteen that a player has little use for (native bismuth,
+calaverite, wolframite, arsenopyrite, molybdenite, stibnite, barite and celestine) lie in no body of ore any more. Their ore
+blocks are still written here, and are found only round their crystal pockets (gen_pockets.py, pockets/PocketStructure.java).
 """
 import json
 import math
@@ -172,7 +176,7 @@ HOSTS = read_hosts()
 MINERALS = read_minerals()
 HIDDEN = read_hidden()
 OUTCROPS = read_outcrops()
-assert len(HOSTS) == 40 and len(MINERALS) == 42, (len(HOSTS), len(MINERALS))
+assert len(HOSTS) == 41 and len(MINERALS) == 42, (len(HOSTS), len(MINERALS))
 assert len(HIDDEN) == 2 and set(HIDDEN) <= set(MINERALS), HIDDEN
 assert len(OUTCROPS) == 31, OUTCROPS
 
@@ -189,7 +193,7 @@ def ore_blocks(mineral=None):
 ITEMS = ['bog_iron', 'hematite', 'magnetite', 'malachite', 'chalcopyrite', 'copper_matte', 'native_copper',
          'sphalerite', 'zinc_calcine', 'gold_quartz', 'ilmenite', 'pyrite', 'cassiterite', 'galena', 'litharge',
          'armalcolite', 'scheelite', 'powellite', 'willemite']
-OWN_ROCKS = ['bauxite_ore', 'rock_salt', 'kimberlite', 'pegmatite']
+OWN_ROCKS = ['bauxite_ore', 'rock_salt', 'kimberlite', 'pegmatite', 'vein_quartz']
 # how many looks each ore block and own rock has, one picked at random for each block
 VARIANTS = 4
 # rocks whose vanilla blockstate shows them mirrored on half their blocks
@@ -228,6 +232,8 @@ def host_faces(host, k=0):
         return {'all': pegmatite_texture(k)}
     if host == 'rock_salt':
         return {'all': rock_salt_texture(k)}
+    if host == 'vein_quartz':
+        return {'all': vein_quartz_texture(k)}
     if host in CREATE_TEX:
         path = CREATE_TEX[host]
         if path.endswith('_0'):
@@ -247,6 +253,9 @@ def host_faces(host, k=0):
 
 # each mineral's colours, darkest first
 PAL = {
+    # vein quartz's grain, darkest first, and its facets: the crack, a facet's foot, its face and its lit edge
+    'vein_quartz': [(208, 212, 219), (218, 221, 227), (226, 229, 234), (232, 235, 239)],
+    'vein_quartz_facets': [(188, 193, 205), (206, 211, 221), (239, 242, 246), (252, 253, 255)],
     'bog_iron': [(54, 29, 13), (88, 49, 21), (122, 71, 31), (154, 97, 45), (184, 126, 66)],
     'hematite_grey': [(34, 34, 40), (58, 58, 66), (88, 88, 100), (138, 138, 152)],
     'hematite_red': [(78, 22, 16), (112, 34, 24), (146, 50, 34), (176, 72, 50)],
@@ -1756,28 +1765,54 @@ def pegmatite_texture(k=0):
     return face.img
 
 
-# the blades of celestine's crystals, back to front: where each one's foot is, where its tip is, how wide it is, and how
-# much lighter or darker than the rest
-CELESTINE_BLADES = [((8.0, 2), 7.5, 3, 0), ((3.5, 5), 5.5, 2, -1), ((12.5, 4), 10.0, 2, -1), ((1.0, 10), 4.5, 2, 0),
-                    ((14.5, 9), 11.5, 2, 0), ((5.5, 7), 6.5, 3, 1), ((10.5, 8), 9.5, 2, 1), ((7.5, 10), 8.0, 2, 1)]
+# the flat breaks in vein quartz, as corners round their middle: long wedges and slabs, as it splits
+VEIN_QUARTZ_FACETS = [
+    ((-5, -2), (3, -4), (5, 0), (-2, 4)), ((-4, 1), (0, -4), (4, -2), (2, 3)), ((-3, -4), (4, -1), (1, 4), (-4, 2)),
+    ((-5, 1), (-1, -3), (5, -1), (1, 2)), ((-2, -4), (3, -2), (2, 3), (-3, 2)),
+]
 
 
-def celestine_cluster_texture():
-    """Celestine's crystals (0.169.0) as they stand on a geode's wall: a spray of flat blades from one foot, a clear pale
-    blue, each lit down its left edge and shaded down its right, the front ones lighter than those behind."""
-    img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
-    px, pal = img.load(), [(70, 96, 134)] + PAL['celestine']
-    for (tx, ty), bx, wide, tone in CELESTINE_BLADES:
-        for y in range(15, ty - 1, -1):
-            t = (15 - y) / (15 - ty)
-            left = round(bx + (tx - bx) * t - wide / 2 + 0.01)
-            # the tip narrows on its right, as a blade's end is cut aslant
-            here = wide if y > ty + wide - 1 else max(1, y - ty + 1)
-            for w in range(here):
-                i = 5 if y == ty else 4 if w == 0 else 2 if w == here - 1 and here > 1 else 3
-                i += tone * (y != ty) - (y > 13) - (tone < 0)
-                if 0 <= left + w < 16:
-                    px[left + w, y] = pal[max(0, min(5, i))] + (255,)
+def vein_quartz_texture(k=0):
+    """Vein quartz (0.170.0), the milky quartz a vein is filled with: cloudy white with a cool cast, broken into a few flat
+    facets, each a tone clearer than the rest, lit along its upper left and shaded along its lower right, and a hairline
+    crack or two. The facets run on over the block's sides."""
+    rng = random.Random(4306 + 101 * k)
+    img = recolour(own_rock('calcite', k), PAL['vein_quartz'])
+    px = img.load()
+    pal, taken = PAL['vein_quartz_facets'], set()
+
+    def inside(corners, x, y):
+        sign = 0
+        for (x0, y0), (x1, y1) in zip(corners, corners[1:] + corners[:1]):
+            cross = (x1 - x0) * (y - y0) - (y1 - y0) * (x - x0)
+            if cross:
+                if sign and (cross > 0) != (sign > 0):
+                    return False
+                sign = cross
+        return True
+
+    for corners in rng.sample(VEIN_QUARTZ_FACETS, 3):
+        flip = rng.choice((-1, 1))
+        corners = [(x * flip, y) for x, y in corners]
+        for _ in range(80):
+            cx, cy = rng.randint(0, 15), rng.randint(0, 15)
+            cells = {(cx + x, cy + y) for x in range(-6, 7) for y in range(-6, 7) if inside(corners, x, y)}
+            if not any(((x + dx) % 16, (y + dy) % 16) in taken for x, y in cells for dx in (-1, 0, 1) for dy in (-1, 0, 1)):
+                break
+        else:
+            continue
+        for x, y in cells:
+            lit = (x, y - 1) not in cells or (x - 1, y) not in cells
+            dim = (x, y + 1) not in cells or (x + 1, y) not in cells
+            px[x % 16, y % 16] = pal[3 if lit and not dim else 1 if dim and not lit else 2] + (255,)
+            taken.add((x % 16, y % 16))
+        # a hairline crack runs on from one corner of it
+        x, y = max(cells, key=lambda c: (c[0] + c[1], c[0]))
+        for n in range(rng.randint(2, 4)):
+            x, y = x + 1, y + rng.choice((0, 1))
+            if (x % 16, y % 16) in taken:
+                break
+            px[x % 16, y % 16] = pal[0] + (255,)
     return img
 
 
@@ -1872,10 +1907,10 @@ def textures():
                                    G.asset('textures', 'block', 'ore',
                                            variant(block_id(mineral, host), k, lean) + suffix + '.png'))
         for name, draw in (('bauxite_ore', bauxite_texture), ('rock_salt', rock_salt_texture),
-                           ('kimberlite', kimberlite_texture), ('pegmatite', pegmatite_texture)):
+                           ('kimberlite', kimberlite_texture), ('pegmatite', pegmatite_texture),
+                           ('vein_quartz', vein_quartz_texture)):
             G.save_png(draw(k), G.asset('textures', 'block', variant(name, k) + '.png'))
         G.save_png(lean_bauxite_texture(k), G.asset('textures', 'block', variant('bauxite_ore', k, True) + '.png'))
-    G.save_png(celestine_cluster_texture(), G.asset('textures', 'block', 'celestine_cluster.png'))
     for name in ITEMS:
         G.save_png(item_texture(name), G.asset('textures', 'item', name + '.png'))
 
@@ -1935,16 +1970,6 @@ def models():
         D.states(name, {'variants': {'lean=false': looks(False), 'lean=true': looks(True)} if name == 'bauxite_ore'
                         else {'': looks(False)}})
         D.item_model(name, {'parent': f'esoterra_core:block/{name}'})
-    # celestine's crystals, turned from the wall they stand on as vanilla turns amethyst's
-    D.model('celestine_cluster', {'parent': 'minecraft:block/cross', 'render_type': 'minecraft:cutout',
-                                  'textures': {'cross': 'esoterra_core:block/celestine_cluster'}})
-    turns = {'up': {}, 'down': {'x': 180}, 'north': {'x': 90}, 'south': {'x': 90, 'y': 180}, 'east': {'x': 90, 'y': 90},
-             'west': {'x': 90, 'y': 270}}
-    D.states('celestine_cluster', {'variants': {
-        f'facing={facing}': dict({'model': 'esoterra_core:block/celestine_cluster'}, **turn)
-        for facing, turn in turns.items()}})
-    D.item_model('celestine_cluster', {'parent': 'minecraft:item/generated',
-                                       'textures': {'layer0': 'esoterra_core:block/celestine_cluster'}})
     for name in ITEMS:
         D.item_model(name, {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'esoterra_core:item/{name}'}})
 
@@ -1971,12 +1996,11 @@ def loot():
         for host in hosts:
             name = block_id(mineral, host)
             G.write_json(G.data('esoterra_core', 'loot_tables', 'blocks', name + '.json'), ore_loot(name, drop, low, high))
-    for name, drop, low, high in (('bauxite_ore', 'bauxite', 1, 2), ('rock_salt', 'salt', 2, 4),
-                                  ('celestine_cluster', 'celestine', 1, 2)):
+    for name, drop, low, high in (('bauxite_ore', 'bauxite', 1, 2), ('rock_salt', 'salt', 2, 4)):
         G.write_json(G.data('esoterra_core', 'loot_tables', 'blocks', name + '.json'),
                      ore_loot(name, f'esoterra_core:{drop}', low, high))
-    G.write_json(G.data('esoterra_core', 'loot_tables', 'blocks', 'kimberlite.json'), G.loot_self('kimberlite'))
-    G.write_json(G.data('esoterra_core', 'loot_tables', 'blocks', 'pegmatite.json'), G.loot_self('pegmatite'))
+    for name in ('kimberlite', 'pegmatite', 'vein_quartz'):
+        G.write_json(G.data('esoterra_core', 'loot_tables', 'blocks', name + '.json'), G.loot_self(name))
 
 
 # the metal each mineral is an ore of, for forge:ores/<metal>
@@ -2025,7 +2049,7 @@ def tags():
         if METAL[mineral] in ('iron', 'copper', 'gold'):
             D.add_tag('minecraft', 'blocks', f'{METAL[mineral]}_ores', m(names))
     D.add_tag('minecraft', 'blocks', 'mineable/pickaxe', m(hard + ['bauxite_ore', 'rock_salt', 'kimberlite',
-                                                                   'pegmatite', 'celestine_cluster']))
+                                                                   'pegmatite', 'vein_quartz']))
     # kimberlite and pegmatite are the overworld's rock as stone and deepslate are: moss, sculk and dripstone grow
     # over them
     D.add_tag('minecraft', 'blocks', 'base_stone_overworld', m(['kimberlite', 'pegmatite']))
@@ -2129,6 +2153,10 @@ def recipes():
     G.recipe('crushing/kimberlite', {
         'type': 'create:crushing', 'ingredients': [G.item('esoterra_core:kimberlite')], 'processingTime': 250,
         'results': [G.item('minecraft:gravel'), {'item': 'minecraft:diamond', 'chance': 0.02}]})
+    # vein quartz (0.170.0) is quartz, too milky and cracked for more than a piece of it to be worth having
+    G.recipe('crushing/vein_quartz', {
+        'type': 'create:crushing', 'ingredients': [G.item('esoterra_core:vein_quartz')], 'processingTime': 200,
+        'results': [G.item('minecraft:quartz'), {'item': 'minecraft:quartz', 'chance': 0.25}]})
     G.recipe('crushing/rock_salt', {
         'type': 'create:crushing', 'ingredients': [G.item('esoterra_core:rock_salt')], 'processingTime': 200,
         'results': [G.item('esoterra_core:salt', 4), {'item': 'esoterra_core:salt', 'count': 2, 'chance': 0.5}]})
@@ -2259,20 +2287,11 @@ BODY_BIOMES = {
     'willemite': ['#minecraft:is_mountain', '#minecraft:is_hill', 'minecraft:meadow', 'minecraft:cherry_grove',
                   {'id': '#forge:is_mountain', 'required': False}, {'id': '#forge:is_peak', 'required': False},
                   {'id': '#forge:is_slope', 'required': False}],
-    # (0.169.0) barite's red beds under dry country and the plains, as Oklahoma's
-    'barite': ['#minecraft:is_badlands', 'minecraft:desert', '#minecraft:is_savanna', 'minecraft:plains',
-               'minecraft:sunflower_plains', {'id': '#forge:is_desert', 'required': False},
-               {'id': '#forge:is_plains', 'required': False}],
-    # heavy sand under beaches, every column of it
+    # (0.169.0) heavy sand under beaches, every column of it
     'heavy_sand': ['#minecraft:is_beach'],
 }
-# (0.169.0) and those that lie where another does: bismuth's and tungsten's veins round tin's granite, molybdenum's
-# stocks under the hills copper's are under, arsenic's lodes and calaverite's old volcanoes under gold's, and borax in
-# the dry lakes of the lands over the salt
-for _like, _names in {'tin': ('native_bismuth', 'wolframite'), 'porphyry': ('molybdenite', 'arsenopyrite'),
-                      'gold': ('calaverite',), 'rock_salt': ('borax',)}.items():
-    for _name in _names:
-        BODY_BIOMES[_name] = BODY_BIOMES[_like]
+# (0.169.0) borax in the dry lakes of the lands over the salt
+BODY_BIOMES['borax'] = BODY_BIOMES['rock_salt']
 
 # vanilla's iron, copper and gold ores in the overworld, and Create's zinc: the real minerals replace them (Taran's card)
 REPLACED = ['minecraft:ore_iron_upper', 'minecraft:ore_iron_middle', 'minecraft:ore_iron_small',
@@ -2399,10 +2418,10 @@ def lang():
         'block.esoterra_core.rock_salt.tooltip.summary': (
             'Halite in thick beds, left by seas that dried up long ago, deep under _deserts_ and _badlands_. It '
             'breaks into _salt_, and red _sylvite_ runs through the top of it.'),
-        'block.esoterra_core.celestine_cluster': 'Celestine Crystals',
-        'block.esoterra_core.celestine_cluster.tooltip.summary': (
-            "Pale blue blades off the wall of a _geode_, a hollow in _limestone_ closed off from everything. The biggest one "
-            'known is a cave under a winery in Ohio, dug for the _strontium_ that turns _fireworks_ red.'),
+        'block.esoterra_core.vein_quartz': 'Vein Quartz',
+        'block.esoterra_core.vein_quartz.tooltip.summary': (
+            'What hot water leaves in a crack as it cools. A _thread_ of it runs down to nearly every _crystal pocket_, so a '
+            'white streak in the rock is worth following. _Crushed_, it gives a little _quartz_.'),
         'item.esoterra_core.bauxite.tooltip.summary': (
             "Aluminium's ore, mined from _bauxite_ just under the ground of _jungles_ and _savannas_."),
         'block.esoterra_core.crimsite_nether_quartz_ore.tooltip.summary': (

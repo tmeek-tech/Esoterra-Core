@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "esoterra_core:block/vein_quartz_2"
+  }
+}

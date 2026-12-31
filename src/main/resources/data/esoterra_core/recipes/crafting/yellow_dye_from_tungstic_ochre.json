@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "esoterra_core:tungstic_ochre"
+    }
+  ],
+  "result": {
+    "item": "minecraft:yellow_dye"
+  }
+}

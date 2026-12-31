@@ -1,0 +1,23 @@
+{
+  "parent": "esoterra_core:pockets/root",
+  "display": {
+    "icon": {
+      "item": "esoterra_core:arsenopyrite_showpiece"
+    },
+    "title": {
+      "translate": "advancements.esoterra_core.pockets.arsenopyrite.title"
+    },
+    "description": {
+      "translate": "advancements.esoterra_core.pockets.arsenopyrite.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "found": {
+      "trigger": "esoterra_core:found_pocket",
+      "conditions": {
+        "mineral": "arsenopyrite"
+      }
+    }
+  }
+}

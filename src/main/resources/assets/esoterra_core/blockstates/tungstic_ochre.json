@@ -1,0 +1,350 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "north": "true"
+      },
+      "apply": [
+        {
+          "model": "esoterra_core:block/tungstic_ochre",
+          "uvlock": true
+        },
+        {
+          "model": "esoterra_core:block/tungstic_ochre_1",
+          "uvlock": true
+        },
+        {
+          "model": "esoterra_core:block/tungstic_ochre_2",
+          "uvlock": true
+        },
+        {
+          "model": "esoterra_core:block/tungstic_ochre_3",
+          "uvlock": true
+        }
+      ]
+    },
+    {
+      "when": {
+        "north": "false",
+        "east": "false",
+        "south": "false",
+        "west": "false",
+        "up": "false",
+        "down": "false"
+      },
+      "apply": [
+        {
+          "model": "esoterra_core:block/tungstic_ochre",
+          "uvlock": true
+        },
+        {
+          "model": "esoterra_core:block/tungstic_ochre_1",
+          "uvlock": true
+        },
+        {
+          "model": "esoterra_core:block/tungstic_ochre_2",
+          "uvlock": true
+        },
+        {
+          "model": "esoterra_core:block/tungstic_ochre_3",
+          "uvlock": true
+        }
+      ]
+    },
+    {
+      "when": {
+        "east": "true"
+      },
+      "apply": [
+        {
+          "model": "esoterra_core:block/tungstic_ochre",
+          "y": 90,
+          "uvlock": true
+        },
+        {
+          "model": "esoterra_core:block/tungstic_ochre_1",
+          "y": 90,
+          "uvlock": true
+        },
+        {
+          "model": "esoterra_core:block/tungstic_ochre_2",
+          "y": 90,
+          "uvlock": true
+        },
+        {
+          "model": "esoterra_core:block/tungstic_ochre_3",
+          "y": 90,
+          "uvlock": true
+        }
+      ]
+    },
+    {
+      "when": {
+        "north": "false",
+        "east": "false",
+        "south": "false",
+        "west": "false",
+        "up": "false",
+        "down": "false"
+      },
+      "apply": [
+        {
+          "model": "esoterra_core:block/tungstic_ochre",
+          "y": 90,
+          "uvlock": true
+        },
+        {
+          "model": "esoterra_core:block/tungstic_ochre_1",
+          "y": 90,
+          "uvlock": true
+        },
+        {
+          "model": "esoterra_core:block/tungstic_ochre_2",
+          "y": 90,
+          "uvlock": true
+        },
+        {
+          "model": "esoterra_core:block/tungstic_ochre_3",
+          "y": 90,
+          "uvlock": true
+        }
+      ]
+    },
+    {
+      "when": {
+        "south": "true"
+      },
+      "apply": [
+        {
+          "model": "esoterra_core:block/tungstic_ochre",
+          "y": 180,
+          "uvlock": true
+        },
+        {
+          "model": "esoterra_core:block/tungstic_ochre_1",
+          "y": 180,
+          "uvlock": true
+        },
+        {
+          "model": "esoterra_core:block/tungstic_ochre_2",
+          "y": 180,
+          "uvlock": true
+        },
+        {
+          "model": "esoterra_core:block/tungstic_ochre_3",
+          "y": 180,
+          "uvlock": true
+        }
+      ]
+    },
+    {
+      "when": {
+        "north": "false",
+        "east": "false",
+        "south": "false",
+        "west": "false",
+        "up": "false",
+        "down": "false"
+      },
+      "apply": [
+        {
+          "model": "esoterra_core:block/tungstic_ochre",
+          "y": 180,
+          "uvlock": true
+        },
+        {
+          "model": "esoterra_core:block/tungstic_ochre_1",
+          "y": 180,
+          "uvlock": true
+        },
+        {
+          "model": "esoterra_core:block/tungstic_ochre_2",
+          "y": 180,
+          "uvlock": true
+        },
+        {
+          "model": "esoterra_core:block/tungstic_ochre_3",
+          "y": 180,
+          "uvlock": true
+        }
+      ]
+    },
+    {
+      "when": {
+        "west": "true"
+      },
+      "apply": [
+        {
+          "model": "esoterra_core:block/tungstic_ochre",
+          "y": 270,
+          "uvlock": true
+        },
+        {
+          "model": "esoterra_core:block/tungstic_ochre_1",
+          "y": 270,
+          "uvlock": true
+        },
+        {
+          "model": "esoterra_core:block/tungstic_ochre_2",
+          "y": 270,
+          "uvlock": true
+        },
+        {
+          "model": "esoterra_core:block/tungstic_ochre_3",
+          "y": 270,
+          "uvlock": true
+        }
+      ]
+    },
+    {
+      "when": {
+        "north": "false",
+        "east": "false",
+        "south": "false",
+        "west": "false",
+        "up": "false",
+        "down": "false"
+      },
+      "apply": [
+        {
+          "model": "esoterra_core:block/tungstic_ochre",
+          "y": 270,
+          "uvlock": true
+        },
+        {
+          "model": "esoterra_core:block/tungstic_ochre_1",
+          "y": 270,
+          "uvlock": true
+        },
+        {
+          "model": "esoterra_core:block/tungstic_ochre_2",
+          "y": 270,
+          "uvlock": true
+        },
+        {
+          "model": "esoterra_core:block/tungstic_ochre_3",
+          "y": 270,
+          "uvlock": true
+        }
+      ]
+    },
+    {
+      "when": {
+        "up": "true"
+      },
+      "apply": [
+        {
+          "model": "esoterra_core:block/tungstic_ochre",
+          "x": 270,
+          "uvlock": true
+        },
+        {
+          "model": "esoterra_core:block/tungstic_ochre_1",
+          "x": 270,
+          "uvlock": true
+        },
+        {
+          "model": "esoterra_core:block/tungstic_ochre_2",
+          "x": 270,
+          "uvlock": true
+        },
+        {
+          "model": "esoterra_core:block/tungstic_ochre_3",
+          "x": 270,
+          "uvlock": true
+        }
+      ]
+    },
+    {
+      "when": {
+        "north": "false",
+        "east": "false",
+        "south": "false",
+        "west": "false",
+        "up": "false",
+        "down": "false"
+      },
+      "apply": [
+        {
+          "model": "esoterra_core:block/tungstic_ochre",
+          "x": 270,
+          "uvlock": true
+        },
+        {
+          "model": "esoterra_core:block/tungstic_ochre_1",
+          "x": 270,
+          "uvlock": true
+        },
+        {
+          "model": "esoterra_core:block/tungstic_ochre_2",
+          "x": 270,
+          "uvlock": true
+        },
+        {
+          "model": "esoterra_core:block/tungstic_ochre_3",
+          "x": 270,
+          "uvlock": true
+        }
+      ]
+    },
+    {
+      "when": {
+        "down": "true"
+      },
+      "apply": [
+        {
+          "model": "esoterra_core:block/tungstic_ochre",
+          "x": 90,
+          "uvlock": true
+        },
+        {
+          "model": "esoterra_core:block/tungstic_ochre_1",
+          "x": 90,
+          "uvlock": true
+        },
+        {
+          "model": "esoterra_core:block/tungstic_ochre_2",
+          "x": 90,
+          "uvlock": true
+        },
+        {
+          "model": "esoterra_core:block/tungstic_ochre_3",
+          "x": 90,
+          "uvlock": true
+        }
+      ]
+    },
+    {
+      "when": {
+        "north": "false",
+        "east": "false",
+        "south": "false",
+        "west": "false",
+        "up": "false",
+        "down": "false"
+      },
+      "apply": [
+        {
+          "model": "esoterra_core:block/tungstic_ochre",
+          "x": 90,
+          "uvlock": true
+        },
+        {
+          "model": "esoterra_core:block/tungstic_ochre_1",
+          "x": 90,
+          "uvlock": true
+        },
+        {
+          "model": "esoterra_core:block/tungstic_ochre_2",
+          "x": 90,
+          "uvlock": true
+        },
+        {
+          "model": "esoterra_core:block/tungstic_ochre_3",
+          "x": 90,
+          "uvlock": true
+        }
+      ]
+    }
+  ]
+}

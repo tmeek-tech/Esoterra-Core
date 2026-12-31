@@ -1,0 +1,46 @@
+{
+  "structures": [
+    {
+      "structure": "esoterra_core:native_bismuth_pocket",
+      "weight": 1
+    },
+    {
+      "structure": "esoterra_core:calaverite_pocket",
+      "weight": 1
+    },
+    {
+      "structure": "esoterra_core:wolframite_pocket",
+      "weight": 1
+    },
+    {
+      "structure": "esoterra_core:arsenopyrite_pocket",
+      "weight": 1
+    },
+    {
+      "structure": "esoterra_core:molybdenite_pocket",
+      "weight": 1
+    },
+    {
+      "structure": "esoterra_core:stibnite_pocket",
+      "weight": 1
+    },
+    {
+      "structure": "esoterra_core:barite_pocket",
+      "weight": 1
+    },
+    {
+      "structure": "esoterra_core:celestine_pocket",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 16,
+    "separation": 7,
+    "salt": 1700170,
+    "exclusion_zone": {
+      "other_set": "minecraft:villages",
+      "chunk_count": 6
+    }
+  }
+}

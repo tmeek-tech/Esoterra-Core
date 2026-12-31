@@ -13,15 +13,16 @@
 			dependencies: [
 				"5AF40633E36AE46C"
 				"281D3C0BF60C95A1"
+				"1D8FFB77E7F031C5"
 			]
 			description: [
-				"Molybdenite, soft and grey, runs in veinlets through stocks of granite, most of them under mountains and hills. Fire it &6Hot&r and the oxide stays behind, while fumes carrying its rhenium go into the Furnace's tank: pipe them off and keep them."
+				"Molybdenite grows in books of soft grey leaves, in crystal pockets in the granite under mountains, hills and snowy plains. Fire it &6Hot&r and the oxide stays behind, while fumes carrying its rhenium go into the Furnace's tank: pipe them off and keep them."
 				""
 				"Lay the oxide in a &bBlazing&r Steel Furnace's chamber and run hydrogen through for molybdenum powder. It melts at 2,623 °C, past any fire here, so the powder never gets cast."
 			]
 			id: "0C2DEC22B11C4275"
 			rewards: [ ]
-			subtitle: "Grey flakes in granite"
+			subtitle: "Grey leaves in granite"
 			tasks: [
 				{
 					id: "358380CC5B19E5B3"
@@ -90,7 +91,7 @@
 				"235B86F05A44489C"
 			]
 			description: [
-				"Black blades of wolframite stand across flat veins of quartz, under the hills, mountains and taiga that hold tin. Fuse it with soda ash in a heated basin, stir that with hydrochloric acid for yellow tungsten oxide, and hydrogen in a &bBlazing&r Steel Furnace leaves the powder."
+				"Black blades of wolframite stand among points of quartz in crystal pockets, under hills, mountains, taiga and birch forests. Fuse it with soda ash in a heated basin, stir that with hydrochloric acid for yellow tungsten oxide, and hydrogen in a &bBlazing&r Steel Furnace leaves the powder."
 				""
 				"Tungsten melts at 3,422 °C, hotter than any other metal, so its bars come out of the Sintering Clamp too, at 2 kW. Lamp filaments began just so, around 1910: powder pressed into bars, sintered by a current through them, then drawn into wire."
 			]

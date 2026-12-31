@@ -3,6 +3,7 @@ package com.mcremix.registry;
 import static com.mcremix.McRemix.REGISTRATE;
 
 import com.mcremix.McRemix;
+import com.mcremix.pockets.PocketKind;
 import com.mcremix.thermite.ThermiteCrucibleBlock;
 import com.mcremix.thermite.ThermiteCrucibleBlockEntity;
 import com.tterrag.registrate.util.entry.BlockEntityEntry;
@@ -34,7 +35,7 @@ import net.minecraftforge.registries.RegistryObject;
  * the leach residue gives germanium chloride to a still and indium to aluminium.</li>
  * <li><b>Selenium</b> and <b>thallium</b> come out of the sludge sulfuric acid vats settle out: fired, it gives off
  * selenium dioxide, which sulfur dioxide brings down red, and leaves the thallium behind.</li>
- * <li><b>Tellurium</b> comes out of calaverite, a gold telluride in old volcanoes' throats, fused with soda ash.</li>
+ * <li><b>Tellurium</b> comes out of calaverite, a gold telluride out of crystal pockets, fused with soda ash.</li>
  * </ul>
  * Models, textures, recipes, tags and text come from tools/gen_refinery.py and tools/art_refinery.py.
  */
@@ -103,8 +104,8 @@ public class ModRefinery {
 
 	// ------------------------------------------------------------------------------------------------ tellurium
 
-	/** Gold telluride, brassy blades through tuff: the only common mineral of gold that isn't gold itself. */
-	public static final ItemEntry<Item> CALAVERITE = item("calaverite");
+	/** Gold telluride, brassy blades out of crystal pockets in tuff: the only common mineral of gold that isn't gold itself. */
+	public static final ItemEntry<Item> CALAVERITE = ModPockets.mineral(PocketKind.CALAVERITE);
 	/** Calaverite fused with soda ash and charcoal: a dark frit whose tellurium water leaches, leaving its gold. */
 	public static final ItemEntry<Item> TELLURIDE_FRIT = item("telluride_frit");
 	/** Tellurium: silver-white and brittle, a metal that shatters like a crystal. */

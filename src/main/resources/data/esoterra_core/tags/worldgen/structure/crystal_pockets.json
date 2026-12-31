@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "esoterra_core:native_bismuth_pocket",
+    "esoterra_core:calaverite_pocket",
+    "esoterra_core:wolframite_pocket",
+    "esoterra_core:arsenopyrite_pocket",
+    "esoterra_core:molybdenite_pocket",
+    "esoterra_core:stibnite_pocket",
+    "esoterra_core:barite_pocket",
+    "esoterra_core:celestine_pocket",
+    "esoterra_core:calaverite_pocket_deep"
+  ]
+}

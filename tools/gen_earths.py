@@ -11,10 +11,10 @@ oxygen until Humphry Davy put a current through them in 1807 and 1808.
               from 1941
   calcium     limestone, calcite or chalk dissolved in hydrochloric acid gives calcium chloride (and carbon dioxide),
               melted and split the same way
-  barium      barite, heavy cream blades in roses through beds of red sandstone (gen_ores), fired Searing into barium sulfide
+  barium      barite, heavy cream blades in roses out of crystal pockets (gen_pockets), fired Searing into barium sulfide
               (the fire's carbon takes its oxygen), which hydrochloric acid turns into barium chloride, giving off
               hydrogen sulfide; melted and split
-  strontium   celestine, pale blue blades lining geodes in limestone, the same way as barite (not by its carbonate as
+  strontium   celestine, pale blue blades out of crystal pockets, the same way as barite (not by its carbonate as
               the design had it: one route for both spars)
   potassium   sylvite, red salt in the top of the rock salt beds, lies in a Steel Furnace at Searing while molten sodium
               runs over it: the sodium takes its chlorine as molten salt, and the potassium boils off as vapour, which a
@@ -390,12 +390,13 @@ def lang():
             'go of. Lay it in a _Steel Furnace_ at _Searing_ and run _molten sodium_ over it.'),
         'item.esoterra_core.barite': 'Barite',
         'item.esoterra_core.barite.tooltip.summary': (
-            'Heavy cream blades grown into roses in beds of _red sandstone_, a few blocks under _deserts_, _badlands_, '
-            "_savannas_ and _plains_. _Fired Searing_, the fire's carbon takes its oxygen and leaves _barium sulfide_."),
+            'Heavy cream blades grown into roses, from _crystal pockets_ under _deserts_, _badlands_, _savannas_ and '
+            "_plains_: follow loose ones _uphill_. _Fired Searing_, the fire's carbon takes its oxygen and leaves _barium "
+            'sulfide_.'),
         'item.esoterra_core.celestine': 'Celestine',
         'item.esoterra_core.celestine.tooltip.summary': (
-            'Pale blue blades on the walls of _geodes_: low hollows sealed in _limestone_, under any land. _Fired '
-            'Searing_, it leaves _strontium sulfide_.'),
+            'Pale blue blades from _crystal pockets_ under _plains_, _forests_, _deserts_ and _swamps_: follow loose ones '
+            '_uphill_. _Fired Searing_, it leaves _strontium sulfide_.'),
         # magnesium
         'item.esoterra_core.magnesium_hydroxide': 'Magnesium Hydroxide',
         'item.esoterra_core.magnesium_hydroxide.tooltip.summary': (

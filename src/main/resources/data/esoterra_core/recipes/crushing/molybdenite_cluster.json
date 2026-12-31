@@ -1,0 +1,18 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "esoterra_core:molybdenite_cluster"
+    }
+  ],
+  "processingTime": 150,
+  "results": [
+    {
+      "item": "esoterra_core:molybdenite"
+    },
+    {
+      "item": "esoterra_core:molybdenite",
+      "chance": 0.75
+    }
+  ]
+}

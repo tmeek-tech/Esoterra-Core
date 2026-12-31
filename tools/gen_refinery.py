@@ -24,7 +24,7 @@ away, and thermite, which frees vanadium from its oxide.
   selenium   a sulfuric acid vat settles out acid sludge now and then (card 37); fired Hot, the sludge gives off
   thallium   selenium dioxide, which sulfur dioxide and water in a vat bring down as red selenium (warmed, it turns
              grey), and leaves a calcine out of which zinc dust and sulfuric acid bring down thallium
-  tellurium  calaverite, a gold telluride, in old volcanoes' throats; fused with soda ash and charcoal, its tellurium
+  tellurium  calaverite, a gold telluride, out of crystal pockets (gen_pockets); fused with soda ash and charcoal, its tellurium
              goes into a frit that water leaches, leaving its gold behind, and air blown through the liquor brings the
              tellurium down
 
@@ -507,8 +507,8 @@ def lang():
         # tellurium
         'item.esoterra_core.calaverite': 'Calaverite',
         'item.esoterra_core.calaverite.tooltip.summary': (
-            "Brassy blades of _gold telluride_ in the _tuff_ of old volcanoes' throats, through the _Wasteland_ (under "
-            '_mountains_, _hills_ and _badlands_ without it). The miners of Kalgoorlie took it for fool\'s gold and '
+            "Brassy blades of _gold telluride_ from _crystal pockets_ in the _tuff_ of old volcanoes, down in the _Wasteland_ "
+            '(under _mountains_, _hills_ and _badlands_ without it). The miners of Kalgoorlie took it for fool\'s gold and '
             'filled potholes with it. Fuse it with _soda ash_ and _charcoal_ in a heated basin.'),
         'item.esoterra_core.telluride_frit': 'Telluride Frit',
         'item.esoterra_core.telluride_frit.tooltip.summary': (
