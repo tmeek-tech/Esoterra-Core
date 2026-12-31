@@ -103,69 +103,117 @@ texture('block/crystal/tarnish', tarnish, wrap=False)
 
 # ================================================================================================ ochres
 
-# What the ores in a pocket's outcrop and thread rust to: a film of powder over the rock, thick in its hollows (H h),
-# thin and broken at its edges (d), the bare rock ('.') between. Two drawings, each also turned over its diagonal.
-OCHRE_A = rows_of('''
-    mm..........dmmm
-    hmm...dd.....mhh
-    hhmd.mmmd...dmhh
-    hhhmmmhhm....mmh
-    mhhhhhhhmmd...dm
-    .mmhhHHhhhmm....
-    ..dmhhHhhhmd..mm
-    ...mmhhhmm...mmh
-    .dmm.mmmd...mmhh
-    mmhmm.......dmhm
-    hhhhmd...dd..mmd
-    mhHHhmmmmmm.....
-    dmhhhhhhhhhmd...
-    .mmmhhhHhhmm..dm
-    ...d.mmhhmd...mm
-    m......dmd....mm
-''')
-OCHRE_B = rows_of('''
-    .dmmhhmd.....dmm
-    ..mmhhhmmd....dd
-    ...dmhHhhmm.....
-    dd...mhHHhhmmd..
-    mmm..dmhhhhhhmm.
-    hhmd..mmhhmmhhmd
-    hhhmm..dmmd.mmhm
-    mhhhmd...d...dmm
-    dmmhhmm.........
-    ..dmhhhm...dmmd.
-    ...mmhhhmmmmhhmm
-    .....mhHhhhhHhhm
-    .dm..dmmhhhhhmm.
-    dmmm...dmmhmmd..
-    mhhm.....dmm....
-    mmhmd....mm....d
-''')
+# What the ores in a pocket's outcrop and thread rust to: a film of powder over the rock, thickest where it gathers (H, h),
+# worn thin (m) and thinner still at its ragged edges, where the rock shows through it (d), and the bare rock ('.') between.
+# Three drawings for any face, then two that the rain has run down the rock, for upright ones alone.
+OCHRE_LOOKS = [rows_of(rows) for rows in ('''
+    ..hhmhhm.....dd.
+    ..mhhhmd........
+    ...mhm..........
+    dddd..........dd
+    mmmd.........dmm
+    hhmd........mhmh
+    hhmm.......mhhmh
+    mmmmd......mhhhm
+    mhhhmd......mmmm
+    Hhmmmdd.......dh
+    Hhmdmddd.......h
+    Hhmdd.........mh
+    Hhddm........dmh
+    Hhddd........dmh
+    mmddm........dmm
+    ..mmmmmd.....dd.
+''', '''
+    mhHhmddddmmhHHHh
+    mhhhmddddmhhHhhh
+    mmd...ddmhHhhddm
+    md...mmhhhhm...d
+    d...mhhhhmd.....
+    ....mhhhhd......
+    ....dhHhhd......
+    ....mhhhmd......
+    ....dmmdddddd...
+    ........dhhmd.d.
+    dd......dhHhddmd
+    dd......mhHhddmd
+    ........mhHhmdd.
+    ..d.....hHHhhmmd
+    .ddd....hhHhhhhm
+    mmhhm..dmmhhHHHh
+''', '''
+    Hhhd.....mhhHHHH
+    Hhmm.....mhhhhhh
+    hhmmd....mmmd.dm
+    mmmmm....mm....d
+    .dmhhm..ddd.....
+    ....dmmd........
+    d....mhm....dddd
+    md...mhm....dddd
+    md..dmmd......dm
+    mmdddmdd.......d
+    mmmmmmdddd.....d
+    hmddmmddddd....m
+    hm..dd..dmmmdddm
+    hhd.....dmhmmmmh
+    Hhh......mhhhhhH
+    HHhd.....mhhHHHH
+''', '''
+    .......dmmmhhm..
+    .......dmmmhhm..
+    .dmd....mmdhhm..
+    mmmmd...dmdmhmmm
+    md.dd...dd.dmmmm
+    m.......d..ddd.d
+    d.....mmd...d...
+    d.....dmdddddd.d
+    hd.....ddmhmdddm
+    hm......dhHh...m
+    mmd......hHm...d
+    mmd......hHhmd.d
+    mmd......mhHHhdd
+    dd.......hhHHhmd
+    ........dhhHHh..
+    ........mmmhhm..
+''', '''
+    mhmddmhm.......d
+    hhmddmmm......mh
+    Hhhhhmdd......hh
+    HHHHHhmm......dh
+    hhhHHHhm.......m
+    .dmhhhmd........
+    ..dhhmd.........
+    ..dhHhd.........
+    ..dhHhmm........
+    ..dhHHhh........
+    dddhHHhm.......d
+    hmdhHHHhd....ddm
+    Hhdmhhhhm....ddh
+    Hh..mhhhm...dmmh
+    Hh...mhhd...mhhH
+    hhd..mhm.....dmh
+''')]
+# each one's colour, and the rock it stains, by its usual tone
+QUARTZ, TUFF = '#E2E5EA', '#6C6D66'
 OCHRES = {
-    # a pale straw powder, once stibnite
-    'antimony_ochre': {'H': '#F4EBC8', 'h': '#E9DCAC', 'm': '#D9C88F', 'd': '#BDA973'},
-    # native bismuth's, greenish yellow
-    'bismuth_ochre': {'H': '#E6E89C', 'h': '#D6D87C', 'm': '#C0C264', 'd': '#A0A250'},
-    # wolframite's: the brightest yellow of them
-    'tungstic_ochre': {'H': '#FCE670', 'h': '#F4D34C', 'm': '#E2BA38', 'd': '#C09A30'},
-    # molybdenite's, canary
-    'molybdic_ochre': {'H': '#FAF4A0', 'h': '#EFE778', 'm': '#DCD160', 'd': '#BCB050'},
-    # arsenopyrite's scorodite, a grey sea green
-    'scorodite': {'H': '#C8E2CE', 'h': '#AED0B8', 'm': '#94B9A2', 'd': '#789C88'},
-    # calaverite's: gold gone to a dull brown sponge as its tellurium washed out
-    'mustard_gold': {'H': '#E0B858', 'h': '#C99C42', 'm': '#AE8236', 'd': '#8C6830'},
+    'antimony_ochre': ('#DCCA8C', QUARTZ),  # a pale straw powder, once stibnite
+    'bismuth_ochre': ('#C3C878', QUARTZ),  # native bismuth's, greenish yellow
+    'tungstic_ochre': ('#E0BE4E', QUARTZ),  # wolframite's: the brightest yellow of them
+    'molybdic_ochre': ('#DDD67A', QUARTZ),  # molybdenite's, canary
+    'scorodite': ('#9CC4AC', QUARTZ),  # arsenopyrite's, a grey sea green
+    'mustard_gold': ('#C08F38', TUFF),  # calaverite's: gold gone to a dull brown sponge as its tellurium washed out
 }
 
 
-def turned(rows):
-    """A drawing turned over its diagonal from the top left to the bottom right."""
-    return [''.join(row[i] for row in rows) for i in range(16)]
+def film(colour, rock):
+    """A stain's palette: itself where it is thick, darker where it gathers, and more and more of the rock as it thins."""
+    colour, rock = H.colour(colour)[:3], H.colour(rock)[:3]
+    over = lambda share: tuple(round(r + (c - r) * share) for c, r in zip(colour, rock))
+    return {'H': tuple(round(c * .88) for c in colour), 'h': colour, 'm': over(.72), 'd': over(.42)}
 
 
-OCHRE_LOOKS = [OCHRE_A, OCHRE_B, turned(OCHRE_A), turned(OCHRE_B)]
-for _name, _palette in OCHRES.items():
+for _name, (_colour, _rock) in OCHRES.items():
     for _k, _rows in enumerate(OCHRE_LOOKS):
-        texture(f'block/{_name}' + (f'_{_k}' if _k else ''), lambda r=_rows, p=_palette: H.draw(r, p))
+        texture(f'block/{_name}' + (f'_{_k}' if _k else ''), lambda r=_rows, p=film(_colour, _rock): H.draw(r, p))
 
 
 # ================================================================================================ the glint

@@ -47,7 +47,7 @@ public final class PocketFinds {
 
 	/** The glints still to come, of the pockets opened a moment ago. */
 	private static final List<Wave> WAVES = new ArrayList<>();
-	private static long rang;
+	private static long rang = -REST;
 
 	private PocketFinds() {}
 
@@ -88,7 +88,7 @@ public final class PocketFinds {
 	@SubscribeEvent
 	public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
 		if (event.phase == TickEvent.Phase.END && event.player instanceof ServerPlayer player && player.tickCount % LOOK == 0
-			&& !(player instanceof FakePlayer))
+			&& !player.isSpectator() && !(player instanceof FakePlayer))
 			look(player);
 	}
 
@@ -145,7 +145,12 @@ public final class PocketFinds {
 	@SubscribeEvent
 	public static void onServerStopped(ServerStoppedEvent event) {
 		WAVES.clear();
-		rang = 0;
+		rest();
+	}
+
+	/** Lets the next blow ring, however soon after the last. */
+	static void rest() {
+		rang = -REST;
 	}
 
 	/** The pockets a block may be near: those whose pieces' boxes, the caves about them and all, hold it. */

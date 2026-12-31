@@ -1,26 +1,24 @@
 package com.mcremix.ores;
 
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 
 import com.mcremix.McRemix;
 import com.mcremix.gametest.GT;
 import com.mcremix.ores.Formation.Mode;
 import com.mcremix.ores.Formation.Spec;
-import com.mcremix.registry.ModEarths;
+import com.mcremix.pockets.PocketKind;
 import com.mcremix.registry.ModItems;
 import com.mcremix.registry.ModOres;
+import com.mcremix.registry.ModPockets;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.AllRecipeTypes;
 import com.simibubi.create.content.processing.recipe.ProcessingOutput;
 import com.simibubi.create.content.processing.recipe.ProcessingRecipe;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
@@ -40,7 +38,6 @@ import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
-import net.minecraft.world.level.block.AmethystClusterBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -63,8 +60,9 @@ import net.minecraftforge.registries.ForgeRegistries;
  * An ore gives its own mineral and nothing else, and what used to come out beside it has a source of its own (0.169.0;
  * Taran, 2026-12-31: "Can you make sphalerite the only mineral that comes out of sphalerite ore? Give the secondary
  * minerals their own ores", and "I should say give them sources"): what each ore drops and crushes into, a deposit in the
- * ground for every mineral that was the odd extra in another's, with Esoterra: Depths' layers and without, and the shapes
- * the new ones have: celestine's hollows, the red seam high in the salt, and no ore in what somebody built.
+ * ground for every mineral that was the odd extra in another's and that a player wants a mine of, with Esoterra: Depths'
+ * layers and without, the red seam high in the salt, and no ore in what somebody built. The eight that a player has little
+ * use for are in no deposit (0.170.0): {@link com.mcremix.pockets.PocketTests} finds them in crystal pockets.
  */
 @GameTestHolder(McRemix.ID)
 @PrefixGameTestTemplate(false)
@@ -74,16 +72,12 @@ public class SourceTests {
 	private static final long SEED = 0x5EED0F0AEL;
 	private static final Body.Climate ANYWHERE = (x, z) -> true;
 
-	/** What was the odd extra in another mineral's ore until 0.169.0, and whose. */
+	/** What was the odd extra in another mineral's ore until 0.169.0 and has deposits of its own, and whose. */
 	private static final Map<Mineral, List<Mineral>> MOVED = new LinkedHashMap<>();
 	static {
-		for (Mineral spar : List.of(Mineral.FLUORITE, Mineral.BARITE, Mineral.CELESTINE))
-			MOVED.put(spar, List.of(Mineral.SPHALERITE, Mineral.GALENA));
-		for (Mineral grain : List.of(Mineral.NATIVE_BISMUTH, Mineral.WOLFRAMITE, Mineral.HEAVY_SAND, Mineral.COLUMBITE))
+		MOVED.put(Mineral.FLUORITE, List.of(Mineral.SPHALERITE, Mineral.GALENA));
+		for (Mineral grain : List.of(Mineral.HEAVY_SAND, Mineral.COLUMBITE))
 			MOVED.put(grain, List.of(Mineral.CASSITERITE));
-		MOVED.put(Mineral.MOLYBDENITE, List.of(Mineral.CHALCOPYRITE));
-		for (Mineral sulfide : List.of(Mineral.ARSENOPYRITE, Mineral.STIBNITE, Mineral.CALAVERITE))
-			MOVED.put(sulfide, List.of(Mineral.GOLD_QUARTZ));
 		MOVED.put(Mineral.BORAX, List.of()); // these two out of plain rock salt
 		MOVED.put(Mineral.SYLVITE, List.of());
 	}
@@ -100,7 +94,11 @@ public class SourceTests {
 				ores.put(ModOres.ore(mineral, host), drop(mineral));
 		ores.put(ModOres.BAUXITE_ORE.get(), ModItems.BAUXITE.get());
 		ores.put(ModOres.ROCK_SALT.get(), ModItems.SALT.get());
-		ores.put(ModOres.CELESTINE_CLUSTER.get(), ModEarths.CELESTINE.get());
+		for (PocketKind kind : PocketKind.values()) {
+			ores.put(ModPockets.cluster(kind), drop(kind.mineral));
+			ores.put(ModPockets.loose(kind), drop(kind.mineral));
+		}
+		ores.put(ModPockets.clusters().get("rock_crystal").get(), Items.QUARTZ);
 		return ores;
 	}
 
@@ -164,9 +162,10 @@ public class SourceTests {
 	}
 
 	/**
-	 * Every mineral that was the odd extra in another's ore lies in a deposit that holds a fair number of it, in a world
-	 * as deep as vanilla's and in one with Esoterra: Depths' layers and element caves; and no ore it came out of names it
-	 * any more, but for the river sand that heavy sand still settles in as blocks of its own.
+	 * Every mineral that was the odd extra in another's ore, and that a player wants a mine of, lies in a deposit that holds
+	 * a fair number of it, in a world as deep as vanilla's and in one with Esoterra: Depths' layers and element caves; and no
+	 * ore it came out of names it any more, but for the river sand that heavy sand still settles in as blocks of its own. The
+	 * eight that a player has little use for lie in no deposit at all (0.170.0).
 	 */
 	@GameTest(template = GT.PLATFORM, batch = BATCH, timeoutTicks = 400)
 	public static void whatCameOutOfOthersOresHasASourceOfItsOwn(GameTestHelper h) {
@@ -210,6 +209,12 @@ public class SourceTests {
 						|| formation == Formation.STREAM_TIN, formation + " should hold no " + mineral);
 				}
 		}
+		for (PocketKind kind : PocketKind.values())
+			for (Formation formation : Formation.values()) {
+				Spec s = formation.spec;
+				h.assertTrue(s.mineral != kind.mineral && s.accessory != kind.mineral && s.trace != kind.mineral, formation
+					+ " should hold no " + kind.mineral + ", which is to be hunted for");
+			}
 		// emerald, which spodumene's ore gave now and then as the beryl it is, has vanilla's ore
 		var biomes = h.getLevel().registryAccess().registryOrThrow(Registries.BIOME);
 		h.assertTrue(biomes.getOrThrow(Biomes.WINDSWEPT_HILLS).getGenerationSettings().features()
@@ -218,44 +223,14 @@ public class SourceTests {
 		h.succeed();
 	}
 
-	/**
-	 * With Esoterra: Depths' layers no gold lies in the Upper Caves (Taran, 2026-11-30), and calaverite is half gold: it is
-	 * then in the Wasteland alone, and without those layers under the mountains as gold quartz is.
-	 */
-	@GameTest(template = GT.PLATFORM, batch = BATCH)
-	public static void calaveriteKeepsOutOfTheUpperCavesWithDepths(GameTestHelper h) {
-		int bottom = Formation.Galleries.BOTTOM, floor = Formation.UpperCaves.FLOOR;
-		h.assertTrue(OreBodies.drawnIn(Formation.CALAVERITE.spec, floor, 319)
-			&& !OreBodies.drawnIn(Formation.CALAVERITE.spec, bottom, 319),
-			"the Upper Caves should hold calaverite only without the deep layers");
-		h.assertTrue(!OreBodies.drawnIn(Formation.CALAVERITE_DEEP.spec, floor, 319)
-			&& OreBodies.drawnIn(Formation.CALAVERITE_DEEP.spec, bottom, 319), "and the Wasteland only with them");
-		for (Formation formation : Formation.values())
-			h.assertTrue(formation.spec.mineral != Mineral.CALAVERITE || formation == Formation.CALAVERITE
-				|| formation == Formation.CALAVERITE_DEEP, formation + " should hold no calaverite");
-		for (int i = -30; i < 30; i++) {
-			Body throat = Body.plan(Formation.CALAVERITE_DEEP, SEED, i, 0, 3, ANYWHERE);
-			h.assertTrue(throat == null || throat.minV >= -640 && throat.maxV <= -497,
-				"a throat in the Wasteland should lie in it, y -640 to -497, not " + (throat == null ? "" : throat.minV + " to "
-					+ throat.maxV));
-		}
-		h.succeed();
-	}
-
-	/** Barite, borax and the rest keep to the biomes their real ones are found under; heavy sand to the beaches. */
+	/** Borax keeps to the dry lands its real one is found under, and heavy sand to the beaches. */
 	@GameTest(template = GT.PLATFORM, batch = BATCH)
 	public static void theNewDepositsKeepToTheirBiomes(GameTestHelper h) {
 		var biomes = h.getLevel().registryAccess().registryOrThrow(Registries.BIOME);
 		record In(Formation formation, List<ResourceKey<Biome>> in, List<ResourceKey<Biome>> out) {}
 		for (In in : List.of(
 			new In(Formation.HEAVY_SAND, List.of(Biomes.BEACH, Biomes.SNOWY_BEACH), List.of(Biomes.DESERT, Biomes.RIVER, Biomes.PLAINS)),
-			new In(Formation.BARITE, List.of(Biomes.DESERT, Biomes.BADLANDS, Biomes.SAVANNA, Biomes.PLAINS), List.of(Biomes.SWAMP, Biomes.TAIGA)),
-			new In(Formation.BORAX, List.of(Biomes.DESERT, Biomes.BADLANDS), List.of(Biomes.PLAINS, Biomes.SAVANNA)),
-			new In(Formation.WOLFRAMITE, List.of(Biomes.TAIGA, Biomes.WINDSWEPT_HILLS), List.of(Biomes.DESERT)),
-			new In(Formation.NATIVE_BISMUTH, List.of(Biomes.TAIGA, Biomes.WINDSWEPT_HILLS), List.of(Biomes.DESERT)),
-			new In(Formation.MOLYBDENITE, List.of(Biomes.WINDSWEPT_HILLS), List.of(Biomes.PLAINS)),
-			new In(Formation.ARSENOPYRITE, List.of(Biomes.WINDSWEPT_HILLS), List.of(Biomes.PLAINS)),
-			new In(Formation.CALAVERITE, List.of(Biomes.BADLANDS, Biomes.WINDSWEPT_HILLS), List.of(Biomes.PLAINS)))) {
+			new In(Formation.BORAX, List.of(Biomes.DESERT, Biomes.BADLANDS), List.of(Biomes.PLAINS, Biomes.SAVANNA)))) {
 			for (ResourceKey<Biome> biome : in.in())
 				h.assertTrue(is(biomes.getHolderOrThrow(biome), in.formation()), in.formation() + " should favour "
 					+ biome.location());
@@ -316,104 +291,6 @@ public class SourceTests {
 				&& bed.place(Body.ROCK, stone).is(ModOres.ROCK_SALT.get())
 				&& bed.place(Body.MAIN, Blocks.SAND.defaultBlockState()) == null, "both should take the rock and leave the sand");
 		}
-		h.succeed();
-	}
-
-	/**
-	 * A celestine geode is a hollow closed off all round by its own limestone, so no water runs in, with ore only on its
-	 * walls; it takes rock, ground, water and lava, and nothing somebody built, nor an amethyst geode's shell.
-	 */
-	@GameTest(template = GT.PLATFORM, batch = BATCH, timeoutTicks = 200)
-	public static void geodesAreClosedHollowsLinedWithCelestine(GameTestHelper h) {
-		for (Body geode : bodies(h, Formation.CELESTINE, 6)) {
-			int hollow = 0, ore = 0, bare = 0;
-			for (int x = geode.minX; x <= geode.maxX; x++)
-				for (int z = geode.minZ; z <= geode.maxZ; z++)
-					for (int y = geode.minV; y <= geode.maxV; y++) {
-						int what = geode.at(x, y, z, y, Body.NO_DEPTH);
-						boolean faces = false;
-						for (Direction side : Direction.values()) {
-							int beside = geode.at(x + side.getStepX(), y + side.getStepY(), z + side.getStepZ(),
-								y + side.getStepY(), Body.NO_DEPTH);
-							faces |= beside == Body.HOLLOW;
-							h.assertTrue(what != Body.HOLLOW || beside != Body.NONE, "a geode should be closed at " + x + ", "
-								+ y + ", " + z + " to the " + side);
-						}
-						if (what == Body.HOLLOW)
-							hollow++;
-						else if (what == Body.MAIN) {
-							ore++;
-							h.assertTrue(faces, "celestine should line the hollow, not lie in the rock at " + x + ", " + y + ", " + z);
-						} else if (what == Body.ROCK && faces)
-							bare++;
-					}
-			h.assertTrue(hollow > 60 && hollow < 1500, "a geode should be a hollow to stand in, " + hollow + " blocks of air");
-			h.assertTrue(ore > 20 && ore < 3 * bare && bare < 4 * ore, "about half its walls should be celestine, " + ore
-				+ " are and " + bare + " are bare");
-		}
-		Body geode = bodies(h, Formation.CELESTINE, 1).get(0);
-		BlockState limestone = ForgeRegistries.BLOCKS.getValue(Host.LIMESTONE.block).defaultBlockState();
-		for (Block taken : List.of(Blocks.STONE, Blocks.DIRT, Blocks.GRAVEL, Blocks.WATER, Blocks.LAVA,
-			ModOres.ore(Mineral.CHALCOPYRITE, Host.STONE))) {
-			h.assertTrue(geode.place(Body.HOLLOW, taken.defaultBlockState()) == Blocks.CAVE_AIR.defaultBlockState(),
-				"a geode's hollow should take " + taken);
-			if (taken != ModOres.ore(Mineral.CHALCOPYRITE, Host.STONE))
-				h.assertTrue(geode.place(Body.ROCK, taken.defaultBlockState()) == limestone && geode.place(Body.MAIN,
-					taken.defaultBlockState()) == Rocks.ore(Mineral.CELESTINE, Host.LIMESTONE), "and its walls too");
-		}
-		for (Block left : List.of(Blocks.OAK_PLANKS, Blocks.GLASS, Blocks.CHEST, Blocks.CALCITE, Blocks.SMOOTH_BASALT,
-			Blocks.BEDROCK))
-			for (int what : new int[] { Body.HOLLOW, Body.ROCK, Body.MAIN })
-				h.assertTrue(geode.place(what, left.defaultBlockState()) == null, "a geode should leave " + left + " as it is");
-		h.succeed();
-	}
-
-	/**
-	 * Drawn far from the tests in stone full of springs, a geode is dry, and pale blue crystals stand on its floor, walls
-	 * and roof, each on a block that holds it, more of them on the ore than on bare limestone.
-	 */
-	@GameTest(template = GT.PLATFORM, batch = BATCH, timeoutTicks = 400)
-	public static void crystalsGrowOnAGeodesWalls(GameTestHelper h) {
-		ServerLevel level = h.getLevel();
-		Body geode = near(h, Formation.CELESTINE, 20000, -20000);
-		ChunkPos chunk = new ChunkPos(new BlockPos((int) Math.floor(geode.cx), 0, (int) Math.floor(geode.cz)));
-		int lo = geode.minV - 1, hi = geode.maxV + 1;
-		fill(level, chunk, lo, hi, (x, y, z) -> Math.floorMod(x + 2 * y + 3 * z, 5) == 0 ? Blocks.WATER : Blocks.STONE);
-
-		OreBodies.draw(level, chunk);
-
-		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
-		int air = 0, onOre = 0, onRock = 0, ore = 0, rock = 0;
-		Set<Direction> ways = new HashSet<>();
-		for (int x = chunk.getMinBlockX(); x <= chunk.getMaxBlockX(); x++)
-			for (int z = chunk.getMinBlockZ(); z <= chunk.getMaxBlockZ(); z++)
-				for (int y = lo; y <= hi; y++) {
-					BlockState state = level.getBlockState(pos.set(x, y, z));
-					int what = geode.at(x, y, z, y, Body.NO_DEPTH);
-					if (Rocks.isOre(Mineral.CELESTINE, state))
-						ore++;
-					else if (what == Body.ROCK)
-						rock++;
-					boolean crystal = state.is(ModOres.CELESTINE_CLUSTER.get());
-					h.assertTrue(what == Body.HOLLOW == (crystal || state.isAir()), "only the hollow should be open, and dry, at "
-						+ pos + " is " + state);
-					if (!crystal) {
-						air += what == Body.HOLLOW ? 1 : 0;
-						continue;
-					}
-					Direction faces = state.getValue(AmethystClusterBlock.FACING);
-					ways.add(faces);
-					BlockState on = level.getBlockState(pos.relative(faces.getOpposite()));
-					h.assertTrue(state.canSurvive(level, pos), "a crystal at " + pos + " should have a wall to stand on, has " + on);
-					if (Rocks.isOre(Mineral.CELESTINE, on))
-						onOre++;
-					else
-						onRock++;
-				}
-		h.assertTrue(onOre > 5 && onOre > onRock && air > 0 && ore > onOre / 2 && rock > 0, "crystals should stand here and "
-			+ "there on the walls, most of them on ore: " + onOre + " on " + ore + " ores, " + onRock + " on bare limestone, "
-			+ air + " blocks of open hollow");
-		h.assertTrue(ways.size() >= 3 && ways.contains(Direction.UP), "they should stand on floor and walls alike: " + ways);
 		h.succeed();
 	}
 

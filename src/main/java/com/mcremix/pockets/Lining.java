@@ -22,6 +22,8 @@ final class Lining {
 		VEINED = 0x11A7L, OUTER = 0x11A8L;
 	/** How many crystals lie on the floor. */
 	private static final int LOOSE = 6;
+	/** Fewer places to stand than this are only a nook of the room. */
+	private static final int NOOK = 10;
 
 	private final Hollow hollow;
 	private final long seed;
@@ -33,8 +35,9 @@ final class Lining {
 	Lining(Hollow hollow, Hollow.Entry entry) {
 		this.hollow = hollow;
 		seed = hollow.seed;
-		showpiece = stand(entry);
-		boolean[] clear = way(entry.inside());
+		int[] walk = search(entry.inside(), -1, 2);
+		showpiece = stand(entry, walk);
+		boolean[] clear = way(entry.inside(), walk);
 		for (int at = showpiece, up = 0; up < 3; up++, at += Hollow.step(Direction.UP))
 			clear[at] = true;
 		inside[showpiece] = ModPockets.showpiece(hollow.kind).defaultBlockState()
@@ -43,12 +46,17 @@ final class Lining {
 		fallen();
 	}
 
-	/** Where the showpiece goes: on the floor, where it has most room over it and round it, away from the way in. */
-	private int stand(Hollow.Entry entry) {
-		int best = hollow.open[0];
+	/**
+	 * Where the showpiece goes: on the floor, where it has most room over it and round it, away from the way in, and where
+	 * {@code walk} says somebody can walk to, unless that is no more than a nook.
+	 */
+	private int stand(Hollow.Entry entry, int[] walk) {
+		int best = hollow.open[0], reached = 0;
+		for (int at : hollow.open)
+			reached += walk[at] != 0 && hollow.floor(at) ? 1 : 0;
 		double most = Double.NEGATIVE_INFINITY;
 		for (int at : hollow.open) {
-			if (!hollow.floor(at) || at == entry.inside())
+			if (!hollow.floor(at) || at == entry.inside() || reached >= NOOK && walk[at] == 0)
 				continue;
 			double score = 1.6 * Math.min(4, hollow.room(at, Direction.UP));
 			for (Direction side : Direction.Plane.HORIZONTAL) {
@@ -68,26 +76,41 @@ final class Lining {
 
 	/**
 	 * The blocks to leave clear so that somebody can walk from the way in to the showpiece: the shortest way through the
-	 * room, and the block over each of its own.
+	 * room that keeps to its floor with headroom all along, climbing or dropping a block at a time, and the block over each
+	 * of its own. Where a ledge leaves none, the way is the shortest one with headroom, and failing that the shortest one
+	 * there is.
 	 */
-	private boolean[] way(int from) {
+	private boolean[] way(int from, int[] walk) {
 		boolean[] clear = new boolean[inside.length];
-		int[] back = new int[inside.length], queue = new int[hollow.open.length];
-		int count = 0;
-		queue[count++] = from;
-		back[from] = -1;
-		for (int n = 0; n < count && queue[n] != showpiece; n++)
-			for (Direction side : Direction.values()) {
-				int next = queue[n] + Hollow.step(side);
-				if (hollow.out(next) == 0 && back[next] == 0 && next != from) {
-					back[next] = queue[n] + 1;
-					queue[count++] = next;
-				}
-			}
+		int[] back = walk;
+		for (int care = 1; care >= 0 && back[showpiece] == 0; care--)
+			back = search(from, showpiece, care);
 		for (int at = showpiece; at != from && back[at] > 0; at = back[at] - 1)
 			clear[at] = clear[at + Hollow.step(Direction.UP)] = true;
 		clear[from] = clear[from + Hollow.step(Direction.UP)] = true;
 		return clear;
+	}
+
+	/** The block each block of the room is first reached from, plus one, or 0 for one that is not, as far as {@code to}. */
+	private int[] search(int from, int to, int care) {
+		int[] back = new int[inside.length], queue = new int[hollow.open.length];
+		int count = 0;
+		queue[count++] = from;
+		for (int n = 0; n < count && queue[n] != to; n++)
+			for (Direction side : Direction.values()) {
+				int next = queue[n] + Hollow.step(side);
+				if (next != from && back[next] == 0 && passes(next, care)) {
+					back[next] = queue[n] + 1;
+					queue[count++] = next;
+				}
+			}
+		return back;
+	}
+
+	private boolean passes(int at, int care) {
+		int under = at + Hollow.step(Direction.DOWN);
+		return hollow.out(at) == 0 && (care < 1 || hollow.out(at + Hollow.step(Direction.UP)) == 0)
+			&& (care < 2 || hollow.out(under) != 0 || hollow.out(under + Hollow.step(Direction.DOWN)) != 0);
 	}
 
 	/** The crystals, the big ones first, as nothing else grows in the block one reaches into. */
@@ -100,7 +123,13 @@ final class Lining {
 				if (facing == null)
 					continue;
 				double patch = 0.5 + 0.85 * Hash.noise(seed ^ PATCH, Hollow.x(at), Hollow.y(at), Hollow.z(at), 3.4);
-				if (chance(PICK, at) >= share(facing) * 1.5 * patch || size(at, facing, patch) != size)
+				if (chance(PICK, at) >= share(facing) * 1.5 * patch)
+					continue;
+				int grown = size(at, facing, patch);
+				// a big one that has another before it already grows no further than its own block
+				if (grown == CrystalClusterBlock.MAX_SIZE && inside[at + Hollow.step(facing)] != null)
+					grown--;
+				if (grown != size)
 					continue;
 				CrystalClusterBlock kind = chance(OTHER, at) < hollow.kind.companyShare ? ModPockets.company(hollow.kind)
 					: ModPockets.cluster(hollow.kind);

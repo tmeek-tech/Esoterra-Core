@@ -62,9 +62,9 @@ public class CrystalClusterBlock extends Block implements SimpleWaterloggedBlock
 			.setValue(WATERLOGGED, false));
 	}
 
-	/** The light each size gives: enough to see a pocket by, not to read by. */
+	/** The light each size gives: enough between them to see a pocket's far wall by. */
 	public static int light(BlockState state) {
-		return 1 + 2 * state.getValue(SIZE);
+		return 1 + 3 * state.getValue(SIZE);
 	}
 
 	private static VoxelShape[][] shapes() {

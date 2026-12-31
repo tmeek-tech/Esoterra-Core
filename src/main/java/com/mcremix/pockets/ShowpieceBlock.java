@@ -45,7 +45,7 @@ public class ShowpieceBlock extends Block implements SimpleWaterloggedBlock {
 	public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
 	public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
 	/** How much light one gives. */
-	public static final int LIGHT = 9;
+	public static final int LIGHT = 12;
 
 	private static final VoxelShape SHAPE = box(2, 0, 2, 14, 16, 14);
 

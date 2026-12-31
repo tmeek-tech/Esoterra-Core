@@ -282,8 +282,7 @@ public class OreTests {
 								h.assertTrue(what == Body.MAIN || (what == Body.ACCESSORY && s.accessory != null)
 									|| (what == Body.HALO && s.halo != null) || (what == Body.ROCK && s.matrix != null)
 									|| (what == Body.UNDERCLAY && s.underclay) || (what == Body.CORE && s.core != null)
-									|| (what == Body.TRACE && s.trace != null)
-									|| (what == Body.HOLLOW && s.shape == Shape.GEODE), where + " is " + what);
+									|| (what == Body.TRACE && s.trace != null), where + " is " + what);
 								if (s.cap != null && !byDepth) {
 									h.assertTrue(body.at(x, y, z, v, 2) == Body.NONE,
 										where + " should be leached bare just under the ground");
@@ -848,8 +847,8 @@ public class OreTests {
 
 	/**
 	 * What a body crossing a chunk of stone may leave there: an ore in stone, rich or lean (0.163.0), the fire clay a coal
-	 * seam lies on (0.113.0), the rock of a body that is one of its own with what lies in it (marble, granite, tuff), the
-	 * diorite round a marble lens where it shows, and a geode's hollow with its crystals (0.169.0).
+	 * seam lies on (0.113.0), the rock of a body that is one of its own with what lies in it (marble, pegmatite), and the
+	 * diorite round a marble lens where it shows.
 	 */
 	static Set<BlockState> whatStoneBecomes() {
 		Set<BlockState> all = new HashSet<>();
@@ -868,8 +867,6 @@ public class OreTests {
 		}
 		all.add(ModOven.FIRE_CLAY.getDefaultState());
 		all.add(Blocks.DIORITE.defaultBlockState());
-		all.add(Blocks.CAVE_AIR.defaultBlockState());
-		all.addAll(ModOres.CELESTINE_CLUSTER.get().getStateDefinition().getPossibleStates());
 		return all;
 	}
 

@@ -119,7 +119,7 @@ def models():
         D.states(name, {'variants': {f'facing={facing}': ref(f'crystal/{name}', **turn) for facing, turn in TURN.items()}})
         D.item_model(name, {'parent': f'esoterra_core:block/crystal/{name}', 'display': SHOWN})
     for ochre in OCHRES:
-        looks = [f'{ochre}_{k}' if k else ochre for k in range(4)]
+        looks = [f'{ochre}_{k}' if k else ochre for k in range(5)]
         for look in looks:
             texture = f'esoterra_core:block/{look}'
             D.model(look, {'ambientocclusion': False, 'textures': {'particle': texture, 'crust': texture}, 'elements': [{
@@ -127,7 +127,8 @@ def models():
                     'north': {'uv': [16, 0, 0, 16], 'texture': '#crust'}, 'south': {'uv': [0, 0, 16, 16], 'texture': '#crust'}}}]})
         parts, bare = [], {side: 'false' for side in SIDE}
         for side, turn in SIDE.items():
-            all_looks = [dict(ref(look, **turn), uvlock=True) for look in looks]
+            # the last two have run down the rock, so they are for upright faces
+            all_looks = [dict(ref(look, **turn), uvlock=True) for look in (looks[:3] if side in ('up', 'down') else looks)]
             parts += [{'when': {side: 'true'}, 'apply': all_looks}, {'when': bare, 'apply': all_looks}]
         D.states(ochre, {'multipart': parts})
         D.item_model(ochre, {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'esoterra_core:block/{ochre}'}})
@@ -220,7 +221,7 @@ def maybe(*tags):
 # the land they are cut from is in
 LANDS = {
     'native_bismuth': ['#minecraft:is_taiga', '#minecraft:is_hill', '#minecraft:is_mountain', 'minecraft:snowy_plains',
-                       'minecraft:ice_spikes', *maybe('#forge:is_mountain', '#forge:is_peak', '#forge:is_snowy')],
+                       'minecraft:ice_spikes', *maybe('#forge:is_mountain', '#forge:is_peak')],
     'calaverite': ['#minecraft:is_mountain', '#minecraft:is_hill', '#minecraft:is_badlands', 'minecraft:savanna_plateau',
                    'minecraft:windswept_savanna', *maybe('#forge:is_mountain', '#forge:is_peak')],
     'wolframite': ['#minecraft:is_hill', '#minecraft:is_mountain', '#minecraft:is_taiga', 'minecraft:birch_forest',
@@ -230,7 +231,7 @@ LANDS = {
     'molybdenite': ['#minecraft:is_mountain', '#minecraft:is_hill', 'minecraft:grove', 'minecraft:snowy_plains',
                     'minecraft:ice_spikes', *maybe('#forge:is_mountain', '#forge:is_peak', '#forge:is_slope')],
     'stibnite': ['#minecraft:is_forest', '#minecraft:is_taiga', '#minecraft:is_jungle', 'minecraft:plains',
-                 'minecraft:sunflower_plains', 'minecraft:swamp', 'minecraft:mangrove_swamp',
+                 'minecraft:sunflower_plains', 'minecraft:swamp', 'minecraft:mangrove_swamp', 'minecraft:mushroom_fields',
                  *maybe('#forge:is_plains', '#forge:is_swamp', '#forge:is_jungle')],
     'barite': ['minecraft:desert', '#minecraft:is_badlands', '#minecraft:is_savanna', 'minecraft:plains',
                'minecraft:sunflower_plains', *maybe('#forge:is_desert', '#forge:is_plains')],

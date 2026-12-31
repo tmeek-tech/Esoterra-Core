@@ -185,7 +185,7 @@ public class OutcropTests {
 			for (int z = body.minZ; z <= body.maxZ; z++)
 				for (int v = body.minV; body.reaches(x, z) && v <= body.maxV; v++) {
 					int what = body.at(x, byDepth ? 60 - v : v, z, v, byDepth ? v : 60, cover), kind = what & ~Body.LEAN;
-					if (kind == Body.NONE || kind == Body.ROCK || kind == Body.RIM || kind == Body.HOLLOW)
+					if (kind == Body.NONE || kind == Body.ROCK || kind == Body.RIM)
 						continue;
 					counts[0]++;
 					if (what != kind)

@@ -1,6 +1,5 @@
 package com.mcremix.pockets;
 
-import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
@@ -13,6 +12,8 @@ import com.mcremix.registry.ModPockets;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
+import it.unimi.dsi.fastutil.ints.IntArrayList;
+import it.unimi.dsi.fastutil.ints.IntList;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.QuartPos;
@@ -63,6 +64,8 @@ public class PocketStructure extends Structure {
 
 	/** How far down a line crystals lie, in blocks from the outcrop. */
 	private static final double[] CRUMBS = { 6, 9, 13, 17, 22, 27, 33, 40, 47, 55, 63 };
+	/** A line with fewer heaps than this before it comes to water tries other ways to go, and how many heaps a piece lays. */
+	private static final int LONG_ENOUGH = 5, HEAPS = 4;
 
 	public final PocketKind kind;
 	public final boolean deep;
@@ -201,8 +204,8 @@ public class PocketStructure extends Structure {
 	}
 
 	/**
-	 * Up to three lines of loose crystals from the outcrop, each going down the slope as rain would, thinner the further it
-	 * gets, until it comes to water.
+	 * Three lines of loose crystals from the outcrop, each going down the slope as rain would, thinner the further it gets,
+	 * until it comes to water. One that comes to it at once sets off another way instead.
 	 */
 	private void trails(StructurePiecesBuilder pieces, Land land, long seed, BlockPos outcrop, int sea) {
 		Hash.Dice dice = new Hash.Dice(Hash.mix(seed ^ TRAILS));
@@ -212,15 +215,21 @@ public class PocketStructure extends Structure {
 		double spread = steep > 0.12 ? 1.1 : 2.1;
 		for (int line = 0; line < 3; line++) {
 			double heading = down + (line == 0 ? 0 : line == 1 ? spread : -spread) + dice.range(-0.3, 0.3);
-			follow(pieces, land, Hash.mix(seed, 3, line, 0), outcrop, heading, line == 0 ? CRUMBS.length : dice.range(6, 9), dice, sea);
+			int count = line == 0 ? CRUMBS.length : dice.range(6, 9);
+			IntList heaps = follow(land, outcrop, heading, count, dice, sea);
+			for (int turn = 1; turn < 4 && heaps.size() < 3 * LONG_ENOUGH; turn++) {
+				IntList other = follow(land, outcrop, heading + turn * 1.6, count, dice, sea);
+				heaps = other.size() > heaps.size() ? other : heaps;
+			}
+			for (int n = 0; n < heaps.size(); n += 3 * HEAPS)
+				trail(pieces, land, Hash.mix(seed, 3, line, n), heaps.subList(n, Math.min(n + 3 * HEAPS, heaps.size())).toIntArray());
 		}
 	}
 
-	private void follow(StructurePiecesBuilder pieces, Land land, long seed, BlockPos outcrop, double heading, int count,
-		Hash.Dice dice, int sea) {
+	/** One line of heaps from the outcrop: where each lies, and how many crystals are in it, three numbers to a heap. */
+	private static IntList follow(Land land, BlockPos outcrop, double heading, int count, Hash.Dice dice, int sea) {
 		double x = outcrop.getX() + 0.5, z = outcrop.getZ() + 0.5, gone = 0;
-		int[] crumbs = new int[3 * 4];
-		int held = 0;
+		IntList heaps = new IntArrayList();
 		for (int n = 0; n < count; n++) {
 			while (gone < CRUMBS[n]) {
 				double[] slope = land.slope(x, z);
@@ -238,26 +247,21 @@ public class PocketStructure extends Structure {
 			}
 			if (land.at(x, z) <= sea + 0.5)
 				break;
-			crumbs[held++] = (int) Math.floor(x + dice.range(-1.2, 1.2));
-			crumbs[held++] = (int) Math.floor(z + dice.range(-1.2, 1.2));
-			crumbs[held++] = n < 3 ? dice.range(2, 3) : n < 7 ? dice.range(1, 2) : 1;
-			if (held == crumbs.length) {
-				trail(pieces, land, Hash.mix(seed, n, 0, 0), crumbs, held);
-				held = 0;
-			}
+			heaps.add((int) Math.floor(x + dice.range(-1.2, 1.2)));
+			heaps.add((int) Math.floor(z + dice.range(-1.2, 1.2)));
+			heaps.add(n < 3 ? dice.range(2, 3) : n < 7 ? dice.range(1, 2) : 1);
 		}
-		if (held > 0)
-			trail(pieces, land, Hash.mix(seed, 99, 0, 0), crumbs, held);
+		return heaps;
 	}
 
-	private void trail(StructurePiecesBuilder pieces, Land land, long seed, int[] crumbs, int held) {
+	private void trail(StructurePiecesBuilder pieces, Land land, long seed, int[] heaps) {
 		int low = Integer.MAX_VALUE, high = Integer.MIN_VALUE;
-		for (int n = 0; n < held; n += 3) {
-			int y = (int) Math.round(land.at(crumbs[n], crumbs[n + 1]));
+		for (int n = 0; n < heaps.length; n += 3) {
+			int y = (int) Math.round(land.at(heaps[n], heaps[n + 1]));
 			low = Math.min(low, y);
 			high = Math.max(high, y);
 		}
-		pieces.addPiece(new PocketPieces.Trail(kind, seed, Arrays.copyOf(crumbs, held), low - 6, high + 6));
+		pieces.addPiece(new PocketPieces.Trail(kind, seed, heaps, low - 6, high + 6));
 	}
 
 	/** The lie of the land before anything stands on it, read a corner at a time off a wide grid and smoothed between. */

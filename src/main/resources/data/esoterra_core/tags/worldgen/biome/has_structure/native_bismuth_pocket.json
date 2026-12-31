@@ -13,10 +13,6 @@
     {
       "id": "#forge:is_peak",
       "required": false
-    },
-    {
-      "id": "#forge:is_snowy",
-      "required": false
     }
   ]
 }
