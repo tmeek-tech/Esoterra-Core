@@ -6,7 +6,6 @@ import java.util.Optional;
 
 import javax.annotation.Nullable;
 
-import com.mcremix.McRemix;
 import com.mcremix.ores.Hash;
 import com.mcremix.registry.ModPockets;
 import com.mojang.serialization.Codec;
@@ -17,11 +16,10 @@ import it.unimi.dsi.fastutil.ints.IntList;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.QuartPos;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.NoiseColumn;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.DensityFunction;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureType;
@@ -37,7 +35,7 @@ import net.minecraft.world.phys.Vec3;
  * surface; there its rock stands bare, stained by the ore; a thread of it leads down through the rock, richer as it goes,
  * to a room of crystals nobody has seen. The caves round it have their own share of clues, for whoever comes from below.
  * With Esoterra: Depths a world has a second kind of calaverite's pocket, {@code deep}, far down in its Wasteland, where
- * gold lies: nothing shows of that on the surface, and it has more threads for the tunnels there to cut.
+ * gold lies: nothing shows of that on the surface, so it lies near a cave there and has more threads for that to cut.
  * <p>
  * A structure, not an ore body, so {@code /locate} finds one, and so that a pocket knows it is one long after it was made,
  * which is what lets a miner's first way in be told ({@link PocketFinds}). The pieces are {@link PocketPieces}'.
@@ -47,16 +45,16 @@ public class PocketStructure extends Structure {
 		settingsCodec(instance), PocketKind.CODEC.fieldOf("mineral").forGetter(pocket -> pocket.kind),
 		Codec.BOOL.optionalFieldOf("deep", false).forGetter(pocket -> pocket.deep)).apply(instance, PocketStructure::new));
 
-	/** Where the deep ones lie, as the biome at the pocket itself: their own setting tells only the land over them. */
-	public static final TagKey<Biome> DEEP_BIOMES = TagKey.create(Registries.BIOME,
-		McRemix.asResource("has_structure/calaverite_pocket_deep"));
-
 	private static final long PLACE = 0xC4A7L, TRAILS = 0xC4A8L;
 	/** How far aside of its outcrop a pocket lies, and how much rock is over it, in blocks. */
 	private static final double NEAR = 9, FAR = 15;
 	private static final int SHALLOWEST = 15, DEEPEST = 26;
-	/** The heights the deep ones lie at, over the Wasteland's lava and under its ceiling. */
-	private static final int DEEP_MIN = -600, DEEP_MAX = -520;
+	/** The heights the deep ones lie at: inside the Wasteland, which is all there is from y -497 to -640. */
+	static final int DEEP_MIN = -600, DEEP_MAX = -520;
+	/** How far apart the blocks are that say what is rock down there, and how many of them out from a pocket's middle. */
+	private static final int STEP = 4, STEPS = 4;
+	/** How much of what is round a deep pocket has to be open, for a cave to show it. */
+	private static final double OPEN = 0.05;
 	/** The bottom of the vanilla overworld: a world that goes deeper has a Wasteland for the gold. */
 	private static final int VANILLA_BOTTOM = -64;
 	/** How much of the ground a pocket goes in has to be rock rather than cave, and how much is enough at a pinch. */
@@ -138,16 +136,66 @@ public class PocketStructure extends Structure {
 		return !state.isAir() && state.getFluidState().isEmpty();
 	}
 
-	/** One of Esoterra: Depths' Wasteland, wherever that is under the chunk. */
+	/** One in Esoterra: Depths' Wasteland, a thread of it coming out in a cave. */
 	private Optional<GenerationStub> inTheDeep(GenerationContext context, Hash.Dice dice, int x, int z) {
 		if (context.heightAccessor().getMinBuildHeight() > DEEP_MIN - 40)
 			return Optional.empty();
-		BlockPos middle = new BlockPos(x, dice.range(DEEP_MIN, DEEP_MAX), z);
-		if (!biome(context, middle).is(DEEP_BIOMES))
+		Spot spot = spot(context.randomState().router().finalDensity(), dice, x, z);
+		if (spot == null)
 			return Optional.empty();
 		// told as standing on the land, which is where Depths lets a structure start; its pieces are what lies deep
 		BlockPos over = new BlockPos(x, context.chunkGenerator().getSeaLevel(), z);
-		return Optional.of(new GenerationStub(over, pieces -> lay(pieces, context, middle, null, dice)));
+		return Optional.of(new GenerationStub(over, pieces -> lay(pieces, context, spot.middle, spot.cave, dice)));
+	}
+
+	/** The middle of a deep pocket, and an open block of the cave nearest to it. */
+	record Spot(BlockPos middle, BlockPos cave) {}
+
+	/**
+	 * Where under ({@code x}, {@code z}) a pocket can lie in solid rock with a cave near enough to show it, or null. The rock is
+	 * asked for a block at a time, as Depths tells the generator's columns as air that far down.
+	 */
+	@Nullable
+	static Spot spot(DensityFunction density, Hash.Dice dice, int x, int z) {
+		int across = 2 * STEPS + 1, rows = (DEEP_MAX - DEEP_MIN) / STEP + across;
+		boolean[][] rock = new boolean[across * across][rows];
+		for (int column = 0; column < rock.length; column++)
+			for (int row = 0; row < rows; row++)
+				rock[column][row] = density.compute(new DensityFunction.SinglePointContext(x + STEP * (column % across - STEPS),
+					DEEP_MIN + STEP * (row - STEPS), z + STEP * (column / across - STEPS))) > 0;
+		Spot best = null;
+		double most = 0;
+		for (int middle = STEPS; middle < rows - STEPS; middle++) {
+			int room = 0, round = 0, open = 0;
+			double nearest = Double.MAX_VALUE;
+			BlockPos cave = BlockPos.ZERO, at = new BlockPos(x, DEEP_MIN + STEP * (middle - STEPS), z);
+			for (int column = 0; column < rock.length; column++) {
+				int dx = STEP * (column % across - STEPS), dz = STEP * (column / across - STEPS);
+				double aside = Math.hypot(dx, dz);
+				for (int row = -STEPS; row <= STEPS; row++) {
+					boolean hole = !rock[column][middle + row];
+					if (aside < 7 && Math.abs(STEP * row) < 13) {
+						room += hole ? 1 : 0;
+						continue;
+					}
+					round++;
+					if (!hole)
+						continue;
+					open++;
+					double far = Math.hypot(aside, 1.5 * STEP * row);
+					if (aside > 0 && far < nearest) {
+						nearest = far;
+						cave = at.offset(dx, STEP * row, dz);
+					}
+				}
+			}
+			double shown = (double) open / round, good = Math.min(shown, 0.3) + dice.range(0, 0.1);
+			if (room == 0 && shown >= OPEN && good > most) {
+				most = good;
+				best = new Spot(at, cave);
+			}
+		}
+		return best;
 	}
 
 	private static boolean grows(GenerationContext context, BlockPos at) {
@@ -162,33 +210,27 @@ public class PocketStructure extends Structure {
 	/**
 	 * Every piece of one, in the order they are written: the pocket last, so that nothing breaks into it.
 	 *
-	 * @param outcrop the first block over the ground where its vein comes out, or null for one that shows nowhere
+	 * @param shows where its vein comes out: the first block over the ground, or for a deep one an open block of a cave
 	 */
-	private void lay(StructurePiecesBuilder pieces, GenerationContext context, BlockPos middle, @Nullable BlockPos outcrop,
-		Hash.Dice dice) {
+	private void lay(StructurePiecesBuilder pieces, GenerationContext context, BlockPos middle, BlockPos shows, Hash.Dice dice) {
 		long seed = Hash.mix(context.seed(), middle.getX(), middle.getY(), middle.getZ(), kind.ordinal());
-		double strike = dice.range(0, Math.PI), way = dice.range(0, 2 * Math.PI), fromX = Math.cos(way), fromZ = Math.sin(way);
-		if (outcrop != null) {
-			double dx = outcrop.getX() - middle.getX(), dz = outcrop.getZ() - middle.getZ(), length = Math.hypot(dx, dz);
-			fromX = dx / length;
-			fromZ = dz / length;
-		}
+		double dx = shows.getX() - middle.getX(), dz = shows.getZ() - middle.getZ(), aside = Math.hypot(dx, dz);
+		double strike = dice.range(0, Math.PI), fromX = dx / aside, fromZ = dz / aside;
 		PocketPieces.Cavity cavity = new PocketPieces.Cavity(kind, seed, middle, strike, fromX, fromZ);
-		if (outcrop != null) {
-			trails(pieces, new Land(context), seed, outcrop, context.chunkGenerator().getSeaLevel());
-			pieces.addPiece(new PocketPieces.Outcrop(kind, Hash.mix(seed, 1, 0, 0), outcrop, strike));
-			Vec3 top = Vec3.atCenterOf(outcrop.below(2));
-			Vec3 wall = Vec3.atCenterOf(middle.offset(Hollow.offset(cavity.entry().wall())));
-			double drop = top.y - wall.y;
-			pieces.addPiece(new PocketPieces.Thread(kind, Hash.mix(seed, 2, 0, 0), new Vec3[] { top,
-				top.add(dice.range(-3, 3), -0.5 * drop, dice.range(-3, 3)), wall.add(6 * fromX, 0.16 * drop, 6 * fromZ), wall },
-				1.05, 1.6, 0.1, 0.42));
+		if (!deep) {
+			trails(pieces, new Land(context), seed, shows, context.chunkGenerator().getSeaLevel());
+			pieces.addPiece(new PocketPieces.Outcrop(kind, Hash.mix(seed, 1, 0, 0), shows, strike));
 		}
+		Vec3 top = Vec3.atCenterOf(deep ? shows : shows.below(2));
+		Vec3 wall = Vec3.atCenterOf(middle.offset(Hollow.offset(cavity.entry().wall())));
+		double drop = top.y - wall.y, run = Math.min(6, 0.5 * aside), stray = Math.min(3, 0.25 * aside);
+		pieces.addPiece(new PocketPieces.Thread(kind, Hash.mix(seed, 2, 0, 0), new Vec3[] { top,
+			top.add(dice.range(-stray, stray), -0.5 * drop, dice.range(-stray, stray)),
+			wall.add(run * fromX, 0.16 * drop, run * fromZ), wall }, 1.05, 1.6, 0.1, 0.42));
 		// more of its threads, off round its other sides
-		int threads = deep ? 5 : dice.range(2, 3);
+		int threads = deep ? 4 : dice.range(2, 3);
 		for (int n = 1; n <= threads; n++) {
-			double round = outcrop == null ? (double) n / threads : n / (threads + 1.0);
-			double turn = Math.atan2(fromZ, fromX) + 2 * Math.PI * round + dice.range(-0.35, 0.35);
+			double turn = Math.atan2(fromZ, fromX) + 2 * Math.PI * n / (threads + 1) + dice.range(-0.35, 0.35);
 			Vec3 out = new Vec3(Math.cos(turn), dice.range(-0.5, 0.6), Math.sin(turn)).normalize();
 			Vec3 start = Vec3.atCenterOf(middle).add(0, dice.range(-3.0, 3.0), 0);
 			while (cavity.out(BlockPos.containing(start)) < 2)

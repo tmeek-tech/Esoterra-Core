@@ -40,6 +40,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.ServerGamePacketListenerImpl;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.TagKey;
+import net.minecraft.util.KeyDispatchDataCodec;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -58,9 +59,11 @@ import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.chunk.ProtoChunk;
 import net.minecraft.world.level.chunk.UpgradeData;
+import net.minecraft.world.level.levelgen.DensityFunction;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
 import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
+import net.minecraft.world.level.levelgen.NoiseRouter;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.blending.Blender;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
@@ -68,7 +71,6 @@ import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.PlayLevelSoundEvent;
-import net.minecraftforge.fml.ModList;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -239,6 +241,20 @@ public class PocketTests {
 				.registryOrThrow(Registries.NOISE_SETTINGS).getHolderOrThrow(NoiseGeneratorSettings.OVERWORLD));
 			return new Land(registries, generator, RandomState.create(registries.asGetterLookup(),
 				NoiseGeneratorSettings.OVERWORLD, seed), seed, LevelHeightAccessor.create(bottom, 320 - bottom), h.getLevel());
+		}
+
+		/** The same land with rock of another make under it. */
+		Land through(DensityFunction rock) {
+			NoiseGeneratorSettings own = registries.registryOrThrow(Registries.NOISE_SETTINGS)
+				.getOrThrow(NoiseGeneratorSettings.OVERWORLD);
+			NoiseRouter ways = own.noiseRouter();
+			NoiseRouter through = new NoiseRouter(ways.barrierNoise(), ways.fluidLevelFloodednessNoise(), ways.fluidLevelSpreadNoise(),
+				ways.lavaNoise(), ways.temperature(), ways.vegetation(), ways.continents(), ways.erosion(), ways.depth(), ways.ridges(),
+				ways.initialDensityWithoutJaggedness(), rock, ways.veinToggle(), ways.veinRidged(), ways.veinGap());
+			return new Land(registries, generator, RandomState.create(new NoiseGeneratorSettings(own.noiseSettings(),
+				own.defaultBlock(), own.defaultFluid(), through, own.surfaceRule(), own.spawnTarget(), own.seaLevel(),
+				own.disableMobGeneration(), own.aquifersEnabled(), own.oreVeinsEnabled(), own.useLegacyRandomSource()),
+				registries.lookupOrThrow(Registries.NOISE), seed), seed, heights, level);
 		}
 
 		PocketStructure structure(String name) {
@@ -482,13 +498,63 @@ public class PocketTests {
 		}
 		h.assertTrue(!found.containsKey("deep calaverite_pocket") && found.containsKey("plain calaverite_pocket")
 			&& found.containsKey("deep arsenopyrite_pocket"), "with the deep layers calaverite alone should leave the land: " + found);
-		if (ModList.get().isLoaded("esoterra_depths")) {
-			var biomes = h.getLevel().registryAccess().registryOrThrow(Registries.BIOME);
-			for (String name : List.of("wasteland", "ash_hollows"))
-				h.assertTrue(biomes.getHolderOrThrow(net.minecraft.resources.ResourceKey.create(Registries.BIOME,
-					new ResourceLocation("esoterra_depths", name))).is(PocketStructure.DEEP_BIOMES), "calaverite should lie in the " + name);
-		}
 		h.succeed();
+	}
+
+	/**
+	 * Down in the Wasteland a pocket has no outcrop: it lies in solid rock near a cave, and one of its threads comes out there.
+	 * The rock here is a stand-in for Depths' own, tunnels a good way apart through nothing else.
+	 */
+	@GameTest(template = GT.PLATFORM, batch = BATCH, timeoutTicks = 400)
+	public static void aDeepPocketShowsInACave(GameTestHelper h) {
+		DensityFunction tunnels = new DensityFunction.SimpleFunction() {
+			@Override
+			public double compute(FunctionContext at) {
+				return Math.min(1, Math.hypot(Math.floorMod(at.blockY(), 56) - 28, Math.floorMod(at.blockZ(), 72) - 36) - 7);
+			}
+
+			@Override
+			public double minValue() {
+				return -7;
+			}
+
+			@Override
+			public double maxValue() {
+				return 1;
+			}
+
+			@Override
+			public KeyDispatchDataCodec<? extends DensityFunction> codec() {
+				throw new UnsupportedOperationException("never saved");
+			}
+		};
+		Land deep = Land.of(h, 20261231L, -784).through(tunnels);
+		PocketStructure structure = deep.structure("calaverite_pocket_deep");
+		h.assertTrue(structure.deep && structure.kind == PocketKind.CALAVERITE, "the deep pocket should be calaverite's");
+		int found = 0;
+		for (int n = 0; n < 60; n++) {
+			StructureStart start = deep.start(structure, new ChunkPos((n % 12) * 13 - 80, (n / 12) * 13 - 30));
+			if (!start.isValid())
+				continue;
+			found++;
+			PocketPieces.Cavity cavity = pieces(start, PocketPieces.Cavity.class).get(0);
+			BlockPos middle = cavity.middle();
+			h.assertTrue(middle.getY() >= PocketStructure.DEEP_MIN && middle.getY() <= PocketStructure.DEEP_MAX, "it should lie in the "
+				+ "Wasteland, is at " + middle);
+			h.assertTrue(pieces(start, PocketPieces.Outcrop.class).isEmpty() && pieces(start, PocketPieces.Trail.class).isEmpty(),
+				"nothing of it should show on the land");
+			for (int at : cavity.hollow().open)
+				h.assertTrue(tunnels.compute(point(middle.offset(Hollow.offset(at)))) > 0, "its room should be in solid rock");
+			boolean shows = pieces(start, PocketPieces.Thread.class).stream().anyMatch(thread -> thread.vein().blocks.keySet()
+				.longStream().anyMatch(at -> tunnels.compute(point(BlockPos.of(at))) <= 0));
+			h.assertTrue(shows, "one of the threads of the pocket at " + middle + " should come out in a cave");
+		}
+		h.assertTrue(found >= 12, "one chunk in five or more should have room for a pocket near its caves, " + found + " of 60 do");
+		h.succeed();
+	}
+
+	private static DensityFunction.FunctionContext point(BlockPos pos) {
+		return new DensityFunction.SinglePointContext(pos.getX(), pos.getY(), pos.getZ());
 	}
 
 	// ------------------------------------------------------------------------------------------------ the find

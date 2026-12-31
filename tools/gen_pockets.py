@@ -267,11 +267,10 @@ def worldgen():
         lands(f'{mineral}_pocket', LANDS[mineral])
     laid('crystal_pockets', [f'{m}_pocket' for m in MINERALS], SPACING, SEPARATION, 1700170, exclusion_zone={
         'other_set': 'minecraft:villages', 'chunk_count': 6})
-    # Esoterra: Depths' calaverite, in its Wasteland: laid out from the surface, so any land may be over one, and the
-    # biome at the pocket itself decides (PocketStructure.DEEP_BIOMES)
+    # Esoterra: Depths' calaverite, in its Wasteland: laid out from the surface, so any land may be over one, and how deep it
+    # lies is what puts it there (PocketStructure.DEEP_MIN)
     deep = 'calaverite_pocket_deep'
     structure(deep, 'calaverite', '#minecraft:is_overworld', deep=True)
-    lands(deep, maybe('esoterra_depths:wasteland', 'esoterra_depths:ash_hollows'))
     laid('crystal_pockets_deep', [deep], DEEP_SPACING, DEEP_SEPARATION, 1700171)
     G.write_json(G.data('esoterra_core', 'tags', 'worldgen', 'structure', 'crystal_pockets.json'),
                  {'replace': False, 'values': [f'esoterra_core:{m}_pocket' for m in MINERALS] + [f'esoterra_core:{deep}']})
