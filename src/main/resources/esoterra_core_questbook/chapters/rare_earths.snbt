@@ -11,16 +11,16 @@
 	quests: [
 		{
 			dependencies: [
-				"417852A32B92B847"
+				"044997E51492AF72"
 			]
 			description: [
-				"Stream tin, the cassiterite pebbles under rivers, lies with every other grain heavy enough to settle out with it: heavy sand. Digging stream tin turns some up a fifth of the time, more with Fortune, and crushing the block half the time. Black columbite comes up now and then too."
+				"Waves carry off a beach's light sand and leave its heaviest grains in dark layers, a block or two down. That's heavy sand, and rivers leave some among their stream tin. In the 1880s ships came home from Brazil ballasted with it, and its thorium, wanted for gas lamps, started the whole rare earth industry."
 				""
-				"In the 1880s monazite sand turned up in ships' ballast from Brazil, and the thorium in it, wanted for gas lamps, started the whole rare earth industry."
+				"Columbite, for niobium and tantalum, is the odd black crystal in a pegmatite dike, the pale rock that cuts up through hills and mountains."
 			]
 			id: "287893EEAACEF539"
 			rewards: [ ]
-			subtitle: "What settles with stream tin"
+			subtitle: "What the waves leave behind"
 			tasks: [
 				{
 					id: "2FA8813F626EAEC0"

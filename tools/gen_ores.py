@@ -87,6 +87,17 @@ cliff can cut open (Mineral.outcrops()) have a second, lean look, the state lean
 the edges of a patch in the open so that it fades into its rock (Body.outcrop): the same drawing with more than half its
 grains left out. Coal's is its seam pinched to a third of its height, and bauxite's is earth, reddened in places, with a
 few of its round grains.
+
+0.169.0 (Taran, 2026-12-31: "make sphalerite the only mineral that comes out of sphalerite ore ... Likewise for any other
+ores with secondary minerals", and "give them sources. I'm not sure if all of them have an ore in real life"): an ore block
+gives its own mineral, mined or crushed, and nothing else. From 0.116.0 to 0.168.0 thirteen minerals had no source but the
+odd one that came up with another's ore, as real veins hold them together (fluorite, barite and celestine with zinc and
+lead, bismuth and wolframite with tin, heavy sand and columbite with stream tin, molybdenite with copper, arsenopyrite,
+stibnite and calaverite with gold quartz, borax and sylvite with rock salt). Each has an ore of its own now, in the rock
+the real one is dug from, and a kind of body of its own in Formation.java; and celestine, whose crystals line hollows in
+limestone, grows on their walls too (celestine_cluster). Their items are drawn and named where they are used
+(gen_silicon, gen_old_metals, gen_earths, gen_refinery, gen_hard_metals, gen_rare_earths). Emeralds, which spodumene's ore
+gave now and then, have vanilla's own ore.
 """
 import json
 import math
@@ -161,9 +172,9 @@ HOSTS = read_hosts()
 MINERALS = read_minerals()
 HIDDEN = read_hidden()
 OUTCROPS = read_outcrops()
-assert len(HOSTS) == 39 and len(MINERALS) == 29, (len(HOSTS), len(MINERALS))
+assert len(HOSTS) == 40 and len(MINERALS) == 42, (len(HOSTS), len(MINERALS))
 assert len(HIDDEN) == 2 and set(HIDDEN) <= set(MINERALS), HIDDEN
-assert len(OUTCROPS) == 18, OUTCROPS
+assert len(OUTCROPS) == 31, OUTCROPS
 
 
 def block_id(mineral, host):
@@ -215,6 +226,8 @@ def host_faces(host, k=0):
         return {'all': kimberlite_texture(k)}
     if host == 'pegmatite':
         return {'all': pegmatite_texture(k)}
+    if host == 'rock_salt':
+        return {'all': rock_salt_texture(k)}
     if host in CREATE_TEX:
         path = CREATE_TEX[host]
         if path.endswith('_0'):
@@ -292,6 +305,27 @@ PAL = {
     # grey, lit on its upper left, never black)
     'willemite': [(108, 116, 52), (146, 156, 76), (182, 192, 104), (220, 226, 158)],
     'franklinite': [(40, 38, 42), (58, 56, 62), (88, 86, 96), (142, 142, 156)],
+    # what used to come out of other minerals' ores (0.169.0), in the colours of their items (gen_ore_items, gen_silicon,
+    # gen_chem_items), a little nearer to each other on a block: fluorspar's violet; barite's cream, with the pink of the
+    # sand grown into it; celestine's pale blue; native bismuth's silver-pink, and the gold, blue and violet it tarnishes
+    # to; wolframite's brown-black; the brown of a heavy sand's grains; columbite's grey with a blue tarnish; molybdenite's
+    # lead-blue; arsenopyrite's silver-white, warmer than galena; stibnite's steel-grey; calaverite's pale brass; borax's
+    # white; sylvite's salmon red
+    'fluorite': [(98, 66, 142), (128, 90, 180), (160, 120, 210), (198, 164, 236), (232, 214, 250)],
+    'barite': [(140, 88, 60), (180, 128, 94), (212, 170, 138), (234, 206, 182), (250, 236, 222)],
+    'celestine': [(86, 114, 150), (112, 144, 182), (150, 184, 216), (190, 216, 240), (234, 245, 253)],
+    'native_bismuth': [(114, 94, 104), (146, 126, 136), (186, 168, 174), (222, 208, 212), (246, 238, 240)],
+    'bismuth_tarnish': [(212, 172, 74), (78, 126, 204), (138, 92, 188)],
+    'wolframite': [(48, 39, 35), (64, 52, 46), (88, 74, 65), (150, 134, 121)],
+    'heavy_sand': [(104, 82, 64), (124, 98, 74), (146, 116, 86), (172, 140, 104)],
+    'heavy_grains': [(184, 124, 74), (206, 164, 98), (232, 218, 184)],
+    'columbite': [(54, 58, 70), (74, 80, 96), (102, 110, 130), (156, 166, 188)],
+    'molybdenite': [(68, 74, 88), (92, 99, 115), (126, 134, 152), (180, 188, 206)],
+    'arsenopyrite': [(84, 84, 83), (120, 120, 117), (164, 164, 158), (210, 210, 203), (248, 248, 241)],
+    'stibnite': [(62, 66, 76), (88, 94, 106), (128, 136, 150), (186, 194, 206), (232, 238, 244)],
+    'calaverite': [(128, 110, 60), (166, 148, 84), (204, 188, 118), (238, 226, 168)],
+    'borax': [(140, 146, 160), (172, 177, 188), (206, 209, 215), (230, 232, 235), (252, 252, 250)],
+    'sylvite': [(172, 88, 66), (206, 114, 86), (230, 148, 118), (248, 192, 166)],
 }
 
 
@@ -1170,6 +1204,318 @@ def draw_willemite(face, rng, host):
             face.shade_rock(x + 1, y + 1, 0.8)
 
 
+def typed(rows, x, y):
+    """A shape typed as rows of digits, each a place in a palette ('.' is the rock), at (x, y): {(x, y): digit}."""
+    return {(x + i, y + j): int(ch) for j, row in enumerate(rows) for i, ch in enumerate(row) if ch != '.'}
+
+
+def turned(rows):
+    """A typed shape turned over its falling diagonal, which keeps its light at the upper left."""
+    return [''.join(row[i] for row in rows) for i in range(len(rows[0]))]
+
+
+def set_shapes(face, rng, shapes, count, pal, shadow=0.76, margin=1, turn=True):
+    """Sets up to so many typed shapes on a face, each picked at random and laid where it stands clear of the rest, each
+    casting its shadow. Returns the cells of each."""
+    laid = []
+    for n in range(count):
+        for _ in range(80):
+            rows = rng.choice(shapes[n] if isinstance(shapes, list) else shapes)
+            if turn and rng.random() < 0.5:
+                rows = turned(rows)
+            w, h = max(map(len, rows)), len(rows)
+            if 16 - margin - w < margin or 16 - margin - h < margin:
+                continue
+            cells = typed(rows, rng.randint(margin, 16 - margin - w), rng.randint(margin, 16 - margin - h))
+            if face.free(cells, margin):
+                break
+        else:
+            continue
+        for (x, y), i in cells.items():
+            face.put(x, y, pal[i])
+        shadowed(face, cells, shadow)
+        laid.append(cells)
+    return laid
+
+
+def shadowed(face, cells, shadow):
+    """The shadow a shape casts into the rock: full below and right of it, half beside and under it."""
+    for (x, y) in cells:
+        for d, f in (((1, 0), (1 + shadow) / 2), ((0, 1), (1 + shadow) / 2), ((1, 1), shadow)):
+            if (x + d[0], y + d[1]) not in cells:
+                face.shade_rock(x + d[0], y + d[1], f)
+
+
+def set_drawn(face, rng, make, count, pal, shadow=0.76, margin=1):
+    """As set_shapes, for shapes made(n, x, y) where they are to stand: {(x, y): a place in the palette}, or None."""
+    laid = []
+    for n in range(count):
+        for _ in range(80):
+            cells = make(n, rng.randint(0, 15), rng.randint(0, 15))
+            if cells and face.free(cells, margin):
+                break
+        else:
+            continue
+        for (x, y), i in cells.items():
+            face.put(x, y, pal[i])
+        shadowed(face, cells, shadow)
+        laid.append(cells)
+    return laid
+
+
+def block_of(w, h):
+    """A typed crystal with square corners, w wide and h high: its front lit along its top and left, its top, turned to
+    the light, over it, and its right side in shade."""
+    return ['.' + '4' * w, '3' * w + '1'] + ['3' + '2' * (w - 1) + '1'] * (h - 2) + ['2' * w + '.']
+
+
+# fluorite's cubes, two of them grown into each other, and smaller ones alone
+FLUORITE_CUBES = [
+    [('.4444...', '33331...', '32221...', '32244441', '22233331', '...32221', '...32220', '...2221.'),
+     ('...4444.', '..33331.', '..32221.', '.4444221', '33331221', '3222121.', '32220...', '22221...')],
+    [block_of(4, 4), block_of(3, 3)],
+    [block_of(3, 3), block_of(2, 2)],
+]
+
+
+def draw_fluorite(face, rng, host):
+    """Fluorite (0.169.0): violet cubes, two of them grown into each other, as the spar of Derbyshire and Illinois grows."""
+    set_shapes(face, rng, FLUORITE_CUBES, 3, PAL['fluorite'], shadow=0.74, turn=False)
+
+
+def draw_barite(face, rng, host):
+    """Barite (0.169.0) in red sandstone: the rose rocks' blades, set side by side in fans that open upward, white ones and
+    ones the sand has given a honey cast by turns."""
+    def fan(n, x, y):
+        blades = ((3, 5, 6, 5, 3), (3, 5, 3), (3, 2))[n]
+        half, first, cells = (len(blades) - 1) / 2, rng.randint(0, 1), {}
+        for m, height in enumerate(blades):
+            out, honey = (m > half) - (m < half) if len(blades) > 2 else 0, (m + first) % 2
+            height -= rng.random() < 0.3
+            for j in range(height):
+                for w in (0, 1):
+                    if j == height - 1 and w == (0 if out > 0 else 1):
+                        continue
+                    i = 4 if j == height - 1 else 3 if w == 0 else 2
+                    cells[(x + 2 * m + w + out * (j // 2), y - j)] = max(0, i - honey - (j == 0))
+        return cells
+    set_drawn(face, rng, fan, 3, PAL['barite'], shadow=0.76)
+
+
+def swapped(cells, x, y):
+    """Cells turned over the falling diagonal through (x, y): what pointed up points left, its light still upper left."""
+    return {(x + cy - y, y + cx - x): i for (cx, cy), i in cells.items()}
+
+
+def draw_celestine(face, rng, host):
+    """Celestine (0.169.0): clusters of pale blue blades on the limestone, side by side, no two as tall."""
+    def cluster(n, x, y):
+        blades = ([(rng.randint(3, 4), 2), (rng.randint(6, 7), 3), (rng.randint(4, 5), 2)], [(3, 2), (5, 2)],
+                  [(rng.randint(3, 4), 2)])[n]
+        if rng.random() < 0.5:
+            blades.reverse()
+        cells, at = {}, x
+        for height, wide in blades:
+            for j in range(height):
+                for w in range(wide):
+                    if j == height - 1 and w != wide // 3:
+                        continue
+                    i = 4 if j == height - 1 else 3 if w == 0 else 1 if w == wide - 1 else 2
+                    cells[(at + w, y - j)] = max(0, i - 1) if j == 0 and w else i
+            at += wide
+        return cells
+    set_drawn(face, rng, cluster, 3, PAL['celestine'], shadow=0.74)
+
+
+BISMUTH_GRAINS = [
+    [('.4433', '33322', '32221', '22110'), ('.443', '4332', '3322', '3221', '.210')],
+    [('443.', '3322', '3221', '.110'), ('.443', '4322', '3221', '.210')],
+    [('443', '322', '210'), ('4433', '3221', '.110')],
+    [('443', '322', '210'), ('44', '32', '21')],
+]
+
+
+def draw_native_bismuth(face, rng, host):
+    """Native bismuth (0.169.0): blocky grains of silver-pink metal, the biggest tarnished gold, blue and violet along its
+    shaded edge."""
+    pal, tarnish = PAL['native_bismuth'], PAL['bismuth_tarnish']
+    grains = set_shapes(face, rng, BISMUTH_GRAINS, 4, pal)
+    for cells, many in zip(grains, (4, 0, 2)):
+        edge = sorted((c for c, i in cells.items() if i < 2), key=lambda c: (c[0] - c[1], c[0]))
+        for i, c in enumerate(edge[:many]):
+            face.put(*c, tarnish[(0, 1, 1, 2)[i] if many > 2 else i])
+
+
+def draw_wolframite(face, rng, host, lean=False):
+    """Wolframite (0.169.0): a flat vein of milky quartz that meets the block's sides at the same rows, so that it runs on
+    from block to block, brown-black blades standing across it, as at Panasqueira, a dull metallic light down each. Lean,
+    the vein is thin and broken, a blade or two in it."""
+    pal, quartz = PAL['wolframite'], PAL['quartz']
+    waves, height = rng.choice((1, 2)), rng.choice((-1, 1)) * rng.uniform(0.8, 1.6)
+    middle = [8 + round(height * math.sin(math.pi * waves * (x + 0.5) / 16)) for x in range(16)]
+    gap = rng.randint(4, 11)
+    vein = set()
+    for x, y in enumerate(middle):
+        if lean and abs(x - gap) <= 1:
+            continue
+        vein |= {(x, y)} if lean else {(x, y), (x, y + 1)} | ({(x, y - 1)} if 2 <= x <= 13 and rng.random() < 0.7 else set())
+    for (x, y) in vein:
+        top, foot = (x, y - 1) not in vein, (x, y + 1) not in vein
+        face.put(x, y, quartz[2 if top or lean else 0 if foot else 1])
+    # the blades: two or three across the vein, in twos side by side, and a small one off by itself
+    blades, x = {}, rng.randint(1, 3)
+    while x < 13 and (not lean or len(blades) < 12):
+        wide = rng.choice((2, 2, 1))
+        for at in range(x, min(15, x + wide)):
+            up, down = rng.randint(1, 4), rng.randint(1, 3)
+            for y in range(middle[at] - up, middle[at] + down + 1):
+                blades[(at, y)] = 3 if y == middle[at] - up else 2 if at == x and wide > 1 else 1 if y < middle[at] + down else 0
+        x += wide + (rng.randint(2, 4) if not lean else rng.randint(5, 7))
+    for c, i in blades.items():
+        face.put(*c, pal[i])
+    shadowed(face, vein | set(blades), 0.8)
+
+
+def draw_heavy_sand(face, rng, host):
+    """Heavy sand (0.169.0): dark layers through the beach's sand, where the waves left its heaviest grains together: brown
+    grains with honey, orange and cream ones among them, each layer meeting the block's sides at the same rows, so that
+    they run on from block to block."""
+    dark, bright = PAL['heavy_sand'], PAL['heavy_grains']
+    for row, thick in ((3, 2), (8, 3), (13, 2)):
+        waves, height = rng.choice((1, 2)), rng.choice((-1, 1)) * rng.uniform(0.7, 1.3)
+        gap, wide = (rng.randint(3, 12), rng.randint(2, 3)) if thick < 3 else (rng.randint(3, 12), 0)
+        layer = []
+        for x in range(16):
+            near = abs(x - gap)
+            if near < wide:
+                continue
+            y0 = row + round(height * math.sin(math.pi * waves * (x + 0.5) / 16))
+            t = 1 if near == wide or thick == 2 and rng.random() < 0.3 else thick - (1 if rng.random() < 0.4 else 0)
+            for y in range(y0, y0 + t):
+                face.put(x, y, dark[rng.choice((0, 1, 1, 2, 2, 3))])
+                layer.append((x, y))
+            face.shade_rock(x, y0 + t, 0.92)
+        for c in rng.sample(layer, 5 if thick == 3 else 3):
+            face.put(*c, rng.choice(bright))
+
+
+COLUMBITE_PRISMS = [
+    [('.332..', '33222.', '222133', '121321', '121221', '010210'), ('..33.', '.3332', '33222', '22121', '12121', '01010')],
+    [('.33', '332', '221', '121', '010'), ('.332', '3322', '2221', '1210')],
+    [('33', '21', '10')],
+]
+
+
+def draw_columbite(face, rng, host):
+    """Columbite (0.169.0) in pegmatite: stubby dark prisms ribbed along their length, blue-grey on top where they face
+    the light."""
+    set_shapes(face, rng, COLUMBITE_PRISMS, 3, PAL['columbite'], shadow=0.8, turn=False)
+
+
+MOLYBDENITE_FLAKES = (('.33', '322', '21.'), ('.332', '3221', '.11.'), ('332', '.21'), ('33', '21'))
+
+
+def draw_molybdenite(face, rng, host):
+    """Molybdenite (0.169.0): soft lead-blue flakes strung along a thin veinlet of quartz through the granite, a flake or
+    two beside it."""
+    quartz, pal = PAL['quartz'], PAL['molybdenite']
+    down = rng.random() < 0.5
+    y, slope = rng.uniform(3, 5) if down else rng.uniform(10, 12), rng.uniform(0.35, 0.6) * (1 if down else -1)
+    line = [(x, round(y + slope * x + 0.7 * math.sin(x * 0.7 + y))) for x in range(16)]
+    line = [c for c in line if 0 <= c[1] < 16]
+    for (x, row) in line:
+        r, g, b, a = face.px[x, row]
+        face.px[x, row] = tuple(round(0.2 * c + 0.8 * q) for c, q in zip((r, g, b), quartz[1])) + (255,)
+    at = rng.randint(1, 2)
+    while at < len(line) - 2:
+        rows = rng.choice(MOLYBDENITE_FLAKES)
+        x, row = line[at]
+        cells = {c: i for c, i in typed(rows, x, row - 1).items() if 0 <= c[0] < 16 and 0 <= c[1] < 16}
+        if face.free(cells):
+            for c, i in cells.items():
+                face.put(*c, pal[i])
+            shadowed(face, cells, 0.8)
+        at += len(rows[0]) + rng.randint(2, 3)
+    set_shapes(face, rng, MOLYBDENITE_FLAKES, 2, pal, shadow=0.8)
+
+
+# arsenopyrite's prisms, long rhombs with a ridge down the middle: the upper left edge bright, the far side in half shade
+ARSENOPYRITE_PRISMS = [
+    [('..4..', '.431.', '.431.', '44321', '43321', '43321', '.321.', '.210.', '..0..'),
+     ('..4..', '.431.', '44321', '43321', '.321.', '.210.', '..0..')],
+    [('..4..', '.431.', '44321', '.321.', '..0..'), ('.4.', '431', '432', '321', '210', '.0.')],
+    [('.4.', '431', '432', '321', '.0.'), ('.4.', '431', '321', '.0.')],
+    [('.4.', '431', '.0.'), ('4.', '42', '.1')],
+]
+
+
+def draw_arsenopyrite(face, rng, host):
+    """Arsenopyrite (0.169.0): silver-white prisms, their ends rhombs, one side of each bright and the other in shade,
+    whiter and a little warmer than galena's cubes."""
+    set_shapes(face, rng, ARSENOPYRITE_PRISMS, 4, PAL['arsenopyrite'], shadow=0.72)
+
+
+def draw_stibnite(face, rng, host):
+    """Stibnite (0.169.0): bundles of long steel-grey needles lying side by side, slanting a little, their ends uneven,
+    light and dark by turns."""
+    def bundle(n, x, y):
+        needles, long = ((4, 8), (3, 6), (2, 4))[n]
+        lean, cells = rng.choice((-1, 1)), {}
+        for m in range(needles):
+            foot, head = rng.randint(0, 1), long - rng.randint(0, 2)
+            for j in range(foot, head):
+                lit = m % 2 == 0
+                cells[(x + m + lean * (j // 3), y - j)] = (4 if lit else 2) if j == head - 1 else 3 if lit else 1 if j > foot else 0
+        return swapped(cells, x, y) if rng.random() < 0.5 else cells
+    set_drawn(face, rng, bundle, 3, PAL['stibnite'], shadow=0.76)
+
+
+def draw_calaverite(face, rng, host):
+    """Calaverite (0.169.0): pale brassy blades, ridged along their length, each lying in a little milky quartz."""
+    pal, quartz = PAL['calaverite'], PAL['quartz']
+    for n in range(3):
+        for _ in range(80):
+            length = (rng.randint(5, 6), rng.randint(4, 5), 3)[n]
+            dx, dy = rng.choice(((1, 0), (1, -1), (1, 1)))
+            x, y = rng.randint(1, 14), rng.randint(1, 14)
+            blade = {}
+            for i in range(length):
+                blade[(x + dx * i, y + dy * i)] = 3 if i in (0, 1) else 2
+                blade[(x + dx * i, y + dy * i + 1)] = 1 if i % 2 else 0
+            bed = {(cx + a, cy + b) for (cx, cy) in blade for a, b in ((-1, 0), (0, 1), (1, 0), (0, -1))} - set(blade)
+            bed = {c for c in bed if rng.random() < 0.55}
+            if face.free(blade, 1) and face.free(bed, 0):
+                break
+        else:
+            continue
+        for (cx, cy) in bed:
+            face.put(cx, cy, quartz[2 if cy <= y else 1])
+        for (cx, cy), i in blade.items():
+            face.put(cx, cy, pal[i])
+        shadowed(face, set(blade) | bed, 0.8)
+
+
+BORAX_PRISMS = [[block_of(3, 5), ['.444', '4332', '3321', '3321', '3321', '.21.']], [block_of(2, 4), block_of(3, 3)],
+                [block_of(2, 3), block_of(2, 4)], [block_of(2, 2)]]
+
+
+def draw_borax(face, rng, host):
+    """Borax (0.169.0): stubby white crystals, square-cornered, grown in the clay of a dried-up lake."""
+    set_shapes(face, rng, BORAX_PRISMS, 4, PAL['borax'], shadow=0.78)
+
+
+SYLVITE_CUBES = [
+    [('33332', '32221', '32221', '32221', '21110'), ('3333', '3221', '3221', '2110')],
+    [('3333', '3221', '3221', '2110'), ('3332', '3221', '2110')],
+    [('333', '321', '210'), ('33', '21')],
+]
+
+
+def draw_sylvite(face, rng, host):
+    """Sylvite (0.169.0): red cubes in the pink-white of the salt they settled in, lit along their top and left edges."""
+    set_shapes(face, rng, SYLVITE_CUBES, 3, PAL['sylvite'], shadow=0.86)
+
+
 DRAW = {'bog_iron': draw_bog_iron, 'hematite': draw_hematite, 'magnetite': draw_magnetite,
         'malachite': draw_malachite, 'chalcopyrite': draw_chalcopyrite, 'native_copper': draw_native_copper,
         'sphalerite': draw_sphalerite, 'gold_quartz': draw_gold_quartz, 'ilmenite': draw_ilmenite,
@@ -1178,7 +1524,10 @@ DRAW = {'bog_iron': draw_bog_iron, 'hematite': draw_hematite, 'magnetite': draw_
         'nether_quartz': draw_nether_quartz, 'cinnabar': draw_cinnabar, 'chromite': draw_chromite,
         'pentlandite': draw_pentlandite, 'spodumene': draw_spodumene, 'lepidolite': draw_lepidolite,
         'pollucite': draw_pollucite, 'uraninite': draw_uraninite, 'carnotite': draw_carnotite,
-        'willemite': draw_willemite}
+        'willemite': draw_willemite, 'fluorite': draw_fluorite, 'barite': draw_barite, 'celestine': draw_celestine,
+        'native_bismuth': draw_native_bismuth, 'wolframite': draw_wolframite, 'heavy_sand': draw_heavy_sand,
+        'columbite': draw_columbite, 'molybdenite': draw_molybdenite, 'arsenopyrite': draw_arsenopyrite,
+        'stibnite': draw_stibnite, 'calaverite': draw_calaverite, 'borax': draw_borax, 'sylvite': draw_sylvite}
 
 
 def ore_faces(mineral, host, k=0):
@@ -1224,6 +1573,10 @@ def lean_drawing(mineral, host, face_name, img, k):
     if mineral == 'coal' and face_name == 'side':
         face = Face(img)
         draw_thin_seam(face, k)
+        return face
+    if mineral == 'wolframite':
+        face = Face(img)
+        draw_wolframite(face, random.Random(f'{mineral}{face_name}{k}'), host, True)
         return face
     look = k
     rich = ore_drawing(mineral, host, face_name, img, look)
@@ -1403,6 +1756,31 @@ def pegmatite_texture(k=0):
     return face.img
 
 
+# the blades of celestine's crystals, back to front: where each one's foot is, where its tip is, how wide it is, and how
+# much lighter or darker than the rest
+CELESTINE_BLADES = [((8.0, 2), 7.5, 3, 0), ((3.5, 5), 5.5, 2, -1), ((12.5, 4), 10.0, 2, -1), ((1.0, 10), 4.5, 2, 0),
+                    ((14.5, 9), 11.5, 2, 0), ((5.5, 7), 6.5, 3, 1), ((10.5, 8), 9.5, 2, 1), ((7.5, 10), 8.0, 2, 1)]
+
+
+def celestine_cluster_texture():
+    """Celestine's crystals (0.169.0) as they stand on a geode's wall: a spray of flat blades from one foot, a clear pale
+    blue, each lit down its left edge and shaded down its right, the front ones lighter than those behind."""
+    img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+    px, pal = img.load(), [(70, 96, 134)] + PAL['celestine']
+    for (tx, ty), bx, wide, tone in CELESTINE_BLADES:
+        for y in range(15, ty - 1, -1):
+            t = (15 - y) / (15 - ty)
+            left = round(bx + (tx - bx) * t - wide / 2 + 0.01)
+            # the tip narrows on its right, as a blade's end is cut aslant
+            here = wide if y > ty + wide - 1 else max(1, y - ty + 1)
+            for w in range(here):
+                i = 5 if y == ty else 4 if w == 0 else 2 if w == here - 1 and here > 1 else 3
+                i += tone * (y != ty) - (y > 13) - (tone < 0)
+                if 0 <= left + w < 16:
+                    px[left + w, y] = pal[max(0, min(5, i))] + (255,)
+    return img
+
+
 # ------------------------------------------------------------------------------------------------ items
 
 def lump_mask(rng, cx=7.5, cy=8.0, r=4.6, lobes=3):
@@ -1497,6 +1875,7 @@ def textures():
                            ('kimberlite', kimberlite_texture), ('pegmatite', pegmatite_texture)):
             G.save_png(draw(k), G.asset('textures', 'block', variant(name, k) + '.png'))
         G.save_png(lean_bauxite_texture(k), G.asset('textures', 'block', variant('bauxite_ore', k, True) + '.png'))
+    G.save_png(celestine_cluster_texture(), G.asset('textures', 'block', 'celestine_cluster.png'))
     for name in ITEMS:
         G.save_png(item_texture(name), G.asset('textures', 'item', name + '.png'))
 
@@ -1556,93 +1935,46 @@ def models():
         D.states(name, {'variants': {'lean=false': looks(False), 'lean=true': looks(True)} if name == 'bauxite_ore'
                         else {'': looks(False)}})
         D.item_model(name, {'parent': f'esoterra_core:block/{name}'})
+    # celestine's crystals, turned from the wall they stand on as vanilla turns amethyst's
+    D.model('celestine_cluster', {'parent': 'minecraft:block/cross', 'render_type': 'minecraft:cutout',
+                                  'textures': {'cross': 'esoterra_core:block/celestine_cluster'}})
+    turns = {'up': {}, 'down': {'x': 180}, 'north': {'x': 90}, 'south': {'x': 90, 'y': 180}, 'east': {'x': 90, 'y': 90},
+             'west': {'x': 90, 'y': 270}}
+    D.states('celestine_cluster', {'variants': {
+        f'facing={facing}': dict({'model': 'esoterra_core:block/celestine_cluster'}, **turn)
+        for facing, turn in turns.items()}})
+    D.item_model('celestine_cluster', {'parent': 'minecraft:item/generated',
+                                       'textures': {'layer0': 'esoterra_core:block/celestine_cluster'}})
     for name in ITEMS:
         D.item_model(name, {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'esoterra_core:item/{name}'}})
 
 
-def ore_loot(name, drop, low, high, gangue=()):
-    """An ore's loot as vanilla's: itself with Silk Touch, else its mineral, more with Fortune; and now and then the
-    gangue minerals the vein holds with it (gangue: a list of each one's item and its chance at each Fortune level, as
-    gravel's flint), which Silk Touch leaves in the block."""
+def ore_loot(name, drop, low, high):
+    """An ore's loot as vanilla's: itself with Silk Touch, else its mineral, more with Fortune, and nothing beside it."""
     functions = []
     if (low, high) != (1, 1):
         functions.append({'function': 'minecraft:set_count', 'add': False,
                           'count': {'type': 'minecraft:uniform', 'min': low, 'max': high}})
     functions += [{'function': 'minecraft:apply_bonus', 'enchantment': 'minecraft:fortune',
                    'formula': 'minecraft:ore_drops'}, {'function': 'minecraft:explosion_decay'}]
-    loot = {'type': 'minecraft:block', 'pools': [{'rolls': 1, 'bonus_rolls': 0, 'entries': [{
+    return {'type': 'minecraft:block', 'pools': [{'rolls': 1, 'bonus_rolls': 0, 'entries': [{
         'type': 'minecraft:alternatives', 'children': [
             {'type': 'minecraft:item', 'name': f'esoterra_core:{name}', 'conditions': [{
                 'condition': 'minecraft:match_tool',
                 'predicate': {'enchantments': [{'enchantment': 'minecraft:silk_touch', 'levels': {'min': 1}}]}}]},
             {'type': 'minecraft:item', 'name': drop, 'functions': functions}]}]}],
         'random_sequence': f'esoterra_core:blocks/{name}'}
-    for extra, chances in gangue:
-        loot['pools'].append({'rolls': 1, 'bonus_rolls': 0, 'entries': [{
-            'type': 'minecraft:item', 'name': extra, 'conditions': [
-                {'condition': 'minecraft:inverted', 'term': {
-                    'condition': 'minecraft:match_tool',
-                    'predicate': {'enchantments': [{'enchantment': 'minecraft:silk_touch', 'levels': {'min': 1}}]}}},
-                {'condition': 'minecraft:table_bonus', 'enchantment': 'minecraft:fortune', 'chances': chances},
-                {'condition': 'minecraft:survives_explosion'}]}]})
-    return loot
-
-
-# (0.116.0, the silicon wafers' dopant and hydrofluoric acid cards) the minerals a vein holds beside its ore, which
-# mining it now and then brings out and crushing the ore block (Silk Touch's) more often (ore_recipes): fluorite with
-# galena and sphalerite, as in the Pennines' and Illinois' lead-zinc veins, and borax in the rock salt the dried-up
-# seas laid down, as at Searles Lake. Since 0.121.0 (the old metals) gold quartz holds arsenopyrite and stibnite, as
-# gold veins so often do, and cassiterite native bismuth, as Bolivia's tin lodes do. Since 0.122.0 (the light metals)
-# galena and sphalerite hold barite and, more rarely, celestine, as the Pennines' veins hold barite and the lead mines
-# at Strontian held the strontium mineral strontium is named for; and the rock salt sylvite, the potash salt the last
-# of a drying sea leaves on top of its halite. Since 0.124.0 (the refinery leftovers) gold quartz holds calaverite, the
-# gold telluride of Kalgoorlie and Cripple Creek, half as often as its arsenopyrite
-GANGUE_CHANCES = [0.06, 0.08, 0.1, 0.12]
-GANGUE = {'galena': [('esoterra_core:fluorite', GANGUE_CHANCES), ('esoterra_core:barite', GANGUE_CHANCES),
-                     ('esoterra_core:celestine', [0.03, 0.04, 0.05, 0.06])],
-          'sphalerite': [('esoterra_core:fluorite', GANGUE_CHANCES), ('esoterra_core:barite', GANGUE_CHANCES),
-                         ('esoterra_core:celestine', [0.03, 0.04, 0.05, 0.06])],
-          'rock_salt': [('esoterra_core:borax', [0.08, 0.1, 0.12, 0.15]),
-                        ('esoterra_core:sylvite', [0.08, 0.1, 0.12, 0.15])],
-          'gold_quartz': [('esoterra_core:arsenopyrite', GANGUE_CHANCES), ('esoterra_core:stibnite', GANGUE_CHANCES),
-                          ('esoterra_core:calaverite', [0.03, 0.04, 0.05, 0.06])],
-          'cassiterite': [('esoterra_core:native_bismuth', GANGUE_CHANCES),
-                          # (0.127.0) wolframite, the tungsten ore of the same granite lodes, as in Cornwall (card 59)
-                          ('esoterra_core:wolframite', GANGUE_CHANCES)],
-          # (0.127.0) molybdenite, which porphyry copper holds as a byproduct the world's molybdenum mostly comes from
-          'chalcopyrite': [('esoterra_core:molybdenite', GANGUE_CHANCES)],
-          # (0.128.0) beryl, which pegmatites are the world's source of, as emerald (stage 2's beryllium ore)
-          'spodumene': [('minecraft:emerald', [0.02, 0.03, 0.04, 0.05])]}
-# (0.129.0, stage 8 of the element goal, card 70) stream tin lies in the sand and gravel with the other grains heavy
-# enough to settle out of a river with it: zircon, monazite and xenotime, the heavy sand the world's zirconium and most
-# of its rare earths are mined as, from Kerala's beaches to Malaysia's old tin tailings. Digging stream tin turns some
-# up, a fifth of the time and more with Fortune, and crushing the block (Silk Touch's) half the time; the lodes in rock
-# have none. Black columbite, niobium's and tantalum's ore, comes up with it as often as its bismuth and wolframite, as
-# it came up with the tin on Nigeria's tin fields, the biggest deposits of it known. (Columbite was a fourth grain of
-# the heavy sand at first, but Power Grid's Electromagnet shows no more than three results.)
-STREAM_TIN_HOSTS = ('sand', 'gravel')
-HEAVY_SAND = ('esoterra_core:heavy_sand', [0.2, 0.25, 0.3, 0.35])
-HEAVY_SAND_CRUSHED = 0.5
-STREAM_COLUMBITE = ('esoterra_core:columbite', GANGUE_CHANCES)
-STREAM_COLUMBITE_CRUSHED = 0.15
-
-
-def stream_tin():
-    """The stream tin ore blocks: cassiterite in sand and gravel."""
-    return [block_id('cassiterite', host) for host in STREAM_TIN_HOSTS]
 
 
 def loot():
     for mineral, (_, drop, low, high, hosts) in MINERALS.items():
         for host in hosts:
             name = block_id(mineral, host)
-            gangue = list(GANGUE.get(mineral, ())) + ([HEAVY_SAND, STREAM_COLUMBITE] if name in stream_tin() else [])
-            G.write_json(G.data('esoterra_core', 'loot_tables', 'blocks', name + '.json'),
-                         ore_loot(name, drop, low, high, gangue))
-    G.write_json(G.data('esoterra_core', 'loot_tables', 'blocks', 'bauxite_ore.json'),
-                 ore_loot('bauxite_ore', 'esoterra_core:bauxite', 1, 2))
-    G.write_json(G.data('esoterra_core', 'loot_tables', 'blocks', 'rock_salt.json'),
-                 ore_loot('rock_salt', 'esoterra_core:salt', 2, 4, GANGUE['rock_salt']))
+            G.write_json(G.data('esoterra_core', 'loot_tables', 'blocks', name + '.json'), ore_loot(name, drop, low, high))
+    for name, drop, low, high in (('bauxite_ore', 'bauxite', 1, 2), ('rock_salt', 'salt', 2, 4),
+                                  ('celestine_cluster', 'celestine', 1, 2)):
+        G.write_json(G.data('esoterra_core', 'loot_tables', 'blocks', name + '.json'),
+                     ore_loot(name, f'esoterra_core:{drop}', low, high))
     G.write_json(G.data('esoterra_core', 'loot_tables', 'blocks', 'kimberlite.json'), G.loot_self('kimberlite'))
     G.write_json(G.data('esoterra_core', 'loot_tables', 'blocks', 'pegmatite.json'), G.loot_self('pegmatite'))
 
@@ -1654,7 +1986,12 @@ METAL = {'bog_iron': 'iron', 'hematite': 'iron', 'magnetite': 'iron', 'malachite
          'diamond': 'diamond', 'cassiterite': 'tin', 'galena': 'lead', 'armalcolite': 'titanium',
          'nether_quartz': 'quartz', 'cinnabar': 'cinnabar', 'chromite': 'chromium', 'pentlandite': 'nickel',
          'spodumene': 'lithium', 'lepidolite': 'rubidium', 'pollucite': 'caesium', 'uraninite': 'uranium',
-         'carnotite': 'uranium', 'scheelite': 'tungsten', 'powellite': 'molybdenum', 'willemite': 'zinc'}
+         'carnotite': 'uranium', 'scheelite': 'tungsten', 'powellite': 'molybdenum', 'willemite': 'zinc',
+         'fluorite': 'fluorite', 'barite': 'barium', 'celestine': 'strontium', 'native_bismuth': 'bismuth',
+         'wolframite': 'tungsten', 'heavy_sand': 'heavy_sand', 'columbite': 'niobium', 'molybdenite': 'molybdenum',
+         'arsenopyrite': 'arsenic', 'stibnite': 'antimony',
+         # tellurium's, though it holds gold: Esoterra: Depths takes forge:ores/gold out of its Upper Caves
+         'calaverite': 'tellurium', 'borax': 'boron', 'sylvite': 'potassium'}
 # the minerals that are raw ore as vanilla's raw iron, copper and gold are: Create crushes them, the crucible melts them.
 # Not cassiterite: tin melts Warm, but its ore gives it up only Hot, so it has a melting of its own (recipes)
 RAW = {'bog_iron': 'iron', 'hematite': 'iron', 'magnetite': 'iron', 'malachite': 'copper', 'native_copper': 'copper',
@@ -1674,9 +2011,7 @@ def tags():
             D.add_tag('minecraft', 'blocks', 'needs_iron_tool', m(names))
         for kind in ('blocks', 'items'):
             D.add_tag('esoterra_core', kind, f'ores/{mineral}', m(names))
-            # (0.129.0) stream tin is no forge:ores/tin, so Create's crushing of any tin ore leaves it to its own,
-            # which turns up its heavy sand (recipes): a block matching two crushing recipes could take either
-            D.add_tag('forge', kind, f'ores/{METAL[mineral]}', m([n for n in names if n not in stream_tin()]))
+            D.add_tag('forge', kind, f'ores/{METAL[mineral]}', m(names))
             D.add_tag('forge', kind, 'ores', m(names))
             D.add_tag('forge', kind, 'ores_in_ground/stone', m([block_id(mineral, 'stone')] if 'stone' in hosts else []))
             D.add_tag('forge', kind, 'ores_in_ground/deepslate',
@@ -1690,7 +2025,7 @@ def tags():
         if METAL[mineral] in ('iron', 'copper', 'gold'):
             D.add_tag('minecraft', 'blocks', f'{METAL[mineral]}_ores', m(names))
     D.add_tag('minecraft', 'blocks', 'mineable/pickaxe', m(hard + ['bauxite_ore', 'rock_salt', 'kimberlite',
-                                                                   'pegmatite']))
+                                                                   'pegmatite', 'celestine_cluster']))
     # kimberlite and pegmatite are the overworld's rock as stone and deepslate are: moss, sculk and dripstone grow
     # over them
     D.add_tag('minecraft', 'blocks', 'base_stone_overworld', m(['kimberlite', 'pegmatite']))
@@ -1715,26 +2050,7 @@ def tags():
         G.write_json(G.data('create', 'recipes', 'crushing', f'{metal}_ore.json'), {
             'type': 'create:crushing', 'ingredients': [{'tag': f'forge:ores/{metal}'}], 'processingTime': 250,
             'results': [G.item(f'esoterra_core:{mineral}'), {'item': f'esoterra_core:{mineral}', 'chance': 0.75},
-                        {'item': 'create:experience_nugget', 'chance': 0.75}] + EXTRAS.get(mineral, [])})
-    # (0.129.0) stream tin crushes as any tin ore does, and gives up its heavy sand half the time and its columbite as
-    # often as its bismuth and wolframite: seven results, as many as Create's crushing shows
-    for kind in ('blocks', 'items'):
-        D.add_tag('esoterra_core', kind, 'stream_tin', m(stream_tin()))
-    G.recipe('crushing/stream_tin', {
-        'type': 'create:crushing', 'ingredients': [{'tag': 'esoterra_core:stream_tin'}], 'processingTime': 250,
-        'results': [G.item('esoterra_core:cassiterite'), {'item': 'esoterra_core:cassiterite', 'chance': 0.75},
-                    {'item': 'create:experience_nugget', 'chance': 0.75},
-                    {'item': HEAVY_SAND[0], 'chance': HEAVY_SAND_CRUSHED}] + EXTRAS['cassiterite']
-                   + [{'item': STREAM_COLUMBITE[0], 'chance': STREAM_COLUMBITE_CRUSHED}]})
-
-
-# (0.116.0) crushing a galena or sphalerite ore block (any mod's lead ore too) turns up the vein's fluorite more often
-# than mining it does (GANGUE), and since 0.122.0 its barite and celestine; since 0.121.0 a gold quartz one its
-# arsenopyrite and stibnite, and a cassiterite one (any mod's tin ore too) its native bismuth. Each 15% of the time,
-# but a mineral rarer than the vein's others when mined (celestine, at half barite's chances) as much rarer crushed
-EXTRAS = {mineral: [{'item': extra, 'chance': round(0.15 * min(1, chances[0] / GANGUE_CHANCES[0]), 3)}
-                    for extra, chances in GANGUE[mineral]]
-          for mineral in ('galena', 'sphalerite', 'gold_quartz', 'cassiterite', 'chalcopyrite', 'spodumene')}
+                        {'item': 'create:experience_nugget', 'chance': 0.75}]})
 
 
 def firing(path, ingredient, result, heat, time, byproduct=None, bonus=None):
@@ -1775,12 +2091,7 @@ def recipes():
     G.recipe('crushing/gold_quartz', {
         'type': 'create:crushing', 'ingredients': [G.item('esoterra_core:gold_quartz')], 'processingTime': 400,
         'results': [G.item('minecraft:gold_nugget', 9), {'item': 'minecraft:quartz', 'chance': 0.5},
-                    {'item': 'create:experience_nugget', 'count': 2, 'chance': 0.75},
-                    # (0.121.0) the vein's arsenopyrite and stibnite, now and then
-                    {'item': 'esoterra_core:arsenopyrite', 'chance': 0.1},
-                    {'item': 'esoterra_core:stibnite', 'chance': 0.1},
-                    # (0.124.0) and its calaverite, half as often
-                    {'item': 'esoterra_core:calaverite', 'chance': 0.05}]})
+                    {'item': 'create:experience_nugget', 'count': 2, 'chance': 0.75}]})
     # tin: cassiterite melted Hot, as it fired from 0.45.0 to 0.92.0, though tin itself melts Warm
     G.melting('cassiterite', G.item('esoterra_core:cassiterite'), 'tin', 90, heat='hot')
     # lead: galena roasted to litharge, giving off sulfur dioxide, and the litharge melted Hot into lead
@@ -1812,20 +2123,15 @@ def recipes():
         G.recipe(f'crushing/{mineral}_ore', {
             'type': 'create:crushing', 'ingredients': [{'tag': f'esoterra_core:ores/{mineral}'}], 'processingTime': 250,
             'results': [G.item(drop, high), {'item': drop, 'chance': 0.75},
-                        {'item': 'create:experience_nugget', 'chance': 0.75}] + EXTRAS.get(mineral, [])})
+                        {'item': 'create:experience_nugget', 'chance': 0.75}]})
     # bauxite ore's crushing is Create's own aluminium ore crushing, taken over (crushed_ores below)
     # diamonds are won by crushing kimberlite: now and then one is in a block that shows none
     G.recipe('crushing/kimberlite', {
         'type': 'create:crushing', 'ingredients': [G.item('esoterra_core:kimberlite')], 'processingTime': 250,
         'results': [G.item('minecraft:gravel'), {'item': 'minecraft:diamond', 'chance': 0.02}]})
-    # (0.116.0, the dopant card) the dried-up seas that laid the rock salt down left borax in it too (GANGUE): crushed,
-    # a block of it gives up a lump more often than mining does, for the boron a P-type silicon crystal is grown with;
-    # and since 0.122.0 sylvite, potassium's salt, more often still, as a Steel Furnace takes one for every 50 mB of
-    # potassium
     G.recipe('crushing/rock_salt', {
         'type': 'create:crushing', 'ingredients': [G.item('esoterra_core:rock_salt')], 'processingTime': 200,
-        'results': [G.item('esoterra_core:salt', 4), {'item': 'esoterra_core:salt', 'count': 2, 'chance': 0.5},
-                    {'item': 'esoterra_core:borax', 'chance': 0.12}, {'item': 'esoterra_core:sylvite', 'chance': 0.2}]})
+        'results': [G.item('esoterra_core:salt', 4), {'item': 'esoterra_core:salt', 'count': 2, 'chance': 0.5}]})
     # the card on old sources: washed red sand keeps its gold and platinum (real placers), but bauxite is mined now
     G.write_json(G.data('create', 'recipes', 'splashing', 'red_sand.json'), {
         'type': 'create:splashing', 'ingredients': [G.item('minecraft:red_sand')],
@@ -1953,7 +2259,20 @@ BODY_BIOMES = {
     'willemite': ['#minecraft:is_mountain', '#minecraft:is_hill', 'minecraft:meadow', 'minecraft:cherry_grove',
                   {'id': '#forge:is_mountain', 'required': False}, {'id': '#forge:is_peak', 'required': False},
                   {'id': '#forge:is_slope', 'required': False}],
+    # (0.169.0) barite's red beds under dry country and the plains, as Oklahoma's
+    'barite': ['#minecraft:is_badlands', 'minecraft:desert', '#minecraft:is_savanna', 'minecraft:plains',
+               'minecraft:sunflower_plains', {'id': '#forge:is_desert', 'required': False},
+               {'id': '#forge:is_plains', 'required': False}],
+    # heavy sand under beaches, every column of it
+    'heavy_sand': ['#minecraft:is_beach'],
 }
+# (0.169.0) and those that lie where another does: bismuth's and tungsten's veins round tin's granite, molybdenum's
+# stocks under the hills copper's are under, arsenic's lodes and calaverite's old volcanoes under gold's, and borax in
+# the dry lakes of the lands over the salt
+for _like, _names in {'tin': ('native_bismuth', 'wolframite'), 'porphyry': ('molybdenite', 'arsenopyrite'),
+                      'gold': ('calaverite',), 'rock_salt': ('borax',)}.items():
+    for _name in _names:
+        BODY_BIOMES[_name] = BODY_BIOMES[_like]
 
 # vanilla's iron, copper and gold ores in the overworld, and Create's zinc: the real minerals replace them (Taran's card)
 REPLACED = ['minecraft:ore_iron_upper', 'minecraft:ore_iron_middle', 'minecraft:ore_iron_small',
@@ -2007,9 +2326,15 @@ MINERAL_NAMES = {'bog_iron': 'Bog Iron', 'hematite': 'Hematite', 'magnetite': 'M
                  'cinnabar': 'Cinnabar', 'chromite': 'Chromite', 'pentlandite': 'Pentlandite',
                  'spodumene': 'Spodumene', 'lepidolite': 'Lepidolite', 'pollucite': 'Pollucite',
                  'uraninite': 'Uraninite', 'carnotite': 'Carnotite', 'scheelite': 'Scheelite',
-                 'powellite': 'Powellite', 'willemite': 'Willemite'}
+                 'powellite': 'Powellite', 'willemite': 'Willemite', 'fluorite': 'Fluorite', 'barite': 'Barite',
+                 'celestine': 'Celestine', 'native_bismuth': 'Native Bismuth', 'wolframite': 'Wolframite',
+                 'heavy_sand': 'Heavy Sand', 'columbite': 'Columbite', 'molybdenite': 'Molybdenite',
+                 'arsenopyrite': 'Arsenopyrite', 'stibnite': 'Stibnite', 'calaverite': 'Calaverite', 'borax': 'Borax',
+                 'sylvite': 'Sylvite'}
 # what an ore block of a mineral is called after the rock's name: a block of a coal seam is a coal seam
 ORE_NOUN = {'coal': 'Coal Seam'}
+# and a block with a name of its own: what a beach's black sand is called where it is mined
+ORE_NAMES = {'sand_heavy_sand_ore': 'Heavy Mineral Sand'}
 
 SUMMARIES = {
     'bog_iron': ('Rusty nodules a block or two under _swamps_, _mangroves_ and _river banks_: the first iron. '
@@ -2035,8 +2360,8 @@ SUMMARIES = {
     'pyrite': ('_Fool\'s gold_, scattered through the rock. _Roasted Hot_ it turns to _hematite_, giving off '
                '_sulfur dioxide_.'),
     'cassiterite': ("Tin's ore, dark and heavy: in steep lodes through the _Upper Caves_, most round _granite_, and as "
-                    'pebbles in the sand and gravel under some _rivers_, with _heavy sand_. _Melt_ it _Hot_ in a '
-                    'crucible and cast the tin.'),
+                    'pebbles in the sand and gravel under some _rivers_. _Melt_ it _Hot_ in a crucible and cast the '
+                    'tin.'),
     'galena': ("Lead's ore, in grey cubes: in pods with _zinc_ through _limestone_, and in veins. _Roast_ it _Hot_ into "
                '_litharge_, giving off _sulfur dioxide_.'),
     'litharge': 'Roasted galena. _Melted Hot_ in a crucible, it gives up its oxygen and leaves _lead_.',
@@ -2061,7 +2386,8 @@ def lang():
         for host in hosts:
             prefix = '' if host == 'stone' else host_name(host) + ' '
             noun = ORE_NOUN.get(mineral, MINERAL_NAMES[mineral] + ' Ore')
-            text[f'block.esoterra_core.{block_id(mineral, host)}'] = f'{prefix}{noun}'
+            name = block_id(mineral, host)
+            text[f'block.esoterra_core.{name}'] = ORE_NAMES.get(name, f'{prefix}{noun}')
     for name in ITEMS:
         text[f'item.esoterra_core.{name}'] = MINERAL_NAMES.get(name, ' '.join(w.capitalize() for w in name.split('_')))
         text[f'item.esoterra_core.{name}.tooltip.summary'] = SUMMARIES[name]
@@ -2072,7 +2398,11 @@ def lang():
         'block.esoterra_core.rock_salt': 'Rock Salt',
         'block.esoterra_core.rock_salt.tooltip.summary': (
             'Halite in thick beds, left by seas that dried up long ago, deep under _deserts_ and _badlands_. It '
-            'breaks into _salt_, and now and then _borax_ or red _sylvite_.'),
+            'breaks into _salt_, and red _sylvite_ runs through the top of it.'),
+        'block.esoterra_core.celestine_cluster': 'Celestine Crystals',
+        'block.esoterra_core.celestine_cluster.tooltip.summary': (
+            "Pale blue blades off the wall of a _geode_, a hollow in _limestone_ closed off from everything. The biggest one "
+            'known is a cave under a winery in Ohio, dug for the _strontium_ that turns _fireworks_ red.'),
         'item.esoterra_core.bauxite.tooltip.summary': (
             "Aluminium's ore, mined from _bauxite_ just under the ground of _jungles_ and _savannas_."),
         'block.esoterra_core.crimsite_nether_quartz_ore.tooltip.summary': (
@@ -2081,7 +2411,8 @@ def lang():
         'block.esoterra_core.pegmatite': 'Pegmatite',
         'block.esoterra_core.pegmatite.tooltip.summary': (
             'The coarsest granite, its crystals a finger long: the last of a granite\'s melt, forced up through the rock '
-            'in steep _dikes_ under _hills_, _mountains_ and _taiga_. _Lithium_, _rubidium_ and _caesium_ gather in it.'),
+            'in steep _dikes_ under _hills_, _mountains_ and _taiga_. _Lithium_, _rubidium_, _caesium_ and _niobium_ gather '
+            'in it.'),
         'block.esoterra_core.kimberlite': 'Kimberlite',
         'block.esoterra_core.kimberlite.tooltip.summary': (
             'Dark rock risen from far down in carrot-shaped _pipes_, the only place _diamonds_ are found. _Crushed_, '

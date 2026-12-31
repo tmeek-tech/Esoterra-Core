@@ -24,8 +24,6 @@ import com.mcremix.fluids.SeleniumDioxideCloud;
 import com.mcremix.heat.HeatLevel;
 import com.mcremix.kiln.KilnProcessing;
 import com.mcremix.lab.DistillingRecipe;
-import com.mcremix.ores.Host;
-import com.mcremix.ores.Mineral;
 import com.mcremix.registry.ModFluids;
 import com.mcremix.registry.ModItems;
 import com.mcremix.registry.ModOres;
@@ -53,7 +51,6 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.material.Fluids;
@@ -510,30 +507,6 @@ public class RefineryTests {
 			h.assertBlockPresent(Blocks.POPPY, at.east());
 			h.succeed();
 		});
-	}
-
-	/** Mined, gold quartz now and then gives calaverite, never with Silk Touch; crushing it turns up more. */
-	@GameTest(template = GT.PLATFORM, timeoutTicks = 60)
-	public static void goldQuartzGivesCalaverite(GameTestHelper h) {
-		BlockPos at = p(4, 2, 4);
-		ItemStack pickaxe = new ItemStack(Items.IRON_PICKAXE), silk = new ItemStack(Items.IRON_PICKAXE);
-		silk.enchant(Enchantments.SILK_TOUCH, 1);
-		Block gold = ModOres.ore(Mineral.GOLD_QUARTZ, Host.STONE);
-		int calaverite = 0, silky = 0;
-		// 300 at 3%: none at all would be a chance in ten thousand
-		for (int i = 0; i < 300; i++) {
-			h.setBlock(at, gold);
-			calaverite += count(GT.breakWith(h, at, pickaxe.copy()), ModRefinery.CALAVERITE.get());
-		}
-		for (int i = 0; i < 50; i++) {
-			h.setBlock(at, gold);
-			silky += count(GT.breakWith(h, at, silk.copy()), ModRefinery.CALAVERITE.get());
-		}
-		h.assertTrue(calaverite > 0, "gold quartz should now and then give calaverite");
-		h.assertTrue(silky == 0, "Silk Touch should leave the calaverite in the block, it gave " + silky);
-		float crushed = chance((ProcessingRecipe<?>) ours(h, "crushing/gold_quartz"), ModRefinery.CALAVERITE.get());
-		h.assertTrue(crushed >= .05f, "crushing gold quartz should turn up calaverite, at " + crushed);
-		h.succeed();
 	}
 
 	static int count(List<ItemStack> drops, net.minecraft.world.item.Item item) {

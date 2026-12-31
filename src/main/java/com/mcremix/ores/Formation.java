@@ -102,9 +102,13 @@ enum Formation {
 	/** Bauxite: a blanket of laterite two to five blocks thick just under the ground of jungles and savannas. */
 	BAUXITE(new Spec(Shape.BLANKET, Pattern.SOLID, OwnRock.BAUXITE).cell(144).biomes("bauxite", 0.65, 0).columns()
 		.depth(1, 3).size(24, 44, 1.5, 3, 20, 36)),
-	/** Rock salt: thick beds left by dried-up seas, deep under deserts and badlands. */
-	ROCK_SALT(new Spec(Shape.BED, Pattern.SOLID, OwnRock.ROCK_SALT).cell(256).biomes("rock_salt", 0.5, 0).depth(18, 48)
-		.size(28, 48, 2, 4, 22, 36).undulate(2).dip(6)),
+	/**
+	 * Rock salt: thick beds left by dried-up seas, deep under deserts and badlands. Since 0.169.0 red sylvite, potash, runs
+	 * through them in a seam a block or two thick near their top, broken into patches: of the salts in a drying sea it is
+	 * one of the last to settle, so it lies high in the salt, as in Saskatchewan's.
+	 */
+	ROCK_SALT(new Spec(Shape.BED, Pattern.CROWN, Mineral.SYLVITE).in(OwnRock.ROCK_SALT).cell(256)
+		.biomes("rock_salt", 0.5, 0).depth(18, 48).size(28, 48, 2, 4, 22, 36).undulate(2).dip(6).fill(0.5)),
 
 	// ------------------------------------------------------------------- coal, lapis and diamonds (0.44.0)
 	/**
@@ -158,10 +162,11 @@ enum Formation {
 	 * Stream tin: cassiterite pebbles worn out of the lodes and left in the sand and gravel a block or two under some
 	 * rivers, the first tin. A river is too narrow for a body's centre to be likely in one, so a body is planned anywhere
 	 * and drawn only under the river it reaches; as many as bog iron's, as it is dug as early.
-	 * Only the sand and gravel take it: the rock under a river bed is left be.
+	 * Only the sand and gravel take it: the rock under a river bed is left be. Since 0.169.0 some of its sand is heavy sand
+	 * instead, blocks of its own among the tin's: the river leaves its heaviest grains together.
 	 */
-	STREAM_TIN(new Spec(Shape.BLANKET, Pattern.SPECKS, Mineral.CASSITERITE).cell(64).biomes("stream_tin", 0.75, 0.75)
-		.columns().soft().depth(1, 2).size(12, 22, 0.6, 1.2, 8, 14).fill(0.5)),
+	STREAM_TIN(new Spec(Shape.BLANKET, Pattern.SPECKS, Mineral.CASSITERITE).accessory(Mineral.HEAVY_SAND, 0.2).cell(64)
+		.biomes("stream_tin", 0.75, 0.75).columns().soft().depth(1, 2).size(12, 22, 0.6, 1.2, 8, 14).fill(0.56)),
 	/**
 	 * Lead and zinc: pods of galena with sphalerite through them, strung along a trend through limestone and stone, as
 	 * the two lie together in real deposits. They stop a block under the ground (no hints).
@@ -220,12 +225,14 @@ enum Formation {
 	 * cutting the rock from y -32 to 64 under hills, mountains and the cold uplands most, as granite's tin lodes do, and
 	 * stopping a block under the ground (no hints). Spodumene's pale laths grow through them, lilac lepidolite with
 	 * it, and in the heart of the dike, along its middle where it is thickest, white pollucite, as the zoned dikes of
-	 * Tanco and Bikita hold it. The dike is a rock of its own, so whatever it cuts through, it is pegmatite: barren, as
-	 * most real ones are, where Esoterra: Depths' element caves hold the crystals.
+	 * Tanco and Bikita hold it. The dike is a rock of its own, so whatever it cuts through, it is pegmatite. Since 0.169.0
+	 * it holds the odd black columbite too, niobium's and tantalum's ore, which Tanco was dug for: all there is in it where
+	 * Esoterra: Depths' element caves hold the other crystals.
 	 */
 	PEGMATITE(new Spec(Shape.VEIN, Pattern.SPECKS, Mineral.SPODUMENE).in(OwnRock.PEGMATITE)
-		.accessory(Mineral.LEPIDOLITE, 0.3).core(Mineral.POLLUCITE, 0.25).cell(224).biomes("pegmatite", 0.6, 0.25)
-		.y(-32, 64).below(1).orElementCaves().size(16, 28, 12, 22, 1.2, 2.4).dip(70, 90).fill(0.32)),
+		.accessory(Mineral.LEPIDOLITE, 0.3).core(Mineral.POLLUCITE, 0.25).trace(Mineral.COLUMBITE, 0.18).cell(224)
+		.biomes("pegmatite", 0.6, 0.25).y(-32, 64).below(1).orElementCaves().size(16, 28, 12, 22, 1.2, 2.4).dip(70, 90)
+		.fill(0.32)),
 
 	// -------------------------------------------------- uranium (0.131.0, the element goal's ninth stage)
 	/**
@@ -264,12 +271,86 @@ enum Formation {
 	 * ultraviolet and whose marble glows red. Under the mountains and hills that hold lapis's marble.
 	 */
 	WILLEMITE(new Spec(Shape.LENS, Pattern.SPECKS, Mineral.WILLEMITE).in(OwnRock.MARBLE).cell(256)
-		.biomes("willemite", 0.4, 0.15).y(-40, 48).below(1).size(10, 18, 5, 9, 8, 14).fill(0.36));
+		.biomes("willemite", 0.4, 0.15).y(-40, 48).below(1).size(10, 18, 5, 9, 8, 14).fill(0.36)),
+
+	// ------------------------ what used to come out of other minerals' ores, each where the real one is dug (0.169.0)
+	/**
+	 * Fluorspar: steep veins of purple fluorite along faults, in limestone best of all, as those of Derbyshire, where Blue
+	 * John is cut, and of southern Illinois and Kentucky.
+	 */
+	FLUORITE(new Spec(Shape.VEIN, Pattern.SPECKS, Mineral.FLUORITE).cell(208).chance(0.5).y(-48, 56).below(1)
+		.size(12, 24, 10, 20, 0.9, 1.7).dip(70, 90).fill(0.7)),
+	/**
+	 * Barite roses: barite grown in the pores of a bed of red sandstone in rosettes of blades, sand and all, as
+	 * central Oklahoma's rose rocks are. A few blocks under deserts, badlands, savannas and plains, and now and then elsewhere.
+	 */
+	BARITE(new Spec(Shape.BED, Pattern.SPECKS, Mineral.BARITE).in(OwnRock.RED_SANDSTONE).cell(192)
+		.biomes("barite", 0.7, 0.25).depth(5, 24).size(14, 26, 1.5, 3, 12, 22).undulate(2).dip(8).fill(0.3)),
+	/**
+	 * Celestine geodes: low rough hollows that water dissolved out of the limestone, their walls set with pale blue
+	 * crystals ({@link CelestineCrystals}), as Crystal Cave on an island in Lake Erie, the biggest geode known, dug for the
+	 * strontium that makes fireworks red.
+	 */
+	CELESTINE(new Spec(Shape.GEODE, Pattern.SPECKS, Mineral.CELESTINE).in(OwnRock.LIMESTONE).cell(112).chance(0.55)
+		.y(-44, 52).below(4).size(4.5, 7.5, 2.6, 4.2, 4, 6.5).rough(0.45).fill(0.47)),
+	/**
+	 * Native bismuth: thin steep veins in the rock round tin's granite, as at Tasna in Bolivia, a mine worked for its
+	 * bismuth above all.
+	 */
+	NATIVE_BISMUTH(new Spec(Shape.VEIN, Pattern.SPECKS, Mineral.NATIVE_BISMUTH).cell(208).biomes("native_bismuth", 0.65, 0.4)
+		.y(-56, 24).below(1).size(10, 20, 10, 18, 0.7, 1.3).dip(65, 90).fill(0.65)),
+	/**
+	 * Wolframite: flat veins of quartz one over another above a granite that never reached the surface, black blades of
+	 * wolframite standing across them, as at Panasqueira in Portugal.
+	 */
+	WOLFRAMITE(new Spec(Shape.SEAMS, Pattern.SPECKS, Mineral.WOLFRAMITE).cell(208).biomes("wolframite", 0.6, 0.35)
+		.y(-48, 32).below(1).size(12, 20, 0.5, 0.8, 9, 15).seams(2, 4, 3, 6).undulate(1.5).fill(0.56)),
+	/**
+	 * Heavy sand: the heaviest grains of a beach's sand, left in dark layers where the waves carry the light ones off, as
+	 * along Kerala's coast. A block or two under the sand, planned anywhere and drawn only under the beach it reaches, as
+	 * stream tin is under its rivers.
+	 */
+	HEAVY_SAND(new Spec(Shape.BLANKET, Pattern.SPECKS, Mineral.HEAVY_SAND).cell(64).biomes("heavy_sand", 0.6, 0.6)
+		.columns().soft().depth(1, 2).size(12, 22, 0.6, 1.2, 8, 14).fill(0.5)),
+	/**
+	 * Molybdenite: a stock of granite shot through with veinlets of it, as at Climax in Colorado, a mountain dug away for
+	 * its molybdenum. Under mountains and hills most.
+	 */
+	MOLYBDENITE(new Spec(Shape.STOCK, Pattern.STOCKWORK, Mineral.MOLYBDENITE).in(OwnRock.GRANITE).cell(224)
+		.biomes("molybdenite", 0.65, 0.3).y(-48, 28).below(1).size(8, 13, 12, 19, 8, 13)),
+	/**
+	 * Arsenopyrite: thick steep lodes, as the one Devon Great Consols followed for miles, a copper mine that ended up the
+	 * world's biggest maker of arsenic. Under mountains and hills most.
+	 */
+	ARSENOPYRITE(new Spec(Shape.VEIN, Pattern.SPECKS, Mineral.ARSENOPYRITE).cell(208).biomes("arsenopyrite", 0.55, 0.3)
+		.y(-48, 40).below(1).size(12, 22, 10, 18, 0.9, 1.6).dip(60, 90).fill(0.6)),
+	/** Stibnite: veins of grey needles, in limestone best of all, as at Xikuangshan in China, the biggest of them all. */
+	STIBNITE(new Spec(Shape.VEIN, Pattern.SPECKS, Mineral.STIBNITE).cell(208).chance(0.45).y(-44, 56).below(1)
+		.size(12, 22, 10, 18, 0.8, 1.5).dip(50, 90).fill(0.65)),
+	/**
+	 * Calaverite: an old volcano's throat, filled with the ash that fell back into it and set as tuff, threaded with gold's
+	 * telluride, as at Cripple Creek in Colorado. This one is for a world without Esoterra: Depths' deep layers: with them
+	 * no gold lies in the Upper Caves (Taran, 2026-11-30), and it is in the volcanic Wasteland
+	 * ({@link #CALAVERITE_DEEP}).
+	 */
+	CALAVERITE(new Spec(Shape.PIPE, Pattern.STOCKWORK, Mineral.CALAVERITE).in(OwnRock.TUFF).cell(224)
+		.biomes("calaverite", 0.6, 0.3).y(-30, 4).onlyWhereBottomAbove(UpperCaves.FLOOR - 1).below(4)
+		.size(6, 10, 26, 38, 5, 9).taper(0.4).dip(10).fill(0.6)),
+	/** The Wasteland's old volcanoes' throats, wider, with more calaverite: pale tuff through its basalt and scoria. */
+	CALAVERITE_DEEP(new Spec(Shape.PIPE, Pattern.STOCKWORK, Mineral.CALAVERITE).in(OwnRock.TUFF).cell(176).chance(0.6)
+		.y(-588, -549).size(8, 13, 36, 50, 7, 11).taper(0.45).dip(10).fill(0.8)),
+	/**
+	 * Borax: the bed of a desert lake that dried up, clay with white crystals grown all through it, as at Boron and Searles
+	 * Lake in California. A few blocks under deserts and badlands.
+	 */
+	BORAX(new Spec(Shape.BED, Pattern.SPECKS, Mineral.BORAX).in(OwnRock.CLAY).cell(192).biomes("borax", 0.7, 0)
+		.depth(4, 14).size(14, 24, 1.5, 2.5, 10, 18).undulate(1).dip(3).fill(0.4));
 
 	/**
-	 * The order bodies are drawn in: the kimberlite pipes first, then the marble lenses, then the rest. A body only
-	 * takes rock its mineral occurs in, so whatever is drawn first keeps its blocks: the pipes cut every other body,
-	 * and an ore found in calcite (zinc, iron, copper) runs on into a marble lens.
+	 * The order bodies are drawn in: the kimberlite pipes first, then the others that are a rock of their own (marble,
+	 * pegmatite, rock salt), then the rest. A body only takes rock its mineral occurs in, so whatever is drawn first keeps
+	 * its blocks: the pipes cut every other body, and an ore found in calcite (zinc, iron, copper) runs on into a marble
+	 * lens.
 	 */
 	static final Formation[] DRAW_ORDER = java.util.Arrays.stream(values())
 		.sorted(java.util.Comparator.comparingInt(f -> f.spec.matrix == OwnRock.KIMBERLITE ? 0 : f.spec.matrix != null ? 1 : 2))
@@ -292,7 +373,9 @@ enum Formation {
 		/** Several thin flat sheets, one over another. */
 		SEAMS,
 		/** An upright carrot, narrow at its root and widening to its top, leaning a little and wandering. */
-		PIPE
+		PIPE,
+		/** A low rough hollow, its walls lined with ore, in a shell of its own rock ({@link Body#SHELL}). */
+		GEODE
 	}
 
 	/** How a body's ore fills it. */
@@ -308,7 +391,9 @@ enum Formation {
 		/** All of it. */
 		SOLID,
 		/** Single crystals here and there, {@link Spec#fill} of it, more of them the deeper in the body. */
-		SCATTER
+		SCATTER,
+		/** One seam in broad patches just under a bed's top, about {@link Spec#fill} of the bed's width. */
+		CROWN
 	}
 
 	/** Where a body's vertical place is measured from: world height, or depth under the ground. */
@@ -366,8 +451,8 @@ enum Formation {
 		final OwnRock rock;
 		/** The rock of its own a body is made of, its mineral in it (lapis in marble, diamonds in kimberlite), or null. */
 		OwnRock matrix;
-		Mineral accessory, halo, cap, core;
-		double accessoryShare, capDepth, coreShare;
+		Mineral accessory, halo, cap, core, trace;
+		double accessoryShare, capDepth, coreShare, traceShare;
 		int cell = 192;
 		TagKey<Biome> biomes;
 		double chanceIn, chanceOut;
@@ -455,7 +540,7 @@ enum Formation {
 
 		/**
 		 * Its minerals come from Esoterra: Depths' caves of single elements where there are any ({@link ElementCaves}): it is
-		 * not drawn then, or, a body with a rock of its own, drawn as that rock alone.
+		 * not drawn then, or, a body with a rock of its own, drawn as that rock with only what the caves don't hold in it.
 		 */
 		Spec orElementCaves() {
 			inElementCaves = true;
@@ -538,6 +623,12 @@ enum Formation {
 			return this;
 		}
 
+		/** How far a body's edge wanders in and out, as a share of its size. */
+		Spec rough(double share) {
+			rough = share;
+			return this;
+		}
+
 		Spec fill(double share) {
 			fill = share;
 			return this;
@@ -546,6 +637,13 @@ enum Formation {
 		Spec accessory(Mineral mineral, double share) {
 			accessory = mineral;
 			accessoryShare = share;
+			return this;
+		}
+
+		/** A second mineral strewn through a body of its own rock, this share of its ore (0.169.0). */
+		Spec trace(Mineral mineral, double share) {
+			trace = mineral;
+			traceShare = share;
 			return this;
 		}
 
@@ -606,6 +704,7 @@ enum Formation {
 				case VEIN -> Math.hypot(aMax, bMax + cMax * 2 + 2);
 				case PODS -> aMax + podMax;
 				case PIPE -> Math.max(aMax, cMax) + Math.tan(Math.toRadians(dipMax)) * bMax + Body.PIPE_WANDER;
+				case GEODE -> Math.max(aMax, cMax) + Body.SHELL;
 				default -> Math.max(aMax, cMax) * (1 + fray);
 			};
 			return (int) Math.ceil(r * (1 + rough) + 1);

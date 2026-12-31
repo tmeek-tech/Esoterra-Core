@@ -287,10 +287,11 @@
 		{
 			dependencies: [
 				"2F5032893F65C980"
-				"044997E51492AF72"
 			]
 			description: [
-				"Gold quartz holds calaverite now and then, a gold telluride. Fuse it with soda ash and charcoal in a heated basin into a frit, and water leaches the tellurium out, leaving the gold as nuggets. Left in an open basin, or a vat fed oxygen, the liquor gives up its tellurium to the air and its caustic soda back."
+				"Under mountains, hills and badlands, the tuff that plugs an old volcano's throat can be threaded with calaverite, a gold telluride. Colorado's biggest gold camp, Cripple Creek, sits on one."
+				""
+				"Fuse it with soda ash and charcoal in a heated basin into a frit, and water leaches the tellurium out, leaving the gold as nuggets. Left in an open basin, or a vat fed oxygen, the liquor gives up its tellurium to the air and its caustic soda back."
 			]
 			id: "0E63FC592F5DCD4E"
 			rewards: [ ]
@@ -532,7 +533,7 @@
 				"05AB9648C2B564F3"
 			]
 			description: [
-				"Arsenopyrite turns up in gold quartz. Roast it &6Hot&r into hematite and its arsenic fumes off into the Furnace's tank."
+				"Silver-white arsenopyrite fills thick steep lodes, most of them under mountains and hills. Roast it &6Hot&r into hematite and its arsenic fumes off into the Furnace's tank."
 				""
 				"Piped through a Steel Condenser, the fumes settle on its tubes as white arsenic, for an empty hand or a funnel to take, as they settled in the brick flues of a Devon mine that for a while in the 1880s made half the world's arsenic. Fired &6Hot&r, white arsenic leaves grey."
 				""
@@ -559,7 +560,7 @@
 				"4EA5CCF85AF6EEFD"
 			]
 			description: [
-				"Rock salt holds red sylvite now and then, and crushing it turns up more. Lay sylvite in a Steel Furnace at &cSearing&r and pump in molten sodium: the sodium takes its chlorine as molten salt, and potassium boils off into the Furnace's tank. Pipe that vapour through a Steel Condenser and it runs out as molten potassium, which is how most potassium is still made."
+				"Red sylvite runs near the top of the rock salt beds, as it's among the last things a drying sea lets go of. Lay it in a Steel Furnace at &cSearing&r and pump in molten sodium: the sodium takes its chlorine as molten salt, and potassium boils off into the Furnace's tank. Pipe that vapour through a Steel Condenser and it runs out as molten potassium, which is how most potassium is still made."
 				""
 				"Keep it out of water. It goes off harder than sodium, in a lilac flame."
 			]

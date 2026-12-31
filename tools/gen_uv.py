@@ -15,10 +15,10 @@ hidden in plain stone), the first part of giving each element a home of its own 
                  willemite    green, zinc's silicate, and the calcite it lies in red-orange, as at Franklin, New Jersey;
                               the black franklinite with them stays dark. Everything cut from calcite glows red too
                  autunite     green, the brightest: the uranyl ion's
-                 zircon       orange, in the heavy sand and the stream tin it settles with
+                 zircon       orange, in the dark layers of a beach's heavy sand
                  spodumene    orange-pink, some of it
                  diamond      blue, one in three or four
-                 fluorite     blue-violet, which gave fluorescence its name
+                 fluorite     blue-violet, which gave fluorescence its name: every block of its ore (0.169.0)
                  phosphor     green, being willemite made in a basin
   hidden ores  scheelite's and powellite's ore blocks are drawn as the rock they are in (gen_ores), so their glow goes by
                the mineral, block/uv/hidden/<mineral>_0 to _3, and calcite's, which glows round them, has its own
@@ -161,7 +161,7 @@ def ore(mineral, host, k):
 
 def glows():
     # calcite, plain and cut into Create's blocks, and every ore in it: red round grains that stay dark, but for
-    # willemite's
+    # willemite's and fluorite's
     save_glow(calcite(C.jar_png(C.MC, 'assets/minecraft/textures/block/calcite.png')), 'minecraft:block/calcite')
     prefix = 'assets/create/textures/'
     for name in C.jar_names(C.CREATE, prefix):
@@ -177,20 +177,24 @@ def glows():
                     green = grains(face.taken - face.dark, WILLEMITE, halo=0)
                     img.alpha_composite(green)
                     save_glow(green, texture, 'lingers')
+                elif mineral == 'fluorite':
+                    img.alpha_composite(grains(face.taken, FLUORITE, halo=0))
                 save_glow(img, texture)
-        # half of spodumene's looks glow, a quarter of the diamonds, and a zircon or two among the pebbles of tin
+        # half of spodumene's looks glow, a quarter of the diamonds, all of the fluorite, and the zircons in a beach's
+        # heavy sand
         if k in (0, 2):
             for face, texture in ore('spodumene', 'pegmatite', k):
                 save_glow(grains(coloured(face, 'spodumene'), SPODUMENE), texture)
         if k == 1:
             for face, texture in ore('diamond', 'kimberlite', k):
                 save_glow(grains(coloured(face, 'diamond'), DIAMOND), texture)
-        for host in O.STREAM_TIN_HOSTS:
-            for face, texture in ore('cassiterite', host, k):
-                rng = random.Random(1970 + k)
-                free = [s for s in ((x, y) for y in range(1, 15) for x in range(1, 15))
-                        if all((s[0] + dx, s[1] + dy) not in face.taken for dx in (-1, 0, 1) for dy in (-1, 0, 1))]
-                save_glow(grains(set(rng.sample(free, 5)), (ZIRCON[0], ZIRCON[0]), halo=48), texture)
+        for host in O.MINERALS['fluorite'][4]:
+            if host != 'calcite':
+                for face, texture in ore('fluorite', host, k):
+                    save_glow(grains(face.taken, FLUORITE), texture)
+        for face, texture in ore('heavy_sand', 'sand', k):
+            zircons = {s for s in face.taken if face.px[s][:3] in O.PAL['heavy_grains'][1:]}  # but not the honey monazite
+            save_glow(grains(zircons, (ZIRCON[0], ZIRCON[0]), halo=48), texture)
 
     for mineral, draw, colour in (('scheelite', scheelite_grains, SCHEELITE),
                                   ('powellite', powellite_flakes, POWELLITE)):
@@ -583,9 +587,10 @@ def lang():
             'Sets it down on a floor, a _wall_ or a _ceiling_, where a hand or _redstone_ switches it.'),
         'esoterra_core.jei.info.uv_glow': (
             'What glows under a UV Lamp, seen best in the dark: scheelite blue-white, powellite yellow, willemite green '
-            'and the calcite round it red, autunite the brightest green of all, zircon orange, fluorite violet, half of '
-            'all spodumene ore orange-pink, and one diamond ore in four blue. The ores of iron, copper, tin, lead, '
-            'chromium, nickel and gold stay dark. The light goes sixteen blocks and stops at anything solid, glass too.'),
+            'and the calcite round it red, autunite the brightest green of all, zircon orange in heavy sand, fluorite '
+            'violet, half of all spodumene ore orange-pink, and one diamond ore in four blue. The ores of iron, copper, '
+            'tin, lead, chromium, nickel and gold stay dark. The light goes sixteen blocks and stops at anything solid, '
+            'glass too.'),
         'esoterra_core.jei.info.hidden_ores': (
             'Scheelite and powellite, the ores of tungsten and molybdenum, lie scattered through big pods of stone and '
             'deepslate from y 56 down to y -56, and look exactly like the rock round them. Walk a dark cave with a UV Lamp '

@@ -1,0 +1,586 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "glass_lab"
+	group: ""
+	icon: "esoterra_core:round_flask"
+	id: "7511BD78FBEEFB44"
+	images: [ ]
+	order_index: 3
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: [
+				"35D075A91FFA3F0D"
+				"4718C7B7C98B7081"
+			]
+			description: [
+				"Coking coal gives off coal tar, and charring logs wood spirit, into a tank in the Furnace. Pump either off from any side, or bucket it out."
+				""
+				"Remember that black goo? Gas works threw it away until chemists found dyes, aspirin and even saccharin in it, and almost every chemical in this book starts with it too."
+				""
+				"&7Ponder: coal tar.&r"
+			]
+			id: "670861ACF270D86D"
+			rewards: [ ]
+			subtitle: "What coking gives off"
+			tasks: [
+				{
+					id: "4475A6F4FEB0B7FC"
+					item: "esoterra_core:coal_tar_bucket"
+					type: "item"
+				}
+			]
+			title: "Coal Tar"
+			x: 1.75d
+			y: -1.75d
+		}
+		{
+			dependencies: [
+				"466E58C303880A27"
+				"4718C7B7C98B7081"
+			]
+			description: [
+				"Charring logs gives off a little wood spirit per log: acetone, methanol and vinegar in one, waiting to be split. That's why methanol is still called wood alcohol: until 1923, nearly all of it came from charring wood."
+			]
+			id: "227161A851D43479"
+			rewards: [ ]
+			subtitle: "What charring gives off"
+			tasks: [
+				{
+					id: "4724B7D48A08EEAD"
+					item: "esoterra_core:wood_spirit_bucket"
+					type: "item"
+				}
+			]
+			title: "Wood Spirit"
+			x: 1.75d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"690A67A6D21199B1"
+				"4718C7B7C98B7081"
+			]
+			description: [
+				"Lab glass is eight pieces, clamped in lab benches or standing alone. Each takes heat from what's under it, like a basin, up to &6Hot&r. Give it &cSearing&r and it cracks."
+				""
+				"Hot glass cracks in rain or beside water too, so give your lab a roof. Lift pieces with an empty hand: mined, glass shatters."
+				""
+				"&7Ponder: the lab bench.&r"
+			]
+			id: "674C069C050D3746"
+			rewards: [ ]
+			subtitle: "Glassware on lab benches"
+			tasks: [
+				{
+					id: "061F41B748F4E622"
+					item: "esoterra_core:round_flask"
+					type: "item"
+				}
+			]
+			title: "Lab Glass"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"674C069C050D3746"
+			]
+			description: [
+				"A still is a round flask over heat, a still head, a coil condenser on its arm with water running through, and a cow receiver under the drip, with glass column pieces between flask and head when cuts boil close together."
+				""
+				"A bucket comes over cut by cut, lightest first, each into its own flask on the cow receiver, which is named for the udder it looks like."
+				""
+				"&7Ponder: the still head.&r"
+			]
+			id: "3120A738668C125F"
+			rewards: [ ]
+			subtitle: "A bucket at a time, cut by cut"
+			tasks: [
+				{
+					id: "1659F024E6A6D5FF"
+					item: "esoterra_core:still_head"
+					type: "item"
+				}
+				{
+					id: "7464A33F8A03C02A"
+					item: "esoterra_core:coil_condenser"
+					type: "item"
+				}
+				{
+					id: "1D3C689A9A80D105"
+					item: "esoterra_core:cow_receiver"
+					type: "item"
+				}
+			]
+			title: "The Still"
+			x: 1.75d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"3120A738668C125F"
+				"670861ACF270D86D"
+			]
+			description: [
+				"Coal tar distils at &6Hot&r into light oil, carbolic oil and creosote, with pitch left in the flask."
+				""
+				"Nothing goes to waste. Pitch binds electrodes and briquettes, creosote soaks timber and burns as fuel, carbolic oil hides phenol and naphthalene, and light oil is fuel now and the start of the dyes much later."
+			]
+			id: "670869AA09CABEE6"
+			rewards: [ ]
+			subtitle: "Light oil, carbolic oil, creosote and pitch"
+			tasks: [
+				{
+					id: "7B2C5FBBD7EEE786"
+					item: "esoterra_core:pitch_bucket"
+					type: "item"
+				}
+			]
+			title: "Splitting Coal Tar"
+			x: 3.5d
+			y: -1.75d
+		}
+		{
+			dependencies: [
+				"3120A738668C125F"
+				"227161A851D43479"
+			]
+			description: [
+				"Wood spirit distils at &eWarm&r into acetone and methanol, leaving vinegar, which strips copper's patina the way acid strips rust."
+				""
+				"Acetone and methanol boil only 9 °C apart, so a bare still is slow to split them. Column pieces fix that."
+			]
+			id: "0066D6427AE070DE"
+			rewards: [ ]
+			subtitle: "Acetone, methanol and vinegar"
+			tasks: [
+				{
+					id: "093F8ABD83DA27EC"
+					item: "esoterra_core:methanol_bucket"
+					type: "item"
+				}
+			]
+			title: "Splitting Wood Spirit"
+			x: 3.5d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"3120A738668C125F"
+			]
+			description: [
+				"Buckets only lift whole buckets. A flask carries any amount of one liquid, up to a bucket: take a cut out of the cow receiver and pour it wherever it's needed."
+				""
+				"&7Ponder: the flask.&r"
+			]
+			id: "43CF2295D20781AA"
+			optional: true
+			rewards: [ ]
+			subtitle: "A cut in your pocket"
+			tasks: [
+				{
+					id: "62AB3F513F0C449C"
+					item: "esoterra_core:flask"
+					type: "item"
+				}
+			]
+			title: "Flasks"
+			x: 0.0d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"3120A738668C125F"
+				"088A20E8DBCED8A2"
+			]
+			description: [
+				"Sugar in water ferments into wash by itself, in a cool basin with nothing working it or in a vat. Distil the wash at &eWarm&r for ethanol, which fuels the Steel Furnace and leads to ethylene."
+			]
+			id: "2A3F16D2B751D16F"
+			rewards: [ ]
+			subtitle: "Sugar ferments, the still does the rest"
+			tasks: [
+				{
+					id: "039BC2F096ADB919"
+					item: "esoterra_core:ethanol_bucket"
+					type: "item"
+				}
+			]
+			title: "Wash and Ethanol"
+			x: 3.5d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"0066D6427AE070DE"
+				"72D10DA6E05DEDBB"
+			]
+			description: [
+				"The hot tube handles the Steel Furnace's catalyst jobs up to &6Hot&r, a little at a time. Run methanol over copper mesh in it and out comes formaldehyde."
+				""
+				"&7Ponder: the hot tube.&r"
+			]
+			id: "5A80D4145EDA62A2"
+			rewards: [ ]
+			subtitle: "Methanol over hot copper"
+			tasks: [
+				{
+					id: "0FAD6798E1CAC6C0"
+					item: "esoterra_core:formaldehyde_bucket"
+					type: "item"
+				}
+			]
+			title: "Formaldehyde"
+			x: 5.25d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"5CF0F2FE999D2187"
+				"3AC9A7994C4F9DC0"
+			]
+			description: [
+				"Limestone or chalk fired at &cSearing&r burns to quicklime. Wash it into slaked lime, then mix that with soda ash and water for caustic soda. Fans do the washing and mixers the mixing, and both need iron sheet off the press."
+				""
+				"Soda ash comes from kelp, fired to ash and washed, as it did for the Scottish islanders who burned kelp for glassworks and soapworks in the 1700s, some twenty tonnes of seaweed to a tonne of ash."
+			]
+			id: "2F5032893F65C980"
+			rewards: [ ]
+			subtitle: "From lime and kelp"
+			tasks: [
+				{
+					id: "55FEEED23E4EDB66"
+					item: "esoterra_core:caustic_soda_bucket"
+					type: "item"
+				}
+			]
+			title: "Caustic Soda"
+			x: 5.25d
+			y: -3.5d
+		}
+		{
+			dependencies: [
+				"2F5032893F65C980"
+				"1507D5C8C34759E1"
+			]
+			description: [
+				"Stir kelp ash into water under a mixer for kelp liquor, and heat that with sulfuric acid under the mixer: the iodine comes off as a violet vapour. Warm iodine goes straight from crystal to vapour, and back to crystal only on something cool, so fit a coil condenser to the basin's side with water running through it and the crystals collect in the basin. Without one, the iodine drifts off."
+				""
+				"&7Ponder: iodine.&r"
+			]
+			id: "78B4EF2C53DDFCA2"
+			rewards: [ ]
+			subtitle: "A violet vapour"
+			tasks: [
+				{
+					id: "0F9ACEDD1ECB5048"
+					item: "esoterra_core:iodine"
+					type: "item"
+				}
+			]
+			title: "Iodine"
+			x: 5.25d
+			y: -5.25d
+		}
+		{
+			dependencies: [
+				"2F5032893F65C980"
+			]
+			description: [
+				"Down in the Wasteland, the pale tuff that plugs an old volcano's throat is often threaded with calaverite, a gold telluride. Colorado's biggest gold camp, Cripple Creek, sits on one."
+				""
+				"Fuse it with soda ash and charcoal in a heated basin into a frit, and water leaches the tellurium out, leaving the gold as nuggets. Left in an open basin, or a vat fed oxygen, the liquor gives up its tellurium to the air and its caustic soda back."
+			]
+			id: "0E63FC592F5DCD4E"
+			rewards: [ ]
+			subtitle: "Fused out of calaverite"
+			tasks: [
+				{
+					id: "03FE4F2DFB710415"
+					item: "esoterra_core:tellurium"
+					type: "item"
+				}
+			]
+			title: "Tellurium"
+			x: 3.5d
+			y: -3.5d
+		}
+		{
+			dependencies: [
+				"7764484DD0EC790F"
+			]
+			description: [
+				"Stand tanks on a full layer of Create's andesite scaffolding and they form a vat. It's closed, so it keeps the gases a basin would lose, and it holds up to four fluids at once in layers."
+				""
+				"Left alone it settles and ferments. A mixer of the vat's own metal on its side stirs it: copper for Create's copper tanks, so use copper casing on a mixer."
+				""
+				"&7Ponder: the copper mixer.&r"
+			]
+			id: "764E14D4DF0D32B5"
+			rewards: [ ]
+			subtitle: "Closed tanks on scaffolding"
+			tasks: [
+				{
+					id: "149E9366513CB1B1"
+					item: "create:andesite_scaffolding"
+					type: "item"
+				}
+				{
+					id: "3F9CDC570367E2BB"
+					item: "esoterra_core:copper_mechanical_mixer"
+					type: "item"
+				}
+			]
+			title: "A Vat"
+			x: 7.0d
+			y: -3.5d
+		}
+		{
+			dependencies: [
+				"670869AA09CABEE6"
+				"2F5032893F65C980"
+				"764E14D4DF0D32B5"
+			]
+			description: [
+				"Carbolic oil settles into naphthalene and strained oil. Shaken with caustic soda, the strained oil gives sodium phenolate, and carbon dioxide stirred into that in a vat gives phenol. The carbon dioxide comes off fermenting and burning lime, by pipe only."
+			]
+			id: "4C4C483FDFE2E0E1"
+			rewards: [ ]
+			subtitle: "Out of carbolic oil"
+			tasks: [
+				{
+					id: "64AA62FE6AD6A9FB"
+					item: "esoterra_core:phenol_bucket"
+					type: "item"
+				}
+			]
+			title: "Phenol"
+			x: 7.0d
+			y: -1.75d
+		}
+		{
+			dependencies: [
+				"4C4C483FDFE2E0E1"
+				"5A80D4145EDA62A2"
+			]
+			description: [
+				"Press phenol and formaldehyde together in a heated basin and they set into Bakelite. It's an ingredient, never a material for parts."
+				""
+				"Power Grid's generator, the Electrolyser and the Spark Plug all take it. Electrics are where it began: it was first made in 1907 as a stand-in for shellac, an insect resin the electrical trade couldn't get enough of, and most early batches went into insulators."
+			]
+			id: "29CC8F5AB0429C0C"
+			rewards: [ ]
+			shape: "hexagon"
+			size: 1.5d
+			subtitle: "The first synthetic plastic"
+			tasks: [
+				{
+					id: "45F90097D54A7106"
+					item: "esoterra_core:bakelite"
+					type: "item"
+				}
+			]
+			title: "Bakelite"
+			x: 8.75d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"77A54992179DB0AA"
+			]
+			description: [
+				"Steel Column Sections join like Create's tanks, up to three across and sixteen high, each layer a section. Heat under the column boils the feed in its bottom section, and each cut condenses in its own section above, in boiling order, as in the columns every oil refinery runs on."
+				""
+				"&7Ponder: the column section.&r"
+			]
+			id: "0CEBDB8A282691E9"
+			rewards: [ ]
+			subtitle: "Split nonstop"
+			tasks: [
+				{
+					id: "2DD71CA539244965"
+					item: "esoterra_core:steel_column_section"
+					type: "item"
+				}
+			]
+			title: "Column Sections"
+			x: -3.5d
+			y: -5.25d
+		}
+		{
+			dependencies: [
+				"0CEBDB8A282691E9"
+			]
+			description: [
+				"A Steel Condenser beside the bottom section takes the vapour from the top one. No condenser, no column. Water, cold water or coolant through its jacket sets how much it condenses, each better than the last."
+			]
+			id: "5CD85503C7FA27AB"
+			rewards: [ ]
+			subtitle: "Without one, nothing moves"
+			tasks: [
+				{
+					id: "67EA7965A66C8443"
+					item: "esoterra_core:steel_condenser"
+					type: "item"
+				}
+			]
+			title: "The Steel Condenser"
+			x: -1.75d
+			y: -5.25d
+		}
+		{
+			dependencies: [
+				"5CD85503C7FA27AB"
+			]
+			description: [
+				"A pipe on a section's side draws that section's cut. Leave one undrawn and it fills its section and stalls the whole column."
+				""
+				"Each mixture needs a section for every cut, with empty sections between close ones. Goggles say how much taller to build."
+			]
+			icon: "esoterra_core:steel_fluid_pipe"
+			id: "7B195200D9D3485B"
+			rewards: [ ]
+			subtitle: "A cut nobody draws holds everything up"
+			tasks: [
+				{
+					id: "3A95DD6950665E4C"
+					title: "Got it"
+					type: "checkmark"
+				}
+			]
+			title: "Draw Every Cut"
+			x: 0.0d
+			y: -5.25d
+		}
+		{
+			dependencies: [
+				"7B195200D9D3485B"
+			]
+			description: [
+				"Pipe some of the top cut back into the top section and it stands in for the empty sections close cuts need, at the cost of pace."
+				""
+				"&7Ponder: the column section.&r"
+			]
+			icon: "create:mechanical_pump"
+			id: "57C79F579F0F6029"
+			optional: true
+			rewards: [ ]
+			subtitle: "Trade pace for height"
+			tasks: [
+				{
+					id: "163FCA21620CCA7A"
+					title: "Got it"
+					type: "checkmark"
+				}
+			]
+			title: "Reflux"
+			x: 0.0d
+			y: -3.5d
+		}
+		{
+			dependencies: [
+				"7B195200D9D3485B"
+				"670861ACF270D86D"
+			]
+			description: [
+				"Cuts leave as hot as their section: coal tar's carbolic oil and creosote, and wood spirit's vinegar, come out too hot for PVC, and pitch is always warm. A Steel Condenser away from a column cools hot cuts inline."
+				""
+				"Whatever escapes over the top hangs low as solvent vapour and flashes into flame at anything &eWarm&r or hotter. Mind your furnaces."
+				""
+				"&7Ponder: the steel condenser.&r"
+			]
+			id: "05AB9648C2B564F3"
+			rewards: [ ]
+			subtitle: "Some cuts leave hot"
+			tasks: [
+				{
+					id: "6E57EAD1D90C22DE"
+					item: "esoterra_core:hot_creosote_bucket"
+					type: "item"
+				}
+			]
+			title: "Hot Cuts"
+			x: 1.75d
+			y: -5.25d
+		}
+		{
+			dependencies: [
+				"05AB9648C2B564F3"
+			]
+			description: [
+				"Vermilion cinnabar crusts the rock with the sulfur round deep lava. Roast it &6Hot&r and it burns away, its mercury going off as vapour into the Furnace's tank: pipe that through a Steel Condenser, as you would a hot cut, and it runs out as mercury."
+				""
+				"Vapour that escapes the chimney sinks as a poison cloud. It's seven times heavier than air."
+			]
+			id: "7C46F89CFDFCEB48"
+			rewards: [ ]
+			subtitle: "Roasted out of cinnabar"
+			tasks: [
+				{
+					id: "5A4E0014C899F926"
+					item: "esoterra_core:mercury_bucket"
+					type: "item"
+				}
+			]
+			title: "Mercury"
+			x: 0.0d
+			y: -7.0d
+		}
+		{
+			dependencies: [
+				"05AB9648C2B564F3"
+			]
+			description: [
+				"Silver-white arsenopyrite fills thick steep lodes, most of them under mountains and hills. Roast it &6Hot&r into hematite and its arsenic fumes off into the Furnace's tank."
+				""
+				"Piped through a Steel Condenser, the fumes settle on its tubes as white arsenic, for an empty hand or a funnel to take, as they settled in the brick flues of a Devon mine that for a while in the 1880s made half the world's arsenic. Fired &6Hot&r, white arsenic leaves grey."
+				""
+				"Fumes that escape poison anyone breathing them, and kill the plants under them."
+			]
+			id: "625452807CB8E6AD"
+			rewards: [ ]
+			subtitle: "Fumes that settle"
+			tasks: [
+				{
+					id: "623970D4D9CF6AEF"
+					item: "esoterra_core:arsenic"
+					type: "item"
+				}
+			]
+			title: "Arsenic"
+			x: 1.75d
+			y: -7.0d
+		}
+		{
+			dependencies: [
+				"05AB9648C2B564F3"
+				"66503F11B0F24374"
+				"4EA5CCF85AF6EEFD"
+			]
+			description: [
+				"Red sylvite runs near the top of the rock salt beds, as it's among the last things a drying sea lets go of. Lay it in a Steel Furnace at &cSearing&r and pump in molten sodium: the sodium takes its chlorine as molten salt, and potassium boils off into the Furnace's tank. Pipe that vapour through a Steel Condenser and it runs out as molten potassium, which is how most potassium is still made."
+				""
+				"Keep it out of water. It goes off harder than sodium, in a lilac flame."
+			]
+			id: "1575D98197519990"
+			rewards: [ ]
+			subtitle: "Boiled out by sodium"
+			tasks: [
+				{
+					id: "3C54145E18436280"
+					item: "esoterra_core:molten_potassium_bucket"
+					type: "item"
+				}
+			]
+			title: "Potassium"
+			x: 3.5d
+			y: -7.0d
+		}
+	]
+	subtitle: [
+		"The first chemistry, a bucket at a time, then nonstop"
+	]
+	title: "Tar, Spirit and Glass"
+}

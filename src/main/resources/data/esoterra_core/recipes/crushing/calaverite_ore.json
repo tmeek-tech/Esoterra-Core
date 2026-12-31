@@ -1,0 +1,22 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "esoterra_core:ores/calaverite"
+    }
+  ],
+  "processingTime": 250,
+  "results": [
+    {
+      "item": "esoterra_core:calaverite"
+    },
+    {
+      "item": "esoterra_core:calaverite",
+      "chance": 0.75
+    },
+    {
+      "item": "create:experience_nugget",
+      "chance": 0.75
+    }
+  ]
+}

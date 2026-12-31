@@ -100,10 +100,10 @@ public class ElementCavesTests {
 					+ "don't hold");
 				continue;
 			}
-			// a dike is still drawn, barren: see below
+			// a dike is still drawn, for its columbite: see below
 			if (s.inElementCaves || !OreBodies.drawnIn(s, Formation.Galleries.BOTTOM, 319))
 				continue;
-			for (Mineral mineral : new Mineral[] { s.mineral, s.accessory, s.halo, s.cap, s.core })
+			for (Mineral mineral : new Mineral[] { s.mineral, s.accessory, s.halo, s.cap, s.core, s.trace })
 				h.assertFalse(mineral != null && held.contains(mineral), formation + " should hold no " + mineral
 					+ " where the caves do");
 		}
@@ -114,9 +114,12 @@ public class ElementCavesTests {
 		h.succeed();
 	}
 
-	/** A pegmatite dike cuts the same rock with the caves or without, but with them there is no crystal in it. */
+	/**
+	 * A pegmatite dike cuts the same rock with the caves or without, but with them the crystals the caves hold are not in
+	 * it, only the odd black columbite, which they don't (0.169.0).
+	 */
 	@GameTest(template = GT.PLATFORM)
-	public static void pegmatiteIsBarrenWhereTheCavesHoldItsCrystals(GameTestHelper h) {
+	public static void pegmatiteHoldsOnlyColumbiteWhereTheCavesHoldItsCrystals(GameTestHelper h) {
 		Body dike = null;
 		for (int i = 0; dike == null; i++)
 			dike = Body.plan(Formation.PEGMATITE, 0x5EED0F0AEL, i, 0, 3, (x, z) -> true);
@@ -128,6 +131,10 @@ public class ElementCavesTests {
 				+ "should be in it, " + dike.place(what, granite, false));
 			h.assertTrue(dike.place(what, Blocks.DIRT.defaultBlockState(), true) == null, "it should cut only rock");
 		}
+		BlockState columbite = Rocks.ore(Mineral.COLUMBITE, Host.PEGMATITE);
+		for (boolean caves : new boolean[] { false, true })
+			h.assertTrue(columbite != null && dike.place(Body.TRACE, granite, caves) == columbite,
+				"its columbite should be in it " + (caves ? "with" : "without") + " the caves");
 		h.succeed();
 	}
 

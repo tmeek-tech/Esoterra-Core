@@ -3607,7 +3607,7 @@ MOLTEN = [('iron', 'blazing'), ('gold', 'searing'), ('copper', 'searing'), ('zin
           # the blast furnace's pig iron (0.53.0, gen_blast_furnace): it melts well under iron
           ('pig_iron', 'searing'),
           # the old metals (0.121.0, gen_old_metals): silver, won from lead in a cupel; antimony, freed from stibnite
-          # by iron; bismuth, native in the tin lodes
+          # by iron; bismuth, mined native
           ('silver', 'searing'), ('antimony', 'hot'), ('bismuth', 'warm'),
           # the light metals (0.122.0, gen_earths): split out of their molten chlorides by the Electrolyser
           ('magnesium', 'hot'), ('calcium', 'hot'), ('strontium', 'hot'), ('barium', 'hot'),
@@ -10435,19 +10435,18 @@ if __name__ == '__main__':
     import gen_rubber
     gen_rubber.run(sys.modules[__name__])
     # silicon wafers grown and made as real ones are (0.116.0): the dopants, the Crystal Puller, the wafers and their
-    # etching; after gen_powergrid, whose parts take them, and gen_ores, whose rock salt and lead-zinc veins give the
-    # borax and the fluorite
+    # etching; after gen_powergrid, whose parts take them, and gen_ores, whose ores give the borax and the fluorite
     import gen_silicon
     gen_silicon.run(sys.modules[__name__])
     # the old metals (0.121.0), the element goal's first stage: silver by the cupel, mercury and arsenic roasted out,
-    # antimony and bismuth; after gen_ores, whose gold quartz and tin lodes hold their ores, and before gen_elements,
-    # whose tags take their items
+    # antimony and bismuth; after gen_ores, whose ores they are won from, and before gen_elements, whose tags take their
+    # items
     import gen_old_metals
     gen_old_metals.run(sys.modules[__name__])
     # the light metals (0.122.0), the element goal's second stage: potassium in the Steel Furnace, magnesium, calcium,
     # strontium and barium split from their molten chlorides, boron and beryllium freed by magnesium, and the
-    # sacrificial anodes; after gen_ores, whose rock salt and lead-zinc veins hold sylvite, barite and celestine, and
-    # before gen_elements, whose tags take their items
+    # sacrificial anodes; after gen_ores, whose ores give the sylvite, the barite and the celestine, and before
+    # gen_elements, whose tags take their items
     import gen_earths
     gen_earths.run(sys.modules[__name__])
     # the salts and the air (0.123.0), the element goal's third stage: bromine freed from bittern by chlorine, iodine
@@ -10457,7 +10456,7 @@ if __name__ == '__main__':
     gen_halogens.run(sys.modules[__name__])
     # refinery leftovers (0.124.0), the element goal's fourth stage: the converter's vanadium slag and thermite, the
     # Bayer liquor's gallium, the zinc leach's cadmium, germanium and indium, the acid plant's selenium and thallium,
-    # and gold quartz's tellurium; after gen_halogens, and before gen_elements, whose tags take its items
+    # and calaverite's tellurium; after gen_halogens, and before gen_elements, whose tags take its items
     import gen_refinery
     gen_refinery.run(sys.modules[__name__])
     # what stage 4's elements are for (0.125.0): the vanadium flow battery and the germanium transistor; after
@@ -10470,8 +10469,8 @@ if __name__ == '__main__':
     gen_platinum.run(sys.modules[__name__])
     # the hard metals (0.127.0): chromium and manganese by thermite, cobalt, molybdenum, tungsten and rhenium by
     # hydrogen, nickel by its carbonyl, fluorine by the Electrolyser in a nickel vat, and the Nichrome and Tungsten
-    # Heaters and the Sintering Clamp; after gen_platinum and gen_ores, whose chalcopyrite and cassiterite give its
-    # molybdenite and wolframite, and before gen_elements, whose tags take its items
+    # Heaters and the Sintering Clamp; after gen_platinum and gen_ores, whose ores give its molybdenite and wolframite,
+    # and before gen_elements, whose tags take its items
     import gen_hard_metals
     gen_hard_metals.run(sys.modules[__name__])
     # the moon's iron meteorites (0.160.0), and the osmium and iridium in them; after gen_hard_metals, whose nickel

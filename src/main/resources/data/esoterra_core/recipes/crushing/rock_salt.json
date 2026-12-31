@@ -15,14 +15,6 @@
       "item": "esoterra_core:salt",
       "count": 2,
       "chance": 0.5
-    },
-    {
-      "item": "esoterra_core:borax",
-      "chance": 0.12
-    },
-    {
-      "item": "esoterra_core:sylvite",
-      "chance": 0.2
     }
   ]
 }

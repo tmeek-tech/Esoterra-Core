@@ -17,6 +17,7 @@ import com.mcremix.gametest.GT;
 import com.mcremix.heat.HeatLevel;
 import com.mcremix.kiln.KilnProcessing;
 import com.mcremix.ores.Formation.Mode;
+import com.mcremix.ores.Formation.Shape;
 import com.mcremix.ores.Formation.Spec;
 import com.mcremix.registry.ModBlocks;
 import com.mcremix.registry.ModDyes;
@@ -25,6 +26,8 @@ import com.mcremix.registry.ModEarths;
 import com.mcremix.registry.ModOldMetals;
 import com.mcremix.registry.ModOres;
 import com.mcremix.registry.ModOven;
+import com.mcremix.registry.ModRareEarths;
+import com.mcremix.registry.ModRefinery;
 import com.mcremix.registry.ModSilicon;
 import com.mcremix.registry.ModUv;
 import com.simibubi.create.AllItems;
@@ -140,26 +143,6 @@ public class OreTests {
 	}
 
 	/**
-	 * What a vein now and then gives beside its ore: fluorite with galena and sphalerite and borax with rock salt (0.116.0,
-	 * SiliconTests), arsenopyrite and stibnite with gold quartz and native bismuth with cassiterite (0.121.0,
-	 * OldMetalsTests), barite and celestine with galena and sphalerite and sylvite with rock salt (0.122.0,
-	 * EarthsTests), calaverite with gold quartz (0.124.0), wolframite with cassiterite and molybdenite with
-	 * chalcopyrite (0.127.0), and heavy sand and columbite with stream tin (0.129.0, RareEarthTests). Until 0.129.0 the
-	 * three of 0.124.0 and 0.127.0 were missing here, so a dig of cassiterite or gold quartz could fail now and then.
-	 */
-	public static boolean gangue(ItemStack drop) {
-		return drop.is(ModSilicon.FLUORITE.get()) || drop.is(ModSilicon.BORAX.get())
-			|| drop.is(ModOldMetals.ARSENOPYRITE.get()) || drop.is(ModOldMetals.STIBNITE.get())
-			|| drop.is(ModOldMetals.NATIVE_BISMUTH.get()) || drop.is(ModEarths.SYLVITE.get())
-			|| drop.is(ModEarths.BARITE.get()) || drop.is(ModEarths.CELESTINE.get())
-			|| drop.is(com.mcremix.registry.ModRefinery.CALAVERITE.get())
-			|| drop.is(com.mcremix.registry.ModHardMetals.WOLFRAMITE.get())
-			|| drop.is(com.mcremix.registry.ModHardMetals.MOLYBDENITE.get())
-			|| drop.is(com.mcremix.registry.ModRareEarths.HEAVY_SAND.get())
-			|| drop.is(com.mcremix.registry.ModRareEarths.COLUMBITE.get());
-	}
-
-	/**
 	 * Some of the crust round deep lava is cinnabar (0.121.0): about one crust block in ten, in patches of its own, so
 	 * the block beside a cinnabar block is cinnabar far more often than chance.
 	 */
@@ -183,7 +166,10 @@ public class OreTests {
 		h.succeed();
 	}
 
-	/** A flint pickaxe mines most ores, gold quartz wants iron, bog iron a shovel, and Silk Touch keeps the ore. */
+	/**
+	 * A flint pickaxe mines most ores, gold quartz and calaverite want iron, bog iron, heavy sand and borax a shovel, and
+	 * Silk Touch keeps the ore. Each drops its own mineral and nothing else ({@link SourceTests}).
+	 */
 	@GameTest(template = GT.PLATFORM)
 	public static void eachOreTakesItsTool(GameTestHelper h) {
 		BlockPos pos = new BlockPos(4, 2, 4);
@@ -210,11 +196,18 @@ public class OreTests {
 			new Dig(ModOres.ore(Mineral.DIAMOND, Host.KIMBERLITE), new ItemStack(Items.IRON_PICKAXE), Items.DIAMOND, 1,
 				1),
 			new Dig(ModOres.KIMBERLITE.get(), flint, ModOres.KIMBERLITE.get().asItem(), 1, 1),
-			new Dig(ModOres.ore(Mineral.WILLEMITE, Host.CALCITE), flint, ModUv.WILLEMITE.get(), 1, 1))) {
+			new Dig(ModOres.ore(Mineral.WILLEMITE, Host.CALCITE), flint, ModUv.WILLEMITE.get(), 1, 1),
+			new Dig(ModOres.ore(Mineral.FLUORITE, Host.LIMESTONE), flint, ModSilicon.FLUORITE.get(), 1, 1),
+			new Dig(ModOres.ore(Mineral.BARITE, Host.RED_SANDSTONE), flint, ModEarths.BARITE.get(), 1, 1),
+			new Dig(ModOres.ore(Mineral.HEAVY_SAND, Host.SAND), FlintTools.SHOVEL.asStack(),
+				ModRareEarths.HEAVY_SAND.get(), 1, 1),
+			new Dig(ModOres.ore(Mineral.BORAX, Host.CLAY), FlintTools.SHOVEL.asStack(), ModSilicon.BORAX.get(), 1, 2),
+			new Dig(ModOres.ore(Mineral.SYLVITE, Host.ROCK_SALT), flint, ModEarths.SYLVITE.get(), 1, 2),
+			new Dig(ModOres.ore(Mineral.CALAVERITE, Host.TUFF), flint, null, 0, 0),
+			new Dig(ModOres.ore(Mineral.CALAVERITE, Host.TUFF), new ItemStack(Items.IRON_PICKAXE),
+				ModRefinery.CALAVERITE.get(), 1, 1))) {
 			h.setBlock(pos, dig.ore());
-			// what a vein now and then gives beside its ore (gangue) is left out here
-			List<ItemStack> drops = GT.breakWith(h, pos, dig.tool().copy()).stream().filter(drop -> !gangue(drop))
-				.toList();
+			List<ItemStack> drops = GT.breakWith(h, pos, dig.tool().copy());
 			String what = dig.ore() + " mined with " + dig.tool();
 			if (dig.drop() == null) {
 				h.assertTrue(drops.isEmpty(), what + " should drop nothing, drops " + drops);
@@ -288,8 +281,9 @@ public class OreTests {
 									where + " is further from its centre than a chunk looks");
 								h.assertTrue(what == Body.MAIN || (what == Body.ACCESSORY && s.accessory != null)
 									|| (what == Body.HALO && s.halo != null) || (what == Body.ROCK && s.matrix != null)
-									|| (what == Body.UNDERCLAY && s.underclay) || (what == Body.CORE && s.core != null),
-									where + " is " + what);
+									|| (what == Body.UNDERCLAY && s.underclay) || (what == Body.CORE && s.core != null)
+									|| (what == Body.TRACE && s.trace != null)
+									|| (what == Body.HOLLOW && s.shape == Shape.GEODE), where + " is " + what);
 								if (s.cap != null && !byDepth) {
 									h.assertTrue(body.at(x, y, z, v, 2) == Body.NONE,
 										where + " should be leached bare just under the ground");
@@ -562,15 +556,15 @@ public class OreTests {
 
 	/**
 	 * A pegmatite dike (0.128.0) is a sheet of its own pale rock, whatever it cuts through: spodumene all through it,
-	 * lilac lepidolite with it, and white pollucite only at its heart, so nearer its middle than the rest of its ore.
-	 * Each places as its ore in pegmatite, and the bare rock as pegmatite, in any hard rock. (With Esoterra: Depths' element
-	 * caves they are barren: {@link ElementCavesTests}.)
+	 * lilac lepidolite with it, the odd black columbite (0.169.0), and white pollucite only at its heart, so nearer its
+	 * middle than the rest of its ore. Each places as its ore in pegmatite, and the bare rock as pegmatite, in any hard rock.
+	 * (With Esoterra: Depths' element caves only its columbite is left in it: {@link ElementCavesTests}.)
 	 */
 	@GameTest(template = GT.PLATFORM, timeoutTicks = 200)
 	public static void pegmatiteDikesKeepPolluciteAtTheirHeart(GameTestHelper h) {
 		long seed = 0x5EED0F0AEL;
 		Body.Climate anywhere = (x, z) -> true;
-		int dikes = 0, rock = 0, spodumene = 0, lepidolite = 0, pollucite = 0;
+		int dikes = 0, rock = 0, spodumene = 0, lepidolite = 0, pollucite = 0, columbite = 0;
 		double fromMiddleCore = 0, fromMiddleRest = 0;
 		for (int i = 0; i < 40 && dikes < 3; i++) {
 			Body dike = Body.plan(Formation.PEGMATITE, seed, i, 0, 3, anywhere);
@@ -587,6 +581,7 @@ public class OreTests {
 							case Body.MAIN -> spodumene++;
 							case Body.ACCESSORY -> lepidolite++;
 							case Body.CORE -> pollucite++;
+							case Body.TRACE -> columbite++;
 							default -> {
 							}
 						}
@@ -597,10 +592,12 @@ public class OreTests {
 					}
 		}
 		h.assertTrue(dikes == 3, "pegmatite dikes should be planned in some of 40 cells, found " + dikes);
-		int ore = spodumene + lepidolite + pollucite;
-		h.assertTrue(rock > ore && spodumene > lepidolite && lepidolite > 0 && pollucite > 0 && pollucite < spodumene,
-			"a dike should be mostly bare pegmatite, its ore mostly spodumene, with lepidolite and some pollucite: "
-				+ rock + " rock, " + spodumene + " spodumene, " + lepidolite + " lepidolite, " + pollucite + " pollucite");
+		int ore = spodumene + lepidolite + pollucite + columbite;
+		h.assertTrue(rock > ore && spodumene > lepidolite && lepidolite > 0 && pollucite > 0 && pollucite < spodumene
+			&& columbite > ore / 20 && columbite < ore / 4,
+			"a dike should be mostly bare pegmatite, its ore mostly spodumene, with lepidolite, some pollucite and the odd "
+				+ "columbite: " + rock + " rock, " + spodumene + " spodumene, " + lepidolite + " lepidolite, " + pollucite
+				+ " pollucite, " + columbite + " columbite");
 		double core = fromMiddleCore / pollucite, rest = fromMiddleRest / (spodumene + lepidolite);
 		h.assertTrue(core < rest * .8, "pollucite should lie at a dike's heart, on average " + core
 			+ " blocks from its middle against " + rest + " for the rest of its ore");
@@ -613,8 +610,9 @@ public class OreTests {
 		h.assertTrue(dike.place(Body.MAIN, stone, false) == Rocks.ore(Mineral.SPODUMENE, ModOres.PEGMATITE.getDefaultState())
 			&& dike.place(Body.ACCESSORY, stone, false) == Rocks.ore(Mineral.LEPIDOLITE, ModOres.PEGMATITE.getDefaultState())
 			&& dike.place(Body.CORE, deepslate, false) == Rocks.ore(Mineral.POLLUCITE, ModOres.PEGMATITE.getDefaultState())
+			&& dike.place(Body.TRACE, stone, false) == Rocks.ore(Mineral.COLUMBITE, ModOres.PEGMATITE.getDefaultState())
 			&& Rocks.ore(Mineral.POLLUCITE, ModOres.PEGMATITE.getDefaultState()) != null,
-			"its three minerals should place as their ores in pegmatite");
+			"its four minerals should place as their ores in pegmatite");
 		h.assertTrue(dike.place(Body.ROCK, Blocks.DIRT.defaultBlockState()) == null, "a dike should cut only rock");
 		h.succeed();
 	}
@@ -680,7 +678,7 @@ public class OreTests {
 
 	/**
 	 * Stream tin (0.45.0) lies only in the sand and gravel under a river, never in the rock below it, while a tin lode
-	 * takes the rock.
+	 * takes the rock. Some of its sand is heavy sand instead (0.169.0), blocks of its own among the tin's.
 	 */
 	@GameTest(template = GT.PLATFORM)
 	public static void streamTinLiesOnlyInSandAndGravel(GameTestHelper h) {
@@ -697,9 +695,13 @@ public class OreTests {
 		h.assertTrue(stream.place(Body.MAIN, Blocks.GRAVEL.defaultBlockState()) == Rocks.ore(Mineral.CASSITERITE, Host.GRAVEL)
 			&& stream.place(Body.MAIN, Blocks.SAND.defaultBlockState()) == Rocks.ore(Mineral.CASSITERITE, Host.SAND),
 			"stream tin should lie in river gravel and sand");
+		h.assertTrue(stream.place(Body.ACCESSORY, Blocks.SAND.defaultBlockState()) == Rocks.ore(Mineral.HEAVY_SAND, Host.SAND)
+			&& stream.place(Body.ACCESSORY, Blocks.GRAVEL.defaultBlockState()) == Rocks.ore(Mineral.CASSITERITE, Host.GRAVEL),
+			"the heavy sand with it should lie in the sand, and gravel hold tin alone");
 		for (Block rock : List.of(Blocks.STONE, Blocks.GRANITE, Blocks.DEEPSLATE, Blocks.CLAY, Blocks.WATER))
-			h.assertTrue(stream.place(Body.MAIN, rock.defaultBlockState()) == null,
-				"stream tin should leave " + rock + " under a river as it is");
+			for (int what : new int[] { Body.MAIN, Body.ACCESSORY })
+				h.assertTrue(stream.place(what, rock.defaultBlockState()) == null,
+					"stream tin should leave " + rock + " under a river as it is");
 		h.assertTrue(lode.place(Body.MAIN, Blocks.GRANITE.defaultBlockState()) == Rocks.ore(Mineral.CASSITERITE, Host.GRANITE),
 			"a tin lode should take granite");
 		h.succeed();
@@ -846,21 +848,28 @@ public class OreTests {
 
 	/**
 	 * What a body crossing a chunk of stone may leave there: an ore in stone, rich or lean (0.163.0), the fire clay a coal
-	 * seam lies on (0.113.0), and the marble of a lens with what lies in it and the diorite round it where it shows.
+	 * seam lies on (0.113.0), the rock of a body that is one of its own with what lies in it (marble, granite, tuff), the
+	 * diorite round a marble lens where it shows, and a geode's hollow with its crystals (0.169.0).
 	 */
-	private static Set<BlockState> whatStoneBecomes() {
+	static Set<BlockState> whatStoneBecomes() {
 		Set<BlockState> all = new HashSet<>();
-		for (Mineral mineral : Mineral.values())
-			for (Host host : List.of(Host.STONE, Host.CALCITE)) {
-				BlockState ore = Rocks.ore(mineral, host);
+		Set<BlockState> rocks = new HashSet<>(Set.of(Blocks.STONE.defaultBlockState()));
+		for (OwnRock own : OwnRock.values())
+			rocks.add(own.place(Blocks.STONE.defaultBlockState()));
+		for (BlockState rock : rocks) {
+			all.add(rock);
+			for (Mineral mineral : Mineral.values()) {
+				BlockState ore = Rocks.ore(mineral, rock);
 				if (ore != null) {
 					all.add(ore);
 					all.add(OreBlock.lean(ore));
 				}
 			}
+		}
 		all.add(ModOven.FIRE_CLAY.getDefaultState());
-		all.add(Blocks.CALCITE.defaultBlockState());
 		all.add(Blocks.DIORITE.defaultBlockState());
+		all.add(Blocks.CAVE_AIR.defaultBlockState());
+		all.addAll(ModOres.CELESTINE_CLUSTER.get().getStateDefinition().getPossibleStates());
 		return all;
 	}
 

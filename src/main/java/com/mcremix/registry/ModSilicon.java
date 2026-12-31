@@ -34,16 +34,16 @@ import net.minecraft.world.level.material.PushReaction;
  * polished or etched wafer into the four whole dies inside its rim, and a gold blade, too soft for stone, is too soft
  * for silicon ({@link com.mcremix.sawing.SawBlades#SAWN_AS_STONE}).
  * <p>
- * The dopants: borax, which turns up crushing the rock salt under deserts, turned to boric acid with sulfuric acid and
+ * The dopants: borax, out of the clay of dried-up lakes under deserts, turned to boric acid with sulfuric acid and
  * fired into boron oxide; and red phosphorus, driven out of bone meal, quartz and coke in the Arc Furnace as it first
- * was in 1888. Hydrofluoric acid is fluorite, which crushing galena or sphalerite turns up, with sulfuric acid; it eats
- * glass. Its fluids, and photoresist, are in {@link com.mcremix.fluids.Chemical}; recipes, models, textures and text
- * come from tools/gen_silicon.py and tools/art_silicon.py.
+ * was in 1888. Hydrofluoric acid is fluorite, out of veins of its own ({@link com.mcremix.ores.Mineral#FLUORITE}), with
+ * sulfuric acid; it eats glass. Its fluids, and photoresist, are in {@link com.mcremix.fluids.Chemical}; recipes,
+ * models, textures and text come from tools/gen_silicon.py and tools/art_silicon.py.
  */
 public class ModSilicon {
 	// ---------------------------------------------------------------------------------------------- dopants
 
-	/** Tincal: chalky crystals of sodium borate from the dried-up seas that left the rock salt. */
+	/** Tincal: chalky crystals of sodium borate, grown in the clay of a dried-up lake. */
 	public static final ItemEntry<Item> BORAX = REGISTRATE.item("borax", Item::new).register();
 	/** Borax worked with sulfuric acid: white flakes that fire into boron oxide. */
 	public static final ItemEntry<Item> BORIC_ACID = REGISTRATE.item("boric_acid", Item::new).register();
@@ -53,7 +53,7 @@ public class ModSilicon {
 	public static final ItemEntry<Item> PHOSPHATE_BRIQUETTE = REGISTRATE.item("phosphate_briquette", Item::new).register();
 	/** Phosphorus condensed out of the Arc Furnace's fumes, the safe red kind: what makes silicon N-type. */
 	public static final ItemEntry<Item> RED_PHOSPHORUS = REGISTRATE.item("red_phosphorus", Item::new).register();
-	/** Fluorspar, purple cubes out of the lead and zinc veins: with sulfuric acid, hydrofluoric acid. */
+	/** Fluorspar, purple cubes out of steep veins: with sulfuric acid, hydrofluoric acid. */
 	public static final ItemEntry<Item> FLUORITE = REGISTRATE.item("fluorite", Item::new).register();
 
 	// ---------------------------------------------------------------------------------------------- the crystal

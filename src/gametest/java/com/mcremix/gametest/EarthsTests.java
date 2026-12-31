@@ -24,12 +24,9 @@ import com.mcremix.fluids.Patina;
 import com.mcremix.heat.HeatLevel;
 import com.mcremix.kiln.KilnProcessing;
 import com.mcremix.kiln.SteelFurnaceBlockEntity;
-import com.mcremix.ores.Host;
-import com.mcremix.ores.Mineral;
 import com.mcremix.registry.ModEarths;
 import com.mcremix.registry.ModFluids;
 import com.mcremix.registry.ModItems;
-import com.mcremix.registry.ModOres;
 import com.mcremix.registry.ModSilicon;
 import com.simibubi.create.content.processing.basin.BasinBlockEntity;
 import com.simibubi.create.content.processing.basin.BasinRecipe;
@@ -51,7 +48,6 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -67,8 +63,8 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
  * The light metals (0.122.0), the second stage of collecting every element, on the picks of cards 24 to 29: bittern
  * left by boiling salt water, running off when it has nowhere to go; magnesium, calcium, strontium and barium split out
  * of their molten chlorides; potassium boiled out of sylvite by molten sodium in a Steel Furnace and cooled in a steel
- * condenser, going off in water harder than sodium; boron and beryllium freed by magnesium; sacrificial anodes keeping
- * the iron joined to them bright; and the gangue the veins and the rock salt now give up.
+ * condenser, going off in water harder than sodium; boron and beryllium freed by magnesium; and sacrificial anodes keeping
+ * the iron joined to them bright. (Where sylvite, barite and celestine lie: {@link com.mcremix.ores.SourceTests}.)
  */
 @GameTestHolder(McRemix.ID)
 @PrefixGameTestTemplate(false)
@@ -450,56 +446,6 @@ public class EarthsTests {
 			&& mined.get(0).getTag() != null
 			&& "2".equals(mined.get(0).getTag().getCompound("BlockStateTag").getString("wear")),
 			"a mined anode should keep its wear, dropped " + mined + " " + (mined.isEmpty() ? "" : mined.get(0).getTag()));
-		h.succeed();
-	}
-
-	/** The chance a crushing result of {@code item} rolls, 0 if there's none. */
-	private static float chance(List<ProcessingOutput> results, Item item) {
-		return (float) results.stream().filter(r -> r.getStack().is(item)).mapToDouble(r -> r.getChance()).sum();
-	}
-
-	/**
-	 * Mined, rock salt now and then gives sylvite, and galena and sphalerite barite and celestine, never with Silk
-	 * Touch; crushing turns them up more often.
-	 */
-	@GameTest(template = GT.PLATFORM, timeoutTicks = 60)
-	public static void veinsAndRockSaltGiveTheEarthsOres(GameTestHelper h) {
-		BlockPos at = p(4, 2, 4);
-		ItemStack pickaxe = new ItemStack(Items.IRON_PICKAXE), silk = new ItemStack(Items.IRON_PICKAXE);
-		silk.enchant(Enchantments.SILK_TOUCH, 1);
-		Block galena = ModOres.ore(Mineral.GALENA, Host.STONE), sphalerite = ModOres.ore(Mineral.SPHALERITE, Host.STONE);
-		int sylvite = 0, barite = 0, celestine = 0, silky = 0;
-		// 300 of each: at 3% for celestine from two ores, none at all would be a chance in a hundred million
-		for (int i = 0; i < 300; i++) {
-			for (Block ore : List.of(galena, sphalerite)) {
-				h.setBlock(at, ore);
-				List<ItemStack> drops = GT.breakWith(h, at, pickaxe.copy());
-				barite += count(drops, ModEarths.BARITE.get());
-				celestine += count(drops, ModEarths.CELESTINE.get());
-			}
-			h.setBlock(at, ModOres.ROCK_SALT.get());
-			sylvite += count(GT.breakWith(h, at, pickaxe.copy()), ModEarths.SYLVITE.get());
-		}
-		for (int i = 0; i < 50; i++)
-			for (Block block : List.of(galena, sphalerite, ModOres.ROCK_SALT.get())) {
-				h.setBlock(at, block);
-				List<ItemStack> drops = GT.breakWith(h, at, silk.copy());
-				silky += count(drops, ModEarths.BARITE.get()) + count(drops, ModEarths.CELESTINE.get())
-					+ count(drops, ModEarths.SYLVITE.get());
-			}
-		h.assertTrue(sylvite > 0, "rock salt should now and then give sylvite");
-		h.assertTrue(barite > celestine && celestine > 0, "galena and sphalerite should give barite, and celestine "
-			+ "more rarely: " + barite + " barite and " + celestine + " celestine");
-		h.assertTrue(silky == 0, "Silk Touch should leave the gangue in the block, it gave " + silky);
-		h.assertTrue(((ProcessingRecipe<?>) ours(h, "crushing/rock_salt")).getRollableResults().stream()
-			.anyMatch(r -> r.getStack().is(ModEarths.SYLVITE.get()) && r.getChance() > .1f),
-			"crushing rock salt should give sylvite more often");
-		var crushed = ((ProcessingRecipe<?>) ours(h, "crushing/sphalerite_ore")).getRollableResults();
-		float crushedBarite = chance(crushed, ModEarths.BARITE.get()), crushedCelestine = chance(crushed,
-			ModEarths.CELESTINE.get());
-		h.assertTrue(crushedBarite > .1f, "crushing sphalerite should give barite more often, not " + crushedBarite);
-		h.assertTrue(crushedCelestine > .05f && crushedCelestine < crushedBarite, "crushing sphalerite should give "
-			+ "celestine more often than mining it, and less often than barite, not " + crushedCelestine);
 		h.succeed();
 	}
 }

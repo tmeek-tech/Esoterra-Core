@@ -17,12 +17,9 @@ import com.mcremix.kinetics.KineticFamilies;
 import com.mcremix.lab.FlaskItem;
 import com.mcremix.lab.LabGlass;
 import com.mcremix.lab.RoundFlaskBlockEntity;
-import com.mcremix.ores.Host;
-import com.mcremix.ores.Mineral;
 import com.mcremix.registry.ModBlocks;
 import com.mcremix.registry.ModFluidBlocks;
 import com.mcremix.registry.ModItems;
-import com.mcremix.registry.ModOres;
 import com.mcremix.registry.ModPowerGrid;
 import com.mcremix.registry.ModRecipes;
 import com.mcremix.registry.ModSilicon;
@@ -50,7 +47,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Recipe;
-import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -364,47 +360,6 @@ public class SiliconTests {
 					"nothing should be left of the P-type wafer");
 			})
 			.thenSucceed();
-	}
-
-	/**
-	 * Mined, galena and sphalerite now and then give the fluorite of their veins and rock salt the borax of its dried-up
-	 * sea, never with Silk Touch; crushing their blocks turns them up more often.
-	 */
-	@GameTest(template = GT.PLATFORM, timeoutTicks = 60)
-	public static void veinsGiveFluoriteAndRockSaltBorax(GameTestHelper h) {
-		BlockPos at = p(4, 2, 4);
-		ItemStack pickaxe = new ItemStack(Items.IRON_PICKAXE), silk = new ItemStack(Items.IRON_PICKAXE);
-		silk.enchant(Enchantments.SILK_TOUCH, 1);
-		int fluorite = 0, borax = 0, silky = 0;
-		Block galena = ModOres.ore(Mineral.GALENA, Host.STONE), sphalerite = ModOres.ore(Mineral.SPHALERITE, Host.STONE);
-		// 200 of each: at 6% and 8%, none at all would be a chance in a million
-		for (int i = 0; i < 200; i++) {
-			for (Block ore : List.of(galena, sphalerite)) {
-				h.setBlock(at, ore);
-				fluorite += count(GT.breakWith(h, at, pickaxe.copy()), ModSilicon.FLUORITE.get().asItem());
-			}
-			h.setBlock(at, ModOres.ROCK_SALT.get());
-			borax += count(GT.breakWith(h, at, pickaxe.copy()), ModSilicon.BORAX.get().asItem());
-		}
-		for (int i = 0; i < 50; i++)
-			for (Block block : List.of(galena, sphalerite, ModOres.ROCK_SALT.get())) {
-				h.setBlock(at, block);
-				List<ItemStack> drops = GT.breakWith(h, at, silk.copy());
-				silky += count(drops, ModSilicon.FLUORITE.get().asItem()) + count(drops, ModSilicon.BORAX.get().asItem());
-			}
-		h.assertTrue(fluorite > 0, "galena and sphalerite should now and then give fluorite");
-		h.assertTrue(borax > 0, "rock salt should now and then give borax");
-		h.assertTrue(silky == 0, "Silk Touch should leave the gangue in the block, it gave " + silky);
-		// galena's crushing is Create's lead ore recipe, taken over (0.45.0); sphalerite's is the mod's own
-		for (Recipe<?> crushing : List.of(recipe(h, new ResourceLocation("create", "crushing/lead_ore")),
-			ours(h, "crushing/sphalerite_ore")))
-			h.assertTrue(((ProcessingRecipe<?>) crushing).getRollableResults().stream()
-				.anyMatch(r -> r.getStack().is(ModSilicon.FLUORITE.get()) && r.getChance() > .1f),
-				"crushing " + crushing.getId() + " should give fluorite more often");
-		h.assertTrue(((ProcessingRecipe<?>) ours(h, "crushing/rock_salt")).getRollableResults().stream()
-			.anyMatch(r -> r.getStack().is(ModSilicon.BORAX.get()) && r.getChance() > .1f),
-			"crushing rock salt should give borax more often");
-		h.succeed();
 	}
 
 	/**

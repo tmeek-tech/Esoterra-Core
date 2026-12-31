@@ -130,11 +130,14 @@ ITEMS = {
     'esoterra_core:monazite': 0.0002,
     'esoterra_core:cracked_monazite': 0.0002,
     'esoterra_core:heavy_sand': 0.0001,
+    '#esoterra_core:ores/heavy_sand': 0.0002,
     'esoterra_core:gas_mantle': 0.0002,
 }
 BLOCKS = {
     '#esoterra_core:ores/uraninite': 0.002,
     '#esoterra_core:ores/carnotite': 0.001,
+    # the monazite in a beach's heavy sand (0.169.0): a counter clicks a few times faster over it, as on Kerala's coast
+    '#esoterra_core:ores/heavy_sand': 0.0002,
     'esoterra_core:autunite_crust': 0.0004,
     '#forge:storage_blocks/uranium': 0.0054,
 }

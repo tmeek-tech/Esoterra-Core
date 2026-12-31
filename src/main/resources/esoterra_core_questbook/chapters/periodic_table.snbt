@@ -1273,7 +1273,7 @@
 		{
 			dependencies: [ ]
 			description: [
-				"Fired out of celestine from the lead veins, as the first strontium ore came out of the lead mines at Strontian, the Scottish village it's named for. Its salts are what burn red in fireworks."
+				"Fired out of celestine. The first strontium ore came out of the lead mines at Strontian, the Scottish village it's named for, and its salts are what burn red in fireworks."
 			]
 			icon: {
 				Count: 1b
@@ -1401,7 +1401,7 @@
 		{
 			dependencies: [ ]
 			description: [
-				"Molybdenite in copper ore roasts to its oxide, hydrogen takes that to powder, and a current sinters the powder into bars. Its name is the Greek for lead: molybdenite, graphite and lead ore were taken for each other until 1778."
+				"Molybdenite roasts to its oxide, hydrogen takes that to powder, and a current sinters the powder into bars. Its name is the Greek for lead: molybdenite, graphite and lead ore were taken for each other until 1778."
 			]
 			icon: {
 				Count: 1b
@@ -2713,7 +2713,7 @@
 		{
 			dependencies: [ ]
 			description: [
-				"Native bismuth turns up in tin ore. It was taken for tin or lead until 1753, and only in 2003 was it found to be radioactive, barely: half of it will decay in over a billion times the age of the universe."
+				"Native bismuth comes out of the ground as metal. It was taken for tin or lead until 1753, and only in 2003 was it found to be radioactive, barely: half of it will decay in over a billion times the age of the universe."
 			]
 			icon: {
 				Count: 1b

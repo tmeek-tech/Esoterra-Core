@@ -11,12 +11,12 @@ something the world already holds.
   mercury     cinnabar, vermilion crystals among the sulfur crusts round deep lava (OreBodies.cinnabar), roasted Hot,
               burns away into mercury vapour in the Furnace's tank; a steel condenser cools it into mercury, and what
               escapes is a poison cloud (card 18)
-  arsenic     arsenopyrite, in gold quartz veins (gen_ores' GANGUE), roasted Hot into hematite, gives off arsenic fumes,
+  arsenic     arsenopyrite, in lodes of its own (gen_ores), roasted Hot into hematite, gives off arsenic fumes,
               which settle out on a steel condenser's tubes as white arsenic; white arsenic fired Hot leaves grey
               arsenic. Fumes that escape poison and kill plants (card 18)
-  antimony    stibnite, in gold quartz veins too, melted Hot in a crucible with three iron nuggets: the iron takes its
+  antimony    stibnite, in veins of its own, melted Hot in a crucible with three iron nuggets: the iron takes its
               sulfur, as in the old precipitation process, and the antimony is cast
-  bismuth     native bismuth, in tin lodes (cassiterite's gangue), melts Warm and casts; 360 mB of it left in an
+  bismuth     native bismuth, in thin veins under tin's hills, melts Warm and casts; 360 mB of it left in an
               unheated basin sets slowly into a Bismuth Crystal, a stair-stepped hopper crystal under a rainbow film of
               oxide, which sets down as a block and melts back into its bismuth (card 19)
 
@@ -296,16 +296,16 @@ def lang():
             'burns away into _mercury vapour_, which a _steel condenser_ cools into mercury.'),
         'item.esoterra_core.arsenopyrite': 'Arsenopyrite',
         'item.esoterra_core.arsenopyrite.tooltip.summary': (
-            'Silver-white crystals out of _gold quartz_ veins: mining or crushing them now and then turns one up. '
-            '_Roasted Hot_ into _hematite_, it gives off _arsenic fumes_.'),
+            'Silver-white crystals in thick steep lodes, most of them under _mountains_ and _hills_. _Roasted Hot_ into '
+            '_hematite_, it gives off _arsenic fumes_.'),
         'item.esoterra_core.stibnite': 'Stibnite',
         'item.esoterra_core.stibnite.tooltip.summary': (
-            'Lead-grey blades out of _gold quartz_ veins. Melted _Hot_ in a _crucible_ with _three iron nuggets_, the '
-            'iron takes its sulfur and leaves _antimony_.'),
+            'Bundles of steel-grey needles in steep veins through _limestone_, stone and deepslate. Melted _Hot_ in a '
+            '_crucible_ with _three iron nuggets_, the iron takes its sulfur and leaves _antimony_.'),
         'item.esoterra_core.native_bismuth': 'Native Bismuth',
         'item.esoterra_core.native_bismuth.tooltip.summary': (
-            'Bismuth as the ground made it, out of _tin_ lodes: mining or crushing _cassiterite_ ore now and then '
-            'turns up a grain. It _melts Warm_.'),
+            'Bismuth as the ground made it: silver-pink grains, tarnished in every colour, in thin steep veins under the '
+            '_hills_, _mountains_ and _taiga_ that hold _tin_. It _melts Warm_.'),
         # arsenic
         'item.esoterra_core.white_arsenic': 'White Arsenic',
         'item.esoterra_core.white_arsenic.tooltip.summary': (

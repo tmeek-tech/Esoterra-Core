@@ -69,7 +69,7 @@
 				""
 				"Nothing on the surface gives one away. A shovel turns up tin pebbles under some rivers, and bog iron in swamp mud, which kept the Vikings in iron: a thousand years ago they smelted it in Newfoundland, at North America's first known ironworks. Gold quartz and diamonds want an iron pickaxe."
 				""
-				"&7Each mineral's tooltip says where it's found.&r"
+				"&7An ore gives one mineral and nothing else, and each mineral's tooltip says where it's found.&r"
 			]
 			icon: "esoterra_core:hematite"
 			id: "044997E51492AF72"
@@ -676,7 +676,7 @@
 				"4378878CA9F22A01"
 			]
 			description: [
-				"Stibnite turns up in gold quartz now and then. Melt it &6Hot&r in a crucible with iron nuggets and the iron takes its sulfur, leaving antimony to cast: Isaac Newton made it the same way for his alchemy."
+				"Stibnite grows as bundles of steel-grey needles in steep veins, through limestone, stone and deepslate. Melt it &6Hot&r in a crucible with iron nuggets and the iron takes its sulfur, leaving antimony to cast: Isaac Newton made it the same way for his alchemy."
 			]
 			id: "3F6D60D5D7AC6A07"
 			rewards: [ ]
@@ -694,11 +694,10 @@
 		}
 		{
 			dependencies: [
-				"417852A32B92B847"
 				"4378878CA9F22A01"
 			]
 			description: [
-				"Mining or crushing cassiterite now and then turns up a grain of native bismuth, which melts &eWarm&r."
+				"Native bismuth is the metal just as the ground made it, in thin steep veins under the hills, mountains and taiga that hold tin. It melts &eWarm&r."
 				""
 				"Pour it into a basin with no heat and nothing working it and it sets slowly, into a stepped crystal coloured like a soap bubble by a film of oxide."
 			]

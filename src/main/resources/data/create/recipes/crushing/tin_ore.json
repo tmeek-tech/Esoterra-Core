@@ -17,14 +17,6 @@
     {
       "item": "create:experience_nugget",
       "chance": 0.75
-    },
-    {
-      "item": "esoterra_core:native_bismuth",
-      "chance": 0.15
-    },
-    {
-      "item": "esoterra_core:wolframite",
-      "chance": 0.15
     }
   ]
 }

@@ -466,7 +466,7 @@
 				"1507D5C8C34759E1"
 			]
 			description: [
-				"Rock salt from dried-up desert seas holds borax, as the salt flats of Death Valley did when twenty-mule teams hauled it out in the 1880s. Mining rock salt turns some up now and then, and crushing it more often."
+				"Lakes that dried up left borax in their clay, white crystals for a shovel a few blocks under deserts and badlands. In the 1880s teams of twenty mules hauled it out of Death Valley, 165 miles to the nearest railway."
 				""
 				"Hot sulfuric acid turns borax into boric acid, which fires &6Hot&r into boron oxide."
 			]
@@ -540,10 +540,9 @@
 		{
 			dependencies: [
 				"1507D5C8C34759E1"
-				"417852A32B92B847"
 			]
 			description: [
-				"Lead and zinc veins hold fluorite: mining galena or sphalerite turns some up now and then, and crushing their ores more often. Hot sulfuric acid turns it into hydrofluoric acid, which glassmakers have frosted glass with since the 1670s."
+				"Violet cubes of fluorite fill steep veins through limestone and most other rock. Hot sulfuric acid turns it into hydrofluoric acid, which glassmakers have frosted glass with since the 1670s."
 				""
 				"It etches through glass just as happily: keep it out of windowed pipes and lab glass."
 			]

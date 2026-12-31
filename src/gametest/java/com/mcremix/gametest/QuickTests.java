@@ -15,8 +15,6 @@ import org.slf4j.Logger;
 import com.mcremix.McRemix;
 import com.mojang.logging.LogUtils;
 
-import net.minecraft.gametest.framework.AfterBatch;
-import net.minecraft.gametest.framework.BeforeBatch;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestGenerator;
 import net.minecraft.gametest.framework.GameTestRegistry;
@@ -31,9 +29,9 @@ import net.minecraftforge.gametest.GameTestHolder;
  * -Pgametests=KilnTests,Flint*,OreTests.veins*} (tools/quicktest.py picks them from what changed). The build then sets
  * {@value #PROPERTY} to the patterns and enables a GameTest namespace no test has, so Forge's own scan of
  * {@code @GameTestHolder} classes registers none of this mod's tests, and this registers the ones that match instead:
- * whole classes by simple name, or {@code Class.method}, with {@code *} and {@code ?} as globs. A class's
- * {@code @BeforeBatch} and {@code @AfterBatch} methods come with any of its tests. With the property unset it does
- * nothing.
+ * whole classes by simple name, or {@code Class.method}, with {@code *} and {@code ?} as globs. The
+ * {@code @BeforeBatch} and {@code @AfterBatch} methods are left to Forge's scan, which takes every class's whatever the
+ * namespace, and stops the server if one is registered twice. With the property unset it does nothing.
  * <p>
  * The tests that run stand on other spots of the test grid than in a whole run (spots are handed out in order), so a
  * test that depends on where it stands (RuinTests across chunk seams) can pass here and fail there or the other way.
@@ -84,15 +82,11 @@ public final class QuickTests {
 			Method[] declared = type.getDeclaredMethods();
 			Arrays.sort(declared, Comparator.comparing(Method::getName));
 			for (Method m : declared) {
-				boolean test = m.isAnnotationPresent(GameTest.class) || m.isAnnotationPresent(GameTestGenerator.class);
-				boolean batch = m.isAnnotationPresent(BeforeBatch.class) || m.isAnnotationPresent(AfterBatch.class);
-				if (!test && !batch)
-					continue;
-				if (test && methods.stream().noneMatch(p -> p.matcher(m.getName()).matches()))
+				if (!m.isAnnotationPresent(GameTest.class) && !m.isAnnotationPresent(GameTestGenerator.class)
+					|| methods.stream().noneMatch(p -> p.matcher(m.getName()).matches()))
 					continue;
 				GameTestRegistry.register(m, Set.of());
-				if (test)
-					tests++;
+				tests++;
 			}
 			if (tests > before)
 				matched++;

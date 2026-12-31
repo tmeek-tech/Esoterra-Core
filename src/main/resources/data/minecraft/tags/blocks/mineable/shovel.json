@@ -24,6 +24,8 @@
     "esoterra_core:gravel_bog_iron_ore",
     "esoterra_core:gravel_cassiterite_ore",
     "esoterra_core:sand_cassiterite_ore",
+    "esoterra_core:sand_heavy_sand_ore",
+    "esoterra_core:clay_borax_ore",
     "esoterra_core:regolith",
     "esoterra_core:dark_regolith",
     "esoterra_core:sand_ingot_mold",

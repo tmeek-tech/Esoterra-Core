@@ -34,7 +34,7 @@ import net.minecraftforge.registries.RegistryObject;
  * the leach residue gives germanium chloride to a still and indium to aluminium.</li>
  * <li><b>Selenium</b> and <b>thallium</b> come out of the sludge sulfuric acid vats settle out: fired, it gives off
  * selenium dioxide, which sulfur dioxide brings down red, and leaves the thallium behind.</li>
- * <li><b>Tellurium</b> comes out of calaverite, a gold telluride in gold quartz, fused with soda ash.</li>
+ * <li><b>Tellurium</b> comes out of calaverite, a gold telluride in old volcanoes' throats, fused with soda ash.</li>
  * </ul>
  * Models, textures, recipes, tags and text come from tools/gen_refinery.py and tools/art_refinery.py.
  */
@@ -103,7 +103,7 @@ public class ModRefinery {
 
 	// ------------------------------------------------------------------------------------------------ tellurium
 
-	/** Gold telluride, brassy blades in gold quartz: the only common mineral of gold that isn't gold itself. */
+	/** Gold telluride, brassy blades through tuff: the only common mineral of gold that isn't gold itself. */
 	public static final ItemEntry<Item> CALAVERITE = item("calaverite");
 	/** Calaverite fused with soda ash and charcoal: a dark frit whose tellurium water leaches, leaving its gold. */
 	public static final ItemEntry<Item> TELLURIDE_FRIT = item("telluride_frit");

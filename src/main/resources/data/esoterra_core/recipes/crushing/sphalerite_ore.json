@@ -17,18 +17,6 @@
     {
       "item": "create:experience_nugget",
       "chance": 0.75
-    },
-    {
-      "item": "esoterra_core:fluorite",
-      "chance": 0.15
-    },
-    {
-      "item": "esoterra_core:barite",
-      "chance": 0.15
-    },
-    {
-      "item": "esoterra_core:celestine",
-      "chance": 0.075
     }
   ]
 }

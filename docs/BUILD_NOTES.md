@@ -14629,3 +14629,104 @@ request as section 203, so first built on dev 5858d0d7 (0.165.0), as 0.167.0. De
 in, `UvTests`, `QuestBookTests`, `ElementCavesTests` and `EnergisticsTests` 45 of 45 with `-Pquests -Pae2`; the jar beside Depths
 0.48.8 on a Forge server and in a client, a hollow and a grove of Blacklight Caps as before. To look at it: `/tp 336.5 -572 184.5 0 8` on seed 8675309, a
 hollow's pool.
+
+
+## 207. A source for every mineral (0.169.0)
+
+From the thread "Give secondary minerals their own ores". Taran (2026-12-31): "Can you make sphalerite the only mineral that comes out of
+sphalerite ore? Give the secondary minerals their own ores. Likewise for any other ores with secondary minerals." A minute later: "I should
+say give them sources. I'm not sure if all of them have an ore in real life." And of the refining steps: "By-products that arise from refining
+are okay to keep as is, if it matches how they're made in real life." Built on dev 3e80bb17 (0.168.0). Why each lies where it does is in
+[DESIGN](DESIGN.md#a-source-for-every-mineral-01690).
+
+- **What came out of what** until now, mined (Fortune up to double) and crushed. All of it is gone.
+
+  | Ore | Gave, now and then |
+  | --- | --- |
+  | sphalerite, galena | fluorite 6%, barite 6%, celestine 3% |
+  | cassiterite | native bismuth 6%, wolframite 6%; in sand and gravel also heavy sand 20%, columbite 6% |
+  | chalcopyrite | molybdenite 6% |
+  | gold quartz | arsenopyrite 6%, stibnite 6%, calaverite 3% |
+  | spodumene | an emerald 2% |
+  | rock salt | borax 8%, sylvite 8% |
+
+  Fourteen minerals: thirteen have ores now, and emerald has vanilla's, as before. `tools/gen_ores.py` no longer knows a
+  second drop (`GANGUE` went), so no ore can have one by a slip.
+- **Thirteen new kinds in `Mineral`** (42 in all), 40 blocks of them in the rocks they occur in, each with its four looks and a lean one, drawn,
+  tagged, named and crushed by `gen_ores.py` as the rest are. All mine with flint but calaverite, which wants iron as gold quartz does. A
+  mineral's item is the one it always was, so every recipe that takes one still does.
+- **Twelve new kinds of deposit in `Formation`**, at the end of the list, since a formation's place in it seeds its bodies; two old ones that hold a
+  second ore (sylvite in `ROCK_SALT`, heavy sand in `STREAM_TIN`), and one a third (columbite in `PEGMATITE`):
+
+  | Formation | Shape | Where | Bodies a km² |
+  | --- | --- | --- | --- |
+  | `FLUORITE` | steep veins | y -48 to 56, any land | 12 |
+  | `BARITE` | a bed of red sandstone | 5 to 24 deep, dry lands and plains most | 19, elsewhere 7 |
+  | `CELESTINE` | geodes in limestone | y -44 to 52, any land | 44 |
+  | `NATIVE_BISMUTH` | thin steep veins | y -56 to 24, hills and cold woods most | 15, elsewhere 9 |
+  | `WOLFRAMITE` | flat seams | y -48 to 32, the same | 14, elsewhere 8 |
+  | `HEAVY_SAND` | a blanket | 1 or 2 under beaches | 143 planned, drawn only in a beach |
+  | `MOLYBDENITE` | veinlets in a stock of granite | y -48 to 28, mountains and hills most | 13, elsewhere 6 |
+  | `ARSENOPYRITE` | thick steep veins | y -48 to 40, the same | 13, elsewhere 7 |
+  | `STIBNITE` | veins | y -44 to 56, any land | 10 |
+  | `CALAVERITE` | veinlets in a throat of tuff | y -30 to 4, badlands and mountains most; not with Depths | 12, elsewhere 6 |
+  | `CALAVERITE_DEEP` | the same, bigger | y -588 to -549, Depths' Wasteland | 19 |
+  | `BORAX` | a bed of clay | 4 to 14 deep, deserts and badlands | 19, elsewhere none |
+
+- **New in `Body`**: a **geode** (`Shape.GEODE`), a rough hollow lined a block thick with ore and closed off by two blocks of its own rock, whatever was
+  there, so no water or sand runs in; a **crown** (`Pattern.CROWN`), a seam in broad patches just under a bed's top; and a **trace**, a mineral sown
+  through a body in a share of its own. `OwnRock` has red sandstone, limestone, granite, tuff and clay to lay a body in, and `Host` rock salt, for sylvite.
+- **The crystals** (`ores/CelestineCrystals`, `celestine_cluster`): vanilla's amethyst cluster block, so they stand on any side, drop if their wall
+  goes and chime. On 60% of the ore round a hollow and 12% of its bare limestone, set after every body is drawn. One celestine each,
+  itself with Silk Touch.
+- **Nothing in what somebody built** (`OreBodies.built`): a body, and pyrite, leaves out the boxes of the structures' pieces it runs into. Until now a desert temple's
+  sandstone could have hematite in it, and a stronghold's or a village's stone ore; found while making sure that a geode wouldn't open into one.
+- **With Esoterra: Depths**: no gold lies in its Upper Caves (Taran, 2026-11-30), and calaverite is gold, so it moves to the Wasteland. Where the element caves hold
+  spodumene, lepidolite and pollucite the dikes are still drawn, as pegmatite with nothing but columbite in it. No Depths file changes.
+- **What refining gives, checked against how it's really made**: everything stays. Sulfur dioxide off roasted sulfides; selenium and thallium out of a sulfuric acid works' sludge
+  ([CIM](https://store.cim.org/en/recovery-of-selenium-from-acid-plant-reverse-jet-scrubber-sludge-in-copper-smelting),
+  [UNT](https://chemistry.unt.edu/system/files/james-l-marshall-pdfs/thallium.pdf)); cadmium, germanium and indium out of zinc's liquor
+  ([USGS](https://pubs.usgs.gov/publication/pp1802I)); gallium out of bauxite's ([USGS](https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-gallium.pdf)); rhenium out of molybdenite's fumes; cobalt out of nickel
+  and manganese nodules; vanadium out of a converter's slag; thorium, cerium and europium out of monazite and xenotime; the platinum metals out of what aqua regia leaves; silver out of
+  galena's lead; helium out of uraninite; neon and crude krypton out of liquid air. Quartz from crushed gold quartz, a diamond now and then from crushed kimberlite, and gold and platinum washed
+  from red sand stay too: the first two are in the rock being crushed, and the last is panning.
+- **Glows and clicks**: every fluorite ore glows blue-violet under a UV Lamp, as the word fluorescence promises, with the red of the calcite where it lies in that; the
+  zircons in heavy sand's ore glow orange, and no longer those in stream tin. A Radiation Counter clicks a few times faster over heavy sand ore
+  (`gen_uranium.py`), as it does on Kerala's beaches: the monazite in it.
+- **Quests**: thirteen say where to look now, and those that waited on another ore's quest only for its by-product no longer do (bismuth on tin, tellurium on gold, and so on). The tellurium
+  quest has other words beside Depths. Keys, titles and tasks are as they were but for three subtitles, so progress carries over.
+- **Counted** (`-Pcompanions`, final numbers): 4,096 chunks of mixed land, seed 20261231. Ore blocks a hundred chunks, and in brackets those a cave shows: stibnite 404 (18),
+  fluorite 347 (19), arsenopyrite 236 (8), wolframite 235 (18), molybdenite 230 (7), celestine 190 and 140 crystals, calaverite 157 (11), native bismuth 144 (4), barite 142 (7),
+  heavy sand 99 (6), columbite 15 (1); beside them gold quartz 750 (47), galena 543 (17), cassiterite 483 (33), sphalerite 440 (14), uraninite 101 (3) and spodumene 49 (4). Each new
+  one shows at 1.0 to 3.7 separate places in a thousand chunks, gold at 2.9, galena at 4.4, uraninite at 1.5; and a geode lies under every 87 chunks. In squares of one biome, 1,024
+  chunks each: native bismuth at 4.9 places in a thousand and molybdenite at 3.9 under windswept hills, borax at 5.9 under desert and under badlands, and ten blocks of heavy sand
+  a chunk under beaches. All the ore bodies together, old and new, take 3.5% of the time spent making chunks (Java Flight Recorder, 30 s).
+- **What went wrong and is worth knowing.**
+  - A bed set by depth measures downward, so a seam meant for the top of the salt came out at its bottom until `Body.at` took the mode into account.
+  - Celestine showed 1.6 times as much in the open as in the rock: the patches an ore gathers in there are thinned by how much richer a body is at its heart, and a geode's lining is as rich
+    all round.
+- **Tests**: `SourceTests` (8): an ore gives its own mineral alone, mined with each tool and Fortune, and crushed; each mineral that moved has a source with Depths' layers and without; calaverite keeps
+  out of the Upper Caves; the new deposits keep to their biomes; sylvite runs high in the salt; geodes are closed hollows lined with celestine; crystals grow on their walls; a body leaves
+  what somebody built. `OreTests` holds every dig to one mineral now, and five tests of by-products went.
+- **Known gaps**: only chunks made from now on have the new ores, and a body that runs into older ones is cut off there. Barite's and borax's beds are hard to come by but where a cave or
+  a hillside cuts them, or by digging down. A crystal whose wall is in the next chunk is left out, so a geode can have a bare line or two through it. An ore body stops dead
+  at the box round a structure's piece. How long it takes a player in survival to find each wasn't tried.
+
+**The real things**, checked before building. Fluorspar in veins along faults through limestone ([Illinois](https://ilmineswiki.web.illinois.edu/wiki/Circular_604/Geology_of_the_Illinois-Kentucky_Fluorspar_District),
+[Kentucky](https://www.uky.edu/KGS/minerals/im_fluorspardistrict.php)), Blue John, and fluorescence named after it by Stokes in 1852 ([Wikipedia](https://en.wikipedia.org/wiki/Blue_John_(mineral)));
+barite roses in Oklahoma's red Garber Sandstone ([OGS](https://ou.edu/ogs/generalinterest/rose_rocks)); Crystal Cave on South Bass Island, the biggest geode known, dug for the strontium in fireworks
+([Wikipedia](https://en.wikipedia.org/wiki/Crystal_Cave_(Ohio)), [Ohio DNR](https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/geology/GF28_Wolfe_2014.pdf),
+[Guinness](https://www.guinnessworldrecords.com/world-records/74899-largest-geode)); bismuth at Tasna, Bolivia ([BGS](https://nora.nerc.ac.uk/id/eprint/532221/1/1-s2.0-S0169136822000300-main.pdf)); wolframite in Panasqueira's flat
+veins ([USGS](https://pubs.usgs.gov/bul/b1693/html/bull8pv7.htm), [MDPI](https://www.mdpi.com/2075-163x/13/2/163)); heavy sand on beaches ([USGS](https://pubs.usgs.gov/circ/1980/0824/report.pdf)); columbite in pegmatite
+([Springer](https://rd.springer.com/chapter/10.1007/978-3-642-87262-4_8)); molybdenite at Climax ([USGS](https://pubs.usgs.gov/publication/ofr20091215)); arsenopyrite at Devon Great Consols
+([GCR](https://geoguide.scottishgeologytrust.org/p/gcr/gcr36/gcr36_devongreatconsols)); stibnite at Xikuangshan ([Wikipedia](https://en.wikipedia.org/wiki/Xikuangshan_Mine)); calaverite at Cripple Creek
+([USGS](https://pubs.usgs.gov/bul/b1693/html/bull9xtf.htm), [PP 54](https://pubs.usgs.gov/publication/pp54)); emerald in the rock round pegmatite, not in it ([NSW](https://www.resources.nsw.gov.au/sites/default/files/2022-11/beryl.pdf)); borax at Kramer and
+Searles Lake ([USGS](https://pubs.usgs.gov/publication/ofr440)) and the twenty-mule teams of 1883 to 1889 ([NPS](https://www.nps.gov/deva/learn/historyculture/harmony.htm)); sylvite high in the Prairie Evaporite
+([USGS](https://pubs.usgs.gov/sir/2010/5090/cc/sir20105090cc.pdf)).
+
+**Checked** on 2026-12-31: `./gradlew build`: `esoterra-core-1.20.1-0.169.0.jar`, 17,712,356 bytes, SHA-256 `bb0f380d…6fc9e35e`. The whole suite in two halves side by side, 1011 of 1011,
+and 1043 of 1043 with `-Pcompanions -Pquests -Pae2`; beside Depths 0.49.8 the ores' and the quests' tests, 49 of 49. The jar on a Forge 47.4.6 server, seed 12345: each of
+its 273 ore blocks mined with and without Fortune gave one mineral and no other, and the ground it made holds the new ores. In a dev client, every new source. To look at some, seed 20261231 with
+`-Pcompanions` and no Depths, as a spectator: `/tp @s -354.2 -15.9 -623.5 facing -350.5 -11 -622.4` a geode from inside, `/tp @s -266.2 -16.1 -945 facing -263.3 -18.3 -947.7` fluorite,
+`/tp @s -292.4 -4.5 -820.9 facing -291.4 0.5 -817` stibnite, `/tp @s -17.7 -23.8 -618.3 facing -14.1 -21.9 -620.6` wolframite, `/tp @s -130 -7.4 -541.6 facing -132.3 2.1 -535.7`
+calaverite. Pictures of all thirteen are in the project's `builds/screenshots/0.169.0`.

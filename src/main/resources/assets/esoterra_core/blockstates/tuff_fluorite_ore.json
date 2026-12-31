@@ -1,0 +1,32 @@
+{
+  "variants": {
+    "lean=false": [
+      {
+        "model": "esoterra_core:block/tuff_fluorite_ore"
+      },
+      {
+        "model": "esoterra_core:block/tuff_fluorite_ore_1"
+      },
+      {
+        "model": "esoterra_core:block/tuff_fluorite_ore_2"
+      },
+      {
+        "model": "esoterra_core:block/tuff_fluorite_ore_3"
+      }
+    ],
+    "lean=true": [
+      {
+        "model": "esoterra_core:block/tuff_fluorite_ore_lean"
+      },
+      {
+        "model": "esoterra_core:block/tuff_fluorite_ore_lean_1"
+      },
+      {
+        "model": "esoterra_core:block/tuff_fluorite_ore_lean_2"
+      },
+      {
+        "model": "esoterra_core:block/tuff_fluorite_ore_lean_3"
+      }
+    ]
+  }
+}

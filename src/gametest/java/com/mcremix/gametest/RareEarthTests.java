@@ -20,8 +20,6 @@ import com.mcremix.heat.HeatLevel;
 import com.mcremix.kiln.KilnProcessing;
 import com.mcremix.kiln.SteelFurnaceRecipe;
 import com.mcremix.lab.Sublimation;
-import com.mcremix.ores.Host;
-import com.mcremix.ores.Mineral;
 import com.mcremix.rareearths.SeparatingRecipe;
 import com.mcremix.rareearths.SeparationCellBlock;
 import com.mcremix.rareearths.SeparationCellBlockEntity;
@@ -30,13 +28,11 @@ import com.mcremix.registry.ModFluids;
 import com.mcremix.registry.ModHalogens;
 import com.mcremix.registry.ModHardMetals;
 import com.mcremix.registry.ModItems;
-import com.mcremix.registry.ModOres;
 import com.mcremix.registry.ModRareEarths;
 import com.mcremix.registry.ModRefinery;
 import com.mcremix.registry.ModSilicon;
 import com.mcremix.thermite.ThermiteRecipe;
 import com.simibubi.create.AllBlocks;
-import com.simibubi.create.AllRecipeTypes;
 import com.simibubi.create.content.processing.basin.BasinRecipe;
 import com.simibubi.create.content.processing.recipe.HeatCondition;
 import com.simibubi.create.content.processing.recipe.ProcessingOutput;
@@ -53,9 +49,6 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.crafting.Recipe;
-import net.minecraft.world.item.crafting.RecipeType;
-import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -71,7 +64,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 
 /**
  * The rare earths (0.129.0), the eighth stage of collecting every element, on the picks of cards 70 to 78: heavy sand
- * and columbite dug with stream tin, the heavy sand parted by an Electromagnet into zircon, monazite and xenotime; a
+ * parted by an Electromagnet into zircon, monazite and xenotime; a
  * bank of separation cells, a Mechanical Mixer over each, parting each liquor element by element, each at its own
  * cell counted from the end the liquor went in at, and losing what lies past a short bank's far end; the solvent
  * shared out over the bank as water finds its level and kept but for a millibucket a bucket of liquor; and every
@@ -331,63 +324,19 @@ public class RareEarthTests {
 	// ---------------------------------------------------------------- the heavy sand
 
 	/**
-	 * Stream tin, in sand or gravel, turns up heavy sand a fifth of the time and columbite as often as its bismuth;
-	 * cassiterite in rock never, nor stream tin kept whole by Silk Touch. Crushed, stream tin gives its heavy sand half
-	 * the time, by a recipe of its own; the Electromagnet parts heavy sand into zircon, monazite and xenotime, no more
-	 * results than its JEI page shows.
+	 * The Electromagnet parts heavy sand into zircon, monazite and xenotime, no more results than its JEI page shows.
+	 * (Where the sand and columbite lie: {@link com.mcremix.ores.SourceTests}.)
 	 */
-	@GameTest(template = GT.PLATFORM, timeoutTicks = 100)
-	public static void heavySandAndColumbiteComeUpWithStreamTin(GameTestHelper h) {
-		Item heavySand = ModRareEarths.HEAVY_SAND.get(), columbite = ModRareEarths.COLUMBITE.get();
-		// a few ticks in: on a test's first tick its chunk's entities may not be loaded yet, and a search finds no drops
-		h.runAtTickTime(10, () -> {
-			BlockPos pos = p(4, 2, 4);
-			record Dig(Block ore, ItemStack tool, int times, int sandMin, int sandMax, int columbiteMin, int columbiteMax) {}
-			ItemStack silk = new ItemStack(Items.IRON_SHOVEL);
-			silk.enchant(Enchantments.SILK_TOUCH, 1);
-			for (Dig dig : List.of(
-				new Dig(ModOres.ore(Mineral.CASSITERITE, Host.SAND), new ItemStack(Items.IRON_SHOVEL), 300, 30, 95, 5, 36),
-				new Dig(ModOres.ore(Mineral.CASSITERITE, Host.GRAVEL), new ItemStack(Items.IRON_SHOVEL), 100, 6, 40, 0, 20),
-				new Dig(ModOres.ore(Mineral.CASSITERITE, Host.GRANITE), new ItemStack(Items.IRON_PICKAXE), 200, 0, 0, 0, 0),
-				new Dig(ModOres.ore(Mineral.CASSITERITE, Host.SAND), silk, 50, 0, 0, 0, 0))) {
-				int sand = 0, found = 0;
-				for (int i = 0; i < dig.times(); i++) {
-					h.setBlock(pos, dig.ore());
-					for (ItemStack drop : GT.breakWith(h, pos, dig.tool().copy())) {
-						sand += drop.is(heavySand) ? drop.getCount() : 0;
-						found += drop.is(columbite) ? drop.getCount() : 0;
-					}
-				}
-				h.assertTrue(sand >= dig.sandMin() && sand <= dig.sandMax() && found >= dig.columbiteMin()
-					&& found <= dig.columbiteMax(), dig.times() + " of " + dig.ore() + " mined with " + dig.tool()
-						+ " should turn up " + dig.sandMin() + " to " + dig.sandMax() + " heavy sand and "
-						+ dig.columbiteMin() + " to " + dig.columbiteMax() + " columbite, turned up " + sand + " and " + found);
-			}
-
-			RecipeType<?> crushing = AllRecipeTypes.CRUSHING.getType();
-			ItemStack streamTin = new ItemStack(ModOres.ore(Mineral.CASSITERITE, Host.SAND));
-			List<Recipe<?>> crushes = h.getLevel().getRecipeManager().getRecipes().stream()
-				.filter(r -> r.getType() == crushing && r.getIngredients().stream().anyMatch(i -> i.test(streamTin))).toList();
-			h.assertTrue(crushes.size() == 1 && crushes.get(0).getId().equals(McRemix.asResource("crushing/stream_tin"))
-				&& crushes.get(0) instanceof ProcessingRecipe<?> crushed
-				&& crushed.getRollableResults().stream().anyMatch(o -> o.getStack().is(heavySand) && o.getChance() == 0.5f)
-				&& crushed.getRollableResults().stream().anyMatch(o -> o.getStack().is(columbite))
-				&& crushed.getRollableResults().size() <= 7, "stream tin should crush by its own recipe alone, into its "
-					+ "heavy sand half the time and its columbite now and then, by " + crushes.stream().map(Recipe::getId).toList());
-			ItemStack lode = new ItemStack(ModOres.ore(Mineral.CASSITERITE, Host.GRANITE));
-			h.assertTrue(h.getLevel().getRecipeManager().getRecipes().stream().noneMatch(r -> r.getType() == crushing
-				&& r.getIngredients().stream().anyMatch(i -> i.test(lode)) && r instanceof ProcessingRecipe<?> p
-				&& p.getRollableResults().stream().anyMatch(o -> o.getStack().is(heavySand))),
-				"a tin lode in rock should crush into no heavy sand");
-
-			var magnet = (ProcessingRecipe<?>) ours(h, "magnetization/heavy_sand");
-			List<ProcessingOutput> grains = magnet.getRollableResults();
-			h.assertTrue(takes(magnet, heavySand) && grains.size() <= 3 && grains.get(0).getStack().is(ModRareEarths.ZIRCON.get())
-				&& grains.get(0).getChance() == 1 && gives(magnet, ModRareEarths.MONAZITE.get())
-				&& gives(magnet, ModRareEarths.XENOTIME.get()), "an Electromagnet should part heavy sand into zircon, "
-					+ "monazite and xenotime, three results at most, as Power Grid shows no more");
-			h.succeed();
-		});
+	@GameTest(template = GT.PLATFORM, timeoutTicks = 20)
+	public static void aMagnetPartsHeavySand(GameTestHelper h) {
+		var magnet = (ProcessingRecipe<?>) ours(h, "magnetization/heavy_sand");
+		List<ProcessingOutput> grains = magnet.getRollableResults();
+		h.assertTrue(takes(magnet, ModRareEarths.HEAVY_SAND.get()) && grains.size() <= 3
+			&& grains.get(0).getStack().is(ModRareEarths.ZIRCON.get()) && grains.get(0).getChance() == 1
+			&& gives(magnet, ModRareEarths.MONAZITE.get()) && gives(magnet, ModRareEarths.XENOTIME.get()),
+			"an Electromagnet should part heavy sand into zircon, monazite and xenotime, three results at most, as Power "
+				+ "Grid shows no more");
+		h.succeed();
 	}
 
 	// ---------------------------------------------------------------- the liquors

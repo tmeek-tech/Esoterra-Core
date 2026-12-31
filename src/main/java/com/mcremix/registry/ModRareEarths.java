@@ -26,8 +26,8 @@ import net.minecraft.world.level.material.MapColor;
  * yttrium, the lanthanides but promethium, zirconium, hafnium, niobium, tantalum and thorium, on the picks of cards 70
  * to 78.
  * <ul>
- * <li><b>Heavy sand</b> (card 70): the heavy grains that settle with stream tin, dug or crushed out of a stream tin ore.
- * Power Grid's Electromagnet pulls its weakly magnetic grains apart, monazite, xenotime and columbite, and leaves
+ * <li><b>Heavy sand</b> (card 70): the heavy grains that waves leave in dark layers under a beach, and rivers among
+ * their stream tin. Power Grid's Electromagnet pulls its weakly magnetic grains apart, monazite and xenotime, and leaves
  * zircon.</li>
  * <li><b>The separation bank</b> ({@link SeparationCellBlock}, card 71): steel cells in a row up to 32, a Mechanical
  * Mixer over each. A liquor of rare earths poured in at one end comes out element by element along the row, each at its
@@ -43,8 +43,8 @@ import net.minecraft.world.level.material.MapColor;
  * Crucible; zirconium and hafnium as ingots by the Kroll process; niobium a button by thermite; tantalum sintered
  * bars.</li>
  * <li><b>Zircon</b> chlorinated as rutile is and reduced by magnesium gives zirconium; its liquor in the bank gives up
- * its hafnium. <b>Columbite</b> in hydrofluoric acid gives tantalum and niobium in the bank. <b>Red mud</b> in
- * hydrochloric acid gives scandium.</li>
+ * its hafnium. <b>Columbite</b>, out of pegmatite dikes, in hydrofluoric acid gives tantalum and niobium in the bank.
+ * <b>Red mud</b> in hydrochloric acid gives scandium.</li>
  * </ul>
  * Models, textures, recipes, tags and text come from tools/gen_rare_earths.py and tools/art_rare_earths.py; the
  * liquors and solvents are {@link com.mcremix.fluids.Chemical}s, the four cast metals
@@ -63,7 +63,7 @@ public class ModRareEarths {
 
 	// ------------------------------------------------------------------------------------------------ the sands
 
-	/** The heavy grains that settle with stream tin: zircon, monazite, xenotime and columbite, mostly zircon. */
+	/** The heavy grains a beach's waves leave behind: zircon, monazite and xenotime, mostly zircon. */
 	public static final ItemEntry<Item> HEAVY_SAND = item("heavy_sand");
 	/** Zirconium silicate, the heavy sand's commonest grain, which no magnet pulls. */
 	public static final ItemEntry<Item> ZIRCON = item("zircon");
@@ -71,7 +71,7 @@ public class ModRareEarths {
 	public static final ItemEntry<Item> MONAZITE = item("monazite");
 	/** Yttrium's phosphate, with the heavy rare earths. */
 	public static final ItemEntry<Item> XENOTIME = item("xenotime");
-	/** Iron and manganese niobate, with tantalum: black grains. */
+	/** Iron and manganese niobate, with tantalum: black prisms out of pegmatite. */
 	public static final ItemEntry<Item> COLUMBITE = item("columbite");
 
 	// ------------------------------------------------------------------------------------------------ the bank

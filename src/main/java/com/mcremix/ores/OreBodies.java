@@ -1,6 +1,8 @@
 package com.mcremix.ores;
 
+import java.util.ArrayList;
 import java.util.IdentityHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicReferenceArray;
 import java.util.function.Consumer;
@@ -15,23 +17,30 @@ import net.minecraft.core.QuartPos;
 import net.minecraft.core.SectionPos;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.WorldGenRegion;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.LevelChunkSection;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.level.levelgen.structure.StructurePiece;
+import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.minecraftforge.registries.ForgeRegistries;
 
 /**
  * Draws a chunk's part of every ore body that reaches it, kimberlite pipes first ({@link Formation#DRAW_ORDER}), then
  * the things that are not bodies: pyrite's scattered cubes, native sulfur's crusts on the rock round deep lava, the
- * vanilla ores that something else still made, turned into the real minerals (Taran's card: replace them), and autunite
- * on the cave walls round uranium's veins ({@link AutuniteCrusts}). A chunk writes only its own blocks, and everything it
- * draws comes from the world's seed and the rock it holds, so a body centred in another chunk comes out the same
- * whichever chunk generates first.
+ * vanilla ores that something else still made, turned into the real minerals (Taran's card: replace them), autunite on
+ * the cave walls round uranium's veins ({@link AutuniteCrusts}), and the crystals in celestine's geodes
+ * ({@link CelestineCrystals}). A chunk writes only its own blocks, and everything it draws comes from the world's seed and
+ * the rock it holds, so a body centred in another chunk comes out the same whichever chunk generates first. What somebody
+ * built is no rock: a body leaves out the pieces of a structure it runs into (0.169.0), as a desert temple's sandstone had
+ * hematite in it.
  */
 public final class OreBodies {
 	private OreBodies() {}
@@ -53,13 +62,40 @@ public final class OreBodies {
 		int x0 = chunk.getMinBlockX(), z0 = chunk.getMinBlockZ();
 		int minY = level.getMinBuildHeight(), maxY = level.getMaxBuildHeight() - 1;
 		Land land = Land.of(level, x0, z0);
+		List<BoundingBox> built = built(level, chunk);
 		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
 		for (Formation formation : Formation.DRAW_ORDER)
-			bodies(formation, level, seed, x0, z0, 0, body -> draw(level, access, body, land, pos, x0, z0, minY, maxY));
-		pyrite(level, access, seed, chunk, land, pos, minY, maxY);
+			bodies(formation, level, seed, x0, z0, 0,
+				body -> draw(level, access, body, land, built, pos, x0, z0, minY, maxY));
+		pyrite(level, access, seed, chunk, land, built, pos, minY, maxY);
 		sections(level, access, seed, x0, z0, pos);
 		// last, on the walls as they are now
+		CelestineCrystals.draw(level, access, seed, x0, z0);
 		AutuniteCrusts.draw(level, access, seed, x0, z0);
+	}
+
+	/**
+	 * The boxes of the structures' pieces that reach into a chunk: temples, mineshafts, strongholds, villages. All of them
+	 * are in place by the time the ores are drawn.
+	 */
+	static List<BoundingBox> built(WorldGenLevel level, ChunkPos chunk) {
+		StructureManager structures = level.getLevel().structureManager();
+		if (level instanceof WorldGenRegion region)
+			structures = structures.forWorldGenRegion(region);
+		List<BoundingBox> boxes = new ArrayList<>();
+		for (StructureStart start : structures.startsForStructure(chunk, structure -> true))
+			for (StructurePiece piece : start.getPieces())
+				if (piece.getBoundingBox().intersects(chunk.getMinBlockX(), chunk.getMinBlockZ(), chunk.getMaxBlockX(),
+					chunk.getMaxBlockZ()))
+					boxes.add(piece.getBoundingBox());
+		return boxes;
+	}
+
+	private static boolean inside(List<BoundingBox> boxes, BlockPos pos) {
+		for (BoundingBox box : boxes)
+			if (box.isInside(pos))
+				return true;
+		return false;
 	}
 
 	/** Every body of a formation that comes within {@code margin} blocks of the chunk at ({@code x0}, {@code z0}). */
@@ -113,7 +149,7 @@ public final class OreBodies {
 		return body;
 	}
 
-	private static void draw(WorldGenLevel level, ChunkAccess chunk, Body body, Land land,
+	private static void draw(WorldGenLevel level, ChunkAccess chunk, Body body, Land land, List<BoundingBox> built,
 		BlockPos.MutableBlockPos pos, int x0, int z0, int minY, int maxY) {
 		Spec s = body.spec;
 		boolean byDepth = s.mode == Mode.DEPTH;
@@ -151,7 +187,7 @@ public final class OreBodies {
 					if (s.shape == Shape.BLANKET && !soil(old) && cover.at(x, y, z) == 0)
 						continue;
 					BlockState ore = body.place(what, old);
-					if (ore != null)
+					if (ore != null && !inside(built, pos))
 						level.setBlock(pos, ore, Block.UPDATE_CLIENTS);
 				}
 			}
@@ -185,7 +221,7 @@ public final class OreBodies {
 
 	/** Fool's gold, a few small clusters of cubes in every chunk's rock; no more than a glint of it in the open. */
 	private static void pyrite(WorldGenLevel level, ChunkAccess chunk, long seed, ChunkPos at, Land land,
-		BlockPos.MutableBlockPos pos, int minY, int maxY) {
+		List<BoundingBox> built, BlockPos.MutableBlockPos pos, int minY, int maxY) {
 		int low = Math.max(PYRITE_MIN_Y, minY), high = Math.min(PYRITE_MAX_Y, maxY);
 		if (low > high)
 			return;
@@ -201,7 +237,7 @@ public final class OreBodies {
 				int py = Math.max(minY, Math.min(maxY, y + (m == 0 ? 0 : dice.range(-1, 1))));
 				pos.set(px, py, pz);
 				BlockState ore = Rocks.ore(Mineral.PYRITE, chunk.getBlockState(pos));
-				if (ore != null)
+				if (ore != null && !inside(built, pos))
 					level.setBlock(pos, land.open(px, py, pz) ? OreBlock.lean(ore) : ore, Block.UPDATE_CLIENTS);
 			}
 		}

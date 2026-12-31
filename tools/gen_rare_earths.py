@@ -3,11 +3,10 @@ The rare earths (0.129.0), the eighth stage of the goal of collecting every elem
 on the picks of cards 70 to 78 (project memory, element-goal-stage-8): scandium, yttrium, the lanthanides but
 promethium, zirconium, hafnium, niobium, tantalum and thorium, parted by a bank of separation cells.
 
-  heavy sand  (card 70) the heavy grains that settle with stream tin, dug out of a sand or gravel stream tin ore, one
-              in five, more with Fortune, or crushed out of it with the cassiterite (gen_ores). Power Grid's
-              Electromagnet pulls its weakly magnetic grains off a depot or belt: honey-brown monazite and
-              yellow-brown xenotime; what it leaves is zircon. Black columbite comes up with stream tin by itself, as
-              its bismuth and wolframite do (the Electromagnet shows no more than three results)
+  heavy sand  (card 70) the heavy grains a beach's waves leave in dark layers under its sand, and a river leaves among
+              its stream tin: blocks of its own to dig (gen_ores). Power Grid's Electromagnet pulls its weakly magnetic
+              grains off a depot or belt: honey-brown monazite and yellow-brown xenotime; what it leaves is zircon.
+              Black columbite is the odd crystal in a pegmatite dike
   the bank    (cards 71 to 74) steel cells set end to end, up to 32 in a row, a Mechanical Mixer over each
               (rareearths/SeparationCellBlock): a liquor poured in at one end is parted element by element along the
               row, each coming out at its own cell, the most readily taken by the solvent first. The solvent is
@@ -41,7 +40,7 @@ promethium, zirconium, hafnium, niobium, tantalum and thorium, parted by a bank 
 The uses card 76 picked (magnets, superconducting cable, gas mantles) are 0.130.0's. This file writes the models,
 recipes, tags, loot, Ponder structure and text, and draws the ingots, nuggets, briquettes and sponges; the cell's steel,
 the blocks, buttons, crystals and bars are art_rare_earths.py's, the minerals, salts, oxides, fluorides and charges
-gen_chem_items.py's, the heavy sand in the stream tin's loot gen_ores', the liquors gen_fluids', the cast metals
+gen_chem_items.py's, the heavy sand's and columbite's ores gen_ores', the liquors gen_fluids', the cast metals
 gen_molten's. gen_assets.py calls run() after gen_pegmatites, passing itself.
 """
 import gen_car_items
@@ -460,8 +459,8 @@ def lang():
         'to end, up to _32_, with a _Mechanical Mixer_ over each; fill them with _extractant_ and pour a _liquor_ in at '
         'one end. Each element comes out at its own cell, counted from that end.'), 'block')
     tip('heavy_sand', (
-        'The heavy grains that settle with _stream tin_: mostly zircon, with honey-brown monazite and xenotime. Run it '
-        'under an _Electromagnet_ to pull them apart.'))
+        'The heavy grains that waves leave in dark layers under a _beach_, and _rivers_ leave with their _stream tin_: '
+        'mostly zircon, with honey-brown monazite and xenotime. Run it under an _Electromagnet_ to pull them apart.'))
     tip('zircon', (
         'Zirconium silicate, which no magnet pulls. It is so tough that grains of it have outlasted every rock they '
         'grew in: the oldest bits of Earth yet found are 4.4 billion-year-old zircons.'))
@@ -472,8 +471,8 @@ def lang():
         'Yttrium\'s phosphate, carrying the heavy rare earths. Tougher than monazite: crack it in _caustic soda_ at '
         '_Blazing_.'))
     tip('columbite', (
-        'Niobium\'s ore, black and heavy, with tantalum in it. It turns up with _stream tin_, as on Nigeria\'s tin '
-        'fields, the biggest deposits of it known. Take it up in hot _hydrofluoric acid_.'))
+        'Niobium\'s ore, black and heavy, with tantalum in it: the odd dark crystal in a _pegmatite_ dike. Take it up in '
+        'hot _hydrofluoric acid_.'))
     tip('thorium_hydroxide', (
         'What hydrochloric acid leaves of cracked monazite. _Hydrofluoric acid_ turns it to the fluoride.'))
     tip('ceric_hydroxide', (

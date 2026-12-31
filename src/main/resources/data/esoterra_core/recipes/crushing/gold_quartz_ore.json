@@ -17,18 +17,6 @@
     {
       "item": "create:experience_nugget",
       "chance": 0.75
-    },
-    {
-      "item": "esoterra_core:arsenopyrite",
-      "chance": 0.15
-    },
-    {
-      "item": "esoterra_core:stibnite",
-      "chance": 0.15
-    },
-    {
-      "item": "esoterra_core:calaverite",
-      "chance": 0.075
     }
   ]
 }

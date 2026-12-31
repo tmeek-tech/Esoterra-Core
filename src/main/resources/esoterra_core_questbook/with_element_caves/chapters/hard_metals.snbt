@@ -11,18 +11,17 @@
 	quests: [
 		{
 			dependencies: [
-				"72D10DA6E05DEDBB"
 				"5AF40633E36AE46C"
 				"281D3C0BF60C95A1"
 			]
 			description: [
-				"Mining or crushing chalcopyrite now and then turns up molybdenite, soft grey flakes. Fire it &6Hot&r and the oxide stays behind, while fumes carrying its rhenium go into the Furnace's tank: pipe them off and keep them."
+				"Molybdenite, soft and grey, runs in veinlets through stocks of granite, most of them under mountains and hills. Fire it &6Hot&r and the oxide stays behind, while fumes carrying its rhenium go into the Furnace's tank: pipe them off and keep them."
 				""
 				"Lay the oxide in a &bBlazing&r Steel Furnace's chamber and run hydrogen through for molybdenum powder. It melts at 2,623 °C, past any fire here, so the powder never gets cast."
 			]
 			id: "0C2DEC22B11C4275"
 			rewards: [ ]
-			subtitle: "Hiding in copper ore"
+			subtitle: "Grey flakes in granite"
 			tasks: [
 				{
 					id: "358380CC5B19E5B3"
@@ -87,12 +86,11 @@
 		{
 			dependencies: [
 				"41B74F95F1D9CB60"
-				"417852A32B92B847"
 				"2F5032893F65C980"
 				"235B86F05A44489C"
 			]
 			description: [
-				"Mining or crushing cassiterite now and then turns up black wolframite. Fuse it with soda ash in a heated basin, stir that with hydrochloric acid for yellow tungsten oxide, and hydrogen in a &bBlazing&r Steel Furnace leaves the powder."
+				"Black blades of wolframite stand across flat veins of quartz, under the hills, mountains and taiga that hold tin. Fuse it with soda ash in a heated basin, stir that with hydrochloric acid for yellow tungsten oxide, and hydrogen in a &bBlazing&r Steel Furnace leaves the powder."
 				""
 				"Tungsten melts at 3,422 °C, hotter than any other metal, so its bars come out of the Sintering Clamp too, at 2 kW. Lamp filaments began just so, around 1910: powder pressed into bars, sintered by a current through them, then drawn into wire."
 			]
