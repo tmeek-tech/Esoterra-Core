@@ -127,8 +127,7 @@ public class ColourTests {
 	 * from purple and pink. The first four dyes were creative only until the distillation build's stage 5 (Taran,
 	 * 2026-11-15); since 0.35.0 each comes from the dye works, and only from there. The 0.58.0 four each come from one
 	 * thing the mod already makes: ochre milled from bog iron and fired into sienna, teal aired from copper in vinegar
-	 * and forest green mixed from naphthol. (The stains off a crystal pocket's outcrop, 0.170.0, are a little of some of
-	 * these colours too.)
+	 * and forest green mixed from naphthol.
 	 */
 	@GameTest(template = GT.PLATFORM)
 	public static void paleShadesMixWithWhiteAndTheBaseDyesComeFromOneRecipeEach(GameTestHelper h) {
@@ -152,8 +151,7 @@ public class ColourTests {
 		works.forEach((c, id) -> {
 			Item dye = ColourBlocks.of(c).dye.get();
 			List<ResourceLocation> from = h.getLevel().getRecipeManager().getRecipes().stream()
-				.filter(r -> r.getResultItem(h.getLevel().registryAccess()).is(dye)).map(r -> r.getId())
-				.filter(made -> !made.getPath().endsWith("_from_antimony_ochre")).toList();
+				.filter(r -> r.getResultItem(h.getLevel().registryAccess()).is(dye)).map(r -> r.getId()).toList();
 			h.assertTrue(from.equals(List.of(McRemix.asResource(id))), c.id + " dye should come from " + id
 				+ " alone, comes from " + from);
 		});

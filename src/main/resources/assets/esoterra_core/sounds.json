@@ -23,38 +23,6 @@
     ],
     "subtitle": "subtitles.esoterra_core.offroader.engine_start"
   },
-  "pocket.hollow_ring": {
-    "sounds": [
-      {
-        "name": "esoterra_core:crystal_pockets/hollow_ring_1"
-      },
-      {
-        "name": "esoterra_core:crystal_pockets/hollow_ring_2"
-      },
-      {
-        "name": "esoterra_core:crystal_pockets/hollow_ring_3"
-      }
-    ],
-    "subtitle": "subtitles.esoterra_core.pocket.hollow_ring"
-  },
-  "pocket.found": {
-    "sounds": [
-      {
-        "name": "esoterra_core:crystal_pockets/found",
-        "attenuation_distance": 32
-      }
-    ],
-    "subtitle": "subtitles.esoterra_core.pocket.found"
-  },
-  "showpiece.note": {
-    "sounds": [
-      {
-        "name": "esoterra_core:crystal_pockets/note",
-        "attenuation_distance": 48
-      }
-    ],
-    "subtitle": "subtitles.esoterra_core.showpiece.note"
-  },
   "radiation_counter.click": {
     "sounds": [
       {

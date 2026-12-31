@@ -16,6 +16,10 @@
     "esoterra_core:uraninite_ore",
     "esoterra_core:scheelite_ore",
     "esoterra_core:powellite_ore",
-    "esoterra_core:fluorite_ore"
+    "esoterra_core:fluorite_ore",
+    "esoterra_core:native_bismuth_ore",
+    "esoterra_core:wolframite_ore",
+    "esoterra_core:arsenopyrite_ore",
+    "esoterra_core:stibnite_ore"
   ]
 }

@@ -6,7 +6,6 @@ import com.mcremix.client.CupelRenderer;
 import com.mcremix.cupel.BismuthCrystalBlock;
 import com.mcremix.cupel.CupelBlock;
 import com.mcremix.cupel.CupelBlockEntity;
-import com.mcremix.pockets.PocketKind;
 import com.simibubi.create.foundation.data.SharedProperties;
 import com.tterrag.registrate.util.entry.BlockEntityEntry;
 import com.tterrag.registrate.util.entry.BlockEntry;
@@ -30,13 +29,13 @@ import net.minecraft.world.level.material.MapColor;
  * <li><b>Mercury</b> comes from cinnabar, vermilion crystals in the sulfur crusts round deep lava. Roasted, it gives
  * off mercury vapour into the Furnace's tank, which a steel condenser turns into liquid mercury; what has no room
  * escapes as a poison cloud.</li>
- * <li><b>Arsenic</b> comes from arsenopyrite, out of crystal pockets: roasted into hematite, it gives off white
+ * <li><b>Arsenic</b> comes from arsenopyrite, in lodes of its own: roasted into hematite, it gives off white
  * arsenic fumes, which a steel condenser settles out as white arsenic, and white arsenic fired Hot leaves grey
  * arsenic.</li>
- * <li><b>Antimony</b> comes from stibnite, out of crystal pockets: melted with iron in a crucible, the iron takes its
+ * <li><b>Antimony</b> comes from stibnite, in veins of its own: melted with iron in a crucible, the iron takes its
  * sulfur, as in the old precipitation process, and the antimony is cast.</li>
- * <li><b>Bismuth</b> comes native, out of crystal pockets: it melts Warm, casts into ingots, and left to set slowly in a
- * basin grows a stair-stepped crystal under a rainbow skin of oxide.</li>
+ * <li><b>Bismuth</b> comes native, in veins under the hills that hold tin: it melts Warm, casts into ingots, and left to
+ * set slowly in a basin grows a stair-stepped crystal under a rainbow skin of oxide.</li>
  * </ul>
  * Models, textures, recipes, tags and text come from tools/gen_old_metals.py and tools/art_old_metals.py.
  */
@@ -45,12 +44,12 @@ public class ModOldMetals {
 
 	/** Mercury sulfide, vermilion: the ore of the sulfur crusts round deep lava ({@link com.mcremix.ores.Mineral#CINNABAR}). */
 	public static final ItemEntry<Item> CINNABAR = item("cinnabar");
-	/** Iron arsenic sulfide, silver-white crystals out of crystal pockets: roasted Hot into hematite and white arsenic fumes. */
-	public static final ItemEntry<Item> ARSENOPYRITE = ModPockets.mineral(PocketKind.ARSENOPYRITE);
-	/** Antimony sulfide, steel-grey blades out of crystal pockets: melted with iron, it gives up its antimony. */
-	public static final ItemEntry<Item> STIBNITE = ModPockets.mineral(PocketKind.STIBNITE);
-	/** Bismuth as the ground made it, pinkish silver, out of crystal pockets: it only needs melting, Warm. */
-	public static final ItemEntry<Item> NATIVE_BISMUTH = ModPockets.mineral(PocketKind.NATIVE_BISMUTH);
+	/** Iron arsenic sulfide, silver-white crystals in thick lodes: roasted Hot into hematite and white arsenic fumes. */
+	public static final ItemEntry<Item> ARSENOPYRITE = item("arsenopyrite");
+	/** Antimony sulfide, steel-grey needles in steep veins: melted with iron, it gives up its antimony. */
+	public static final ItemEntry<Item> STIBNITE = item("stibnite");
+	/** Bismuth as the ground made it, pinkish silver, in thin veins: it only needs melting, Warm. */
+	public static final ItemEntry<Item> NATIVE_BISMUTH = item("native_bismuth");
 
 	// ------------------------------------------------------------------------------------------------ arsenic
 

@@ -30,7 +30,7 @@ public class OreBlock extends Block {
 	}
 
 	/** An ore's lean look, or the ore itself where it has none. */
-	public static BlockState lean(BlockState ore) {
+	static BlockState lean(BlockState ore) {
 		return ore.hasProperty(LEAN) ? ore.setValue(LEAN, true) : ore;
 	}
 

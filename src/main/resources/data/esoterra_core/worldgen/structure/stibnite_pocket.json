@@ -1,7 +1,0 @@
-{
-  "type": "esoterra_core:crystal_pocket",
-  "mineral": "stibnite",
-  "biomes": "#esoterra_core:has_structure/stibnite_pocket",
-  "spawn_overrides": {},
-  "step": "vegetal_decoration"
-}

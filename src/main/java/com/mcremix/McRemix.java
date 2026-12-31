@@ -22,7 +22,6 @@ import com.mcremix.fluids.WildWater;
 import com.mcremix.kinetics.Brackets;
 import com.mcremix.kinetics.EncasedParts;
 import com.mcremix.kinetics.PlateSteel;
-import com.mcremix.pockets.PocketFoundTrigger;
 import com.mcremix.pressurizer.PressurizerVesselBlock;
 import com.mcremix.silicon.CrystalPullerHeadBlock;
 import com.mcremix.registry.ModArmPoints;
@@ -61,7 +60,6 @@ import com.mcremix.registry.ModBlastFurnace;
 import com.mcremix.registry.ModOven;
 import com.mcremix.registry.ModPlateSteel;
 import com.mcremix.registry.ModPlatinum;
-import com.mcremix.registry.ModPockets;
 import com.mcremix.registry.ModHardMetals;
 import com.mcremix.registry.ModPegmatites;
 import com.mcremix.registry.ModRareEarthUses;
@@ -148,7 +146,6 @@ public class McRemix {
 		ModPileUses.register();
 		ModAccelerator.register();
 		ModUv.register();
-		ModPockets.register(modBus);
 		if (Energistics.there())
 			ModEnergistics.register();
 		BronzeTools.register();
@@ -196,7 +193,6 @@ public class McRemix {
 			ModAir.setup();
 			ModCar.setup();
 			HoldsElementTrigger.register();
-			PocketFoundTrigger.register();
 			QuestBook.install();
 			PlateSteel.setup();
 		}));

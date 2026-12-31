@@ -63,17 +63,12 @@ import java.util.List;
  *
  * <p>Since 0.169.0 (Taran, 2026-12-31: "make sphalerite the only mineral that comes out of sphalerite ore", and the same
  * of every other ore, with sources of their own for what used to come out beside it) an ore gives its own mineral and
- * nothing else, mined or crushed. Thirteen minerals that were the odd extra in another's ore got sources of their own.
- * Five lie in the ground where the real ones are dug ({@link Formation} says after which mines), as a player wants a mine
- * of each: fluorite in purple veins, heavy sand under beaches, columbite in pegmatite, borax in a dried-up lake's clay,
- * and sylvite in a red seam near the top of the rock salt. (Emerald, which a spodumene ore gave now and then as its beryl,
- * has vanilla's ore.)
- *
- * <p>Since 0.170.0 (Taran, 2026-12-31: "I didn't want to add ore that the player wouldn't care about", and "make the
- * useless ores like a treasure hunt") the other eight are in no ordinary ore body: barite, celestine, native bismuth,
- * wolframite, molybdenite, arsenopyrite, stibnite and calaverite each fill crystal pockets, found by following loose
- * crystals and stained rock to them ({@link com.mcremix.pockets.PocketStructure}). Their ores are what shows of one in
- * its outcrop, its thread and its walls, in vein quartz, or in the rock theirs grew in.
+ * nothing else, mined or crushed. Thirteen minerals that were the odd extra in another's ore lie in the ground where the
+ * real ones are dug ({@link Formation} says after which mines): fluorite in purple veins, barite in roses through red
+ * sandstone, celestine lining hollows in limestone, native bismuth and wolframite in the veins round a granite, heavy
+ * sand under beaches, columbite in pegmatite, molybdenite through a stock of granite, arsenopyrite and stibnite in lodes
+ * of their own, calaverite in the tuff of an old volcano's throat, borax in a dried-up lake's clay, and sylvite in a red
+ * seam near the top of the rock salt. (Emerald, which a spodumene ore gave now and then as its beryl, has vanilla's ore.)
  */
 public enum Mineral {
 	BOG_IRON("bog_iron", Tier.SHOVEL, "esoterra_core:bog_iron", 1, 1, MUD, CLAY, DIRT, GRAVEL),
@@ -137,13 +132,16 @@ public enum Mineral {
 		LIMESTONE, CALCITE, DRIPSTONE),
 	BARITE("barite", Tier.STONE, "esoterra_core:barite", 1, 1, RED_SANDSTONE),
 	CELESTINE("celestine", Tier.STONE, "esoterra_core:celestine", 1, 1, LIMESTONE),
-	NATIVE_BISMUTH("native_bismuth", Tier.STONE, "esoterra_core:native_bismuth", 1, 1, VEIN_QUARTZ),
-	WOLFRAMITE("wolframite", Tier.STONE, "esoterra_core:wolframite", 1, 1, VEIN_QUARTZ),
+	NATIVE_BISMUTH("native_bismuth", Tier.STONE, "esoterra_core:native_bismuth", 1, 1, STONE, DEEPSLATE, TUFF, GRANITE,
+		DIORITE, ANDESITE),
+	WOLFRAMITE("wolframite", Tier.STONE, "esoterra_core:wolframite", 1, 1, STONE, DEEPSLATE, TUFF, GRANITE, DIORITE,
+		ANDESITE),
 	HEAVY_SAND("heavy_sand", Tier.SHOVEL, "esoterra_core:heavy_sand", 1, 1, SAND),
 	COLUMBITE("columbite", Tier.STONE, "esoterra_core:columbite", 1, 1, PEGMATITE),
-	MOLYBDENITE("molybdenite", Tier.STONE, "esoterra_core:molybdenite", 1, 1, VEIN_QUARTZ),
-	ARSENOPYRITE("arsenopyrite", Tier.STONE, "esoterra_core:arsenopyrite", 1, 1, VEIN_QUARTZ),
-	STIBNITE("stibnite", Tier.STONE, "esoterra_core:stibnite", 1, 1, VEIN_QUARTZ),
+	MOLYBDENITE("molybdenite", Tier.STONE, "esoterra_core:molybdenite", 1, 1, GRANITE),
+	ARSENOPYRITE("arsenopyrite", Tier.STONE, "esoterra_core:arsenopyrite", 1, 1, STONE, DEEPSLATE, TUFF, GRANITE, DIORITE,
+		ANDESITE),
+	STIBNITE("stibnite", Tier.STONE, "esoterra_core:stibnite", 1, 1, STONE, DEEPSLATE, LIMESTONE, CALCITE, DRIPSTONE),
 	CALAVERITE("calaverite", Tier.IRON, "esoterra_core:calaverite", 1, 1, TUFF),
 	BORAX("borax", Tier.SHOVEL, "esoterra_core:borax", 1, 2, CLAY),
 	SYLVITE("sylvite", Tier.NONE, "esoterra_core:sylvite", 1, 2, ROCK_SALT);

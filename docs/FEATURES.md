@@ -44,44 +44,17 @@ them, its Upper Caves, more tin lodes.
 
 **One ore, one mineral.** An ore block gives the mineral it shows and nothing else, mined or crushed, and the minerals that
 used to turn up in other minerals' ores each lie where the real one is dug. **Fluorite** runs in steep purple veins under any
-land. **Borax** is white crystals in beds of clay 4 to 14 blocks under deserts and badlands, and red
+land; **barite** grows as sandy roses in beds of red sandstone 5 to 24 blocks under deserts, badlands, savannas and plains; and pale
+blue **celestine** lines **geodes**, low closed hollows in limestone, its crystals growing out of their walls: each lies in
+wait behind plain rock, and a crystal comes away with any pickaxe for one celestine. **Native bismuth** is in
+thin pink-silver veins and **wolframite** in flat dark ones, one over another, under hills, mountains and cold woods most, where the tin
+is. **Molybdenite** shoots a stock of granite through with grey veinlets, and **arsenopyrite** fills thick silver-white
+lodes, both under mountains and hills most; **stibnite** lies in veins of grey needles under any land. **Calaverite**, gold and tellurium
+in one, threads the tuff in the throats of old volcanoes, under badlands and mountains most, and takes an iron pickaxe; with Esoterra: Depths those throats are in
+its Wasteland instead. **Borax** is white crystals in beds of clay 4 to 14 blocks under deserts and badlands, and red
 **sylvite** a seam near the top of the rock salt. **Heavy sand** is dark bands in the sand a block or two under beaches,
 and lies with the tin under rivers, where a Radiation Counter clicks a few times faster over it; and black **columbite** is
 scattered through the pegmatite dikes. Emeralds come from vanilla's own emerald ore alone.
-
-**Crystal pockets.** Eight minerals with few uses are in no ordinary ore: each keeps to sealed rooms of its own, grown over with
-crystals, and finding one is a hunt.
-
-- **Loose crystals** lie on the ground downhill of a pocket, in lines that thicken the nearer you come. They are the mineral itself: pick them
-  up, and put your own down the same way.
-- **An outcrop** stands where the lines meet: a fin of white vein quartz, a neck of tuff, or ledges of limestone or red sandstone, with ore in
-  it, a few crystals, and the **stain** that ore rusts to. Straw yellow **antimony ochre** means stibnite, greenish yellow **bismuth ochre**
-  bismuth, bright yellow **tungstic ochre** wolframite, canary yellow **molybdic ochre** molybdenite, sea green **scorodite** arsenopyrite, and dull brown
-  **mustard gold** calaverite. A stain crafts into a dye, mustard gold into a gold nugget.
-- **A thread** of the same rock leads down from the outcrop, with more ore in it the further it goes, and comes out in the pocket some 25 to 40 blocks below.
-- **The rock rings** when you break it within nine blocks of the room, higher and louder the closer you are.
-- **The pocket** opens with a chime, and a glint that runs through every crystal in it. It is lined with **clusters** of crystals in three sizes, from
-  one mineral to seven (more with Fortune), a hundred to four hundred in all. Silk Touch takes a cluster whole, and one used on another makes it bigger.
-- **The showpiece** stands on the floor, one to a pocket, and comes away whole whatever breaks it. Struck, used or powered by redstone, it
-  rings a note: the heavier the mineral, the lower. From C up to the next C: **Bismuth Plumes, Calaverite Blades, Wolframite Fangs, Arsenopyrite
-  Crown, Molybdenite Book, Stibnite Swords, Barite Rose** and **Celestine Spires**. They glow, too.
-
-Caves show pockets too: within twenty blocks of one their floors have loose crystals on them and their walls the stain.
-
-| Mineral | Under | Its room |
-| --- | --- | --- |
-| Stibnite | forests, taiga, jungle, plains, swamps | a tall crack in vein quartz, full of grey swords |
-| Celestine | forests, plains, meadows, deserts, swamps | a low hollow in limestone, sky blue all over |
-| Barite | deserts, badlands, savannas, plains | a low room in red sandstone, floored with roses |
-| Arsenopyrite | mountains, hills, jungle, savanna, dark forest | a tall crack, silver-white wedges |
-| Wolframite | hills, mountains, taiga, birch forest | a low room, black fangs among clear quartz |
-| Molybdenite | mountains, hills, snowy plains | a winding pipe with ledges, grey leaves in quartz |
-| Native bismuth | taiga, hills, mountains, snowy plains | the same, feathers of rainbow metal |
-| Calaverite | mountains, hills, badlands; with Esoterra: Depths only its Wasteland | a tall chamber in tuff, gold blades on purple fluorite |
-
-There is about one pocket to every 256 by 256 blocks of dry land, and none under the sea. `/locate structure esoterra_core:stibnite_pocket`, and
-likewise for the others, finds one for anyone with commands. Each kind opened is an advancement, all eight are one more, and the quest book
-has the hunt in its first chapter.
 
 **Tin, lead and bronze.** Cassiterite melts Hot in a crucible into tin; galena roasts Hot into litharge, giving off
 sulfur dioxide, and the litharge melts Hot into lead. Both come as ingots, nuggets and blocks, lead as pressed sheets too, and both melt

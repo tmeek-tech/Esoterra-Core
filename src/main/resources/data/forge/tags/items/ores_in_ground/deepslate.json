@@ -18,6 +18,10 @@
     "esoterra_core:deepslate_uraninite_ore",
     "esoterra_core:deepslate_scheelite_ore",
     "esoterra_core:deepslate_powellite_ore",
-    "esoterra_core:deepslate_fluorite_ore"
+    "esoterra_core:deepslate_fluorite_ore",
+    "esoterra_core:deepslate_native_bismuth_ore",
+    "esoterra_core:deepslate_wolframite_ore",
+    "esoterra_core:deepslate_arsenopyrite_ore",
+    "esoterra_core:deepslate_stibnite_ore"
   ]
 }

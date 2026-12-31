@@ -141,19 +141,6 @@ middle and the far edge darkest; never a gradient, never dithered. A tall body i
 at its joints (a hoop on every block reads as a stack of barrels). Prefer eight sides to round: see
 [Multiblocks and shapes](#multiblocks-and-shapes).
 
-### Crystals: built, not crossed
-
-Crystals growing on a block (the crystal pockets' since 0.170.0: `tools/shape_pockets.py`, `tools/art_pockets.py`) are solid
-boxes, not two crossed pictures: each a prism with the point, the edge or the flat end its mineral has, upright or leaning by
-22.5 or 45 degrees, so that a silhouette alone tells swords from roses from leaves.
-
-- **At the game's own grain.** A pixel of the sheet is a pixel of the model, however long the crystal is.
-- **Seven tones a mineral**, darkest first, the last its glint. A face is lit down its left edge and shaded down its right, one
-  turned from the light starts two tones darker, and all of them darken a tone toward the rock.
-- **Three sizes**: a crust, a cluster, and big ones that reach out of their block. Few and big reads better than many and thin.
-- **A second mineral beside it**, as a specimen has: clear quartz, or the purple fluorite under calaverite's gold.
-- **A stain is a film**, thick in few places: its own colour there, and more and more of the rock's as it thins.
-
 ## Machines
 
 ### The working part on show

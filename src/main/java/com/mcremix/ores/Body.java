@@ -6,9 +6,11 @@ import com.mcremix.ores.Formation.Shape;
 import com.mcremix.ores.Formation.Spec;
 import com.mcremix.registry.ModOven;
 
+import net.minecraft.core.Direction;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraftforge.common.Tags;
 
 /**
  * One planned ore body: where it is, its size and its shape, all drawn from a hash of the world's seed and its cell, so
@@ -28,14 +30,15 @@ import net.minecraft.world.level.block.state.BlockState;
  * same ore gathers in patches a few blocks wide ({@link #outcrop}) that thin out into {@link OreBlock#LEAN lean} blocks,
  * a coal seam runs on in one line with no fire clay to break it, and marble fades into the rock that baked it.
  *
- * <p>A body with a rock of its own may hold a second mineral beside its {@code ACCESSORY} (0.169.0), its {@code TRACE}: the
- * columbite in pegmatite.
+ * <p>A geode (0.169.0) has a {@code HOLLOW} in it, a cave's air, its walls lined with ore a block thick and closed off all
+ * round by its own rock, so that no water runs in; {@link CelestineCrystals} sets the crystals on them. And a body with a
+ * rock of its own may hold a second mineral beside its {@code ACCESSORY}, its {@code TRACE}: the columbite in pegmatite.
  */
 final class Body {
 	/** The lowest height fire clay lies at: none under the vanilla world's floor, y -64 (Taran, 2026-12-14). */
 	static final int FIRE_CLAY_FLOOR = -64;
 	static final int NONE = 0, MAIN = 1, ACCESSORY = 2, HALO = 3, CAP = 4, ROCK = 5, UNDERCLAY = 6, CORE = 7, RIM = 8,
-		TRACE = 9;
+		HOLLOW = 9, TRACE = 10;
 	/** Added to what a block is where only a little of its ore shows, at the edge of a patch in the open. */
 	static final int LEAN = 16;
 	/** A depth not looked up: the body does not need to know how far under the ground a block is. */
@@ -48,6 +51,10 @@ final class Body {
 	private static final double WANDER = 1.5;
 	/** How far a pipe's middle wanders off its line as it rises, in blocks. */
 	static final double PIPE_WANDER = 1.5;
+	/** How many blocks across the lumps in a geode's walls are. */
+	private static final double GEODE_ROUGH = 4;
+	/** How thick a geode's rock is round its hollow, its lining with it, in blocks. */
+	static final int SHELL = 2;
 	/** How much of a pipe is blocks of the rock it broke through, caught up in it: where this noise is higher. */
 	private static final double XENOLITHS = 0.6;
 	/** In the open, ore that is this little over the edge of its patch is lean ({@link #outcrop}). */
@@ -136,6 +143,10 @@ final class Body {
 				across = Math.max(a, c) * grow + Math.abs(tanDip) * b + PIPE_WANDER;
 				up = b;
 			}
+			case GEODE -> {
+				across = (Math.max(a, c) + SHELL) * grow;
+				up = (b + SHELL) * grow;
+			}
 			default -> {}
 		}
 		minX = (int) Math.floor(cx - across) - 1;
@@ -198,6 +209,7 @@ final class Body {
 			case VEIN -> sq(u / a) <= grow;
 			case PODS -> Math.abs(u) <= a + 2 + spec.podMax * 1.2 && Math.abs(s) <= spec.podMax * 1.2;
 			case PIPE -> sq(Math.max(0, Math.abs(u) - Math.abs(tanDip) * b - PIPE_WANDER) / a) + sq(s / c) <= grow;
+			case GEODE -> sq(u / (a + SHELL)) + sq(s / (c + SHELL)) <= grow;
 			default -> sq(u / a) + sq(s / c) <= grow * sq(1 + spec.fray);
 		};
 	}
@@ -209,7 +221,7 @@ final class Body {
 
 	/**
 	 * What block ({@code x}, {@code y}, {@code z}) is in this body: {@link #NONE}, {@link #MAIN}, {@link #ACCESSORY},
-	 * {@link #HALO}, {@link #CAP}, {@link #ROCK}, {@link #UNDERCLAY}, {@link #CORE}, {@link #RIM} or
+	 * {@link #HALO}, {@link #CAP}, {@link #ROCK}, {@link #UNDERCLAY}, {@link #CORE}, {@link #RIM}, {@link #HOLLOW} or
 	 * {@link #TRACE}, with {@link #LEAN} added where only a little of its ore shows.
 	 *
 	 * @param v     its height, or for a body set by depth, how far under the ground it is
@@ -329,6 +341,20 @@ final class Body {
 				d = q / edge;
 				layer = 1 - t;
 			}
+			case GEODE -> {
+				double q = sq(u / (a + SHELL)) + sq(dv / (b + SHELL)) + sq(w / (c + SHELL));
+				if (q > 1 + s.rough)
+					return NONE;
+				if (hollow(x, y, z, v))
+					return HOLLOW;
+				// its lining is every block one side of which is the hollow's, so nothing outside ever touches it
+				boolean lining = false;
+				for (Direction side : Direction.values())
+					lining |= hollow(x + side.getStepX(), y + side.getStepY(), z + side.getStepZ(), v + side.getStepY());
+				if (!lining)
+					return q > 1 + s.rough * Hash.noise(seed ^ EDGE, x, y, z, GEODE_ROUGH) ? NONE : ROCK;
+				d = 0;
+			}
 			default -> throw new IllegalStateException(s.shape.name());
 		}
 
@@ -396,6 +422,15 @@ final class Body {
 		return shows == LEAN ? what | LEAN : what;
 	}
 
+	/** Whether a block is in a geode's hollow: an ellipsoid with walls as rough as a cave's. */
+	private boolean hollow(int x, int y, int z, int v) {
+		double dx = x + 0.5 - cx, dz = z + 0.5 - cz;
+		double u = dx * cos + dz * sin, w = -dx * sin + dz * cos;
+		double q = sq(u / a) + sq((v + 0.5 - cv) / b) + sq(w / c);
+		return q <= 1 - spec.rough || q <= 1 + spec.rough && q <= 1 + spec.rough * Hash.noise(seed ^ EDGE, x, y, z,
+			GEODE_ROUGH);
+	}
+
 	/**
 	 * How far a block is inside the seam that runs a block under a bed's top, in broad patches: 0 or less where it is not
 	 * in it. The seam is a block thick, two where the bed is at its thickest.
@@ -422,8 +457,8 @@ final class Body {
 			case SPECKS -> {
 				double far = inner < 0 ? d : Math.max(d, 0.6 * inner * inner);
 				double patch = 0.5 + 0.5 * Hash.noise(seed ^ OPEN, x, y, z, 3.5);
-				// a flat bed has more of itself near its middle than a lens has
-				double most = s.shape == Shape.BED || s.shape == Shape.BLANKET ? 1.45 : 1.55;
+				// a flat bed has more of itself near its middle than a lens has, and a geode's lining is all of it as rich
+				double most = s.shape == Shape.GEODE ? 1.2 : s.shape == Shape.BED || s.shape == Shape.BLANKET ? 1.45 : 1.55;
 				yield fade(s.fill * (most - far) - 0.88 * patch - 0.12 * grain);
 			}
 			// each band in lengths of its own
@@ -486,6 +521,8 @@ final class Body {
 		// the diorite whose heat baked the marble, where that lies in plain stone; other rocks meet it as they are
 		if (what == RIM)
 			return old.is(Blocks.STONE) ? Blocks.DIORITE.defaultBlockState() : null;
+		if (what == HOLLOW)
+			return hollowed(old) ? Blocks.CAVE_AIR.defaultBlockState() : null;
 		if (s.matrix != null) {
 			BlockState rock = s.matrix.place(old);
 			if (rock == null || what == ROCK)
@@ -514,6 +551,15 @@ final class Body {
 			case CAP -> Rocks.ore(s.cap, old);
 			default -> Rocks.ore(s.mineral, old);
 		};
+	}
+
+	/**
+	 * Whether a geode's hollow takes a block away: rock, ground, an ore, water or lava, but not what somebody built, nor an
+	 * amethyst geode's shell.
+	 */
+	private static boolean hollowed(BlockState old) {
+		return OwnRock.soft(old) || OwnRock.hard(old) || old.is(Tags.Blocks.ORES) || old.is(Blocks.WATER)
+			|| old.is(Blocks.LAVA);
 	}
 
 	private static double sq(double t) {

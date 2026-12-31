@@ -81,13 +81,7 @@ public enum Host {
 	 * Rock salt (0.169.0), the halite a dried-up sea left, for the red sylvite near the top of its beds: this mod's own
 	 * rock and an ore itself ({@link OwnRock}).
 	 */
-	ROCK_SALT("rock_salt", "esoterra_core:rock_salt", () -> Blocks.CALCITE, Look.CUBE, MapColor.TERRACOTTA_WHITE),
-	/**
-	 * Vein quartz (0.170.0), the milky quartz hot water leaves in a crack: the threads that lead down to most crystal
-	 * pockets, and the walls of the pockets themselves. A rock of this mod's own, laid by {@link com.mcremix.pockets.PocketPieces}
-	 * and nowhere else.
-	 */
-	VEIN_QUARTZ("vein_quartz", "esoterra_core:vein_quartz", () -> Blocks.CALCITE, Look.CUBE, MapColor.QUARTZ);
+	ROCK_SALT("rock_salt", "esoterra_core:rock_salt", () -> Blocks.CALCITE, Look.CUBE, MapColor.TERRACOTTA_WHITE);
 
 	/** How the rock's texture covers a block: one texture, sides and ends, or sandstone's top, side and bottom. */
 	public enum Look { CUBE, COLUMN, PILLAR, SANDSTONE }
