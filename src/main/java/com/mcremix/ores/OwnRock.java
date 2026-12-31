@@ -2,8 +2,10 @@ package com.mcremix.ores;
 
 import com.mcremix.registry.ModOres;
 
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraftforge.registries.ForgeRegistries;
 
 /** The ores that are rocks of their own, so a body of one takes the place of the ground it lies in, whatever that is. */
 enum OwnRock {
@@ -52,6 +54,37 @@ enum OwnRock {
 			return hard(old) ? ModOres.PEGMATITE.getDefaultState() : null;
 		}
 	},
+	/** Red sandstone (0.169.0), an old desert's sand set hard, barite grown in its pores into roses. */
+	RED_SANDSTONE {
+		@Override
+		BlockState place(BlockState old) {
+			return hard(old) ? Blocks.RED_SANDSTONE.defaultBlockState() : null;
+		}
+	},
+	/**
+	 * Limestone (0.169.0), Create's, round a hollow that celestine lines. It closes the hollow off from whatever lies round
+	 * it, so it takes the place of soft ground as well as rock, and of water and lava, and leaves only a cave's air.
+	 */
+	LIMESTONE {
+		@Override
+		BlockState place(BlockState old) {
+			return soft(old) || hard(old) || old.is(Blocks.WATER) || old.is(Blocks.LAVA) ? block(Host.LIMESTONE) : null;
+		}
+	},
+	/** Granite (0.169.0), the top of a melt that rose and set under the rock, cracked through as it cooled. */
+	GRANITE {
+		@Override
+		BlockState place(BlockState old) {
+			return hard(old) ? Blocks.GRANITE.defaultBlockState() : null;
+		}
+	},
+	/** Tuff (0.169.0), the ash that fell back down an old volcano's throat and set hard there. */
+	TUFF {
+		@Override
+		BlockState place(BlockState old) {
+			return hard(old) ? Blocks.TUFF.defaultBlockState() : null;
+		}
+	},
 	/** Clay (0.169.0), the mud of a desert lake that dried up: it lies in the desert's sand as well as in its rock. */
 	CLAY {
 		@Override
@@ -79,5 +112,11 @@ enum OwnRock {
 	static boolean soft(BlockState old) {
 		Host host = Rocks.host(old);
 		return host != null && host.soft;
+	}
+
+	/** Another mod's rock, by its name ({@link Host#block}): Create's limestone. */
+	private static BlockState block(Host host) {
+		Block block = ForgeRegistries.BLOCKS.getValue(host.block);
+		return block == null ? Blocks.STONE.defaultBlockState() : block.defaultBlockState();
 	}
 }

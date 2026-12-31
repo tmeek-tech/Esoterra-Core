@@ -1,8 +1,0 @@
-{
-  "type": "esoterra_core:crystal_pocket",
-  "mineral": "calaverite",
-  "biomes": "#minecraft:is_overworld",
-  "spawn_overrides": {},
-  "step": "vegetal_decoration",
-  "deep": true
-}

@@ -10,7 +10,6 @@ import java.util.function.Consumer;
 import com.mcremix.ores.Formation.Mode;
 import com.mcremix.ores.Formation.Shape;
 import com.mcremix.ores.Formation.Spec;
-import com.mcremix.pockets.PocketStructure;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -36,12 +35,12 @@ import net.minecraftforge.registries.ForgeRegistries;
 /**
  * Draws a chunk's part of every ore body that reaches it, kimberlite pipes first ({@link Formation#DRAW_ORDER}), then
  * the things that are not bodies: pyrite's scattered cubes, native sulfur's crusts on the rock round deep lava, the
- * vanilla ores that something else still made, turned into the real minerals (Taran's card: replace them), and autunite
- * on the cave walls round uranium's veins ({@link AutuniteCrusts}). A chunk writes only its own blocks, and everything it
- * draws comes from the world's seed and the rock it holds, so a body centred in another chunk comes out the same whichever
- * chunk generates first. What somebody built is no rock: a body leaves out the pieces of a structure it runs into
- * (0.169.0), as a desert temple's sandstone had hematite in it. Crystal pockets are structures nobody built, laid after the
- * ores and over them.
+ * vanilla ores that something else still made, turned into the real minerals (Taran's card: replace them), autunite on
+ * the cave walls round uranium's veins ({@link AutuniteCrusts}), and the crystals in celestine's geodes
+ * ({@link CelestineCrystals}). A chunk writes only its own blocks, and everything it draws comes from the world's seed and
+ * the rock it holds, so a body centred in another chunk comes out the same whichever chunk generates first. What somebody
+ * built is no rock: a body leaves out the pieces of a structure it runs into (0.169.0), as a desert temple's sandstone had
+ * hematite in it.
  */
 public final class OreBodies {
 	private OreBodies() {}
@@ -71,6 +70,7 @@ public final class OreBodies {
 		pyrite(level, access, seed, chunk, land, built, pos, minY, maxY);
 		sections(level, access, seed, x0, z0, pos);
 		// last, on the walls as they are now
+		CelestineCrystals.draw(level, access, seed, x0, z0);
 		AutuniteCrusts.draw(level, access, seed, x0, z0);
 	}
 
@@ -83,7 +83,7 @@ public final class OreBodies {
 		if (level instanceof WorldGenRegion region)
 			structures = structures.forWorldGenRegion(region);
 		List<BoundingBox> boxes = new ArrayList<>();
-		for (StructureStart start : structures.startsForStructure(chunk, structure -> !(structure instanceof PocketStructure)))
+		for (StructureStart start : structures.startsForStructure(chunk, structure -> true))
 			for (StructurePiece piece : start.getPieces())
 				if (piece.getBoundingBox().intersects(chunk.getMinBlockX(), chunk.getMinBlockZ(), chunk.getMaxBlockX(),
 					chunk.getMaxBlockZ()))

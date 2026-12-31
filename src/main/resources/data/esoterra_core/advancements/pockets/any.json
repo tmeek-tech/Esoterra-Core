@@ -1,7 +1,0 @@
-{
-  "criteria": {
-    "found": {
-      "trigger": "esoterra_core:found_pocket"
-    }
-  }
-}

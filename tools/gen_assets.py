@@ -807,7 +807,6 @@ def gen_textures():
     import art_uv  # noqa: F401  (the UV Lamp, its tubes and autunite's crust, 0.158.0)
     import art_meteorites  # noqa: F401  (the moon's meteorites, their loose pieces and impact glass, 0.160.0)
     import art_energistics  # noqa: F401  (Applied Energistics' photomasks, semiconductors and Energy Acceptor, 0.166.0)
-    import art_pockets  # noqa: F401  (the crystal pockets' crystals, the ochres their ores rust to and the glint, 0.170.0)
     import hand_drawn
     # the woods' shafts, casings, gearboxes, clutches, gearshifts and brackets are still painted (Taran, 9 Dec 2026, of
     # redrawing them: "I think they already look good"). Every metal's kinetic parts are drawn by hand: copper's since
@@ -10479,11 +10478,6 @@ if __name__ == '__main__':
     # gen_elements
     import gen_meteorites
     gen_meteorites.run(sys.modules[__name__])
-    # the crystal pockets (0.170.0), where the eight minerals of little use are hunted down: their crystals, showpieces,
-    # ochres and trails; after gen_old_metals, gen_earths, gen_refinery and gen_hard_metals, whose minerals grow in them,
-    # and before gen_elements
-    import gen_pockets
-    gen_pockets.run(sys.modules[__name__])
     # the pegmatites (0.128.0): lithium from spodumene by the Electrolyser, rubidium and caesium crystallised as alums
     # and boiled out of their chlorides by calcium, and the lithium battery; after gen_hard_metals, whose cobalt oxide,
     # fluorine and nickel sheet it takes, and before gen_elements, whose tags take its items

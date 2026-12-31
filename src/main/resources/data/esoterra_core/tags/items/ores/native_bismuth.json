@@ -1,6 +1,11 @@
 {
   "replace": false,
   "values": [
-    "esoterra_core:vein_quartz_native_bismuth_ore"
+    "esoterra_core:native_bismuth_ore",
+    "esoterra_core:deepslate_native_bismuth_ore",
+    "esoterra_core:tuff_native_bismuth_ore",
+    "esoterra_core:granite_native_bismuth_ore",
+    "esoterra_core:diorite_native_bismuth_ore",
+    "esoterra_core:andesite_native_bismuth_ore"
   ]
 }

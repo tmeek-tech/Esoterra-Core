@@ -1,6 +1,11 @@
 {
   "replace": false,
   "values": [
-    "esoterra_core:vein_quartz_arsenopyrite_ore"
+    "esoterra_core:arsenopyrite_ore",
+    "esoterra_core:deepslate_arsenopyrite_ore",
+    "esoterra_core:tuff_arsenopyrite_ore",
+    "esoterra_core:granite_arsenopyrite_ore",
+    "esoterra_core:diorite_arsenopyrite_ore",
+    "esoterra_core:andesite_arsenopyrite_ore"
   ]
 }

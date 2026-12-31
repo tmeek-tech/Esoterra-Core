@@ -42,11 +42,9 @@ import com.mcremix.registry.ModMachines;
 import com.mcremix.registry.ModMoon;
 import com.mcremix.registry.ModOldMetals;
 import com.mcremix.platinum.PalladiumMembrane;
-import com.mcremix.pockets.PocketKind;
 import com.mcremix.registry.ModHardMetals;
 import com.mcremix.registry.ModPegmatites;
 import com.mcremix.registry.ModPlatinum;
-import com.mcremix.registry.ModPockets;
 import com.mcremix.registry.ModPowerGrid;
 import com.mcremix.registry.ModPile;
 import com.mcremix.registry.ModPileUses;
@@ -288,17 +286,6 @@ public class RemixJeiPlugin implements IModPlugin {
 			if (block instanceof HiddenOreBlock)
 				hiddenOres.add(new ItemStack(block));
 		registration.addItemStackInfo(hiddenOres, Component.translatable("esoterra_core.jei.info.hidden_ores"));
-		// the crystal pockets (0.170.0): the trail of clues to one, which no recipe shows
-		List<ItemStack> pockets = new ArrayList<>();
-		for (PocketKind kind : PocketKind.values()) {
-			pockets.add(new ItemStack(ModPockets.loose(kind)));
-			pockets.add(new ItemStack(ModPockets.showpiece(kind)));
-			for (Host host : kind.mineral.hosts)
-				pockets.add(new ItemStack(ForgeRegistries.ITEMS.getValue(McRemix.asResource(kind.mineral.blockId(host)))));
-		}
-		ModPockets.clusters().values().forEach(cluster -> pockets.add(cluster.asStack()));
-		ModPockets.ochres().values().forEach(ochre -> pockets.add(ochre.asStack()));
-		registration.addItemStackInfo(pockets, Component.translatable("esoterra_core.jei.info.crystal_pockets"));
 		// the moon's meteorites (0.160.0): where they lie, which no recipe shows
 		registration.addItemStackInfo(List.of(ModMoon.METEORITIC_IRON.asStack(), ModMoon.IRON_METEORITE.asStack(),
 			ModMoon.IMPACT_GLASS.asStack()), Component.translatable("esoterra_core.jei.info.meteorite"));
